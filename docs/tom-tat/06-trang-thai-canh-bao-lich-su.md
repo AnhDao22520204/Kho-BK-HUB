@@ -1,6 +1,6 @@
 # 6. Trạng thái, cảnh báo và lịch sử
 
-[← Về mục lục](../README.md)
+[← Về mục lục](../../README.md)
 
 ## 6.1. Trạng thái của một món hàng
 

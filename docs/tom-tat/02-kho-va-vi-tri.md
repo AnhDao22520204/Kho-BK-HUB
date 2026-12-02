@@ -1,6 +1,6 @@
 # 2. Tổ chức kho và vị trí
 
-[← Về mục lục](../README.md)
+[← Về mục lục](../../README.md)
 
 ## 2.1. Sơ đồ vị trí hiện tại
 

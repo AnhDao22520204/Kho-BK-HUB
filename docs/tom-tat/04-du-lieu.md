@@ -1,6 +1,6 @@
 # 4. Dữ liệu của hệ thống
 
-[← Về mục lục](../README.md)
+[← Về mục lục](../../README.md)
 
 Hệ thống quản lý bốn nhóm dữ liệu chính: **Shop**, **Mẫu sản phẩm**, **Đơn vị hàng** (từng món có tem RFID) và **Danh mục**. Ngoài ra còn có dữ liệu về phiên live, yêu cầu mượn, phiếu vận chuyển và lịch sử.
 

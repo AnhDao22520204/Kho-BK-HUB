@@ -1,6 +1,6 @@
 # 1. Tổng quan hệ thống
 
-[← Về mục lục](../README.md)
+[← Về mục lục](../../README.md)
 
 ## 1.1. Hệ thống dùng để làm gì
 

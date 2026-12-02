@@ -5,19 +5,64 @@ Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng d
 Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các phương án cũ đã được thay thế không được đưa vào đây.
 
 
-## Mục lục
+## Kiểm soát tài liệu
+
+| Mục | Nội dung |
+|---|---|
+| Tên tài liệu | Đặc tả hệ thống Kho BK (SampleFlow) |
+| Phiên bản | 1.1 |
+| Ngày cập nhật | 02/12/2026 |
+| Người soạn | BA dự án Kho BK |
+| Người duyệt | (chờ điền) |
+| Trạng thái | Bản nháp chờ duyệt |
+
+**Lịch sử thay đổi**
+
+| Phiên bản | Ngày | Thay đổi |
+|---|---|---|
+| 1.0 | 01/12/2026 | Bản tóm tắt 7 trang, tổng hợp từ tài liệu dự án |
+| 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
+
+## Cách đọc bộ tài liệu
+
+- **Người mới** đọc **Bản tóm tắt** để hiểu hệ thống trong khoảng 20 phút.
+- **Đội phát triển, kiểm thử, người duyệt nghiệp vụ** đọc **Bản chi tiết**: mỗi yêu cầu có mã, mức ưu tiên và tiêu chí nghiệm thu.
+- Hai bản Word tương ứng nằm trong thư mục [bao-cao](bao-cao/):
+  - [01_Ban_tom_tat_He_thong_Kho_BK.docx](bao-cao/01_Ban_tom_tat_He_thong_Kho_BK.docx)
+  - [02_Ban_chi_tiet_He_thong_Kho_BK.docx](bao-cao/02_Ban_chi_tiet_He_thong_Kho_BK.docx)
+
+## Bản tóm tắt
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
-| 1 | [Tổng quan hệ thống](docs/01-tong-quan.md) | Hệ thống dùng để làm gì, gồm những phần nào, ai sử dụng |
-| 2 | [Tổ chức kho và vị trí](docs/02-kho-va-vi-tri.md) | Tòa, tầng, 3 kho, studio live, khu nhận hàng |
-| 3 | [Vai trò và phân quyền](docs/03-vai-tro-va-phan-quyen.md) | Super Admin, Quản kho, PIC chính, PIC phụ, KOL; phân quyền theo Shop ID |
-| 4 | [Dữ liệu của hệ thống](docs/04-du-lieu.md) | Shop, Mẫu sản phẩm, Đơn vị hàng, danh mục, nguồn dữ liệu và quy tắc nhập |
-| 5 | [Các quy trình nghiệp vụ](docs/05-quy-trinh.md) | Thiết lập, nhập dữ liệu, nhận hàng, xuất live, event, cho mượn, trả brand, cận date, kiểm kê |
-| 6 | [Trạng thái, cảnh báo và lịch sử](docs/06-trang-thai-canh-bao-lich-su.md) | Trạng thái của món hàng, ngưỡng cảnh báo, nhật ký thay đổi |
-| 7 | [Các điểm còn chờ chốt](docs/07-diem-can-chot.md) | Những câu hỏi nghiệp vụ chưa có câu trả lời cuối cùng |
+| 1 | [Tổng quan hệ thống](docs/tom-tat/01-tong-quan.md) | Hệ thống dùng để làm gì, gồm những phần nào, ai sử dụng |
+| 2 | [Tổ chức kho và vị trí](docs/tom-tat/02-kho-va-vi-tri.md) | Tòa, tầng, 3 kho, studio live, khu nhận hàng |
+| 3 | [Vai trò và phân quyền](docs/tom-tat/03-vai-tro-va-phan-quyen.md) | Super Admin, Quản kho, PIC chính, PIC phụ, KOL; phân quyền theo Shop ID |
+| 4 | [Dữ liệu của hệ thống](docs/tom-tat/04-du-lieu.md) | Shop, Mẫu sản phẩm, Đơn vị hàng, danh mục, nguồn dữ liệu và quy tắc nhập |
+| 5 | [Các quy trình nghiệp vụ](docs/tom-tat/05-quy-trinh.md) | Thiết lập, nhập dữ liệu, nhận hàng, xuất live, event, cho mượn, trả brand, cận date, kiểm kê |
+| 6 | [Trạng thái, cảnh báo và lịch sử](docs/tom-tat/06-trang-thai-canh-bao-lich-su.md) | Trạng thái của món hàng, ngưỡng cảnh báo, nhật ký thay đổi |
+| 7 | [Các điểm còn chờ chốt](docs/tom-tat/07-diem-can-chot.md) | Những câu hỏi nghiệp vụ chưa có câu trả lời cuối cùng |
 
-Bản Word của toàn bộ báo cáo nằm trong thư mục [bao-cao](bao-cao/).
+## Bản chi tiết
+
+| # | Tài liệu | Nội dung |
+|---|---|---|
+| 1 | [Giới thiệu và phạm vi](docs/chi-tiet/01-gioi-thieu-va-pham-vi.md) | Mục đích, quy ước mã, phạm vi, các bên liên quan, giả định, ràng buộc, thuật ngữ |
+| 2 | [Yêu cầu chức năng](docs/chi-tiet/02-yeu-cau-chuc-nang.md) | FR-01 → FR-43, mức ưu tiên, tiêu chí nghiệm thu |
+| 3 | [Quy tắc nghiệp vụ](docs/chi-tiet/03-quy-tac-nghiep-vu.md) | BR-01 → BR-28 |
+| 4 | [Ca sử dụng](docs/chi-tiet/04-ca-su-dung.md) | UC-01 → UC-10, luồng chính, luồng thay thế, luồng ngoại lệ, sơ đồ |
+| 5 | [Mô hình dữ liệu](docs/chi-tiet/05-mo-hinh-du-lieu.md) | Sơ đồ quan hệ, nhóm bảng, từ điển dữ liệu 33 bảng |
+| 6 | [Đặc tả màn hình](docs/chi-tiet/06-man-hinh.md) | Màn hình trang ADMIN, SampleFlow, link mượn; trường và kiểm tra dữ liệu |
+| 7 | [Báo cáo và thông báo](docs/chi-tiet/07-bao-cao-thong-bao.md) | RPT-01 → RPT-06, NOTI-01 → NOTI-10 |
+| 8 | [Yêu cầu phi chức năng](docs/chi-tiet/08-phi-chuc-nang.md) | Bảo mật, toàn vẹn, hiệu năng, thiết bị, sao lưu |
+| 9 | [Ma trận truy vết](docs/chi-tiet/09-ma-tran-truy-vet.md) | UC ↔ FR ↔ BR ↔ màn hình ↔ vấn đề mở |
+| 10 | [Danh sách vấn đề mở](issues/van-de-mo.md) | ISS-01 → ISS-17, người chốt, hạn, trạng thái |
+
+## Sơ đồ
+
+- [ERD_Kho_BK.drawio](diagrams/ERD_Kho_BK.drawio): sơ đồ quan hệ dữ liệu đầy đủ (mở bằng diagrams.net).
+- [User_flow_Kho_BK.drawio](diagrams/User_flow_Kho_BK.drawio): luồng người dùng.
+- [Tu_dien_du_lieu_ERD_Kho_BK.docx](diagrams/Tu_dien_du_lieu_ERD_Kho_BK.docx): từ điển dữ liệu dạng Word.
 
 ## Tóm tắt nhanh
 

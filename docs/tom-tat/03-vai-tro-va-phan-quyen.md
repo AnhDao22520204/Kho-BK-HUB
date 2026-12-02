@@ -1,6 +1,6 @@
 # 3. Vai trò và phân quyền
 
-[← Về mục lục](../README.md)
+[← Về mục lục](../../README.md)
 
 ## 3.1. Nguyên tắc phân quyền
 

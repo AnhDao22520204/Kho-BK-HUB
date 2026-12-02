@@ -1,6 +1,6 @@
 # 5. Các quy trình nghiệp vụ
 
-[← Về mục lục](../README.md)
+[← Về mục lục](../../README.md)
 
 Mỗi quy trình dưới đây ghi rõ: ai thực hiện, các bước theo thứ tự, và hệ thống ghi lại những gì.
 

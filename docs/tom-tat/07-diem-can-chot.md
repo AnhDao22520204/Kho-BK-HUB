@@ -1,6 +1,6 @@
 # 7. Các điểm còn chờ chốt
 
-[← Về mục lục](../README.md)
+[← Về mục lục](../../README.md)
 
 Các câu hỏi dưới đây là một phần của hệ thống hiện tại nhưng **chưa có câu trả lời cuối cùng**. Cần chốt trước khi hoàn thiện các quy trình liên quan.
 
