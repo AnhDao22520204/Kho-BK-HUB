@@ -13,7 +13,7 @@ Các điểm chưa có câu trả lời cuối cùng. Mỗi điểm cần một 
 | ISS-03 | Có quản lý số lô thật không | FR-19, SCR-S03 | Chỉ quản lý hạn sử dụng; số lô là trường tuỳ chọn | | | Mở | |
 | ISS-04 | Hàng cũ trên KiotViet có chuyển sang không | UC-03, kế hoạch triển khai | Chuyển dần: mỗi món dán tem và nhập như hàng mới | | | Mở | |
 | ISS-05 | Làm sạch dữ liệu shop (64 shop chưa có kho, 132 shop MIT chưa có PIC phụ, tên viết khác nhau, người làm 2 kho) | UC-02, BR-01 | Làm sạch file trước lần nhập đầu; dùng lọc "Chưa có PIC phụ" để theo dõi | | | Mở | |
-| ISS-06 | Trả brand ngay sau Live Mega: gửi thẳng từ studio hay về kho rồi gửi | UC-04, UC-08, FR-34 | Chờ anh Minh chốt. Hệ thống thử nghiệm hiện chặn gửi thẳng từ studio | Anh Minh | | Mở | |
+| ISS-06 | Trả brand ngay sau Live Mega: gửi thẳng từ studio hay về kho rồi gửi | UC-04, UC-08, FR-34 | Chờ Super Admin chốt. Hệ thống thử nghiệm hiện chặn gửi thẳng từ studio | Super Admin | | Mở | |
 | ISS-07 | Thời điểm trừ tồn: lúc quét xuất hay lúc bàn giao xong | FR-24, RPT-01 | Trừ tồn khi quét xuất | | | Mở | |
 | ISS-08 | Có duyệt một phần không (xin 10, còn 8) | FR-23, UC-04, UC-05 | Cho PIC chính duyệt số lượng thực có, ghi lý do | | | Mở | |
 | ISS-09 | Có tháo tem khi hàng rời kho không; cách dán tem không ảnh hưởng thẩm mỹ khi live | BR-13, BR-22 | Không tháo tem để giữ hành trình; thống nhất vị trí dán | | | Mở | |

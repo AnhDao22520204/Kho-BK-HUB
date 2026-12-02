@@ -73,17 +73,17 @@ Hệ thống mới quản lý **từng món hàng bằng tem RFID**, phân quy�
 
 ## 1.6. Các bên liên quan
 
-| Bên liên quan | Người | Vai trò trong dự án | Quan tâm chính |
-|---|---|---|---|
-| Super Admin | Anh Minh | Người dùng chính trang ADMIN, người ra quyết định nghiệp vụ | Dữ liệu shop, PIC, deal list đúng; cấu hình đúng |
-| Quản kho | Chị Phụng | Giám sát cả 3 kho | Thấy tồn cả 3 kho, cảnh báo cận date |
-| PIC chính | Lucky, Min, Mít | Phụ trách mỗi kho | Duyệt xuất, quyết định trả brand / thanh lý |
-| PIC phụ | Nhân viên các kho (Thảo, Ngân, Hân, Thy, Đức, Uyên, Lê Duy, Trang, Trân, Khang…) | Người dùng hằng ngày | Nhận hàng nhanh, dán tem, nhập liệu ít thao tác |
-| Người mượn | KOL, KOC, host, team social | Mượn hàng | Gửi yêu cầu dễ, biết hạn trả |
-| Team Diệp Lê | | Nhận hàng event / minigame | Nhận đúng quà, có mã vận đơn |
-| Brand | | Gửi hàng, nhận lại hàng | Hàng được dùng đúng, trả đúng hạn, có báo cáo quyền lợi |
-| Đội phát triển | | Xây dựng hệ thống | Yêu cầu rõ ràng, có tiêu chí chấp nhận |
-| BA | | Viết và duy trì tài liệu | |
+| Bên liên quan | Vai trò trong dự án | Quan tâm chính |
+|---|---|---|
+| Super Admin | Người dùng chính trang ADMIN, người ra quyết định nghiệp vụ | Dữ liệu shop, PIC, deal list đúng; cấu hình đúng |
+| Quản kho | Giám sát cả 3 kho | Thấy tồn cả 3 kho, cảnh báo cận date |
+| PIC chính | Phụ trách mỗi kho | Duyệt xuất, quyết định trả brand / thanh lý |
+| PIC phụ | Người dùng hằng ngày | Nhận hàng nhanh, dán tem, nhập liệu ít thao tác |
+| Người mượn | Mượn hàng | Gửi yêu cầu dễ, biết hạn trả |
+| Team Diệp Lê | Nhận hàng event / minigame | Nhận đúng quà, có mã vận đơn |
+| Brand | Gửi hàng, nhận lại hàng | Hàng được dùng đúng, trả đúng hạn, có báo cáo quyền lợi |
+| Đội phát triển | Xây dựng hệ thống | Yêu cầu rõ ràng, có tiêu chí chấp nhận |
+| BA | Viết và duy trì tài liệu | |
 
 ## 1.7. Giả định
 

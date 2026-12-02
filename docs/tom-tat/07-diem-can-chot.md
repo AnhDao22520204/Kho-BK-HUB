@@ -10,11 +10,11 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 2. **Một mẫu sản phẩm tương ứng với Item ID hay Model ID:** đề xuất 1 mẫu = 1 Model ID (mỗi màu, mỗi size là một mẫu), sản phẩm không có biến thể thì dùng Item ID.
 3. **Số lô:** có cần quản lý số lô thật không, hay chỉ cần hạn sử dụng?
 4. **Hàng cũ trên KiotViet:** có chuyển sang hệ thống mới không? Nếu chuyển thì mỗi món phải được dán tem và nhập như hàng mới.
-5. **Dữ liệu shop chưa đầy đủ:** 64 shop chưa có kho, 132 shop của kho MIT chưa có PIC phụ; một số tên người viết khác nhau ("Đức" và "ĐỨC"); một số người làm ở 2 kho. Cần làm sạch trước khi nhập.
+5. **Dữ liệu shop chưa đầy đủ:** 64 shop chưa có kho, 132 shop của kho MIT chưa có PIC phụ; một số tên người viết khác nhau (cùng một tên nhưng viết hoa, viết thường khác nhau); một số người làm ở 2 kho. Cần làm sạch trước khi nhập.
 
 ## 7.2. Về xuất kho và live
 
-6. **Trả brand ngay sau Live Mega:** cách làm cụ thể đang chờ anh Minh chốt. Ví dụ: có cho gửi trả thẳng từ studio không, hay phải đưa về kho rồi mới gửi.
+6. **Trả brand ngay sau Live Mega:** cách làm cụ thể đang chờ Super Admin chốt. Ví dụ: có cho gửi trả thẳng từ studio không, hay phải đưa về kho rồi mới gửi.
 7. **Thời điểm trừ tồn:** coi món hàng đã rời kho từ lúc quét xuất, hay từ lúc bàn giao xong?
 8. **Duyệt một phần:** nếu yêu cầu xuất 10 món nhưng kho chỉ còn 8, PIC chính có được duyệt 8 không?
 9. **Tháo tem khi xuất:** có tháo tem RFID khi hàng rời kho và dán tem mới khi nhập lại không? Nếu tháo tem thì hệ thống mất khả năng theo dõi một món hàng xuyên suốt. Cũng cần chốt cách dán tem để không ảnh hưởng thẩm mỹ sản phẩm khi lên live.

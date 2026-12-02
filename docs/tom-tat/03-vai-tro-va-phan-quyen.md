@@ -39,7 +39,7 @@
 - Là người **nhận hàng chính**: nhận hàng brand giao, dán tem RFID, quét, nhập thông tin sản phẩm.
 - Soạn hàng, quét xuất hàng đi live, giao hàng cho người mượn, nhận hàng trả về.
 - Chỉ nhập dữ liệu cho các shop mình phụ trách, nhưng **được sửa dữ liệu shop của PIC phụ khác trong cùng kho**. Mọi lần sửa đều được lưu lịch sử (thời gian, ai sửa, sửa trường nào, giá trị cũ → mới).
-- Ví dụ: một kho có 100 shop với 2 PIC phụ, mỗi người phụ trách 50 shop. Ở kho LUCKY, Thảo, Ngân (team Sample) và Hân, Thy (team BD) có quyền ngang nhau.
+- Ví dụ: một kho có 100 shop với 2 PIC phụ, mỗi người phụ trách 50 shop. Ở kho LUCKY, PIC phụ của team Sample và team BD có quyền ngang nhau.
 
 ### KOL (và KOC, host, team social)
 

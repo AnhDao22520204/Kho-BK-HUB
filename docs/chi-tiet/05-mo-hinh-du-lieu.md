@@ -53,7 +53,7 @@ erDiagram
 
 #### `users` · Người dùng
 
-Mỗi tài khoản đăng nhập: Super Admin, Phụng, các Leader, các PIC phụ (Thảo, Ngân, Hân, Thy…).
+Mỗi tài khoản đăng nhập: Super Admin, Quản kho, các PIC chính, các PIC phụ.
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|

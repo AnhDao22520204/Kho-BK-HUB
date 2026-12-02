@@ -130,7 +130,7 @@ Với minigame: brand gửi số lượng quà; kho theo dõi số lượng; khi
 5. **PIC chính duyệt** hoặc từ chối.
 6. PIC phụ **soạn hàng, quét tem, bàn giao** cho KOL. KOL ký nhận trên link. Có thể chụp ảnh và biên bản lúc bàn giao. Nếu gửi hàng qua đơn vị vận chuyển thì **bắt buộc nhập mã vận đơn**.
 7. Hệ thống **nhắc hạn trả** qua số điện thoại hoặc Zalo. **Quá hạn** thì cảnh báo để kho đòi hàng.
-8. **KOL trả hàng:** báo cho PIC, PIC phụ hoặc chị Phụng. Người nhận quét tem, ghi tình trạng (chưa dùng / đã dùng), chụp ảnh và biên bản lúc trả, nhập lại kho.
+8. **KOL trả hàng:** báo cho PIC, PIC phụ hoặc Quản kho. Người nhận quét tem, ghi tình trạng (chưa dùng / đã dùng), chụp ảnh và biên bản lúc trả, nhập lại kho.
 
 ---
 
