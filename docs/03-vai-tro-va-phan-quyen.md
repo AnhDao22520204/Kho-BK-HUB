@@ -12,14 +12,14 @@
 
 ## 3.2. Các vai trò
 
-### Super Admin (Minh)
+### Super Admin
 
 - Làm việc trên **trang ADMIN**, là trang riêng, tách khỏi trang SampleFlow của kho.
 - Là **người duy nhất được nhập file** danh sách shop, người phụ trách (PIC) và deal list. PIC chính và PIC phụ không nhập file.
 - Tạo mới mọi thứ: kho, studio, tài khoản, danh mục (ngành hàng, đơn vị tính, mục đích, tình trạng…), cấu hình cảnh báo và giới hạn mượn.
 - Được sửa tay dữ liệu shop, người phụ trách và sản phẩm khi cần.
 
-### Quản kho (chị Phụng)
+### Quản kho
 
 - Theo dõi tồn kho của **cả 3 kho**.
 - Kiểm tra hàng cận date và hàng lưu kho quá hạn, sau đó **báo cho PIC chính** của kho tương ứng để xử lý.
