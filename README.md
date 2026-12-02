@@ -4,16 +4,6 @@ Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng d
 
 Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các phương án cũ đã được thay thế không được đưa vào đây.
 
-## Nguồn tổng hợp
-
-Nội dung được tổng hợp từ các tài liệu trong thư mục dự án Kho BK, lấy bản mới nhất làm chuẩn:
-
-- **note câu hỏi.docx** (20/11/2026): bộ câu hỏi phỏng vấn và các câu trả lời đã chốt về phân quyền, vị trí, nhập kho, xuất kho, hạn sử dụng.
-- **kho BK.docx** (18/11/2026): nguồn dữ liệu và danh sách trường của Mẫu sản phẩm và Đơn vị hàng.
-- **Cấu trúc quản lý kho.xlsx** và **mm_shop_info_PIC.csv** (18/11/2026): cấu trúc dữ liệu sản phẩm và danh sách shop gắn với kho, người phụ trách.
-- **Shopee_VN_6_nganh_cap1_cap2.pdf**: cây danh mục ngành hàng dùng chung.
-- **DL.docx** (19/11/2026): ghi chú về luồng Event và Minigame của team Diệp Lê.
-- Các quyết định được chốt thêm khi thiết kế ERD và user flow (ERD_Kho_BK.drawio, User_flow_Kho_BK.drawio, Tu_dien_du_lieu_ERD_Kho_BK.docx).
 
 ## Mục lục
 
