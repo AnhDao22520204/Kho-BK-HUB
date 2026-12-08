@@ -66,8 +66,8 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 
 ## Prototype
 
-- [prototype/index.html](prototype/index.html): trang mục lục của bản prototype SampleFlow dạng HTML bấm được, gồm 27 màn hình (đăng nhập, tổng quan, sản phẩm, thẻ RFID, gắn thẻ bản web và bản mobile, tra thẻ mobile, xuất studio, trang admin).
-- Cách xem: tải repo về máy rồi mở file `prototype/index.html` bằng trình duyệt. Trên GitHub file này chỉ hiện mã nguồn, không chạy như một trang web.
+- **Xem trực tiếp:** https://anhdao22520204.github.io/kho-bk-prototype/ (bản prototype SampleFlow dạng HTML bấm được, 27 màn hình: đăng nhập, tổng quan, sản phẩm, thẻ RFID, gắn thẻ bản web và bản mobile, tra thẻ mobile, xuất studio, trang admin).
+- Mã nguồn của trang trên nằm ở repo công khai [kho-bk-prototype](https://github.com/AnhDao22520204/kho-bk-prototype). Bản sao trong repo này: [prototype/index.html](prototype/index.html), tải về máy rồi mở bằng trình duyệt.
 - Dữ liệu trong prototype là dữ liệu mẫu để minh họa.
 
 ## Tóm tắt nhanh
