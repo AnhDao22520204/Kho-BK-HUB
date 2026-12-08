@@ -64,6 +64,12 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 - [User_flow_Kho_BK.drawio](diagrams/User_flow_Kho_BK.drawio): luồng người dùng.
 - [Tu_dien_du_lieu_ERD_Kho_BK.docx](diagrams/Tu_dien_du_lieu_ERD_Kho_BK.docx): từ điển dữ liệu dạng Word.
 
+## Prototype
+
+- [prototype/index.html](prototype/index.html): trang mục lục của bản prototype SampleFlow dạng HTML bấm được, gồm 27 màn hình (đăng nhập, tổng quan, sản phẩm, thẻ RFID, gắn thẻ bản web và bản mobile, tra thẻ mobile, xuất studio, trang admin).
+- Cách xem: tải repo về máy rồi mở file `prototype/index.html` bằng trình duyệt. Trên GitHub file này chỉ hiện mã nguồn, không chạy như một trang web.
+- Dữ liệu trong prototype là dữ liệu mẫu để minh họa.
+
 ## Tóm tắt nhanh
 
 Kho BK là kho **hàng mẫu (sample)** do các brand gửi để phục vụ livestream, sự kiện, minigame và cho KOL mượn. Mỗi món hàng thật được dán **một tem RFID riêng** để hệ thống biết chính xác món đó đang ở đâu, ai đang giữ, đang được dùng cho việc gì và còn hạn sử dụng bao lâu.
