@@ -1,0 +1,130 @@
+# Kịch bản kiểm thử 3 · PIC chính
+
+[← Về bộ kịch bản](README.md)
+
+| | |
+|---|---|
+| Tài khoản | lucky@sampleflow.local (vai trò PIC chính, Kho Lucky) |
+| Trang | https://sampleflow.trysyncore.xyz/staff |
+| Trọng tâm | Làm đúng các nghiệp vụ nhập / xuất của kho mình; tồn kho trừ và cộng đúng sau mỗi thao tác; chỉ thấy và chỉ làm được trong Kho Lucky; quản lý PIC phụ của mình |
+| Khảo sát | 14/12/2026 (chỉ xem, chưa thao tác) |
+| Tài liệu liên quan | FR-17 → FR-37, FR-43, FR-44 · BR-12 → BR-26, BR-29 → BR-32 · ISS-18 → ISS-21 |
+
+## 0. Chuẩn bị
+
+| Bước | Việc cần làm |
+|---|---|
+| 0.1 | Ghi lại số liệu đầu buổi. Ngày 14/12/2026 Kho Lucky có: Thẻ RFID đã gán **1** (trang Đơn vị của tôi lại ghi **2**) · Sản phẩm **2** · Tồn kho: đang trong kho **1**, đã xuất chưa về **0** · Đơn vị: 2 đơn vị Dove (1 "Đã rời kho · Trả brand", 1 "Chờ xuất kho" trong phiếu PX-0003) |
+| 0.2 | Chuẩn bị 3–5 thẻ RFID trắng và máy cầm tay Chainway; 1 sản phẩm `TEST` thuộc shop của Lucky (nhờ Admin hoặc Quản kho tạo, vì PIC chính không có mục Tạo sản phẩm, xem PC-03) |
+| 0.3 | Mở thêm cửa sổ ẩn danh đăng nhập Phụng để kiểm tra thao tác của Lucky có hiện ngay ở dashboard Quản kho không |
+| 0.4 | Sau mỗi phần, mở **Tồn kho** và **Nhật ký ra / vào kho** để kiểm tra số liệu (cột Số liệu trong bảng) |
+
+## 1. Truy cập và phạm vi
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
+|---|---|---|---|---|
+| PC-01 | Đúng | Đăng nhập, vào `/staff` | Menu: Tổng quan, Tồn kho, Tra cứu, Sản phẩm, Đơn vị, Xuất studio, Khoản mượn, Vận chuyển, **Nhân viên**, Người mượn, Shop, Thương hiệu. Dashboard chỉ có nhãn LUCKY | |
+| PC-02 | Số liệu | Trang Tồn kho → bộ lọc Kho | Chỉ có "Tất cả kho" và "Kho Lucky"; hai lựa chọn ra cùng số liệu | |
+| PC-03 | Quyền | Mở `/staff/samples/new` (Tạo sản phẩm) | Ngày 14/12/2026 bị chuyển về Tổng quan: PIC chính không tạo được sản phẩm mới. Hỏi lại người chốt: nhận hàng của sản phẩm chưa có thì PIC làm thế nào | |
+| PC-04 | Quyền | Mở `/panel/samples` | **Ngày 14/12/2026 vào được và thấy 20 sản phẩm của cả 3 kho** (có sản phẩm Kho Mit, Kho Min). Phải bị chặn hoặc chỉ thấy Kho Lucky. Ghi **Không đạt** nếu vẫn vậy | |
+| PC-05 | Quyền | Mở `/panel`, `/panel/config`, `/panel/team` | Không vào được trang cấu hình và nhân sự | |
+| PC-06 | Quyền | Mở `/head` | Ngày 14/12/2026 vào được (dashboard chỉ Kho Lucky). Hỏi lại người chốt PIC chính có nên vào giao diện Quản kho không | |
+| PC-07 | Quyền | Dán link sản phẩm của Kho Mit (Lotion Snowy Region) `/staff/samples/07cbb33f-…` | Ngày 14/12/2026 xem được chi tiết và có nút **Yêu cầu mượn**. Ghi nhận: xem để xin mượn thì hợp lý, nhưng **không được** sửa, xuất, gắn thẻ đơn vị kho khác | |
+| PC-08 | Quyền | Tra cứu EPC của đơn vị Kho Mit (`534600000000000000000011`) | Thấy đơn vị (để biết hàng ở đâu) nhưng các nút Xuất, Tiêu huỷ, Báo thất lạc bị khoá | |
+
+## 2. Nhận hàng và gắn thẻ
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
+|---|---|---|---|---|
+| PC-09 | Đúng | Đơn vị → **Gắn thẻ**: chọn sản phẩm `TEST`, quét 3 thẻ, nhập Ngày giờ nhận, Khu vực, Mục đích, Tình trạng nhận, Hạn sử dụng → Thêm đơn vị | Tạo 3 đơn vị, trạng thái Trong kho, Kho Lucky; tồn kho +3; nhật ký "Nhập mới" ghi Lucky | |
+| PC-10 | Chặn | Bỏ trống lần lượt: Sản phẩm, Khu vực, Hạn sử dụng | Không lưu được, báo đúng ô thiếu | |
+| PC-11 | Chặn | Chọn tình trạng **Hư hỏng** (có dấu bút) mà không ghi chú | Không lưu được | |
+| PC-12 | Chặn | Quét một thẻ đã gắn cho đơn vị khác | Bị chặn, báo thẻ đã thuộc sản phẩm nào | |
+| PC-13 | Biên | Ngày nhận ở tương lai; hạn sử dụng đã qua; hạn sử dụng trước ngày nhận | Ngày nhận tương lai bị chặn; hạn đã qua thì cảnh báo; ghi nhận cách hệ thống xử lý | |
+| PC-14 | Biên | Nhập ngày mở bao bì + thời hạn sau mở 6 tháng | "Hạn sau mở" tự tính đúng; nếu sớm hơn hạn sử dụng thì cảnh báo cận date theo hạn sớm hơn | |
+| PC-15 | Đúng | Gõ dở form, đóng tab, mở lại phiên gắn thẻ | Bản nháp tự lưu sau 1,5 giây còn nguyên; chưa đăng ký sản phẩm | |
+| PC-16 | Đúng | Quét bằng máy cầm tay → thẻ vào **Đang chờ từ máy quét** → Đăng ký | Mở form gắn thẻ cho đúng thẻ đó; "Không đăng ký" thì thẻ rời danh sách chờ | |
+| PC-17 | Biên | Quét liên tục 20–50 thẻ một lần | Không mất thẻ, không trùng thẻ; tốc độ chấp nhận được (ghi số giây) | |
+| PC-18 | Đúng | Đơn vị → **Nhập hàng không thẻ**: số lượng 3 | Tạo 3 đơn vị không thẻ; gắn thẻ sau ở từng dòng được | |
+| PC-19 | Chặn | Nhập hàng không thẻ với số lượng 0 hoặc âm | Bị chặn | |
+| PC-20 | Biên | Hàng **trả brand / event**: nhập tay, không dán tem (BR-16) | Làm được bằng Nhập hàng không thẻ; tồn kho đếm theo số lượng | |
+| PC-21 | Biên | Sản phẩm lớn có nhiều món con (BR-29: một thẻ chung, mã con tự sinh) | Ghi nhận hệ thống đã hỗ trợ chưa. Chưa có thì ghi **Không đạt** | |
+| PC-22 | Chặn | Mục đích sử dụng chọn **Minigame** | Theo BR-31 quà minigame không nhập kho BK: lẽ ra không có lựa chọn này (ISS-20). Ngày 14/12/2026 có 1 đơn vị Dove mang nhãn Minigame | |
+
+## 3. Xuất studio và mang về
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
+|---|---|---|---|---|
+| PC-23 | Đúng | Xuất studio → **Mang ra studio**: quét 2 đơn vị `TEST`, chọn Stu 1, đặt hạn | Đơn vị sang "Tại studio"; tồn kho: Đang trong kho −2, Đã xuất chưa về +2; nhật ký "Đi live studio" | |
+| PC-24 | Chặn | Mang ra studio một đơn vị đang mượn / đang trong phiếu vận chuyển / đã rời kho | Bị chặn, báo trạng thái hiện tại | |
+| PC-25 | Chặn | Quét EPC không tồn tại hoặc của kho khác | Báo không xác định / không thuộc kho mình | |
+| PC-26 | Đúng | **Mang về** 2 đơn vị, chọn Tình trạng sử dụng | Đơn vị về Trong kho; tồn kho cộng lại đủ; nhật ký "Nhập lại kho" | |
+| PC-27 | Chặn | Mang về, chọn tình trạng "Đã mở bao bì" (bắt buộc ghi chú) mà không ghi chú | Bị chặn | |
+| PC-28 | Biên | Mang về **1 trong 2** đơn vị | Đơn vị còn lại vẫn ở studio; số "chưa về" đúng 1 | |
+| PC-29 | Biên | Để quá hạn mang về | Đơn vị sang tab **Quá hạn**; Quản kho thấy ở Cần chú ý | |
+| PC-30 | Đúng | **Báo thất lạc** 1 đơn vị ở studio, sau đó **Báo đã tìm thấy** | Thất lạc: trừ khỏi tồn, hiện ở tab Thất lạc; tìm thấy: về lại đúng trạng thái | |
+| PC-31 | Biên | Thẻ chung có món con (son gom rổ): mang về, ghi tình trạng từng món (BR-29) | Ghi nhận hệ thống đã hỗ trợ chưa | |
+
+## 4. Cho mượn
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
+|---|---|---|---|---|
+| PC-32 | Đúng | Khoản mượn → **Tạo yêu cầu mượn**: chọn người mượn Thu Trang, mục đích, hạn trả, quét 2 đơn vị → Gửi | Phiếu "Chờ duyệt"; đơn vị sang "Đã yêu cầu" | |
+| PC-33 | Chặn | Gửi khi thiếu người mượn hoặc chưa có đơn vị | Nút gửi bị khoá, báo "Còn thiếu: …" | |
+| PC-34 | Biên | Hạn trả ở quá khứ; 201 đơn vị (giới hạn 200) | Bị chặn | |
+| PC-35 | Quyền | Lucky **tự duyệt** phiếu vừa tạo | Theo chốt 04/12 "ai cũng duyệt được" thì được. Ghi lại kết quả thật | |
+| PC-36 | Đúng | Duyệt → **Bàn giao** → **Ký nhận** → **Ghi nhận trả** (chọn tình trạng sử dụng) | Trạng thái đổi đúng từng bước; tồn kho −2 khi bàn giao, +2 khi trả; có chữ ký | |
+| PC-37 | Biên | Bàn giao **không chữ ký** | Ghi nhận có cho không; nếu cho thì lịch sử ghi "Bàn giao không chữ ký (tên người)" | |
+| PC-38 | Biên | Người mượn trả thiếu 1 món | Món còn lại vẫn "Đang mượn"; qua hạn thì vào tab Quá hạn | |
+| PC-39 | Đúng | **Từ chối** và **Huỷ** một phiếu | Đơn vị được trả về Trong kho, không bị kẹt ở "Đã yêu cầu" | |
+| PC-40 | Đúng | Người mượn: thêm, sửa số điện thoại | Mỗi người một số điện thoại; thêm trùng số thì bị chặn | |
+
+## 5. Vận chuyển
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
+|---|---|---|---|---|
+| PC-41 | Đúng | **Tạo phiếu vận chuyển** lý do Trả brand: quét đơn vị, chọn hãng, mã vận đơn, người nhận | Phiếu "Đang chuẩn bị"; đơn vị "Chờ xuất kho" | |
+| PC-42 | Chặn | Bấm **Giao cho vận chuyển** khi chưa có ảnh / video đóng gói | Nút bị khoá (BR-23) | |
+| PC-43 | Đúng | Thêm ảnh đóng gói → Giao cho vận chuyển → Đang giao → Đã giao | Đơn vị "Đã rời kho · Trả brand"; tồn kho −1; nhật ký "Gửi vận chuyển" | |
+| PC-44 | Biên | Ảnh > 5 MB, video > 100 MB, tệp thứ 21 | Bị chặn, báo rõ giới hạn | |
+| PC-45 | Chặn | Thêm đơn vị đang ở phiếu vận chuyển khác (PX-0003 đang giữ 1 đơn vị Dove) | Bị chặn | |
+| PC-46 | Chặn | Chọn Grab Express / Lalamove mà không có tọa độ điểm giao | Không tạo được phiếu | |
+| PC-47 | Đúng | **Huỷ phiếu** đang chuẩn bị | Đơn vị về Trong kho | |
+| PC-48 | Biên | Phiếu PX-0003 do Khang tạo, Đang chuẩn bị từ 01/12 | Lucky (PIC chính của Khang) thấy và xử lý tiếp được | |
+| PC-49 | Chặn | Tạo phiếu lý do **Chuyển kho** | Ngày 14/12/2026 chưa có ở form (ISS-19) | |
+| PC-50 | Biên | Trạng thái Thất bại → Giao lại / Hoàn về; Thất lạc | Đơn vị về đúng trạng thái (hoàn về thì về kho, tồn +1) | |
+
+## 6. Rời kho hẳn
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
+|---|---|---|---|---|
+| PC-51 | Đúng | Đơn vị → chọn 1 đơn vị `TEST` → **Xuất** lý do Tặng / tiêu hao, ghi chú | Đơn vị "Đã rời kho"; tồn −1 | |
+| PC-52 | Chặn | Xuất với lý do bắt buộc ghi chú mà không ghi chú | Bị chặn | |
+| PC-53 | Đúng | **Tiêu huỷ** 1 đơn vị | Tồn −1; Đối soát tồn có cột Tiêu huỷ +1 | |
+| PC-54 | Biên | **Trả về kho** một đơn vị đã rời kho do làm nhầm | Ghi nhận có hoàn tác được không và nhật ký ghi thế nào | |
+| PC-55 | Đúng | Thao tác hàng loạt trên nhiều đơn vị khác trạng thái | Chỉ xử lý đơn vị hợp lệ, báo đơn vị bị bỏ qua | |
+
+## 7. Tồn kho, cảnh báo, nhân viên
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
+|---|---|---|---|---|
+| PC-56 | Số liệu | So dashboard "Thẻ RFID đã gán **1**" với Đơn vị của tôi "**2** thẻ đã gán" | Phải giải thích được (ví dụ dashboard chỉ đếm thẻ còn trong kho). Nếu không thì ghi **Không đạt** | |
+| PC-57 | Số liệu | Trang Tồn kho: "Đã xuất, chưa về **0**" nhưng "Trong các lượt xuất: 4 đã về · **1 chưa về**" | Hai số phải thống nhất cách tính (món trả brand đã rời kho hẳn có tính là "chưa về" không) | |
+| PC-58 | Số liệu | Đối soát tồn: Tồn đầu + Nhập mới + Nhập lại − Xuất − Tiêu huỷ = Tồn cuối (ngày 14/12/2026: 0 + 2 + 4 − 5 = 1) | Đúng sau mỗi thao tác ở các phần trên | |
+| PC-59 | Đúng | Cần chú ý → Sắp hết hạn / Lưu kho lâu | Chỉ món của Kho Lucky; món Lotion Kho Mit **không** hiện | |
+| PC-60 | Đúng | Thông báo (21 mới) | Chỉ có thông báo liên quan Kho Lucky; bấm vào mở đúng trang | |
+| PC-61 | Đúng | **Nhân viên của tôi**: thấy Khang (PIC phụ) | Thêm / Gỡ nhân viên; mỗi người chỉ có một quản lý | |
+| PC-62 | Chặn | Thêm một nhân viên đang có quản lý khác | Bị chặn | |
+| PC-63 | Quyền | Gỡ Khang khỏi danh sách, đăng nhập Khang | Khang không còn thấy hàng của shop Lucky phụ trách. **Thêm lại ngay** sau khi test | |
+| PC-64 | Đúng | Tồn kho → **Xuất Excel** | Chỉ có dữ liệu Kho Lucky | |
+
+## 8. Lỗi và điểm lệch đã thấy khi khảo sát (14/12/2026)
+
+| Mã TC | Nội dung | Liên quan |
+|---|---|---|
+| PC-04 | PIC chính mở `/panel/samples` thấy sản phẩm cả 3 kho | FR-02, BR-02 |
+| PC-06 | PIC chính mở được `/head` | FR-02 |
+| PC-03 | PIC chính không có Tạo sản phẩm | FR-17, FR-18 |
+| PC-56 | Dashboard 1 thẻ, trang Đơn vị 2 thẻ | FR-41 |
+| PC-57 | "Đã xuất chưa về 0" nhưng "1 chưa về" trong lượt xuất | FR-44 |
+| PC-22 | Còn nhãn Minigame trên đơn vị | BR-31, ISS-20 |
