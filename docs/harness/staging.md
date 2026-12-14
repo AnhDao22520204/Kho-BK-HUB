@@ -61,6 +61,7 @@ Chạy nền nên lượt làm việc với Claude không phải đợi 5–6 ph
 | `shipment_create_cancel` | `flows.py` | Khang | Tạo phiếu trả brand, không giao được khi chưa có ảnh, huỷ phiếu | PP-20a, BR-ảnh, PP-20b |
 | `warnings_flow.run` | `warnings_flow.py` | Admin sửa, Phụng + Khang xem | Cận date, ngày mở bao bì + PAO, lưu kho lâu; trả món về như cũ | CB-00 → CB-13 |
 | `exit_flow.run` | `exit_flow.py` | Khang, Lucky | **Không hoàn tác được**, chỉ chạy khi staging có bản mới hoặc `--exit`: nhập 4 món mới rồi giao thật phiếu trả brand, xuất tặng / tiêu hao, tiêu hủy (bằng PIC phụ), thanh lý | RK-01 → RK-07 |
+| `more_flows.run` | `more_flows.py` | 4 tài khoản | Phụng từ chối / duyệt; 2 người cùng duyệt; huỷ phiếu đã duyệt; báo thất lạc → tìm thấy; Lucky tự làm studio + cho mượn; Xuất Excel; Admin thêm / sửa / xoá Mục đích sử dụng TEST-AUTO | MF-01 → MF-15, DM-01 → DM-05 |
 | `history_checks` | `flows.py` | Admin | Lịch sử thẻ đủ bước; luân chuyển ghi rõ studio cũ; nhật ký thao tác có dòng và có cũ → mới; lịch sử chỉnh sửa | LS-01 → LS-04, ST-06 |
 
 Mã có dấu `*` là biến thể tự động của trường hợp cùng số trong kịch bản. `ST`, `LS` là nhóm mới: luân chuyển studio và lịch sử.

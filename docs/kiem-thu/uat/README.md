@@ -111,6 +111,9 @@ Chi tiết từng điểm ở mục "Góp ý" cuối mỗi file UAT. Tổng hợ
 | G16 | Trung bình | Giao phiếu vận chuyển đòi **mã vận đơn**, kể cả "Tài xế riêng"; nút Giao không báo trước, chỉ hiện lỗi sau khi bấm | UAT-PC-06 |
 | G17 | Trung bình | **Lưu kho lâu đếm theo lần cuối món về kệ**, không theo Ngày nhận: hàng nhận 3 tháng nhưng mới đi live về không bị cảnh báo. Cần nhóm chốt cách tính | UAT-QK-04 |
 | G18 | Trung bình | **Không xoá được Ngày mở bao bì**: bấm "Xoá ngày" rồi Lưu, ngày cũ vẫn còn. Ngày mở ở tương lai bị chặn nhưng không có thông báo | UAT-PC-07 |
+| G19 | Thấp | Hộp thoại Từ chối phiếu mượn ghi mã UUID ("5dd192a3-…") thay vì tên sản phẩm / mã phiếu | UAT-QK-02 |
+| G20 | Thấp | Nút "Xuất Excel" ở trang Tồn kho xuất **nhật ký ra / vào kho**, không phải danh sách tồn hiện tại; cần ghi rõ tên nút hoặc thêm bản xuất danh sách tồn | UAT-QK-06, UAT-PC-08 |
+| G21 | Thấp | Thông báo lỗi lẫn tiếng Anh và mã kỹ thuật (ví dụ "SAMPLE_LABEL_NAME_TAKEN") | UAT-AD-04 |
 | G11 | — | Còn các điểm mở: Minigame vẫn có trong mục đích sử dụng (ISS-20), chưa có lý do "Chuyển kho" (ISS-19), chưa có mốc cảnh báo 1 năm | UAT-AD-04 |
 
 ## 6. Ký nghiệm thu

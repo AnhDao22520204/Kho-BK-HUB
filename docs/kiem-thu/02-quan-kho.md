@@ -73,6 +73,19 @@ Recap 04/12 chốt **ai cũng duyệt được phiếu mượn** (BR-24), nhưng
 | QK-31 | Số liệu | Lọc theo Loại (Host, KOC, KOL, Social, Studio), Thương hiệu, Hạn trả; sắp xếp | Kết quả lọc đúng | |
 | QK-32 | Chặn | Duyệt phiếu có món đang ở studio hoặc đang trong phiếu vận chuyển | Bị chặn, báo món không sẵn sàng | |
 
+### 4b. Chạy tự động trên staging (`more_flows.py`)
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả (14/12/2026, tự động) |
+|---|---|---|---|---|
+| MF-01 | Quyền | Phụng **từ chối** phiếu mượn của Khang, ghi lý do | Từ chối được | **Đạt**. Hộp thoại ghi "Từ chối yêu cầu mượn 5dd192a3-…?": hiện mã UUID thay vì tên / mã phiếu (G19) |
+| MF-02 | Đúng | Khang xem lại phiếu | Thấy "bị từ chối", người từ chối, lý do | **Đạt** |
+| MF-03 | Số liệu | Món của phiếu bị từ chối | Vẫn Trong kho | **Đạt** |
+| MF-04 | Biên | Phụng và Lucky cùng mở phiếu chờ duyệt; Phụng duyệt trước | Lucky không duyệt chồng được; phiếu chỉ ghi một người duyệt | **Đạt**: trang của Lucky tự cập nhật sang "đã duyệt", người duyệt chỉ có Phung |
+| MF-05 | Đúng | Khang **huỷ** phiếu đã duyệt (chưa bàn giao) | Phiếu "đã huỷ" | **Đạt** |
+| MF-06 | Số liệu | Món sau khi huỷ | Trở lại Trong kho | **Đạt** |
+| MF-08 | Đúng | Khang báo thất lạc 1 món; Phụng mở Tổng quan | Thấy số thẻ thất lạc tăng | **Đạt** |
+| MF-15 | Đúng | Phụng **Xuất Excel** ở Tồn kho | File có dữ liệu các kho | **Đạt**, nhưng file là "Nhật ký ra vào kho" chứ không phải danh sách tồn hiện tại (G20) |
+
 ## 5. Theo dõi hàng ngoài kho
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |

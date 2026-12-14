@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
-import checks, flows, studio_tour, warnings_flow, exit_flow
+import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows
 
 ACCOUNTS = ['admin', 'phung', 'lucky', 'khang']
 SHOT_DIR = RESULT_DIR / 'anh'
@@ -224,6 +224,14 @@ def go(build, wh, fresh, state, started, read_only, no_push):
                 kp = ck.new_page()
                 safe(results, exit_flow.run, kp, cl.new_page(), page, log, tc='RK', account='khang', page=kp)
                 ck.close(); cl.close()
+            if not any(x in expired for x in ('phung', 'lucky', 'khang')):
+                print('  4 tài khoản: từ chối / duyệt chồng / huỷ phiếu mượn, thất lạc, Lucky tự làm, Excel, danh mục')
+                cs = {k: b.new_context(storage_state=str(AUTH / f'{k}.json'), viewport={'width': 1440, 'height': 1100},
+                                       accept_downloads=True) for k in ('phung', 'lucky', 'khang')}
+                ps = {k: c.new_page() for k, c in cs.items()}
+                safe(results, more_flows.run, page, ps['phung'], ps['lucky'], ps['khang'], log, tc='MF', account='khang', page=ps['khang'])
+                for c in cs.values():
+                    c.close()
             ctx.close()
         b.close()
     for acc in expired:

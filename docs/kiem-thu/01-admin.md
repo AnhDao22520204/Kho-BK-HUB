@@ -173,6 +173,16 @@ Nhập theo thứ tự: **Người dùng → Vị trí → Thương hiệu → S
 | AD-83 | Đúng | Trang Tồn kho → Xuất Excel | File mở được, số liệu khớp màn hình, tiếng Việt không lỗi font | |
 | AD-84 | Quyền | Đổi bộ lọc kho trên Tổng quan: Toàn kho / Lucky / Min / Mit | Số liệu mỗi kho cộng lại bằng Toàn kho | |
 
+## Chạy tự động trên staging (`more_flows.py`, danh mục)
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả (14/12/2026, tự động) |
+|---|---|---|---|---|
+| DM-01 | Đúng | Thêm Mục đích sử dụng "TEST-AUTO Mục đích kiểm thử" | Có trong danh sách | **Đạt** |
+| DM-02 | Đúng | Khang mở form nhập hàng | Thấy mục mới ngay | **Đạt** |
+| DM-03 | Chặn | Thêm trùng tên "Event" | Bị chặn, báo rõ | **Đạt**, nhưng thông báo lẫn tiếng Anh và mã lỗi: "(A label named Event already exists) SAMPLE_LABEL_NAME_TAKEN" (G21) |
+| DM-04 | Đúng | Sửa tên mục vừa thêm | Đổi tên | **Đạt** |
+| DM-05 | Đúng | Xoá mục vừa thêm | Không còn trong danh sách | **Đạt** (đã dọn sạch) |
+
 ## 8. Lỗi và điểm lệch đã thấy khi khảo sát (14/12/2026)
 
 | Mã TC | Nội dung | Liên quan |

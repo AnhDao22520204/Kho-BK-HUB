@@ -169,20 +169,19 @@ def studio_back(page, log, before_out, account='khang'):
 
 # --------------------------------------------------------------- cho mượn
 def unit_code(page):
-    """Mã đơn vị (EPC hệ thống tự cấp) của món TEST-AUTO đầu tiên trong trang Đơn vị."""
-    goto(page, '/staff/mine/units')
-    row = page.locator('tr').filter(has_text=PRODUCT).first
-    m = re.search(r'\b(\d{20,24}|[0-9A-F]{24})\b', row.inner_text())
-    return m.group(1) if m else None
+    """Mã đơn vị (EPC hệ thống tự cấp) của món TEST-AUTO đầu tiên còn "Trong kho"."""
+    c = unit_codes(page)
+    return c[0] if c else None
 
 
-def unit_codes(page):
-    """Mã mọi món TEST-AUTO đang thấy ở trang Đơn vị."""
+def unit_codes(page, status='Trong kho'):
+    """Mã các món TEST-AUTO ở trang Đơn vị có trạng thái `status` (mặc định chỉ món còn trong kho:
+    bỏ qua món đã rời kho, đã tiêu hủy, đang ở studio)."""
     goto(page, '/staff/mine/units')
     out = []
     for t in page.locator('tr').filter(has_text=PRODUCT).all_inner_texts():
         m = re.search(r'\b(\d{20,24}|[0-9A-F]{24})\b', t)
-        if m and m.group(1) not in out:
+        if m and m.group(1) not in out and (status is None or re.search(r'(^|\n|\t)\s*' + status + r'\s*($|\n|\t)', t)):
             out.append(m.group(1))
     return out
 

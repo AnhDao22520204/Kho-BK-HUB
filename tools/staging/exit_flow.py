@@ -160,10 +160,10 @@ def run(khang, lucky, admin, log, codes=None):
     if codes:
         new = list(codes)
     else:
-        before = set(unit_codes(khang))
+        before = set(unit_codes(khang, None))
         for _ in range(4):
             import_untagged(khang, log)
-        new = [c for c in unit_codes(khang) if c not in before]
+        new = [c for c in unit_codes(khang, None) if c not in before]
     if len(new) < 4:
         R('RK-00', 'khang', 'Lỗi chạy', 'Nhập 4 món TEST-AUTO cho bộ rời kho', None, f'Chỉ có {len(new)} món mới')
         return res

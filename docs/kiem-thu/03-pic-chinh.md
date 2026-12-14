@@ -173,6 +173,20 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 | PC-63 | Quyền | Gỡ Khang khỏi danh sách, đăng nhập Khang | Khang không còn thấy hàng của shop Lucky phụ trách. **Thêm lại ngay** sau khi test | |
 | PC-64 | Đúng | Tồn kho → **Xuất Excel** | Chỉ có dữ liệu Kho Lucky | |
 
+## 7b. Chạy tự động trên staging (`more_flows.py`)
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả (14/12/2026, tự động) |
+|---|---|---|---|---|
+| MF-07 | Đúng | Khang **báo thất lạc** 1 món TEST-AUTO | Món "Thất lạc"; trong kho −1; ô Thất lạc +1; lịch sử có dòng | **Đạt** (4 → 3; Thất lạc 0 → 1; "Đã báo thất lạc") |
+| MF-09 | Đúng | **Báo đã tìm thấy** món đó | Về Trong kho; tồn +1; lịch sử "tìm thấy" | **Đạt** (3 → 4; "Đã tìm thấy → Kho Lucky") |
+| MF-10 | Đúng | Lucky mang 1 món ra studio | Trong kho −1, đã xuất chưa về +1 | **Đạt** |
+| MF-11 | Đúng | Lucky mang về | Số trở lại như trước | **Đạt** |
+| MF-12a → c | Đúng | Lucky tạo yêu cầu mượn → tự duyệt → bàn giao | Phiếu đi đúng trạng thái | **Đạt** |
+| MF-12d | Chặn | Bàn giao chỉ cho chọn đúng món đã quét | Chỉ 1 lựa chọn | **Không đạt**: cho chọn 3 món (G3, lặp lại với tài khoản Lucky) |
+| MF-13 | Đúng | Lucky nhận trả | Đã trả, tồn +1 | **Đạt** |
+| MF-14 | Quyền | Lucky **Xuất Excel** ở Tồn kho | Chỉ có Kho Lucky | **Đạt** (72 dòng, chỉ Kho Lucky). File là nhật ký ra / vào kho (G20) |
+| — | — | Gắn thẻ RFID bằng cách gõ mã EPC | — | **Không tự động được**: form gắn thẻ chỉ nhận thẻ do máy quét CHAINWAY gửi lên, không có ô gõ EPC. Cần người làm với máy quét |
+
 ## 8. Lỗi và điểm lệch đã thấy khi khảo sát (14/12/2026)
 
 | Mã TC | Nội dung | Liên quan |
