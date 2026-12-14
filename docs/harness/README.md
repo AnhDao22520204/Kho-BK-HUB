@@ -10,7 +10,7 @@ harness là gì, nó làm gì cho dự án Kho BK, chạy theo quy trình nào, 
 | 2 | [Vì sao dự án cần harness](#2-vì-sao-dự-án-cần-harness) |
 | 3 | [Sơ đồ tổng thể](#3-sơ-đồ-tổng-thể) |
 | 4 | [Quy trình từng bước](#4-quy-trình-từng-bước) |
-| 5 | [Test những gì](#5-test-những-gì) |
+| 5 | [Test những gì, gồm những tool nào](#5-test-những-gì) |
 | 6 | [Vì sao không tốn token](#6-vì-sao-không-tốn-token) |
 | 7 | [Gồm những file nào](#7-gồm-những-file-nào) |
 | 8 | [Kết quả trông như thế nào](#8-kết-quả-trông-như-thế-nào) |
@@ -183,6 +183,40 @@ thay đổi của người khác.
 
 Một trang chỉ **đạt** khi qua hết các bài test áp dụng cho nó.
 
+### Các tool trong harness
+
+Mỗi bài test ở trên do một **tool** làm. Tool là một hàm Python làm đúng một việc kiểm tra:
+nhận vào một trang (hoặc một file tài liệu), trả về danh sách lỗi; danh sách rỗng nghĩa là đạt.
+Hiện cả 4 tool nằm chung trong `tools/sync.py`.
+
+| Tool (tên hàm) | Làm bài test nào | Chạy cho file nào | Ví dụ lỗi nó báo |
+|---|---|---|---|
+| `test_links` | Link giữa các trang, File script | Mọi trang `.html` đã đổi + `index.html` | `tong-quan.html: nhắc tới trang không tồn tại "ton-kho-cu.html"` |
+| `test_menu` | Menu trái | Trang `.html` đã đổi có menu desktop | `van-chuyen.html: menu trái thiếu mục ton-kho.html` |
+| `test_browser` | Mở trang thật, Lỗi JavaScript, Tải file | Mọi trang `.html` đã đổi + `index.html` | `van-chuyen.html: lỗi JavaScript: khongTonTai is not defined` |
+| `test_markdown` | Link trong tài liệu | File `.md` đã đổi trong repo Kho-BK-HUB | `docs/harness/README.md: link gãy "../abc.md"` |
+
+Harness lặp qua các tool như sau:
+
+```mermaid
+flowchart TD
+    A[Danh sách trang đã đổi<br/>+ index.html] --> B{Còn trang nào<br/>chưa kiểm?}
+    B -- Còn --> C[Lấy 1 trang]
+    C --> T1[test_links] --> T2[test_menu]
+    T2 --> B
+    B -- Hết --> T3[test_browser<br/>mở lần lượt từng trang<br/>trong 1 trình duyệt chạy ngầm]
+    T3 --> D[Danh sách file .md đã đổi] --> T4[test_markdown]
+    T4 --> E[Gom lỗi của mọi tool]
+    E --> F{Có lỗi?}
+    F -- Có --> G[Không đẩy, báo lỗi]
+    F -- Không --> H[Đẩy GitHub]
+```
+
+**Thêm tool mới:** viết một hàm nhận trang, trả về danh sách lỗi, rồi gọi nó trong vòng lặp
+(hàm `work` trong `sync.py`). Phần còn lại (tìm thay đổi, gom lỗi, đẩy GitHub) giữ nguyên. Khi
+số tool nhiều lên (ví dụ thêm các tool kiểm thử trang staging BK HUB), dự kiến tách mỗi tool ra
+một file riêng trong `tools/checks/`.
+
 ## 6. Vì sao không tốn token
 
 **Token** là đơn vị tính chi phí khi Claude đọc và viết. Claude tự mở trang ra xem thì mỗi trang
@@ -209,7 +243,7 @@ Harness tiết kiệm bằng 2 cách:
 ```text
 Kho-BK-HUB/                          (repo GitHub, có lưu phiên bản)
 ├── tools/
-│   ├── sync.py                      ← CHÍNH LÀ HARNESS: tìm đổi, test, đẩy
+│   ├── sync.py                      ← CHÍNH LÀ HARNESS: khung chạy + 4 tool kiểm tra
 │   ├── md2docx_khobk.py             ← dựng file Word từ tài liệu .md (harness gọi tới)
 │   └── claude/
 │       ├── settings.json            ← bản lưu cấu hình hook (để cài lại khi cần)
@@ -226,7 +260,7 @@ D:/Downloads/DLH/Kho BK/             (thư mục làm việc, không phải repo
 
 | File | Để làm gì | Ai dùng |
 |---|---|---|
-| `tools/sync.py` | Làm toàn bộ quy trình ở mục 4 | Hook, skill `/sync`, hoặc bạn chạy tay |
+| `tools/sync.py` | Làm toàn bộ quy trình ở mục 4; chứa 4 tool kiểm tra ở [mục 5](#các-tool-trong-harness) | Hook, skill `/sync`, hoặc bạn chạy tay |
 | `.claude/settings.json` | Khai báo hook **Stop**: "Claude làm xong lượt thì chạy `sync.py --hook`" | Claude Code đọc khi mở dự án |
 | `.claude/skills/sync/SKILL.md` | Dạy Claude cách chạy tay và cách đọc từng loại lỗi | Claude, khi bạn gõ `/sync` |
 | `tools/md2docx_khobk.py` | Chuyển tài liệu `.md` thành 2 file Word | `sync.py` gọi khi tài liệu đổi |
