@@ -17,11 +17,15 @@ Các điểm chưa có câu trả lời cuối cùng. Mỗi điểm cần một 
 | ISS-07 | Thời điểm trừ tồn: lúc quét xuất hay lúc bàn giao xong | FR-24, RPT-01 | Trừ tồn khi quét xuất | | | Mở | |
 | ISS-08 | Có duyệt một phần không (xin 10, còn 8) | FR-23, UC-04, UC-05 | Cho PIC chính duyệt số lượng thực có, ghi lý do | | | Mở | |
 | ISS-09 | Có tháo tem khi hàng rời kho không; cách dán tem không ảnh hưởng thẩm mỹ khi live | BR-13, BR-22 | Không tháo tem để giữ hành trình; thống nhất vị trí dán | | | Mở | |
-| ISS-10 | Ranh giới kho BK và kho Diệp Lê (quà minigame, hàng tự mua, hàng brand mang tới) | UC-06, FR-27 | Quà minigame bốc từ kho BK thì trừ tồn kho BK; hàng của Diệp Lê không vào hệ thống | | | Mở | |
+| ISS-10 | Ranh giới kho BK và kho Diệp Lê (quà minigame, hàng tự mua, hàng brand mang tới) | UC-06, FR-27 | Quà minigame bốc từ kho BK thì trừ tồn kho BK; hàng của Diệp Lê không vào hệ thống | | 04/12/2026 | Đã chốt | Quà minigame không nhập kho BK (BR-31) |
 | ISS-11 | Người mượn và người ngoài kho có cần tài khoản không | UC-07, FR-28, roles | Chỉ dùng link riêng, không tài khoản | | | Mở | |
 | ISS-12 | Hạn mượn mặc định; xử lý trả trễ, mất, hỏng | BR-18, BR-19, FR-32, FR-33 | Hạn mặc định theo cấu hình; mất / hỏng ghi biên bản và báo PIC chính | | | Mở | |
 | ISS-13 | PIC phụ được sửa những trường nào của sản phẩm | FR-15, quyền | Chỉ trường mô tả và ảnh; không sửa giá, Shop ID, Item ID | | | Mở | |
-| ISS-14 | Số tháng lưu kho tối đa và người quyết định cuối | BR-17, FR-09, UC-09 | 3 tháng, PIC chính quyết | | | Mở | |
+| ISS-14 | Số tháng lưu kho tối đa và người quyết định cuối | BR-17, FR-09, UC-09 | 3 tháng, PIC chính quyết | | 04/12/2026 | Đã chốt | Cảnh báo 3 tháng (cam), 9 tháng (đỏ, cần thanh lý), 1 năm (nhắc lại); PIC chính quyết (BR-17) |
 | ISS-15 | Ngưỡng cận date: "quá 90 ngày" hay "còn ≤ 90 ngày" | BR-17, NOTI-01 | Còn ≤ 90 ngày thì cảnh báo | | | Mở | |
 | ISS-16 | Tần suất kiểm kê và xử lý hàng thất lạc | FR-43, UC-10 | Kiểm kê theo tháng; hàng thất lạc ghi lý do rời kho | | | Mở | |
+| ISS-18 | Bộ trạng thái phiếu vận chuyển: tài liệu (Chờ duyệt → Đã duyệt → Đã đóng gói → Đã gửi → …) khác hệ thống thử nghiệm (Đang chuẩn bị → Đã gửi → Đang giao → Đã giao; Thất bại, Hoàn về, Đã huỷ, Thất lạc; không có bước duyệt) | FR-34, SCR-S10, SCR-S14 | Theo hệ thống thử nghiệm; nếu cần duyệt thì thêm bước trước Đang chuẩn bị | | | Mở | |
+| ISS-19 | Lý do "Chuyển kho" có trong bộ lọc nhưng không có ở form tạo phiếu vận chuyển | FR-34, SCR-S14 | Thêm "Chuyển kho" vào form, người nhận là kho đích | | | Mở | |
+| ISS-20 | Minigame còn trong danh sách mục đích sử dụng khi nhập kho, trong khi quà minigame không nhập kho BK | BR-31, BR-32, FR-19 | Bỏ Minigame khỏi form nhập kho; chỉ giữ ở lý do rời kho | | | Mở | |
+| ISS-21 | Tích hợp đơn vị vận chuyển: hãng nào trước, ai cấp API token / Shop ID | FR-34 | GHN (API) và Viettel Post (webhook) trước, theo hệ thống thử nghiệm | | | Mở | |
 | ISS-17 | Link mượn hiện không hiển thị sản phẩm ("Chưa có sản phẩm nào cho mượn") trên hệ thống thử nghiệm | FR-29, SCR-K01 | Làm rõ điều kiện để hàng xuất hiện trên link (trạng thái, cờ cho mượn, kho) | | | Mở | |

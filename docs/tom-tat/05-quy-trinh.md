@@ -50,15 +50,15 @@ Kết quả: shop và sản phẩm hiện ra trên SampleFlow, đúng kho phụ 
 
 **Trường hợp sản phẩm có trong danh sách:**
 
-3. **Dán tem RFID** lên từng món hàng: mỗi món một tem.
+3. **Dán tem RFID** lên từng món hàng: mỗi món một tem. Sản phẩm lớn (ví dụ hộp bút chì) chỉ dán **một thẻ chung**; các món con bên trong không dán thẻ, mã con do hệ thống tự sinh. Hàng nhỏ như son gom cả rổ, dán một thẻ cho cả rổ.
 4. **Quét tem** bằng máy cầm tay và chụp ảnh món hàng. Mã tem hiện trên SampleFlow ở mục "Chờ chọn sản phẩm".
 5. **Gán thẻ:** chọn sản phẩm tương ứng trong danh sách. Hệ thống tự điền các thông tin có sẵn của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC).
-6. **Nhập thêm thông tin riêng của món hàng:** phân loại (size / màu), hạn sử dụng, ngày mở bao bì và thời hạn sau mở (nếu đã mở), tình trạng khi nhận, mã vận đơn nhận (không bắt buộc), ngày nhận, nhãn mục đích. Có thể chọn nhiều tem cùng lúc để gán vào cùng một sản phẩm.
+6. **Nhập thêm thông tin riêng của món hàng:** phân loại (size / màu), hạn sử dụng, ngày mở bao bì và thời hạn sau mở (nếu đã mở), tình trạng khi nhận, mã vận đơn nhận (không bắt buộc), ngày và giờ nhận, mục đích sử dụng (Daily, SBE, Mega, Minigame, Trả brand, Event). Có thể chọn nhiều tem cùng lúc để gán vào cùng một sản phẩm.
 7. **Xác nhận nhập kho.** Món hàng chuyển sang trạng thái **Trong kho**, vị trí là kho của shop (Lầu 6 hoặc Lầu G).
 
 **Trường hợp sản phẩm không có trong danh sách:**
 
-3. Không dán tem.
+3. Không dán tem. **Hàng trả brand và hàng event** cũng làm như vậy: nhập tay, không dán tem, để tiết kiệm tem.
 4. Người nhận nhập tay vào mục **Tồn kho lưu trữ** (tên, số lượng, hạn sử dụng, có cần trả brand không) và báo Quản kho đây là "sản phẩm chưa rõ" để xử lý.
 
 Hệ thống ghi lại: người nhận, thời gian, ảnh, các thông tin đã nhập, và một dòng "nhận hàng, gắn thẻ" trong lịch sử của món hàng.
@@ -106,16 +106,17 @@ Quy định:
 
 Hàng cho event và minigame chủ yếu là **gift box** và **quà minigame** của team Diệp Lê.
 
+**Quà minigame không nhập kho BK** (chốt ngày 04/12). Quy trình dưới đây áp dụng cho hàng event đã nhập kho.
+
 **Người thực hiện:** PIC chính duyệt; PIC phụ hoặc Quản kho soạn và gửi hàng.
 
-1. Hàng event / minigame **được nhận và nhập kho trước** theo quy trình 5.3 (dán tem, nhập thông tin).
+1. Hàng event **được nhận và nhập kho trước** theo quy trình 5.3 (nhập tay, không dán tem).
 2. Có **yêu cầu xuất** cho event / minigame.
 3. **PIC chính duyệt.**
 4. PIC phụ **soạn hàng, quét tem** khi xuất.
 5. **Bắt buộc nhập mã vận đơn** của đơn vị vận chuyển.
 6. Hàng được gửi sang team Diệp Lê và **rời khỏi kho**: hệ thống tự trừ tồn và lưu lịch sử.
 
-Với minigame: brand gửi số lượng quà; kho theo dõi số lượng; khi có người trúng thưởng thì BK lấy quà ra và gửi đi; hệ thống tự trừ tồn sau khi xuất.
 
 ---
 
@@ -126,8 +127,8 @@ Với minigame: brand gửi số lượng quà; kho theo dõi số lượng; khi
 1. **KOL mở đường link mượn riêng** trên điện thoại. Link do kho gửi qua Zalo hoặc mã QR; không cần tài khoản.
 2. KOL **chọn sản phẩm, số lượng, mục đích** (ví dụ quay video TikTok) và **ngày trả**.
 3. Hệ thống **kiểm tra**: sản phẩm còn đủ trong kho không, có vượt giới hạn không (số món tối đa một người được giữ cùng lúc, số ngày mượn tối đa). Nếu vượt thì cảnh báo, không cho gửi.
-4. Yêu cầu **tự gửi tới PIC chính của shop** chứa sản phẩm.
-5. **PIC chính duyệt** hoặc từ chối.
+4. Yêu cầu **tự gửi tới kho của shop** chứa sản phẩm.
+5. **Người của kho duyệt** hoặc từ chối: ai cũng có quyền duyệt phiếu mượn.
 6. PIC phụ **soạn hàng, quét tem, bàn giao** cho KOL. KOL ký nhận trên link. Có thể chụp ảnh và biên bản lúc bàn giao. Nếu gửi hàng qua đơn vị vận chuyển thì **bắt buộc nhập mã vận đơn**.
 7. Hệ thống **nhắc hạn trả** qua số điện thoại hoặc Zalo. **Quá hạn** thì cảnh báo để kho đòi hàng.
 8. **KOL trả hàng:** báo cho PIC, PIC phụ hoặc Quản kho. Người nhận quét tem, ghi tình trạng (chưa dùng / đã dùng), chụp ảnh và biên bản lúc trả, nhập lại kho.
@@ -139,9 +140,9 @@ Với minigame: brand gửi số lượng quà; kho theo dõi số lượng; khi
 **Người thực hiện:** PIC chính quyết định; PIC phụ hoặc Quản kho soạn và gửi.
 
 1. Có lý do trả brand: brand yêu cầu nhận lại sau live, hoặc hàng cận date / lưu quá hạn mà sản phẩm được đánh dấu **cần trả brand** (xem 5.9).
-2. Tạo **phiếu gửi hàng** với lý do "Trả brand". Người nhận là brand của sản phẩm.
-3. Quét tem các món hàng cần trả.
-4. **Bắt buộc nhập mã vận đơn** khi gửi đi.
+2. Tạo **phiếu vận chuyển** với lý do "Trả brand". Người nhận là brand của sản phẩm.
+3. Quét tem các món hàng cần trả, hoặc chọn theo sản phẩm với hàng không có thẻ.
+4. **Bắt buộc chụp ít nhất 1 ảnh gửi shipper** (có thể thêm video) và **nhập mã vận đơn** khi gửi đi.
 5. Hàng **rời khỏi kho**, trạng thái chuyển thành "Đã trả brand"; lịch sử được lưu lại.
 
 ---
@@ -153,7 +154,7 @@ Với minigame: brand gửi số lượng quà; kho theo dõi số lượng; khi
 1. **Hệ thống kiểm tra mỗi ngày.**
 2. Món hàng bị cảnh báo khi:
    - **Cận date:** hạn sử dụng còn **90 ngày trở xuống**; hoặc
-   - **Lưu kho quá hạn:** đã nằm trong kho **quá 3 tháng**.
+   - **Lưu kho lâu:** từ **3 tháng** cần xử lý (cam), từ **9 tháng** cần thanh lý (đỏ), từ **1 năm** tiếp tục nhắc thanh lý với món chưa xử lý.
 3. Hệ thống gửi **thông báo / popup** cho Quản kho, PIC chính và PIC phụ. PIC chỉ thấy cảnh báo của kho mình; Quản kho thấy cả 3 kho.
 4. **Quản kho báo PIC chính** của kho tương ứng.
 5. PIC chính xem sản phẩm có **cần trả brand** không:

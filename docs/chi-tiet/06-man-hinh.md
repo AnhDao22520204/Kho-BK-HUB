@@ -135,9 +135,11 @@ Menu theo thứ tự công việc của kho. Mọi dữ liệu chỉ thuộc kho
 | SCR-S07 | Yêu cầu xuất | Tạo yêu cầu (PIC phụ); duyệt / từ chối (PIC chính) | FR-22, FR-23, FR-27 |
 | SCR-S08 | Xuất live & nhận lại | Quét xuất, chọn mục đích và studio; nhận lại; chuyển studio | FR-24 → FR-26 |
 | SCR-S09 | Cho mượn | Yêu cầu mượn, duyệt, bàn giao, nhận trả, quá hạn | FR-30 → FR-33 |
-| SCR-S10 | Gửi hàng | Phiếu gửi: trả brand, event, gửi người mượn | FR-34 |
+| SCR-S10 | Vận chuyển · danh sách | Phiếu vận chuyển: trả brand, tặng / tiêu hao, xuất kho khác, chuyển kho; lọc theo lý do và 8 trạng thái; thao tác hàng loạt | FR-34 |
 | SCR-S11 | Người mượn | Danh sách người mượn, link riêng, mã QR, thu hồi | FR-28 |
 | SCR-S12 | Kiểm kê | Đợt kiểm kê, chênh lệch | FR-43 |
+| SCR-S13 | Tồn kho | Lọc kho và kỳ; thẻ số liệu; biểu đồ biến động; đối soát; nhật ký ra / vào kho | FR-44 |
+| SCR-S14 | Vận chuyển · tạo và chi tiết phiếu | Quét thẻ hoặc chọn theo sản phẩm; người gửi, người nhận, tọa độ; ảnh / video đóng gói; thao tác theo trạng thái; lịch sử phiếu | FR-34 |
 
 **Kiểm tra dữ liệu chính trên SCR-S03 (Nhận hàng & gắn thẻ):**
 
@@ -147,13 +149,13 @@ Menu theo thứ tự công việc của kho. Mọi dữ liệu chỉ thuộc kho
 | Sản phẩm | Có | Thuộc kho của người dùng |
 | Phân loại | Không | |
 | Hạn sử dụng | Có | Dạng ngày / tháng / năm; nhận khi gõ tay; cảnh báo nếu đã hết hạn |
-| Ngày nhận | Có | Mặc định hôm nay; không sau hôm nay |
+| Ngày và giờ nhận | Có | Mặc định lúc gán thẻ; không sau thời điểm hiện tại |
 | Mã vận đơn nhận | Không | |
 | Ngày mở bao bì | Không | Không trước ngày sản xuất / không sau hôm nay |
 | PAO | Không | Số + đơn vị (ngày / tháng / năm) |
 | Tình trạng khi nhận | Có | Mặc định Còn nguyên |
 | Ghi chú tình trạng | Có với tình trạng được đánh dấu | |
-| Nhãn mục đích | Không | |
+| Mục đích sử dụng | Có | Chọn một trong danh sách BR-32 |
 
 ## 6.4. Link mượn (người mượn, trên điện thoại)
 

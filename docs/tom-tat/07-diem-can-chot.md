@@ -21,13 +21,20 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 
 ## 7.3. Về event, minigame và cho mượn
 
-10. **Kho của team Diệp Lê:** team Diệp Lê có kho riêng trên ứng dụng của mình (một kho hàng tự mua như giấy gói quà, một kho hàng brand mang tới), trong khi quà minigame lại được BK bốc và trừ tồn ở kho BK. Cần chốt ranh giới: hàng nào nằm ở kho BK, hàng nào nằm ở kho Diệp Lê.
+10. ~~**Kho của team Diệp Lê:**~~ **Đã chốt 04/12: quà minigame không nhập kho BK.** Nội dung cũ: team Diệp Lê có kho riêng trên ứng dụng của mình (một kho hàng tự mua như giấy gói quà, một kho hàng brand mang tới), trong khi quà minigame lại được BK bốc và trừ tồn ở kho BK. Cần chốt ranh giới: hàng nào nằm ở kho BK, hàng nào nằm ở kho Diệp Lê.
 11. **Tài khoản cho người mượn và người ngoài kho:** team Diệp Lê và người mượn có cần tài khoản riêng không, hay chỉ dùng link?
 12. **Hạn trả và xử lý khi mất / hỏng hàng mượn:** mặc định mượn bao nhiêu ngày, xử lý thế nào khi trả trễ, mất hoặc hỏng.
 
 ## 7.4. Về quyền và cấu hình
 
 13. **Phạm vi sửa sản phẩm của PIC phụ:** PIC phụ được sửa những trường nào của sản phẩm.
-14. **Quy tắc lưu kho:** số tháng lưu kho tối đa và người quyết định cuối cùng (đang để 3 tháng, PIC chính quyết).
+14. ~~**Quy tắc lưu kho**~~ **Đã chốt 04/12:** cảnh báo từ 3 tháng (cần xử lý, cam), 9 tháng (cần thanh lý, đỏ), 1 năm (tiếp tục nhắc). PIC chính vẫn là người quyết định.
 15. **Ngưỡng cận date:** ghi chú gốc có chỗ viết "quá 90 ngày", có chỗ viết "còn 90 ngày trở xuống". Báo cáo này dùng cách hiểu **còn 90 ngày trở xuống thì cảnh báo**; cần xác nhận lại.
 16. **Tần suất kiểm kê** và cách xử lý hàng thất lạc.
+
+## 7.5. Phát sinh sau buổi demo 04/12
+
+17. **Trạng thái phiếu vận chuyển:** tài liệu có bước Chờ duyệt, Đã duyệt, Đã đóng gói; hệ thống thử nghiệm BK HUB không có bước duyệt và có thêm trạng thái Thất lạc. Cần chốt dùng bộ trạng thái nào (ISS-18).
+18. **Lý do "Chuyển kho":** có trong bộ lọc danh sách vận chuyển của BK HUB nhưng không có ở form tạo phiếu (ISS-19).
+19. **Minigame trong mục đích sử dụng:** form nhập kho vẫn cho chọn Minigame, trong khi quà minigame không nhập kho BK (ISS-20).
+20. **Tích hợp đơn vị vận chuyển:** hãng nào tích hợp trước, ai giữ API token / Shop ID của từng hãng (ISS-21).

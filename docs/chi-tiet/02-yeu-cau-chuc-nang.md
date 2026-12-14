@@ -37,11 +37,11 @@ Mỗi yêu cầu gồm: mô tả, người dùng, mức ưu tiên, màn hình v�
 | FR-27 | Xuất hàng cho Event / Minigame | PIC phụ, PIC chính | Must |
 | FR-28 | Tạo và quản lý link mượn riêng cho từng người mượn | Super Admin, Quản kho, PIC | Must |
 | FR-29 | Người mượn gửi yêu cầu mượn qua link | KOL / KOC | Must |
-| FR-30 | PIC chính duyệt yêu cầu mượn | PIC chính | Must |
+| FR-30 | Duyệt yêu cầu mượn | Mọi người dùng nội bộ | Must |
 | FR-31 | Bàn giao hàng cho mượn, ký nhận, ảnh và biên bản | PIC phụ, Quản kho | Must |
 | FR-32 | Nhắc hạn trả và cảnh báo quá hạn | Hệ thống | Must |
 | FR-33 | Nhận hàng trả từ người mượn | PIC phụ, Quản kho | Must |
-| FR-34 | Phiếu gửi hàng (trả brand, event, gửi người mượn) | PIC phụ, Quản kho | Must |
+| FR-34 | Phiếu vận chuyển (trả brand, event, gửi người mượn, chuyển kho) | PIC phụ, Quản kho | Must |
 | FR-35 | Kiểm tra cận date và lưu kho quá hạn mỗi ngày | Hệ thống | Must |
 | FR-36 | Thông báo và popup cảnh báo theo phạm vi kho | Hệ thống | Must |
 | FR-37 | Xử lý hàng cảnh báo: trả brand hoặc thanh lý | PIC chính | Must |
@@ -51,6 +51,8 @@ Mỗi yêu cầu gồm: mô tả, người dùng, mức ưu tiên, màn hình v�
 | FR-41 | Trang tổng quan | Mọi người dùng nội bộ | Should |
 | FR-42 | Báo cáo và xuất Excel | Super Admin, Quản kho, PIC chính | Should |
 | FR-43 | Kiểm kê | PIC, Quản kho | Could |
+| FR-44 | Trang Tồn kho: số lượng luôn cập nhật, biến động theo kỳ, đối soát, nhật ký ra / vào kho | Quản kho, PIC | Should |
+| FR-45 | Báo cáo theo tháng và theo quý | Super Admin, Quản kho, PIC chính | Should |
 
 ---
 
@@ -241,12 +243,13 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Ô chọn sản phẩm cho tìm theo tên, Item ID, Shop ID; chỉ liệt kê sản phẩm thuộc kho của người dùng (Quản kho thấy cả 3 kho).
 - Sau khi chọn sản phẩm, hệ thống tự điền thông tin của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC) và không cho sửa ở bước này.
 - Có thể quét mã vạch để hệ thống tự tìm sản phẩm; nếu sản phẩm chưa có mã vạch, mã vạch vừa quét được lưu cho sản phẩm.
+- **Sản phẩm lớn dùng một thẻ chung** (ví dụ một hộp bút chì là một thẻ RFID). Các sản phẩm con bên trong không dán thẻ; mỗi phân loại con có **mã con do hệ thống tự sinh** khi lưu. Hàng nhỏ như son có thể gom cả rổ, dán một thẻ cho cả rổ; các món bên trong quản lý bằng tay theo mã con. (BR-29)
 
 ### FR-19 · Nhập thông tin riêng của từng món hàng (Must)
 **Người dùng:** PIC phụ, PIC chính, Quản kho · **Màn hình:** SCR-S03 · **Quy tắc:** BR-14, BR-15
 
 **Tiêu chí chấp nhận:**
-- Form có: phân loại (size / màu), hạn sử dụng (bắt buộc), ngày nhận (bắt buộc, mặc định hôm nay), mã vận đơn nhận (không bắt buộc), ngày mở bao bì và PAO (khi đã mở), tình trạng khi nhận (mặc định Còn nguyên), ghi chú tình trạng (bắt buộc với tình trạng được đánh dấu), nhãn mục đích.
+- Form có: phân loại (size / màu), hạn sử dụng (bắt buộc), ngày và **giờ** nhận (bắt buộc, mặc định lúc gán thẻ), mã vận đơn nhận (không bắt buộc), ngày mở bao bì và PAO (khi đã mở), tình trạng khi nhận (mặc định Còn nguyên), ghi chú tình trạng (bắt buộc với tình trạng được đánh dấu), mục đích sử dụng (danh sách theo BR-32).
 - Hạn sử dụng gõ tay theo dạng ngày / tháng / năm phải được nhận ngay, không cần nhấn Enter hay chọn lịch.
 - Khi bấm "Thêm đơn vị" mà còn ô không bắt buộc bị trống, hệ thống nhắc danh sách ô trống và cho chọn "Quay lại điền" hoặc "Vẫn lưu".
 - Mọi cách tạo món hàng (kể cả "thêm đơn vị với tem mới" ở trang sản phẩm) đều phải qua đủ các ô bắt buộc trên.
@@ -268,6 +271,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 **Tiêu chí chấp nhận:**
 - Nhập tay: tên sản phẩm, shop (nếu biết), số lượng, hạn sử dụng, có cần trả brand không, ghi chú.
 - Không yêu cầu tem RFID.
+- Áp dụng cả cho **hàng trả brand và hàng event**: nhập tay, không dán tem (BR-16).
 - Khi lưu, hệ thống gửi thông báo "Sản phẩm chưa rõ" cho Quản kho.
 - Quản kho chuyển được một dòng tồn kho lưu trữ thành sản phẩm chính thức khi đã rõ thông tin.
 
@@ -297,6 +301,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 - Chỉ xuất được theo yêu cầu đã duyệt.
 - Quét tem từng món; hệ thống so với yêu cầu và báo: món không thuộc yêu cầu, món đã quét rồi, món không ở trong kho, món hết hạn.
 - Chọn mục đích (Live Mega / Live Daily) và studio (ST2 / ST3 / ST5).
+- Quét thẻ của sản phẩm lớn thì hiện **danh sách món con**; người xuất chọn món con và số lượng mang đi. Món con đang ở phiếu khác thì không chọn được.
 - Khi xác nhận, vị trí của món hàng chuyển thành studio; hệ thống ghi mục đích, giờ, người xuất.
 - Hiện rõ số yêu cầu / số đã quét; nếu quét thiếu thì ghi nhận số thực xuất.
 
@@ -304,7 +309,8 @@ Hàng brand gửi tới nhưng không có trong deal list.
 **Người dùng:** PIC phụ, Quản kho · **Màn hình:** SCR-S08
 
 **Tiêu chí chấp nhận:**
-- Quét tem các món mang về; ghi tình trạng **Chưa dùng** hoặc **Đã dùng** (Đã dùng bắt buộc ghi chú).
+- Quét tem các món mang về; ghi tình trạng **Chưa dùng** hoặc **Đã dùng** (Đã dùng bắt buộc ghi chú). Với thẻ chung, ghi tình trạng **từng món con** (ví dụ thỏi cam còn nguyên, thỏi đỏ đã dùng) rồi mới nhập kho.
+- Khi nhận về, số lượng tồn được cộng lại ngay và hệ thống báo nếu số lượng mang về khác số lượng đã xuất (BR-30).
 - Chọn vị trí nhận lại: kho của shop, hoặc để lại tại studio.
 - Món hàng chuyển về trạng thái **Trong kho** (hoặc giữ ở studio), sẵn sàng để xuất tiếp, cho mượn hoặc trả brand.
 
@@ -321,7 +327,8 @@ Hàng brand gửi tới nhưng không có trong deal list.
 **Người dùng:** PIC phụ (soạn, gửi), PIC chính (duyệt) · **Màn hình:** SCR-S07, SCR-S10 · **Quy tắc:** BR-20, BR-23
 
 **Tiêu chí chấp nhận:**
-- Tạo yêu cầu xuất với mục đích Event / Minigame; PIC chính duyệt.
+- **Quà minigame không nhập kho BK** (BR-31), nên không đi qua yêu cầu xuất này. Yêu cầu xuất ở đây chỉ dành cho hàng event đã được nhập kho.
+- Tạo yêu cầu xuất với mục đích Event; PIC chính duyệt.
 - Quét tem khi xuất; **bắt buộc mã vận đơn** khi gửi đi.
 - Sau khi gửi, món hàng rời kho (trạng thái "Đã xuất event"), tồn kho tự giảm.
 
@@ -346,11 +353,11 @@ Hàng brand gửi tới nhưng không có trong deal list.
 - Yêu cầu tự gửi tới PIC chính của shop chứa sản phẩm.
 - Tab "Phiếu của tôi" hiện các yêu cầu và trạng thái; huỷ được yêu cầu chưa bàn giao.
 
-### FR-30 · PIC chính duyệt yêu cầu mượn (Must)
-**Người dùng:** PIC chính · **Màn hình:** SCR-S09 · **Quy tắc:** BR-24
+### FR-30 · Duyệt yêu cầu mượn (Must)
+**Người dùng:** mọi người dùng nội bộ (theo phạm vi kho) · **Màn hình:** SCR-S09 · **Quy tắc:** BR-24
 
 **Tiêu chí chấp nhận:**
-- PIC chính chỉ thấy và duyệt yêu cầu mượn sản phẩm thuộc kho mình.
+- **Ai cũng có quyền duyệt phiếu mượn** (chốt ngày 04/12). Người dùng chỉ thấy và duyệt yêu cầu mượn sản phẩm thuộc kho mình; Quản kho thấy cả 3 kho.
 - Duyệt hoặc từ chối (bắt buộc lý do); người mượn thấy kết quả trên link.
 
 ### FR-31 · Bàn giao hàng cho mượn (Must)
@@ -379,8 +386,8 @@ Hàng brand gửi tới nhưng không có trong deal list.
 
 ## 2.9. Gửi hàng và trả brand
 
-### FR-34 · Phiếu gửi hàng (Must)
-**Người dùng:** PIC phụ, Quản kho · **Màn hình:** SCR-S10 · **Quy tắc:** BR-23, BR-25
+### FR-34 · Phiếu vận chuyển (Must)
+**Người dùng:** PIC phụ, Quản kho · **Màn hình:** SCR-S10, SCR-S14 · **Quy tắc:** BR-23, BR-25
 
 **Tiêu chí chấp nhận:**
 - Phiếu gồm: lý do (Trả brand, Event / Minigame, Gửi người mượn, Thanh lý, Tặng / tiêu hao), người nhận, số điện thoại, địa chỉ, đơn vị vận chuyển, mã vận đơn, phí, ghi chú, danh sách món hàng.
@@ -389,6 +396,10 @@ Hàng brand gửi tới nhưng không có trong deal list.
 - Từ trạng thái **Đã gửi** trở đi bắt buộc mã vận đơn.
 - Các trạng thái: Chờ duyệt, Đã duyệt, Đã đóng gói, Đã gửi, Đang giao, Đã giao, Thất bại, Hoàn về, Đã huỷ.
 - Khi phiếu Đã giao, các món hàng rời kho với lý do tương ứng.
+- **Bắt buộc ít nhất 1 ảnh "Hình ảnh gửi shipper"** (ảnh đóng gói) trước khi giao cho vận chuyển; có thể thêm video. Tối đa 20 tệp, ảnh đến 5 MB, video đến 100 MB; tệp được giữ lại sau khi hàng đã đi.
+- Thêm món hàng bằng cách quét thẻ, hoặc chọn theo sản phẩm với hàng không có thẻ. Món đang nằm trong phiếu khác chưa kết thúc thì không thêm được.
+- Nghiên cứu **tích hợp đơn vị vận chuyển** để liên kết mã vận đơn và tự cập nhật trạng thái giao hàng. Hệ thống thử nghiệm BK HUB đang theo dõi GHN qua API và Viettel Post qua webhook; các hãng khác (GHTK, J&T, Grab Express, Ahamove, Lalamove, tài xế riêng) cập nhật bằng tay. Grab Express và Lalamove cần tọa độ điểm giao để đặt xe.
+- Danh sách trạng thái và bước duyệt đang khác giữa tài liệu và hệ thống thử nghiệm, xem ISS-18.
 
 ## 2.10. Cận date và lưu kho quá hạn
 
@@ -396,14 +407,14 @@ Hàng brand gửi tới nhưng không có trong deal list.
 **Người dùng:** Hệ thống · **Quy tắc:** BR-17
 
 **Tiêu chí chấp nhận:**
-- Mỗi ngày hệ thống tìm các món hàng: hạn sử dụng còn ≤ ngưỡng cận date; hoặc đã nằm trong kho quá số tháng cấu hình (tách riêng hàng cần trả brand và không cần trả brand).
+- Mỗi ngày hệ thống tìm các món hàng: hạn sử dụng còn ≤ ngưỡng cận date; hoặc đã nằm trong kho lâu theo 3 mốc (BR-17): **từ 3 tháng** cần xử lý (màu cam), **từ 9 tháng** cần thanh lý (màu đỏ), **từ 1 năm** tiếp tục cảnh báo cần thanh lý với món chưa được xử lý. Tách riêng hàng cần trả brand và không cần trả brand.
 - Kết quả được dùng cho thông báo, popup và danh sách cần xử lý.
 
 ### FR-36 · Thông báo và popup theo phạm vi kho (Must)
 **Người dùng:** Hệ thống · **Màn hình:** chuông thông báo, popup sau đăng nhập · **Quy tắc:** BR-01
 
 **Tiêu chí chấp nhận:**
-- PIC chính và PIC phụ chỉ nhận cảnh báo của kho mình; Quản kho nhận của cả 3 kho.
+- Thông báo được gửi đến **tất cả tài khoản liên quan theo từng nhánh**: PIC chính và PIC phụ chỉ nhận cảnh báo của kho mình; Quản kho nhận của cả 3 kho.
 - Khi bật popup, Quản kho và PIC chính thấy danh sách hàng cần xử lý ngay sau khi đăng nhập.
 - Bấm vào thông báo mở đúng danh sách đã lọc.
 
@@ -452,6 +463,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 - Lọc theo kho (Quản kho, Super Admin).
 - Hiện: số món trong kho, ở studio, đang cho mượn; hàng cận date; hàng lưu quá hạn; khoản mượn quá hạn; yêu cầu chờ duyệt; shop chưa có PIC phụ; sản phẩm thiếu thông tin; lần nhập file gần nhất.
 - Trang ADMIN có nút vào nhanh "Nhập file phiên live".
+- Có các tab theo dõi **Tồn kho**, **Vận chuyển**, **Đang ở Studio** (chốt ngày 04/12). Tab Tồn kho dẫn sang trang Tồn kho (FR-44).
 
 ### FR-42 · Báo cáo và xuất Excel (Should)
 **Người dùng:** Super Admin, Quản kho, PIC chính · **Màn hình:** xem tài liệu 07
@@ -465,3 +477,21 @@ Hàng brand gửi tới nhưng không có trong deal list.
 - Mở đợt kiểm kê cho một kho; quét toàn bộ hàng; hệ thống liệt kê món thiếu, món thừa, tem lạ.
 - Xử lý chênh lệch bằng phiếu điều chỉnh, có lịch sử.
 - Món không quét thấy chỉ được đánh dấu "cần kiểm tra", chưa tự động chuyển "Thất lạc".
+
+### FR-44 · Trang Tồn kho (Should)
+**Người dùng:** Quản kho, PIC chính, PIC phụ (theo phạm vi kho) · **Màn hình:** SCR-S13 · **Quy tắc:** BR-30
+
+**Tiêu chí chấp nhận:**
+- Số lượng tồn **luôn cập nhật**: xuất thì trừ, nhận về kho thì cộng. Khi hàng về, người dùng biết ngay số lượng có thay đổi so với lúc xuất hay không.
+- Lọc theo kho (Quản kho xem từng kho hoặc tất cả) và theo kỳ: Ngày, Tuần, Tháng, Quý, Năm.
+- Thẻ số liệu: đang trong kho, đã xuất chưa về (ở studio, đang mượn), thất lạc, tổng đang theo dõi.
+- Biểu đồ biến động: cột nhập mới, nhập lại kho, xuất kho, tiêu huỷ theo từng kỳ, kèm đường tồn kho; số trên đỉnh cột không được đè nhau, không đủ chỗ thì cuộn ngang.
+- Bảng đối soát của kỳ: tồn đầu kỳ + nhập mới + nhập lại − xuất − tiêu huỷ = tồn cuối kỳ.
+- Nhật ký ra / vào kho: tìm theo sản phẩm, mã RFID, nơi đến, người thực hiện; lọc theo nghiệp vụ (có cả **Thất lạc**); xuất Excel.
+
+### FR-45 · Báo cáo theo tháng và theo quý (Should)
+**Người dùng:** Super Admin, Quản kho, PIC chính · **Báo cáo:** RPT-07
+
+**Tiêu chí chấp nhận:**
+- Chọn tháng hoặc quý, chọn kho; hiện **tổng số lượng sản phẩm nhập, xuất, hoàn trả và tồn kho** của kỳ.
+- Xuất được ra Excel.

@@ -28,8 +28,9 @@ Các con số dưới đây do **Super Admin cấu hình** trên trang ADMIN, gi
 | Cấu hình | Giá trị hiện tại | Ý nghĩa |
 |---|---|---|
 | Ngưỡng cận date | **90 ngày** | Cảnh báo khi hạn sử dụng còn 90 ngày trở xuống |
-| Thời gian lưu kho tối đa (hàng cần trả brand) | **3 tháng** | Quá 3 tháng thì cảnh báo để PIC chính liên hệ brand |
-| Thời gian lưu kho tối đa (hàng không cần trả brand) | **3 tháng** | Quá 3 tháng thì cảnh báo để PIC chính tự quyết thanh lý |
+| Cảnh báo lưu kho mốc 1 | **3 tháng** | Cần xử lý, màu cam. Hàng cần trả brand: PIC chính liên hệ brand; hàng không cần trả brand: PIC chính tự quyết |
+| Cảnh báo lưu kho mốc 2 | **9 tháng** | Cần thanh lý, màu đỏ |
+| Cảnh báo lưu kho mốc 3 | **1 năm** | Tiếp tục cảnh báo cần thanh lý với món chưa được xử lý |
 | Hiện popup khi đăng nhập | Bật | Quản kho và PIC chính thấy danh sách hàng cần xử lý ngay khi đăng nhập |
 | Số món tối đa KOL giữ cùng lúc | Super Admin đặt | Vượt thì KOL không gửi được yêu cầu |
 | Số ngày mượn tối đa | Super Admin đặt | Quá hạn thì cảnh báo đòi hàng |
@@ -38,13 +39,15 @@ Các con số dưới đây do **Super Admin cấu hình** trên trang ADMIN, gi
 
 - **PIC chính và PIC phụ:** chỉ cảnh báo của kho mình.
 - **Quản kho:** cảnh báo của cả 3 kho.
+- Thông báo gửi đến **tất cả tài khoản liên quan theo từng nhánh**.
 
 **Các loại thông báo:**
 
 - Hàng cận date.
 - Hàng cần trả brand lưu quá hạn.
 - Hàng không cần trả brand lưu quá hạn.
-- Yêu cầu mượn đang chờ PIC chính duyệt.
+- Yêu cầu mượn đang chờ duyệt (ai cũng duyệt được).
+- Hàng về kho khác số lượng đã xuất.
 - KOL quá hạn trả hàng.
 
 ## 6.3. Lịch sử và nhật ký
