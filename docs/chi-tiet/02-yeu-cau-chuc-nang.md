@@ -357,7 +357,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 **Người dùng:** mọi người dùng nội bộ (theo phạm vi kho) · **Màn hình:** SCR-S09 · **Quy tắc:** BR-24
 
 **Tiêu chí chấp nhận:**
-- **Ai cũng có quyền duyệt phiếu mượn** (chốt ngày 04/12). Người dùng chỉ thấy và duyệt yêu cầu mượn sản phẩm thuộc kho mình; Quản kho thấy cả 3 kho.
+- **Ai cũng có quyền duyệt phiếu mượn** (chốt ngày 04/12). Mọi tài khoản (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được. Người dùng chỉ thấy và duyệt yêu cầu mượn sản phẩm thuộc kho mình; Super Admin và Quản kho thấy cả 3 kho.
 - Duyệt hoặc từ chối (bắt buộc lý do); người mượn thấy kết quả trên link.
 
 ### FR-31 · Bàn giao hàng cho mượn (Must)

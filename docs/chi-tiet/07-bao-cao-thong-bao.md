@@ -25,7 +25,7 @@ Mọi báo cáo lọc được theo kho và khoảng thời gian, và xuất đ�
 | NOTI-03 | Hàng không cần trả brand lưu quá hạn | Lưu kho từ 3 tháng (cam), 9 tháng (đỏ), 1 năm (nhắc lại) | Như NOTI-01 | Chuông, popup |
 | NOTI-04 | Yêu cầu xuất chờ duyệt | Khi có yêu cầu xuất mới | PIC chính của kho | Chuông |
 | NOTI-05 | Yêu cầu mượn chờ duyệt | Khi người mượn gửi yêu cầu | Mọi người dùng nội bộ của kho chứa sản phẩm (ai cũng duyệt được) | Chuông |
-| NOTI-06 | Kết quả duyệt | Khi PIC chính duyệt / từ chối | Người tạo yêu cầu; người mượn (trên link) | Chuông; trang link |
+| NOTI-06 | Kết quả duyệt | Khi có người duyệt / từ chối | Người tạo yêu cầu; người mượn (trên link) | Chuông; trang link |
 | NOTI-07 | Nhắc hạn trả | Trước hạn trả theo số ngày cấu hình | Người mượn | Tin nhắn điện thoại / Zalo |
 | NOTI-08 | Quá hạn trả | Ngày đầu tiên quá hạn | PIC chính, PIC phụ của kho, Quản kho | Chuông |
 | NOTI-09 | Sản phẩm chưa rõ | Khi PIC nhập Tồn kho lưu trữ | Quản kho | Chuông |

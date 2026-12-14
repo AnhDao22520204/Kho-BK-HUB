@@ -29,7 +29,7 @@ Quy tắc nghiệp vụ là những điều **luôn phải đúng**, áp dụng 
 | **BR-21** | **Mọi thay đổi dữ liệu đều ghi nhật ký**: thời gian, người sửa, đối tượng, trường, giá trị cũ → mới. Đặc biệt bắt buộc khi PIC phụ sửa dữ liệu shop của PIC phụ khác. | FR-04, FR-15, FR-40 | Chốt với BA (24/11), note câu hỏi |
 | **BR-22** | Lịch sử từng món hàng **chỉ thêm, không sửa, không xoá**. Mỗi lần di chuyển (kể cả chuyển giữa studio) là một dòng riêng. | FR-26, FR-39 | user flow 7 |
 | **BR-23** | **Hàng gửi đi qua vận chuyển bắt buộc có mã vận đơn** (trả brand, event, gửi người mượn) và **bắt buộc ít nhất 1 ảnh "Hình ảnh gửi shipper"** trước khi giao cho vận chuyển; có thể thêm video. | FR-27, FR-31, FR-34 | note câu hỏi; recap demo 04/12 |
-| **BR-24** | Yêu cầu mượn tự gửi tới kho của shop chứa sản phẩm; **ai cũng có quyền duyệt phiếu mượn** (trong phạm vi kho của mình). | FR-29, FR-30 | recap demo 04/12 (thay quy tắc cũ "chỉ PIC chính duyệt") |
+| **BR-24** | Yêu cầu mượn tự gửi tới kho của shop chứa sản phẩm; **ai cũng có quyền duyệt phiếu mượn**: Super Admin, Quản kho, PIC chính, PIC phụ (trong phạm vi kho mình xem được). | FR-29, FR-30 | recap demo 04/12 (thay quy tắc cũ "chỉ PIC chính duyệt") |
 | **BR-25** | Món hàng rời kho hẳn (trả brand, thanh lý, event, tặng) phải có **lý do** chọn từ danh mục lý do rời kho. | FR-34, FR-37 | Bản test SampleFlow, user flow 10 |
 | **BR-26** | **Mỗi phiên live có 3 người của 3 kho**; kho nào chỉ xuất hàng của kho đó. | FR-22, FR-24 | note câu hỏi |
 | **BR-27** | Ngành hàng được chuẩn hoá theo **6 ngành của Shopee VN** (HB, Fashion, ELHA, FMCG, MKB, Lifestyle) với danh mục cấp 1 và cấp 2. | FR-08, FR-15 | PDF danh mục Shopee, Cấu trúc quản lý kho |

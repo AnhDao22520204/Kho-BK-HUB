@@ -413,7 +413,7 @@ Từng món hàng được quét cho phiếu, kèm tình trạng khi nhận lạ
 
 #### `loan_requests` · Yêu cầu mượn của KOL
 
-KOL nội bộ tạo yêu cầu mượn trên link riêng. Yêu cầu tự gửi tới PIC chính của shop chứa sản phẩm để duyệt. Có cảnh báo khi số lượng vượt tồn kho hoặc vượt giới hạn cấu hình.
+KOL nội bộ tạo yêu cầu mượn trên link riêng. Yêu cầu tự gửi tới kho của shop chứa sản phẩm; tài khoản nào của kho cũng duyệt được. Có cảnh báo khi số lượng vượt tồn kho hoặc vượt giới hạn cấu hình.
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|
@@ -433,7 +433,7 @@ KOL nội bộ tạo yêu cầu mượn trên link riêng. Yêu cầu tự gửi
 
 #### `notifications` · Thông báo
 
-Thông báo / popup trong app theo ngưỡng Super Admin cấu hình: hàng cận date, hàng cần trả Brand lưu quá hạn, hàng không cần trả Brand lưu quá hạn, yêu cầu mượn chờ PIC chính duyệt, KOL quá hạn trả.
+Thông báo / popup trong app theo ngưỡng Super Admin cấu hình: hàng cận date, hàng cần trả Brand lưu quá hạn, hàng không cần trả Brand lưu quá hạn, yêu cầu mượn chờ duyệt, KOL quá hạn trả.
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|

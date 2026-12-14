@@ -7,6 +7,7 @@
 - **Phân quyền theo Shop ID, không theo brand.** Mỗi shop Shopee (xác định bằng Shop ID) thuộc về một kho. Người của kho nào thì làm việc với các shop của kho đó. Brand gửi hàng trực tiếp cho PIC của shop.
 - **Mỗi kho chỉ xem được dữ liệu của kho mình.** PIC chính và PIC phụ của kho LUCKY không thấy hàng của kho MIN hay MIT.
 - **Super Admin và Quản kho xem được cả 3 kho.**
+- **Tài khoản nào cũng duyệt được phiếu mượn** (Super Admin, Quản kho, PIC chính, PIC phụ), trong phạm vi kho mình xem được.
 - **Shop ID cho biết ngành hàng.** Từ Shop ID, hệ thống tra ra kho, ngành hàng và người phụ trách của shop.
 - **Mọi thay đổi dữ liệu đều được ghi lịch sử**, gồm: thời gian, người sửa, trường được sửa, giá trị cũ và giá trị mới.
 
@@ -29,7 +30,8 @@
 ### PIC chính (Lucky, Min, Mít)
 
 - Mỗi kho có **đúng 1 PIC chính**, phụ trách toàn bộ shop của kho mình.
-- **Duyệt xuất kho** (xuất đi live, xuất cho event) và **duyệt yêu cầu mượn** của KOL đối với các shop thuộc kho mình.
+- **Duyệt xuất kho** (xuất đi live, xuất cho event) đối với các shop thuộc kho mình.
+- **Duyệt yêu cầu mượn** của KOL (quyền này mọi tài khoản đều có).
 - Nhận cảnh báo hàng cận date, hàng lưu kho quá hạn; **quyết định** liên hệ brand để trả hoặc thanh lý.
 - Được xem, nhập, sửa, xoá dữ liệu của kho mình.
 
@@ -38,6 +40,7 @@
 - Mỗi kho có **nhiều PIC phụ, không giới hạn số lượng**. Các PIC phụ trong cùng kho có **quyền ngang nhau**.
 - Là người **nhận hàng chính**: nhận hàng brand giao, dán tem RFID, quét, nhập thông tin sản phẩm.
 - Soạn hàng, quét xuất hàng đi live, giao hàng cho người mượn, nhận hàng trả về.
+- **Duyệt yêu cầu mượn** của kho mình.
 - Chỉ nhập dữ liệu cho các shop mình phụ trách, nhưng **được sửa dữ liệu shop của PIC phụ khác trong cùng kho**. Mọi lần sửa đều được lưu lịch sử (thời gian, ai sửa, sửa trường nào, giá trị cũ → mới).
 - Ví dụ: một kho có 100 shop với 2 PIC phụ, mỗi người phụ trách 50 shop. Ở kho LUCKY, PIC phụ của team Sample và team BD có quyền ngang nhau.
 
@@ -56,7 +59,8 @@
 | Phạm vi xem dữ liệu | Cả 3 kho | Cả 3 kho | Kho mình | Kho mình | Chỉ hàng có thể mượn |
 | Nhận hàng, dán tem, nhập thông tin | Không | Có | Có | Có | Không |
 | Sửa thông tin sản phẩm, món hàng (có lưu lịch sử) | Có | Có | Có | Có | Không |
-| Duyệt xuất kho, duyệt yêu cầu mượn | Không | Không | Có | Không | Không |
+| Duyệt xuất kho | Không | Không | Có | Không | Không |
+| Duyệt yêu cầu mượn | Có (cả 3 kho) | Có (cả 3 kho) | Có (kho mình) | Có (kho mình) | Không |
 | Soạn hàng, quét xuất, nhận hàng trả về | Không | Có | Có | Có | Không |
 | Nhận cảnh báo cận date, lưu kho quá hạn | Không | Có (cả 3 kho) | Có (kho mình) | Có (kho mình) | Không |
 | Quyết định trả brand hay thanh lý | Không | Không | Có | Không | Không |

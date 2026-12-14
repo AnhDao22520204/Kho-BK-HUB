@@ -1,6 +1,6 @@
 # Hệ thống Kho BK – Bản tóm tắt
 
-Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.2 · cập nhật 14/12/2026
+Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.3 · cập nhật 14/12/2026
 
 - [Giới thiệu](#giới-thiệu)
 - [1. Tổng quan hệ thống](#1-tổng-quan-hệ-thống)
@@ -36,6 +36,7 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 | 1.0 | 01/12/2026 | Bản tóm tắt 7 trang, tổng hợp từ tài liệu dự án |
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
 | 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
+| 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
 
 Bản này dành cho đội phát triển, kiểm thử và người duyệt nghiệp vụ. Người mới nên đọc **Bản tóm tắt** ([01_Ban_tom_tat_He_thong_Kho_BK.md](01_Ban_tom_tat_He_thong_Kho_BK.md)) trước.
 
@@ -92,7 +93,7 @@ Một món hàng đi qua các bước chính sau:
 1. **Super Admin nhập danh sách** shop, người phụ trách và deal list của phiên live vào hệ thống.
 2. **Brand giao hàng** về tầng Trệt.
 3. **PIC phụ nhận hàng**, dán tem RFID lên từng món, quét tem, chọn đúng sản phẩm trong danh sách và nhập các thông tin còn thiếu như phân loại (size, màu), hạn sử dụng, tình trạng. Món hàng được đưa lên kho của mình (Lầu 6 hoặc Lầu G).
-4. **Hàng được xuất ra** để dùng cho một mục đích: Live Mega, Live Daily, Event / Minigame, hoặc cho KOL mượn. Việc xuất kho cần PIC chính duyệt. Khi hàng rời kho, nhân viên quét tem để hệ thống ghi lại.
+4. **Hàng được xuất ra** để dùng cho một mục đích: Live Mega, Live Daily, Event / Minigame, hoặc cho KOL mượn. Việc xuất kho cần PIC chính duyệt; riêng phiếu mượn thì tài khoản nào cũng duyệt được. Khi hàng rời kho, nhân viên quét tem để hệ thống ghi lại.
 5. **Sau khi dùng**, hàng được quét nhận lại (ghi rõ đã dùng hay chưa dùng) và đưa về kho hoặc để lại ở studio, hoặc được **gửi trả brand**.
 6. **Khi gần hết hạn hoặc lưu quá lâu**, hệ thống cảnh báo để PIC chính quyết định **trả brand** hoặc **thanh lý**.
 
@@ -160,6 +161,7 @@ Hệ thống được thiết kế để thêm được tòa, tầng, kho và st
 - **Phân quyền theo Shop ID, không theo brand.** Mỗi shop Shopee (xác định bằng Shop ID) thuộc về một kho. Người của kho nào thì làm việc với các shop của kho đó. Brand gửi hàng trực tiếp cho PIC của shop.
 - **Mỗi kho chỉ xem được dữ liệu của kho mình.** PIC chính và PIC phụ của kho LUCKY không thấy hàng của kho MIN hay MIT.
 - **Super Admin và Quản kho xem được cả 3 kho.**
+- **Tài khoản nào cũng duyệt được phiếu mượn** (Super Admin, Quản kho, PIC chính, PIC phụ), trong phạm vi kho mình xem được.
 - **Shop ID cho biết ngành hàng.** Từ Shop ID, hệ thống tra ra kho, ngành hàng và người phụ trách của shop.
 - **Mọi thay đổi dữ liệu đều được ghi lịch sử**, gồm: thời gian, người sửa, trường được sửa, giá trị cũ và giá trị mới.
 
@@ -182,7 +184,8 @@ Hệ thống được thiết kế để thêm được tòa, tầng, kho và st
 ### PIC chính (Lucky, Min, Mít)
 
 - Mỗi kho có **đúng 1 PIC chính**, phụ trách toàn bộ shop của kho mình.
-- **Duyệt xuất kho** (xuất đi live, xuất cho event) và **duyệt yêu cầu mượn** của KOL đối với các shop thuộc kho mình.
+- **Duyệt xuất kho** (xuất đi live, xuất cho event) đối với các shop thuộc kho mình.
+- **Duyệt yêu cầu mượn** của KOL (quyền này mọi tài khoản đều có).
 - Nhận cảnh báo hàng cận date, hàng lưu kho quá hạn; **quyết định** liên hệ brand để trả hoặc thanh lý.
 - Được xem, nhập, sửa, xoá dữ liệu của kho mình.
 
@@ -191,6 +194,7 @@ Hệ thống được thiết kế để thêm được tòa, tầng, kho và st
 - Mỗi kho có **nhiều PIC phụ, không giới hạn số lượng**. Các PIC phụ trong cùng kho có **quyền ngang nhau**.
 - Là người **nhận hàng chính**: nhận hàng brand giao, dán tem RFID, quét, nhập thông tin sản phẩm.
 - Soạn hàng, quét xuất hàng đi live, giao hàng cho người mượn, nhận hàng trả về.
+- **Duyệt yêu cầu mượn** của kho mình.
 - Chỉ nhập dữ liệu cho các shop mình phụ trách, nhưng **được sửa dữ liệu shop của PIC phụ khác trong cùng kho**. Mọi lần sửa đều được lưu lịch sử (thời gian, ai sửa, sửa trường nào, giá trị cũ → mới).
 - Ví dụ: một kho có 100 shop với 2 PIC phụ, mỗi người phụ trách 50 shop. Ở kho LUCKY, PIC phụ của team Sample và team BD có quyền ngang nhau.
 
@@ -209,7 +213,8 @@ Hệ thống được thiết kế để thêm được tòa, tầng, kho và st
 | Phạm vi xem dữ liệu | Cả 3 kho | Cả 3 kho | Kho mình | Kho mình | Chỉ hàng có thể mượn |
 | Nhận hàng, dán tem, nhập thông tin | Không | Có | Có | Có | Không |
 | Sửa thông tin sản phẩm, món hàng (có lưu lịch sử) | Có | Có | Có | Có | Không |
-| Duyệt xuất kho, duyệt yêu cầu mượn | Không | Không | Có | Không | Không |
+| Duyệt xuất kho | Không | Không | Có | Không | Không |
+| Duyệt yêu cầu mượn | Có (cả 3 kho) | Có (cả 3 kho) | Có (kho mình) | Có (kho mình) | Không |
 | Soạn hàng, quét xuất, nhận hàng trả về | Không | Có | Có | Có | Không |
 | Nhận cảnh báo cận date, lưu kho quá hạn | Không | Có (cả 3 kho) | Có (kho mình) | Có (kho mình) | Không |
 | Quyết định trả brand hay thanh lý | Không | Không | Có | Không | Không |

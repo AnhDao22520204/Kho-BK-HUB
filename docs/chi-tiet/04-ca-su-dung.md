@@ -21,7 +21,7 @@ Sơ đồ dưới mỗi ca sử dụng được vẽ bằng Mermaid, hiển th�
 | UC-04 | Xuất hàng đi Live Mega và xử lý sau live | PIC chính, PIC phụ |
 | UC-05 | Xuất hàng đi Live Daily và chuyển studio | PIC chính, PIC phụ |
 | UC-06 | Xuất hàng cho Event / Minigame | PIC chính, PIC phụ |
-| UC-07 | Cho KOL mượn hàng | KOL, PIC chính, PIC phụ |
+| UC-07 | Cho KOL mượn hàng | KOL, Super Admin, Quản kho, PIC chính, PIC phụ |
 | UC-08 | Trả hàng về brand | PIC chính, PIC phụ |
 | UC-09 | Xử lý hàng cận date và lưu kho quá hạn | Hệ thống, Quản kho, PIC chính |
 | UC-10 | Kiểm kê | PIC, Quản kho |
@@ -222,7 +222,7 @@ flowchart TD
 
 ## UC-07 · Cho KOL mượn hàng
 
-**Tác nhân:** người mượn (KOL / KOC / host / team social), PIC chính của shop, PIC phụ hoặc Quản kho · **Yêu cầu liên quan:** FR-28 → FR-33 · **Quy tắc:** BR-18, BR-19, BR-23, BR-24
+**Tác nhân:** người mượn (KOL / KOC / host / team social), bất kỳ tài khoản nội bộ nào duyệt (Super Admin, Quản kho, PIC chính, PIC phụ) · **Yêu cầu liên quan:** FR-28 → FR-33 · **Quy tắc:** BR-18, BR-19, BR-23, BR-24
 
 **Điều kiện trước:** người mượn đã có trong danh sách người mượn và nhận được link riêng.
 
@@ -243,7 +243,7 @@ flowchart TD
 **Luồng ngoại lệ:**
 - **E1 – Vượt tồn kho hoặc vượt giới hạn:** hệ thống báo, không cho gửi yêu cầu.
 - **E2 – Không có hàng nào có thể mượn:** trang ghi rõ "Hiện chưa có hàng sẵn sàng cho mượn".
-- **E3 – PIC chính từ chối:** người mượn thấy trạng thái Từ chối và lý do.
+- **E3 – Người duyệt từ chối:** người mượn thấy trạng thái Từ chối và lý do.
 - **E4 – Người mượn huỷ trước khi bàn giao:** yêu cầu chuyển "Đã huỷ".
 - **E5 – Quá hạn trả:** khoản mượn chuyển "Quá hạn"; PIC và Quản kho nhận cảnh báo để đòi hàng.
 - **E6 – Trả hỏng hoặc mất:** ghi tình trạng tương ứng, ghi vào hồ sơ người mượn; món hỏng / mất không về Trong kho. *Cách xử lý (bồi thường, khoá người mượn) chờ chốt (ISS-12).*

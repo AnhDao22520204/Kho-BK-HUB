@@ -264,7 +264,7 @@ V.users=()=>{const roles=['Tất cả','Super Admin','Quản kho','PIC chính','
  return hdr('Tài khoản & phân quyền','Phân quyền từ cao xuống thấp: Super Admin → Quản kho → PIC chính → PIC phụ → KOL.','<button class="btn p" id="addU">＋ Thêm tài khoản</button>')+
  `<div class="card"><div class="filters"><div class="seg" id="uSeg">${roles.map(r=>`<button class="${uf===r?'on':''}">${r}</button>`).join('')}</div><span style="margin-left:auto;color:var(--mut)">${L.length} tài khoản</span></div>
  <table><thead><tr><th>Tên</th><th>Email</th><th>Vai trò</th><th>Kho</th><th>Quyền chính</th><th>Trạng thái</th><th></th></tr></thead><tbody>
- ${L.map(u=>{const i=USERS.indexOf(u);const q={'Super Admin':'Trang ADMIN, toàn quyền','Quản kho':'Xem cả các kho, nhập / sửa hỗ trợ','PIC chính':'Duyệt xuất kho, quản lý shop của kho','PIC phụ':'Nhận hàng, nhập liệu, sửa dữ liệu shop cùng kho','KOL':'Chỉ tạo yêu cầu mượn (link riêng)'}[u.role];
+ ${L.map(u=>{const i=USERS.indexOf(u);const q={'Super Admin':'Trang ADMIN, toàn quyền','Quản kho':'Xem cả các kho, nhập / sửa hỗ trợ','PIC chính':'Duyệt xuất kho, quản lý shop của kho','PIC phụ':'Nhận hàng, nhập liệu, duyệt phiếu mượn, sửa dữ liệu shop cùng kho','KOL':'Chỉ tạo yêu cầu mượn (link riêng)'}[u.role];
   return `<tr data-u="${i}" style="cursor:pointer" title="Xem chi tiết"><td><b>${e(u.n)}</b></td><td style="color:var(--mut)">${e(u.em||'—')}</td><td><span class="tag ${u.role==='Super Admin'?'t-y':u.role==='KOL'?'t-mut':'t-ok'}">${u.role}</span></td><td>${KC[u.kho]?kname(u.kho):e(u.kho)}</td><td style="color:var(--mut);font-size:12px">${q}</td>
   <td>${u.st==='active'?'<span class="tag t-ok">Hoạt động</span>':'<span class="tag t-err">Đã khoá</span>'}</td><td style="text-align:right">${u.role!=='Super Admin'?`<button class="btn sm" data-lk="${i}">${u.st==='active'?'Khoá':'Mở khoá'}</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`};
 A.users=()=>{document.querySelectorAll('[data-u]').forEach(r=>r.onclick=ev=>{if(ev.target.closest('button'))return;selU=+r.dataset.u;uq='';PG.ushops.p=1;cur='userdetail';location.hash=cur;render()});document.querySelectorAll('#uSeg button').forEach(b=>b.onclick=()=>{uf=b.textContent;render()});
@@ -361,7 +361,7 @@ A.warn=()=>{const pv=()=>{const n=+document.getElementById('w1').value||0;const 
   const ch=Object.keys(nv).filter(k=>SET[k]!==nv[k]).map(k=>`<span class="diff">${k}: <s>${SET[k]}</s> → <b>${nv[k]}</b></span>`);Object.assign(SET,nv);SET.popup=document.getElementById('w4').classList.contains('on');
   log('Sửa cấu hình cảnh báo',ch.join(' · ')||'Không đổi');toast('Đã lưu cấu hình');render()}};
 
-V.loan=()=>hdr('Giới hạn KOL mượn','Áp dụng cho yêu cầu mượn KOL tạo trên link riêng. Yêu cầu tự gửi PIC chính của shop để duyệt.','<button class="btn p" id="saveL">Lưu cấu hình</button>')+
+V.loan=()=>hdr('Giới hạn KOL mượn','Áp dụng cho yêu cầu mượn KOL tạo trên link riêng. Yêu cầu tự gửi về kho của shop; tài khoản nào cũng duyệt được.','<button class="btn p" id="saveL">Lưu cấu hình</button>')+
  `<div class="card">
   <div class="set"><div><b>Số lượng tối đa mỗi lần mượn</b><p>Vượt số này thì KOL không gửi được yêu cầu.</p></div><div class="unit"><input id="l1" type="number" min="1" value="${SET.loan_max_qty}"><span>sản phẩm</span></div></div>
   <div class="set"><div><b>Thời gian mượn tối đa</b><p>Quá hạn thì cảnh báo Quản kho / PIC đòi lại.</p></div><div class="unit"><input id="l2" type="number" min="1" value="${SET.loan_max_days}"><span>ngày</span></div></div>
@@ -403,7 +403,7 @@ A.khodetail=()=>{bindPager();document.getElementById('back').onclick=ev=>{ev.pre
  document.getElementById('kEdit').onclick=()=>{cur='kho';render();document.querySelectorAll('[data-ek]')[KHO.findIndex(x=>x.code===selKho)].click()};
  document.querySelectorAll('[data-kpic]').forEach(b=>b.onclick=()=>picModal(SHOPS.find(x=>x.id===b.dataset.kpic)))};
 let selU=0,uq='';
-const ROLEQ={'Super Admin':'Trang ADMIN, toàn quyền','Quản kho':'Xem cả các kho, nhập / sửa hỗ trợ','PIC chính':'Duyệt xuất kho, quản lý shop của kho','PIC phụ':'Nhận hàng, nhập liệu, sửa dữ liệu shop cùng kho','KOL':'Chỉ tạo yêu cầu mượn (link riêng)'};
+const ROLEQ={'Super Admin':'Trang ADMIN, toàn quyền','Quản kho':'Xem cả các kho, nhập / sửa hỗ trợ','PIC chính':'Duyệt xuất kho, quản lý shop của kho','PIC phụ':'Nhận hàng, nhập liệu, duyệt phiếu mượn, sửa dữ liệu shop cùng kho','KOL':'Chỉ tạo yêu cầu mượn (link riêng)'};
 V.userdetail=()=>{const u=USERS[selU];if(!u)return V.users();
  const box=(l,v)=>`<div><span style="display:block;color:var(--mut);font-size:12px">${l}</span><b style="font-weight:500">${v}</b></div>`;
  const roleTag=`<span class="tag ${u.role==='Super Admin'?'t-y':u.role==='KOL'?'t-mut':'t-ok'}">${u.role}</span>`;
@@ -466,7 +466,7 @@ V.kho=()=>retitle(_V.kho(),'1. Kho & studio','Kho nằm ở tầng nào, ai là 
 A.kho=()=>{_A.kho();_A.devices()};
 
 // 2. Tài khoản = tài khoản + bảng quyền
-const PERM=[['Vào trang ADMIN: cấu hình, nhập file, tài khoản','✓','—','—','—','—'],['Phạm vi xem dữ liệu','Cả 3 kho','Cả 3 kho','Kho mình','Kho mình','—'],['Nhận hàng, dán tem RFID, nhập thông tin','—','✓','✓','✓','—'],['Sửa sản phẩm, món hàng (ghi lịch sử cũ → mới)','✓','✓','✓','✓','—'],['Duyệt xuất kho và duyệt yêu cầu mượn','—','—','✓','—','—'],['Soạn hàng, quét xuất live / event, nhận lại','—','✓','✓','✓','—'],['Nhận cảnh báo cận date, quá hạn','—','✓','✓','—','—'],['Tạo yêu cầu mượn (qua link riêng)','—','—','—','—','✓'],['Xem nhật ký thao tác','✓','✓','—','—','—']];
+const PERM=[['Vào trang ADMIN: cấu hình, nhập file, tài khoản','✓','—','—','—','—'],['Phạm vi xem dữ liệu','Cả 3 kho','Cả 3 kho','Kho mình','Kho mình','—'],['Nhận hàng, dán tem RFID, nhập thông tin','—','✓','✓','✓','—'],['Sửa sản phẩm, món hàng (ghi lịch sử cũ → mới)','✓','✓','✓','✓','—'],['Duyệt xuất kho','—','—','✓','—','—'],['Duyệt yêu cầu mượn','✓','✓','✓','✓','—'],['Soạn hàng, quét xuất live / event, nhận lại','—','✓','✓','✓','—'],['Nhận cảnh báo cận date, quá hạn','—','✓','✓','—','—'],['Tạo yêu cầu mượn (qua link riêng)','—','—','—','—','✓'],['Xem nhật ký thao tác','✓','✓','—','—','—']];
 V.users=()=>retitle(_V.users(),'2. Tài khoản','Tạo tài khoản, chọn vai trò và kho, khoá, đặt lại mật khẩu. Bấm vào một người để xem chi tiết.')+
  `<div class="sec"><div><h2>Quyền theo vai trò</h2><p>Cố định theo flow đã chốt. Mỗi kho có 1 PIC chính; PIC phụ không giới hạn số lượng.</p></div></div>
  <div class="card"><table><thead><tr><th>Việc</th><th>Super Admin</th><th>Quản kho</th><th>PIC chính</th><th>PIC phụ</th><th>KOL</th></tr></thead><tbody>

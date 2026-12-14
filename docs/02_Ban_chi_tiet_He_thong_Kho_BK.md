@@ -1,6 +1,6 @@
 # Hệ thống Kho BK – Bản chi tiết
 
-Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.2 · cập nhật 14/12/2026
+Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.3 · cập nhật 14/12/2026
 
 - [Giới thiệu](#giới-thiệu)
 - [1. Giới thiệu và phạm vi](#1-giới-thiệu-và-phạm-vi)
@@ -39,6 +39,7 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 | 1.0 | 01/12/2026 | Bản tóm tắt 7 trang, tổng hợp từ tài liệu dự án |
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
 | 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
+| 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
 
 Bản này dành cho đội phát triển, kiểm thử và người duyệt nghiệp vụ. Người mới nên đọc **Bản tóm tắt** ([01_Ban_tom_tat_He_thong_Kho_BK.md](01_Ban_tom_tat_He_thong_Kho_BK.md)) trước.
 
@@ -543,7 +544,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 **Người dùng:** mọi người dùng nội bộ (theo phạm vi kho) · **Màn hình:** SCR-S09 · **Quy tắc:** BR-24
 
 **Tiêu chí chấp nhận:**
-- **Ai cũng có quyền duyệt phiếu mượn** (chốt ngày 04/12). Người dùng chỉ thấy và duyệt yêu cầu mượn sản phẩm thuộc kho mình; Quản kho thấy cả 3 kho.
+- **Ai cũng có quyền duyệt phiếu mượn** (chốt ngày 04/12). Mọi tài khoản (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được. Người dùng chỉ thấy và duyệt yêu cầu mượn sản phẩm thuộc kho mình; Super Admin và Quản kho thấy cả 3 kho.
 - Duyệt hoặc từ chối (bắt buộc lý do); người mượn thấy kết quả trên link.
 
 ### FR-31 · Bàn giao hàng cho mượn (Must)
@@ -715,7 +716,7 @@ Quy tắc nghiệp vụ là những điều **luôn phải đúng**, áp dụng 
 | **BR-21** | **Mọi thay đổi dữ liệu đều ghi nhật ký**: thời gian, người sửa, đối tượng, trường, giá trị cũ → mới. Đặc biệt bắt buộc khi PIC phụ sửa dữ liệu shop của PIC phụ khác. | FR-04, FR-15, FR-40 | Chốt với BA (24/11), note câu hỏi |
 | **BR-22** | Lịch sử từng món hàng **chỉ thêm, không sửa, không xoá**. Mỗi lần di chuyển (kể cả chuyển giữa studio) là một dòng riêng. | FR-26, FR-39 | user flow 7 |
 | **BR-23** | **Hàng gửi đi qua vận chuyển bắt buộc có mã vận đơn** (trả brand, event, gửi người mượn) và **bắt buộc ít nhất 1 ảnh "Hình ảnh gửi shipper"** trước khi giao cho vận chuyển; có thể thêm video. | FR-27, FR-31, FR-34 | note câu hỏi; recap demo 04/12 |
-| **BR-24** | Yêu cầu mượn tự gửi tới kho của shop chứa sản phẩm; **ai cũng có quyền duyệt phiếu mượn** (trong phạm vi kho của mình). | FR-29, FR-30 | recap demo 04/12 (thay quy tắc cũ "chỉ PIC chính duyệt") |
+| **BR-24** | Yêu cầu mượn tự gửi tới kho của shop chứa sản phẩm; **ai cũng có quyền duyệt phiếu mượn**: Super Admin, Quản kho, PIC chính, PIC phụ (trong phạm vi kho mình xem được). | FR-29, FR-30 | recap demo 04/12 (thay quy tắc cũ "chỉ PIC chính duyệt") |
 | **BR-25** | Món hàng rời kho hẳn (trả brand, thanh lý, event, tặng) phải có **lý do** chọn từ danh mục lý do rời kho. | FR-34, FR-37 | Bản test SampleFlow, user flow 10 |
 | **BR-26** | **Mỗi phiên live có 3 người của 3 kho**; kho nào chỉ xuất hàng của kho đó. | FR-22, FR-24 | note câu hỏi |
 | **BR-27** | Ngành hàng được chuẩn hoá theo **6 ngành của Shopee VN** (HB, Fashion, ELHA, FMCG, MKB, Lifestyle) với danh mục cấp 1 và cấp 2. | FR-08, FR-15 | PDF danh mục Shopee, Cấu trúc quản lý kho |
@@ -750,7 +751,7 @@ Sơ đồ dưới mỗi ca sử dụng được vẽ bằng Mermaid, hiển th�
 | UC-04 | Xuất hàng đi Live Mega và xử lý sau live | PIC chính, PIC phụ |
 | UC-05 | Xuất hàng đi Live Daily và chuyển studio | PIC chính, PIC phụ |
 | UC-06 | Xuất hàng cho Event / Minigame | PIC chính, PIC phụ |
-| UC-07 | Cho KOL mượn hàng | KOL, PIC chính, PIC phụ |
+| UC-07 | Cho KOL mượn hàng | KOL, Super Admin, Quản kho, PIC chính, PIC phụ |
 | UC-08 | Trả hàng về brand | PIC chính, PIC phụ |
 | UC-09 | Xử lý hàng cận date và lưu kho quá hạn | Hệ thống, Quản kho, PIC chính |
 | UC-10 | Kiểm kê | PIC, Quản kho |
@@ -951,7 +952,7 @@ flowchart TD
 
 ## UC-07 · Cho KOL mượn hàng
 
-**Tác nhân:** người mượn (KOL / KOC / host / team social), PIC chính của shop, PIC phụ hoặc Quản kho · **Yêu cầu liên quan:** FR-28 → FR-33 · **Quy tắc:** BR-18, BR-19, BR-23, BR-24
+**Tác nhân:** người mượn (KOL / KOC / host / team social), bất kỳ tài khoản nội bộ nào duyệt (Super Admin, Quản kho, PIC chính, PIC phụ) · **Yêu cầu liên quan:** FR-28 → FR-33 · **Quy tắc:** BR-18, BR-19, BR-23, BR-24
 
 **Điều kiện trước:** người mượn đã có trong danh sách người mượn và nhận được link riêng.
 
@@ -972,7 +973,7 @@ flowchart TD
 **Luồng ngoại lệ:**
 - **E1 – Vượt tồn kho hoặc vượt giới hạn:** hệ thống báo, không cho gửi yêu cầu.
 - **E2 – Không có hàng nào có thể mượn:** trang ghi rõ "Hiện chưa có hàng sẵn sàng cho mượn".
-- **E3 – PIC chính từ chối:** người mượn thấy trạng thái Từ chối và lý do.
+- **E3 – Người duyệt từ chối:** người mượn thấy trạng thái Từ chối và lý do.
 - **E4 – Người mượn huỷ trước khi bàn giao:** yêu cầu chuyển "Đã huỷ".
 - **E5 – Quá hạn trả:** khoản mượn chuyển "Quá hạn"; PIC và Quản kho nhận cảnh báo để đòi hàng.
 - **E6 – Trả hỏng hoặc mất:** ghi tình trạng tương ứng, ghi vào hồ sơ người mượn; món hỏng / mất không về Trong kho. *Cách xử lý (bồi thường, khoá người mượn) chờ chốt (ISS-12).*
@@ -1466,7 +1467,7 @@ Từng món hàng được quét cho phiếu, kèm tình trạng khi nhận lạ
 
 #### `loan_requests` · Yêu cầu mượn của KOL
 
-KOL nội bộ tạo yêu cầu mượn trên link riêng. Yêu cầu tự gửi tới PIC chính của shop chứa sản phẩm để duyệt. Có cảnh báo khi số lượng vượt tồn kho hoặc vượt giới hạn cấu hình.
+KOL nội bộ tạo yêu cầu mượn trên link riêng. Yêu cầu tự gửi tới kho của shop chứa sản phẩm; tài khoản nào của kho cũng duyệt được. Có cảnh báo khi số lượng vượt tồn kho hoặc vượt giới hạn cấu hình.
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|
@@ -1486,7 +1487,7 @@ KOL nội bộ tạo yêu cầu mượn trên link riêng. Yêu cầu tự gửi
 
 #### `notifications` · Thông báo
 
-Thông báo / popup trong app theo ngưỡng Super Admin cấu hình: hàng cận date, hàng cần trả Brand lưu quá hạn, hàng không cần trả Brand lưu quá hạn, yêu cầu mượn chờ PIC chính duyệt, KOL quá hạn trả.
+Thông báo / popup trong app theo ngưỡng Super Admin cấu hình: hàng cận date, hàng cần trả Brand lưu quá hạn, hàng không cần trả Brand lưu quá hạn, yêu cầu mượn chờ duyệt, KOL quá hạn trả.
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|
@@ -1750,7 +1751,7 @@ Mọi báo cáo lọc được theo kho và khoảng thời gian, và xuất đ�
 | NOTI-03 | Hàng không cần trả brand lưu quá hạn | Lưu kho từ 3 tháng (cam), 9 tháng (đỏ), 1 năm (nhắc lại) | Như NOTI-01 | Chuông, popup |
 | NOTI-04 | Yêu cầu xuất chờ duyệt | Khi có yêu cầu xuất mới | PIC chính của kho | Chuông |
 | NOTI-05 | Yêu cầu mượn chờ duyệt | Khi người mượn gửi yêu cầu | Mọi người dùng nội bộ của kho chứa sản phẩm (ai cũng duyệt được) | Chuông |
-| NOTI-06 | Kết quả duyệt | Khi PIC chính duyệt / từ chối | Người tạo yêu cầu; người mượn (trên link) | Chuông; trang link |
+| NOTI-06 | Kết quả duyệt | Khi có người duyệt / từ chối | Người tạo yêu cầu; người mượn (trên link) | Chuông; trang link |
 | NOTI-07 | Nhắc hạn trả | Trước hạn trả theo số ngày cấu hình | Người mượn | Tin nhắn điện thoại / Zalo |
 | NOTI-08 | Quá hạn trả | Ngày đầu tiên quá hạn | PIC chính, PIC phụ của kho, Quản kho | Chuông |
 | NOTI-09 | Sản phẩm chưa rõ | Khi PIC nhập Tồn kho lưu trữ | Quản kho | Chuông |
