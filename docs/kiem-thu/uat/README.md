@@ -59,6 +59,7 @@ flowchart LR
 | Luân chuyển sang studio khác | **Phải có**: từ Stu A → Stu B | Không đổi tồn, nên có dòng "Luân chuyển" số lượng 0 | `studio-checkouts · update` | H6 giữ cả 2 chặng |
 | Mang về từ studio | Đã mang về từ studio → kho | Nhập lại kho +1 | `studio-checkouts · return` | H6 |
 | Cho mượn (yêu cầu → duyệt → giao → trả) | Đã cho mượn → …; Người mượn đã trả | Cho mượn −1; Nhập lại kho +1 | `loans · …` từng bước | H5 |
+| Trả brand thẳng từ studio | Stu N → phiếu vận chuyển (không qua kho) | Không có "Nhập lại kho"; khi giao: Gửi vận chuyển −1 từ studio | `shipments · …` | H6 đóng, H7 |
 | Tạo / huỷ phiếu vận chuyển | Đưa vào / Bỏ khỏi phiếu | Chỉ khi giao thật: Gửi vận chuyển −1 | `shipments · …` | H7 |
 | Sửa thông tin đơn vị | — | — | `units · update` | H2 |
 | Báo thất lạc / tìm thấy | Thất lạc / Đã tìm thấy | Thất lạc −1 / +1 | có | H6 |
@@ -97,6 +98,7 @@ Chi tiết từng điểm ở mục "Góp ý" cuối mỗi file UAT. Tổng hợ
 | G2 | Cao | Số liệu lệch: Tổng quan "Trong kho 7", Tồn kho "6"; Tồn kho tự mâu thuẫn "Đã xuất, chưa về 0" và "1 chưa về" | UAT-QK-01 |
 | G3 | Cao | **Bàn giao cho mượn chọn được đơn vị khác với đơn vị đã quét lúc tạo yêu cầu**, không cảnh báo (yêu cầu quét …013, phiếu ghi giao …012) | UAT-PC-05 |
 | G4 | Trung bình | Luân chuyển studio không để lại dấu "từ Stu A → Stu B": lịch sử thẻ ghi như một lần đưa lên mới, hồ sơ xuất studio bị ghi đè vị trí, nhật ký ra / vào kho không có dòng | UAT-PC-03 |
+| G12 | Cao | **Trả brand thẳng từ studio**: quét món đang ở studio vào phiếu vận chuyển, hệ thống không nhắc, tự ghi "mang về kho" và "Nhập lại kho +1" dù món vẫn ở studio (tồn kho khống); huỷ phiếu thì món thành "Trong kho" | UAT-PC-03 |
 | G5 | Trung bình | Nhật ký thao tác không ghi giá trị cũ → mới, ghi cả lượt tra cứu, hiển thị dạng lệnh kỹ thuật | UAT-AD-07 |
 | G6 | Trung bình | Phân quyền rộng hơn thiết kế: Lucky vào `/head`; Khang mở "Nhân viên của tôi" có nút Thêm, mở được `/panel/scans`; Phụng vào được `/panel/import` | UAT-AD-02, UAT-PP-05 |
 | G7 | Trung bình | Bàn giao không chữ ký, không ảnh, không biên bản vẫn qua được | UAT-PC-05 |

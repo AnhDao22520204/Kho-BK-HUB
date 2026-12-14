@@ -56,6 +56,7 @@ Chạy nền nên lượt làm việc với Claude không phải đợi 5–6 ph
 | `numbers` | `checks.py` | 4 tài khoản | Số trên Tổng quan khớp Tồn kho, Đơn vị; đối soát tồn cộng trừ đúng | AD-80 → 82, QK-08/09/38, PC-56 → 58, PP-24 |
 | `import_untagged` | `flows.py` | Khang | Nhập 1 món không thẻ: đơn vị và tồn kho cùng +1 | PP-10* |
 | `studio_out` / `studio_move` / `studio_back` | `flows.py` | Khang | Mang ra Stu 3 → chuyển Stu 1 → mang về; tồn kho đúng từng bước | PP-16a, ST-02, ST-03, PP-16b |
+| `tour` | `studio_tour.py` | Khang (+ Phụng xem chéo) | 2 món đi Stu 3 → Stu 1 → Stu 2 → về kho; đổi hạn, quá hạn; một món trả brand thẳng từ studio rồi huỷ phiếu | ST-01 → ST-13 |
 | `loan_create` / `approve` / `handover` / `return` | `flows.py` | Khang | Yêu cầu → duyệt → bàn giao (đúng món đã quét) → trả | PP-17a, PP-18, PP-17b, PC-36*, PP-17c |
 | `shipment_create_cancel` | `flows.py` | Khang | Tạo phiếu trả brand, không giao được khi chưa có ảnh, huỷ phiếu | PP-20a, BR-ảnh, PP-20b |
 | `history_checks` | `flows.py` | Admin | Lịch sử thẻ đủ bước; luân chuyển ghi rõ studio cũ; nhật ký thao tác có dòng và có cũ → mới; lịch sử chỉnh sửa | LS-01 → LS-04, ST-06 |
@@ -69,6 +70,7 @@ Mã có dấu `*` là biến thể tự động của trường hợp cùng số
 | `tools/staging/run.py` | Khung chạy: dấu vân tay, lặp qua tài khoản và tool, viết báo cáo, đẩy GitHub |
 | `tools/staging/checks.py` | Các tool chỉ xem |
 | `tools/staging/flows.py` | Các luồng có ghi dữ liệu và kiểm lịch sử |
+| `tools/staging/studio_tour.py` | Bộ luân chuyển studio ST-01 → ST-13 |
 | `tools/staging/common.py` | Đồ dùng chung: địa chỉ staging, thư mục, cách ghi kết quả, sổ ghi thao tác |
 | `tools/staging/login.py` | Lưu phiên đăng nhập: mở trình duyệt để **người dùng tự đăng nhập**, harness không bao giờ gõ mật khẩu |
 | `tools/staging/explore.py`, `probe.py` | Công cụ dò trang khi viết tool mới |

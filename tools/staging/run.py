@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
-import checks, flows
+import checks, flows, studio_tour
 
 ACCOUNTS = ['admin', 'phung', 'lucky', 'khang']
 SHOT_DIR = RESULT_DIR / 'anh'
@@ -90,8 +90,13 @@ def write_flows(page, log, results, fresh):
     except Exception as e:
         results.append(Result('PP-16a', a, 'Lỗi chạy', 'studio_out không chạy hết', None, str(e).splitlines()[0][:200]))
     if out is not None:
-        safe(results, flows.studio_move, page, log, tc='ST-02', account=a, page=page)
         safe(results, flows.studio_back, page, log, out, tc='PP-16b', account=a, page=page)
+    # ST-01 → ST-12: 2 món đi qua cả 3 studio, trả brand thẳng từ studio; Quản kho xem chéo
+    codes = flows.unit_codes(page)
+    if len(codes) >= 2 and (AUTH / 'phung.json').exists():
+        pctx = page.context.browser.new_context(storage_state=str(AUTH / 'phung.json'), viewport={'width': 1440, 'height': 1100})
+        safe(results, studio_tour.tour, page, pctx.new_page(), log, codes[1], codes[0], tc='ST', account=a, page=page)
+        pctx.close()
     safe(results, flows.loan_create, page, log, a, code, tc='PP-17a', account=a, page=page)
     safe(results, flows.loan_approve, page, log, tc='PP-18', account=a, page=page)
     safe(results, flows.loan_handover, page, log, a, code, tc='PP-17b', account=a, page=page)

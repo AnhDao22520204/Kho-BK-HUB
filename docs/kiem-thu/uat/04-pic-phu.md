@@ -46,7 +46,7 @@
 
 ## UAT-PP-03 · Soạn hàng đi live, chuyển studio giữa phiên, nhận về
 
-| Mức | Bắt buộc · Tự động: PP-16a, ST-02, ST-03, PP-16b |
+| Mức | Bắt buộc · Tự động: PP-16a, PP-16b, ST-01 → ST-13 (Khang) |
 |---|---|
 
 | Bước | Thao tác | Kết quả mong đợi |
@@ -55,9 +55,11 @@
 | 2 | Giữa phiên, chuyển món sang **Stu 1** (nút sửa trên dòng → Vị trí studio) | Dòng hiện Stu 1; tồn không đổi |
 | 3 | Mang về, chọn tình trạng sử dụng | Tồn kho trở lại như trước bước 1 |
 | 4 | Mang ra studio một món đang cho mượn hoặc đang trong phiếu vận chuyển | Bị chặn, báo món đang ở đâu |
+| 5 | Chuyển tiếp sang **Stu 2** rồi mới mang về (đi đủ 3 studio) | Mỗi lần chuyển tồn không đổi; mang về ghi "Stu 2 → Kho Lucky" |
+| 6 | Một món khác đang ở Stu 3: brand lấy luôn, tạo phiếu Trả brand từ studio | Hệ thống nhắc món đang ở studio; không ghi "Nhập lại kho" khống |
 
 **Lịch sử phải thấy:** H1 Stu 3 → (chuyển) Stu 1 → Kho Lucky, người Khang · H6 giữ cả hai chặng · H3 Đi live studio −1, Nhập lại kho +1.
-**Kết quả 14/12/2026 (tự động):** Tồn kho đúng ở mọi bước. Lịch sử chưa ghi rõ lần chuyển studio (G4, xem UAT-PC-03).
+**Kết quả 14/12/2026 (tự động, Khang):** đi đủ Stu 3 → Stu 1 → Stu 2 → về kho, tồn kho đúng ở mọi bước. Lịch sử chưa ghi rõ studio cũ (G4). Bước 6 không nhắc gì và ghi "Nhập lại kho" khống (G12). Xem UAT-PC-03.
 
 ---
 

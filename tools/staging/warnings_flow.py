@@ -1,0 +1,139 @@
+# -*- coding: utf-8 -*-
+"""
+Bộ CB-01 → CB-12: cảnh báo cận date, ngày mở bao bì + thời hạn sau mở (PAO), lưu kho lâu.
+
+Cách làm: sửa thông tin một món TEST-AUTO (Admin) cho rơi vào từng mốc, rồi xem trang
+Cần chú ý của Quản kho (/head) và PIC phụ (/staff) có hiện cảnh báo không.
+Cuối cùng trả món về giá trị cũ (HSD 31/12/2027, không ngày mở, không PAO, ngày nhận hôm nay).
+Không đổi cấu hình mốc cảnh báo.
+"""
+import datetime, re
+from common import Result, goto, main_text
+from flows import TAG, open_unit, _confirm_missing
+
+TODAY = datetime.date.today()
+D = lambda n: (TODAY + datetime.timedelta(days=n)).strftime('%d/%m/%Y')
+
+
+def edit_unit(page, log, code, hsd=None, mo=None, pao=None, nhan_back=None, note=''):
+    """Sửa đơn vị. mo='' xoá ngày mở; pao=(số, 'DAY'|'MONTH'|'YEAR') hoặc ('', None) để xoá;
+    nhan_back=(số tháng lùi, ngày trong tháng) hoặc 'today'. Trả về thông báo lỗi trên form (nếu có)."""
+    open_unit(page, code)
+    page.get_by_role('link', name='Sửa thông tin').first.click()
+    page.wait_for_timeout(2200)
+    what = []
+    if hsd is not None:
+        page.get_by_label('Hạn sử dụng').fill(hsd); what.append(f'HSD {hsd}')
+    if mo is not None:
+        page.get_by_label('Ngày mở bao bì / bóc seal').fill(mo); what.append(f'ngày mở {mo or "(trống)"}')
+    if pao is not None:
+        page.get_by_placeholder('Nếu có').fill(str(pao[0]))
+        if pao[1]:
+            page.locator('main select', has=page.locator('option[value="MONTH"]')).first.select_option(pao[1])
+        what.append(f'PAO {pao[0]} {pao[1] or ""}'.strip())
+    if nhan_back is not None:
+        page.locator('main button', has_text=re.compile(r'^\d{2}/\d{2}/\d{4}')).first.click()
+        page.wait_for_timeout(700)
+        pop = page.locator('[data-radix-popper-content-wrapper]').last
+        if nhan_back == 'today':
+            pop.get_by_role('button', name='Hôm nay').click()
+            what.append('ngày nhận → hôm nay')
+        else:
+            months, day = nhan_back
+            for _ in range(months):
+                pop.get_by_role('button', name='Đến tháng trước').click()
+                page.wait_for_timeout(150)
+            pop.locator('button', has_text=re.compile(rf'^{day}$')).first.click()
+            what.append(f'ngày nhận lùi {months} tháng, ngày {day}')
+        page.wait_for_timeout(400)
+        page.keyboard.press('Escape')
+        page.wait_for_timeout(300)
+    page.get_by_role('button', name='Lưu', exact=True).last.click()
+    _confirm_missing(page)
+    page.wait_for_timeout(2500)
+    err = ''
+    if '/edit' in page.url:                       # vẫn ở form: bị chặn
+        t = main_text(page)
+        m = re.findall(r'[^\n]*(?:phải|không được|không hợp lệ|sau ngày|trước ngày)[^\n]*', t)
+        err = '; '.join(dict.fromkeys(m))[:160] or 'không lưu được (form không chuyển trang)'
+        page.get_by_role('button', name='Hủy', exact=True).last.click()
+        page.wait_for_timeout(800)
+    log.add('admin', 'Sửa đơn vị' + (' (bị chặn)' if err else ''), f'Món {code[-6:]}: ' + ', '.join(what) + (f' · {note}' if note else ''),
+            'Trả về giá trị cũ ở bước cuối')
+    return err
+
+
+def attention(page, role, tab, code):
+    """Dòng của đơn vị trong Cần chú ý → tab (Sắp hết hạn / Lưu kho lâu). '' nếu không có."""
+    goto(page, f'/{role}', wait=2800)
+    page.locator('main button', has_text=tab).first.click()
+    page.wait_for_timeout(2200)
+    rows = page.locator('tbody tr').filter(has_text=code)
+    if not rows.count():
+        return '', ''
+    r = rows.first
+    colour = r.evaluate("""r => [...r.querySelectorAll('*')].map(e => getComputedStyle(e))
+        .map(s => s.color + ' ' + s.backgroundColor).join(' ')""")
+    tone = 'đỏ' if re.search(r'rgb\((2[0-5]\d|1[5-9]\d), ([0-9]|[1-8]\d), ([0-9]|[1-8]\d)\)', colour) else \
+           'cam' if re.search(r'rgb\(2[0-5]\d, (1[0-9]\d|[5-9]\d), ([0-9]|[1-6]\d)\)', colour) else ''
+    return ' '.join(r.inner_text().split()), tone
+
+
+def run(admin, phung, khang, log, code):
+    res = []
+    R = lambda tc, kind, title, ok, note: res.append(Result(tc, 'admin', kind, title, ok, note))
+    near = lambda: attention(phung, 'head', 'Sắp hết hạn', code)
+
+    # --- cận date theo hạn sử dụng
+    edit_unit(admin, log, code, hsd=D(20), mo='', pao=('', None))
+    row, _ = near()
+    R('CB-01', 'Đúng', 'HSD còn 20 ngày (mốc cận date 90): hiện ở Sắp hết hạn, "Còn 20 ngày"', bool(row) and '20 ngày' in row,
+      row[:140] or 'Không có trong Sắp hết hạn')
+    krow, _ = attention(khang, 'staff', 'Sắp hết hạn', code)
+    R('CB-02', 'Quyền', 'PIC phụ (Khang) cũng thấy cảnh báo của món thuộc kho mình', bool(krow), krow[:100] or 'Khang không thấy')
+    edit_unit(admin, log, code, hsd=D(-1))
+    row, _ = near()
+    R('CB-03', 'Biên', 'HSD đã qua (hôm qua): vẫn hiện, ghi rõ đã quá hạn', bool(row) and re.search(r'Quá|quá|hết hạn|-1|trước', row) is not None,
+      row[:140] or 'Không có trong Sắp hết hạn')
+
+    # --- ngày mở bao bì + PAO (HSD còn xa)
+    edit_unit(admin, log, code, hsd='31/12/2027', mo=D(-30), pao=(2, 'MONTH'))
+    row, _ = near()
+    R('CB-04', 'Đúng', 'Mở bao bì 30 ngày trước, PAO 2 tháng (HSD còn 1 năm): hạn thực ~30 ngày nên phải hiện Sắp hết hạn, có cột Ngày mở',
+      bool(row) and D(-30)[:5].lstrip('0') .split('/')[0] in row, row[:160] or 'Không cảnh báo: hệ thống chưa tính hạn sau khi mở (PAO)')
+    edit_unit(admin, log, code, pao=(12, 'MONTH'))
+    row, _ = near()
+    R('CB-05', 'Biên', 'Mở 30 ngày trước, PAO 12 tháng: hạn thực ~11 tháng, không cảnh báo', not row, row[:120] or 'Không cảnh báo')
+    edit_unit(admin, log, code, pao=(15, 'DAY'))
+    row, _ = near()
+    R('CB-06', 'Biên', 'Mở 30 ngày trước, PAO 15 ngày: đã quá hạn sau mở, phải hiện', bool(row), row[:160] or 'Không cảnh báo')
+    err = edit_unit(admin, log, code, mo=D(5), note='ngày mở ở tương lai')
+    R('CB-07', 'Chặn', 'Ngày mở bao bì ở tương lai: bị chặn', bool(err), err or 'Lưu được ngày mở ở tương lai')
+    err = edit_unit(admin, log, code, mo='', pao=(6, 'MONTH'), note='có PAO nhưng không có ngày mở')
+    row, _ = near()
+    R('CB-08', 'Biên', 'Có PAO mà không có ngày mở: không tính hạn sau mở, không cảnh báo', not row,
+      (err or 'Lưu được') + '; ' + (row[:100] or 'không cảnh báo'))
+
+    # --- lưu kho lâu theo ngày nhận
+    edit_unit(admin, log, code, mo='', pao=('', None), nhan_back=(3, 4))
+    row, tone = attention(phung, 'head', 'Lưu kho lâu', code)
+    R('CB-09', 'Đúng', 'Ngày nhận lùi ~100 ngày (mốc cam 90): hiện ở Lưu kho lâu, màu cam', bool(row),
+      (row[:140] + (f' · màu {tone}' if tone else '')) if row else 'Không có trong Lưu kho lâu (có thể đếm theo lần di chuyển cuối, không theo ngày nhận)')
+    edit_unit(admin, log, code, nhan_back=(9, 10))
+    row, tone = attention(phung, 'head', 'Lưu kho lâu', code)
+    R('CB-10', 'Đúng', 'Ngày nhận lùi ~280 ngày (mốc đỏ 270): hiện màu đỏ, Cần thanh lý', bool(row) and tone == 'đỏ' if row else False,
+      (row[:140] + f' · màu {tone or "không rõ"}') if row else 'Không có trong Lưu kho lâu')
+    edit_unit(admin, log, code, nhan_back=(13, 10))
+    row, tone = attention(phung, 'head', 'Lưu kho lâu', code)
+    R('CB-11', 'Biên', 'Lưu trên 1 năm (~400 ngày): có nhắc riêng mốc 1 năm (recap 04/12)', bool(row) and ('năm' in row) or None,
+      (row[:140] + f' · màu {tone or "không rõ"}') if row else 'Không có trong Lưu kho lâu')
+    krow, _ = attention(khang, 'staff', 'Lưu kho lâu', code)
+    R('CB-12', 'Quyền', 'PIC phụ (Khang) thấy món lưu kho lâu của kho mình', bool(krow), krow[:100] or 'Khang không thấy')
+
+    # --- trả về như cũ
+    edit_unit(admin, log, code, hsd='31/12/2027', mo='', pao=('', None), nhan_back='today', note='trả về như cũ')
+    row1, _ = near()
+    row2, _ = attention(phung, 'head', 'Lưu kho lâu', code)
+    R('CB-00', 'Đúng', 'Trả món về giá trị cũ: hết cảnh báo', not row1 and not row2,
+      'Đã sạch' if not row1 and not row2 else f'Còn: {row1[:60]} {row2[:60]}')
+    return res

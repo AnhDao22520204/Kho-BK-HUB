@@ -50,7 +50,7 @@
 
 ## UAT-PC-03 · Đi live: mang ra studio, **luân chuyển giữa các studio**, mang về
 
-| Mức | Bắt buộc · Tự động: PP-16a, ST-02, ST-03, PP-16b, ST-06 |
+| Mức | Bắt buộc · Tự động: PP-16a, PP-16b, ST-01 → ST-13 |
 |---|---|
 
 Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều chuyển sang Stu 1 cho phiên Mega, tối mới mang về kho (FR-26).
@@ -74,7 +74,18 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 - H3: Đi live studio −1 (Kho Lucky → Stu 3), Nhập lại kho +1 (Stu 2 → Kho Lucky). Luân chuyển không đổi tồn nhưng nên có dòng ghi nhận.
 - H4: `studio-checkouts · checkout`, `· update` cho mỗi lần luân chuyển, `· return`.
 
-**Kết quả 14/12/2026 (tự động, 1 món, Stu 3 → Stu 1):** Bước 1, 3, 5, 8 đạt; tồn kho đúng. **Lịch sử chưa đủ** (G4):
+**Biến thể "trả brand luôn từ studio" (ST-12, ST-13):** sau phiên live, brand muốn lấy lại món đang ở Stu 3 ngay, không đưa về kho.
+
+| Bước | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| 11 | Vận chuyển → Tạo phiếu, quét món đang ở Stu 3, lý do **Trả brand** | Hệ thống nhắc món đang ở Stu 3, hỏi có trả thẳng từ studio không |
+| 12 | Tạo phiếu | Món rời "Đang ở studio", sang "Chờ xuất kho"; tồn kho **không** cộng lại (món chưa về kho) |
+| 13 | Thêm ảnh đóng gói → Giao → Đã giao | Món "Đã rời kho · Trả brand"; lịch sử ghi "Stu 3 → Trả brand" |
+| 14 | (Phiếu khác) Tạo rồi huỷ phiếu | Món về lại Stu 3, không tự thành "Trong kho" |
+
+**Kết quả chạy tự động 14/12/2026 15:46 (2 món, Stu 3 → Stu 1 → Stu 2 → về kho, và trả brand từ Stu 3):** chuyển studio, đổi hạn, ô lọc từng studio, Quản kho xem chéo: đạt. Lịch sử chỉ ghi điểm đến của mỗi chặng; hồ sơ xuất studio chỉ còn Stu 2 (G4). **Trả brand từ studio** (G12): hệ thống không nhắc, tự ghi "Đã mang về từ studio → Kho Lucky" và "Nhập lại kho · Stu 3 → Kho Lucky +1" lúc quét vào phiếu dù món vẫn ở studio; huỷ phiếu thì món thành "Trong kho". Bước 13 (giao thật) chưa chạy vì không hoàn tác được.
+
+**Kết quả 14/12/2026 lượt đầu (tự động, 1 món, Stu 3 → Stu 1):** Bước 1, 3, 5, 8 đạt; tồn kho đúng. **Lịch sử chưa đủ** (G4):
 - H1 ghi "Đã đưa lên studio → Stu 1" như một lần đưa lên mới, không ghi "từ Stu 3", không phân biệt luân chuyển với xuất mới.
 - H6 hồ sơ xuất studio chỉ còn "Stu 1", chặng Stu 3 bị ghi đè.
 - H3 không có dòng nào cho lần luân chuyển; dòng mang về ghi "Stu 1 → Kho Lucky".
@@ -185,7 +196,8 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 ## Góp ý cải thiện từ vai PIC chính
 
 1. **Khoá đơn vị khi bàn giao** (G3): ô "Chọn đơn vị" chỉ nên có món đã quét lúc yêu cầu; nếu cho đổi món thì phải hỏi lại và ghi lịch sử "đổi …013 → …012".
-2. **Luân chuyển studio là một thao tác riêng** (G4): nút "Chuyển studio" trên dòng, ghi lịch sử "Stu 3 → Stu 1", hồ sơ xuất studio giữ từng chặng. Hiện phải vào nút sửa chung với hạn và ghi chú.
-3. **Bắt buộc chữ ký hoặc ảnh khi bàn giao** (G7), hoặc ít nhất ghi rõ "Bàn giao không chữ ký" trong lịch sử phiếu.
-4. **Hạn trả tính đến cuối ngày** (G8): hiển thị "21/12/2026" hoặc "23:59 21/12".
-5. **Thiếu lý do Chuyển kho** trong phiếu vận chuyển (ISS-19).
+2. **Trả brand thẳng từ studio** (G12): khi quét món đang ở studio vào phiếu vận chuyển, hỏi lại và ghi đúng đường đi "Stu 3 → Trả brand", không ghi khống "Nhập lại kho".
+3. **Luân chuyển studio là một thao tác riêng** (G4): nút "Chuyển studio" trên dòng, ghi lịch sử "Stu 3 → Stu 1", hồ sơ xuất studio giữ từng chặng. Hiện phải vào nút sửa chung với hạn và ghi chú.
+4. **Bắt buộc chữ ký hoặc ảnh khi bàn giao** (G7), hoặc ít nhất ghi rõ "Bàn giao không chữ ký" trong lịch sử phiếu.
+5. **Hạn trả tính đến cuối ngày** (G8): hiển thị "21/12/2026" hoặc "23:59 21/12".
+6. **Thiếu lý do Chuyển kho** trong phiếu vận chuyển (ISS-19).

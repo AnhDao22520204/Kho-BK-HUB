@@ -176,6 +176,17 @@ def unit_code(page):
     return m.group(1) if m else None
 
 
+def unit_codes(page):
+    """Mã mọi món TEST-AUTO đang thấy ở trang Đơn vị."""
+    goto(page, '/staff/mine/units')
+    out = []
+    for t in page.locator('tr').filter(has_text=PRODUCT).all_inner_texts():
+        m = re.search(r'\b(\d{20,24}|[0-9A-F]{24})\b', t)
+        if m and m.group(1) not in out:
+            out.append(m.group(1))
+    return out
+
+
 def loan_create(page, log, account='khang', code=None):
     import datetime
     code = code or unit_code(page)
