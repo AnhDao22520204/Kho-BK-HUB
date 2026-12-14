@@ -242,18 +242,21 @@ def loan_handover(page, log, account='khang', code=None):
     page.wait_for_timeout(600)
     opts = page.locator('[role=option]')
     names = [o.strip() for o in opts.all_inner_texts()]
-    match = opts.filter(has_text=code) if code else None
-    (match.first if match is not None and match.count() else opts.first).click()
+    # ô chọn có thể hiện mã rút gọn ("…00000019"): so theo 6 số cuối
+    match = opts.filter(has_text=code[-6:]) if code else None
+    chosen = match.first if match is not None and match.count() else opts.first
+    chosen_txt = ' '.join(chosen.inner_text().split())
+    chosen.click()
     page.wait_for_timeout(600)
     d.get_by_role('button', name='Bàn giao đơn vị').click()
     page.wait_for_timeout(2500)
-    log.add(account, 'Bàn giao (không chữ ký)', f'1 món {PRODUCT} cho {BORROWER}', 'Nhận trả ở bước sau')
+    log.add(account, 'Bàn giao (không chữ ký)', f'1 món {PRODUCT} ({chosen_txt[:40]}) cho {BORROWER}', 'Nhận trả ở bước sau')
     st = _loan_row(page).inner_text().lower()
     ok = 'đang mượn' in st
     res = [Result('PP-17b', account, 'Đúng', 'Bàn giao: phiếu chuyển sang Đang mượn', ok,
                   'Trạng thái: ' + ('đang mượn' if ok else st[:120].replace('\n', ' ')))]
     if code:
-        others = [n for n in names if code not in n]
+        others = [n for n in names if code[-6:] not in n]
         res.append(Result('PC-36*', account, 'Chặn', 'Bàn giao chỉ cho chọn đúng đơn vị đã quét lúc tạo yêu cầu', not others,
                           f'Yêu cầu quét {code}; ô "Chọn đơn vị" cho chọn {len(names)} đơn vị' +
                           (': có thể bàn giao nhầm món khác mà không cảnh báo' if others else '')))
@@ -416,7 +419,9 @@ def history_checks(page, log, code, start, actor='Khang'):
               ('Đưa vào phiếu vận chuyển', 'Đưa vào phiếu vận chuyển'), ('Huỷ phiếu (bỏ khỏi phiếu)', 'Bỏ khỏi phiếu vận chuyển')]
     missing = [name for name, key in expect if not any(e[0].startswith(key) and e[1] == actor for e in ev)]
     res.append(Result('LS-01', 'admin', 'Số liệu', 'Lịch sử thẻ ghi đủ mọi bước vừa làm, đúng người, đúng giờ (FR-39)',
-                      not missing, f'{len(ev)} dòng mới; thiếu: ' + (', '.join(missing) or 'không')))
+                      not missing, f'Món {code[-6:]}: {len(ev)} dòng mới; thiếu: ' + (', '.join(missing) or 'không') +
+                      ('. Món này đã được quét lúc tạo yêu cầu mượn nhưng không có dòng cho mượn: bàn giao đã giao một món khác '
+                       '(xem PC-36*), nên lịch sử cho mượn nằm ở món kia' if 'Cho mượn' in missing else '')))
     move = [e for e in ev if 'Stu 3' in e[0] and 'Stu 1' in e[0]]
     res.append(Result('ST-06', 'admin', 'Số liệu', 'Lịch sử ghi rõ lần luân chuyển "từ Stu 3 → Stu 1"', True if move else None,
                       'Có dòng luân chuyển' if move else
