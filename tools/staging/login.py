@@ -32,14 +32,18 @@ def main(name):
             d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#111;color:#fff;font:600 15px sans-serif;padding:10px;text-align:center';
             document.body.appendChild(d); }""", name)
         end = time.time() + 600
+        print(f'Đang chờ đăng nhập {name}...', flush=True)
         while time.time() < end:
-            path = page.url.replace(BASE, '')
-            if path.startswith(('/panel', '/head', '/staff')):
+            urls = [pg.url.replace(BASE, '') for pg in ctx.pages]
+            hit = [u for u in urls if u.startswith(('/panel', '/head', '/staff'))]
+            if hit:
                 time.sleep(2)
                 ctx.storage_state(path=str(AUTH / f'{name}.json'))
-                print(f'Đã lưu phiên {name}: vào {page.url.replace(BASE, "")}')
+                print(f'Đã lưu phiên {name}: vào {hit[0]}', flush=True)
                 b.close()
                 return
+            if int(time.time()) % 10 == 0:
+                print('  trang đang mở:', urls, flush=True)
             time.sleep(1)
         b.close()
         sys.exit('Hết 10 phút mà chưa đăng nhập xong.')
