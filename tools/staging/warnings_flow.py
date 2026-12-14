@@ -22,18 +22,25 @@ def edit_unit(page, log, code, hsd=None, mo=None, pao=None, nhan_back=None, note
     page.get_by_role('link', name='Sửa thông tin').first.click()
     page.wait_for_timeout(2200)
     what = []
-    if hsd is not None:
-        page.get_by_label('Hạn sử dụng').fill(hsd); what.append(f'HSD {hsd}')
     if mo is not None:
         box = page.get_by_label('Ngày mở bao bì / bóc seal')
         if mo:
             box.fill(mo)
         elif box.input_value():
-            box.locator('xpath=ancestor::*[@data-slot="input-group"][1]//button').last.click(force=True)
-            page.wait_for_timeout(500)
-            page.locator('[data-radix-popper-content-wrapper]').last.locator('button', has_text='Xoá ngày').first.click()
+            page.keyboard.press('Escape')
+            page.wait_for_timeout(300)
+            trig = box.locator('xpath=ancestor::*[@data-slot="input-group"][1]//button').last
+            trig.scroll_into_view_if_needed()
+            trig.click()
+            page.wait_for_timeout(600)
+            pops = page.locator('[data-radix-popper-content-wrapper] button', has_text=re.compile(r'^Xo\S* ng'))
+            if not pops.count():
+                raise RuntimeError('Không mở được lịch của ô Ngày mở: ' + ' | '.join(page.locator('[data-radix-popper-content-wrapper]').all_inner_texts())[:200])
+            pops.last.click()
             page.wait_for_timeout(300)
         what.append(f'ngày mở {mo or "(xoá)"}')
+    if hsd is not None:
+        page.get_by_label('Hạn sử dụng').fill(hsd); what.append(f'HSD {hsd}')
     if pao is not None:
         page.get_by_placeholder('Nếu có').fill(str(pao[0]))
         if pao[1]:
@@ -58,21 +65,20 @@ def edit_unit(page, log, code, hsd=None, mo=None, pao=None, nhan_back=None, note
         page.wait_for_timeout(300)
     page.get_by_role('button', name='Lưu', exact=True).last.click()
     _confirm_missing(page)
-    err = ''
-    try:                                          # lưu được thì trang rời form sửa
-        page.wait_for_url(lambda u: '/edit' not in u, timeout=8000)
-    except Exception:
-        pass
-    page.wait_for_timeout(800)
-    if '/edit' in page.url:                       # vẫn ở form: bị chặn
-        t = main_text(page)
-        m = re.findall(r'[^\n]*(?:phải|không được|không hợp lệ|sau ngày|trước ngày)[^\n]*', t)
-        err = '; '.join(dict.fromkeys(m))[:160] or 'không lưu được (form không chuyển trang)'
-        page.get_by_role('button', name='Hủy', exact=True).last.click()
-        page.wait_for_timeout(800)
+    page.wait_for_timeout(2500)
+    t = main_text(page)
+    m = re.findall(r'[^\n]*(?:phải|không được|không hợp lệ|không thể|sau ngày|trước ngày|lỗi)[^\n]*', t)
+    err = '; '.join(dict.fromkeys(x.strip() for x in m if len(x) < 160))[:200]
     log.add('admin', 'Sửa đơn vị' + (' (bị chặn)' if err else ''), f'Món {code[-6:]}: ' + ', '.join(what) + (f' · {note}' if note else ''),
             'Trả về giá trị cũ ở bước cuối')
     return err
+
+
+def saved_field(page, code, label):
+    open_unit(page, code)
+    t = main_text(page)
+    m = re.search(re.escape(label) + r'[^\n]*\n\s*([^\n]+)', t)
+    return m.group(1).strip() if m else '?'
 
 
 def attention(page, role, tab, code):
@@ -120,7 +126,10 @@ def run(admin, phung, khang, log, code):
     row, _ = near()
     R('CB-06', 'Biên', 'Mở 30 ngày trước, PAO 15 ngày: đã quá hạn sau mở, phải hiện', bool(row), row[:160] or 'Không cảnh báo')
     err = edit_unit(admin, log, code, mo=D(5), note='ngày mở ở tương lai')
-    R('CB-07', 'Chặn', 'Ngày mở bao bì ở tương lai: bị chặn', bool(err), err or 'Lưu được ngày mở ở tương lai')
+    saved = saved_field(admin, code, 'Ngày mở bao bì')
+    fut = f"{int(D(5)[:2])} thg {int(D(5)[3:5])}"
+    R('CB-07', 'Chặn', 'Ngày mở bao bì ở tương lai: bị chặn', fut not in saved,
+      (err or 'không có thông báo') + f'; giá trị đã lưu: {saved}')
     err = edit_unit(admin, log, code, mo='', pao=(6, 'MONTH'), note='có PAO nhưng không có ngày mở')
     row, _ = near()
     R('CB-08', 'Biên', 'Có PAO mà không có ngày mở: không tính hạn sau mở, không cảnh báo', not row,
@@ -159,6 +168,9 @@ def run(admin, phung, khang, log, code):
     edit_unit(admin, log, code, hsd='31/12/2027', mo='', pao=('', None), nhan_back='today', note='trả về như cũ')
     row1, _ = near()
     row2, _ = attention(phung, 'head', 'Lưu kho lâu', code)
+    mo_left = saved_field(admin, code, 'Ngày mở bao bì')
+    R('CB-13', 'Đúng', 'Xoá Ngày mở bao bì (nút "Xoá ngày") rồi Lưu: ngày mở bị xoá', mo_left in ('–', '-', ''),
+      'Còn lại: ' + mo_left + ('' if mo_left in ('–', '-', '') else '. Ô trống trên form nhưng lệnh lưu (PATCH /api/v1/units/…) không gửi trường ngày mở, nên không xoá được'))
     R('CB-00', 'Đúng', 'Trả món về giá trị cũ: hết cảnh báo', not row1 and not row2,
       'Đã sạch' if not row1 and not row2 else f'Còn: {row1[:60]} {row2[:60]}')
     return res

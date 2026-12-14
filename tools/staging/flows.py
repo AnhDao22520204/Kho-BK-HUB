@@ -386,8 +386,12 @@ def _after(txt, start):
 
 
 def open_unit(page, code):
-    goto(page, '/panel/tags/search')
+    goto(page, '/panel/tags/search', wait=2000)
     box = page.locator('main textarea, main input').first
+    try:
+        box.wait_for(timeout=10000)
+    except Exception:
+        goto(page, '/panel/tags/search', wait=3000)
     box.fill(code)
     box.press('Enter')
     page.wait_for_timeout(2000)

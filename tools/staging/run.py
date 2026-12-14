@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
-import checks, flows, studio_tour
+import checks, flows, studio_tour, warnings_flow
 
 ACCOUNTS = ['admin', 'phung', 'lucky', 'khang']
 SHOT_DIR = RESULT_DIR / 'anh'
@@ -206,6 +206,12 @@ def go(build, wh, fresh, state, started, read_only, no_push):
             ctx = b.new_context(storage_state=str(AUTH / 'admin.json'), viewport={'width': 1440, 'height': 1100})
             page = ctx.new_page()
             safe(results, flows.history_checks, page, log, code, write_start, tc='LS', account='admin', page=page)
+            if not any(x in expired for x in ('phung', 'khang')):
+                print('  admin + phung + khang: cảnh báo cận date, ngày mở, PAO, lưu kho lâu')
+                cp = b.new_context(storage_state=str(AUTH / 'phung.json'), viewport={'width': 1440, 'height': 1100})
+                ck = b.new_context(storage_state=str(AUTH / 'khang.json'), viewport={'width': 1440, 'height': 1100})
+                safe(results, warnings_flow.run, page, cp.new_page(), ck.new_page(), log, code, tc='CB', account='admin', page=page)
+                cp.close(); ck.close()
             ctx.close()
         b.close()
     for acc in expired:
