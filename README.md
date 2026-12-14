@@ -68,7 +68,7 @@ Kịch bản test hệ thống thử nghiệm BK HUB, mỗi tài khoản một k
 | 1 | [Admin](docs/kiem-thu/01-admin.md) | Cấu hình, danh mục, nhân sự, nhập file, truy vết |
 | 2 | [Quản kho](docs/kiem-thu/02-quan-kho.md) | Dashboard cả 3 kho, duyệt, cảnh báo, báo cáo |
 | 3 | [PIC chính](docs/kiem-thu/03-pic-chinh.md) | Nhập kho, xuất studio, cho mượn, vận chuyển, rời kho |
-| 4 | PIC phụ *(đang viết)* | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
+| 4 | [PIC phụ](docs/kiem-thu/04-pic-phu.md) | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
 
 ## Sơ đồ
 

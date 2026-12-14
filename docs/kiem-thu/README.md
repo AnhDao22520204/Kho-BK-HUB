@@ -9,9 +9,19 @@ Bộ kịch bản kiểm thử hệ thống thử nghiệm **BK HUB** (https://s
 | 1 | [Admin](01-admin.md) | admin@sampleflow.local | Admin | `/panel` | Cấu hình, danh mục, nhân sự, nhập file, truy vết |
 | 2 | [Quản kho](02-quan-kho.md) | phung@sampleflow.local | Quản kho | `/head` | Dashboard cả 3 kho, duyệt, cảnh báo, báo cáo |
 | 3 | [PIC chính](03-pic-chinh.md) | lucky@sampleflow.local | PIC chính · Kho Lucky | `/staff` | Nhập kho, xuất studio, cho mượn, vận chuyển, rời kho |
-| 4 | PIC phụ *(đang viết)* | khang@sampleflow.local | PIC phụ · Kho Lucky | `/staff` | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
+| 4 | [PIC phụ](04-pic-phu.md) | khang@sampleflow.local | PIC phụ · Kho Lucky | `/staff` | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
 
 Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người phụ trách môi trường thử nghiệm.
+
+## Lỗi nặng nhất tìm được khi khảo sát (14/12/2026)
+
+| Mức | Nội dung | Kịch bản |
+|---|---|---|
+| Cao | PIC chính và PIC phụ mở `/panel/samples` thấy sản phẩm của cả 3 kho | PC-04, PP-04 |
+| Cao | Số liệu lệch giữa các trang: Tổng quan "Trong kho 6" và Tồn kho "5"; Tổng quan "Đang ở studio 2" nhưng trang Xuất studio trống; dashboard 1 thẻ nhưng trang Đơn vị 2 thẻ | AD-80, AD-81, QK-08, QK-09, PC-56 |
+| Trung bình | PIC chính mở được `/head`; PIC phụ mở được trang Nhân viên của tôi và có nút Xoá phiếu mượn | PC-06, PP-06, PP-19 |
+| Trung bình | Chưa có mốc cảnh báo 1 năm; còn Minigame trong mục đích sử dụng; chưa có lý do Chuyển kho; chưa đặt xe được | AD-29, AD-53, AD-59, AD-39 |
+| Thấp | Phiếu mượn quá hạn trả vẫn chờ duyệt; phiếu vận chuyển để 13 ngày không cảnh báo; thông báo cận date lặp mỗi ngày | QK-26, QK-22, QK-47 |
 
 ## Cách viết và cách ghi kết quả
 
