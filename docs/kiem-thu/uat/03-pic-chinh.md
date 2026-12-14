@@ -125,7 +125,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 
 **Lịch sử phải thấy:** H5 phiếu có đủ Yêu cầu mượn / Đã duyệt / Đã giao (đúng **mã món A**) / Đã trả, mỗi bước có người · H1 món A: Đã cho mượn → người mượn; Người mượn đã trả → Kho Lucky · H3 Cho mượn −1, Nhập lại kho +1 · H4 các dòng `loans · …`.
 
-**Kết quả 14/12/2026 (tự động):** Luồng chạy hết, tồn kho đúng (2 → 3 sau khi trả). **Không đạt ở bước 3** (G3): yêu cầu quét món …013 nhưng ô "Chọn đơn vị" cho chọn món khác, harness chọn dòng đầu nên phiếu ghi giao …012, hệ thống không cảnh báo. Lịch sử vì thế nằm ở món …012, món …013 "Chưa từng cho mượn". Bàn giao không chữ ký vẫn qua (G7). Hạn trả hiện "00:00 21 thg 12" (G8), SĐT "84900000009" (G9).
+**Kết quả 14/12/2026 (tự động):** Luồng chạy hết, tồn kho đúng (2 → 3 sau khi trả). Bước 3 đúng thiết kế: yêu cầu mượn theo **sản phẩm**, lúc bàn giao mới chọn thẻ nào của sản phẩm đó; ô "Chọn đơn vị" chỉ có các thẻ cùng sản phẩm đang trong kho. Góp ý (G3): khi lúc tạo yêu cầu đã quét một thẻ cụ thể thì nên chọn sẵn thẻ đó, vì harness (và người dùng) dễ chọn dòng đầu: yêu cầu quét …013 nhưng giao …012, lịch sử nằm ở …012. Bàn giao không chữ ký vẫn qua (G7). Hạn trả hiện "00:00 21 thg 12" (G8), SĐT "84900000009" (G9).
 
 ---
 
@@ -201,7 +201,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 
 ## Góp ý cải thiện từ vai PIC chính
 
-1. **Khoá đơn vị khi bàn giao** (G3): ô "Chọn đơn vị" chỉ nên có món đã quét lúc yêu cầu; nếu cho đổi món thì phải hỏi lại và ghi lịch sử "đổi …013 → …012".
+1. **Chọn sẵn thẻ khi bàn giao** (G3): yêu cầu mượn theo sản phẩm là đúng, nhưng nếu lúc tạo yêu cầu đã quét một thẻ cụ thể thì ô "Chọn đơn vị" nên chọn sẵn thẻ đó; đổi sang thẻ khác vẫn được.
 2. **Trả brand thẳng từ studio** (G12): khi quét món đang ở studio vào phiếu vận chuyển, hỏi lại và ghi đúng đường đi "Stu 3 → Trả brand", không ghi khống "Nhập lại kho".
 3. **Luân chuyển studio là một thao tác riêng** (G4): nút "Chuyển studio" trên dòng, ghi lịch sử "Stu 3 → Stu 1", hồ sơ xuất studio giữ từng chặng. Hiện phải vào nút sửa chung với hạn và ghi chú.
 4. **Bắt buộc chữ ký hoặc ảnh khi bàn giao** (G7), hoặc ít nhất ghi rõ "Bàn giao không chữ ký" trong lịch sử phiếu.

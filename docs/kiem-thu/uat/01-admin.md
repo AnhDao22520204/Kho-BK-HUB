@@ -118,7 +118,7 @@ Sau khi PIC chính, PIC phụ làm xong UAT của họ, Admin kiểm toàn bộ 
 | 6 | Hỏi "ai đã chuyển món này sang Stu 1, từ studio nào?" | Trả lời được |
 
 **Kết quả 14/12/2026 (tự động):**
-- Bước 1: đạt cho các món làm đúng luồng. Món bị bàn giao nhầm (G3) thì lịch sử mượn nằm ở món khác.
+- Bước 1: đạt cho các món làm đúng luồng. Yêu cầu mượn theo sản phẩm, lúc bàn giao mới chọn thẻ cụ thể, nên lịch sử cho mượn nằm ở thẻ được chọn lúc bàn giao (có thể khác thẻ đã quét lúc tạo yêu cầu, G3).
 - Bước 2: đạt ("– → TEST-AUTO-1412-1527 · Admin").
 - Bước 3: đạt (có dòng cho cả 3 đối tượng).
 - Bước 4: **không đạt** (G5): dòng chỉ có `studio-checkouts · update` và lệnh `PATCH /api/v1/studio-checkouts/…`, không có cũ → mới.

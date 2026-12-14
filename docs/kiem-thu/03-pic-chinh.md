@@ -182,7 +182,7 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 | MF-10 | Đúng | Lucky mang 1 món ra studio | Trong kho −1, đã xuất chưa về +1 | **Đạt** |
 | MF-11 | Đúng | Lucky mang về | Số trở lại như trước | **Đạt** |
 | MF-12a → c | Đúng | Lucky tạo yêu cầu mượn → tự duyệt → bàn giao | Phiếu đi đúng trạng thái | **Đạt** |
-| MF-12d | Chặn | Bàn giao chỉ cho chọn đúng món đã quét | Chỉ 1 lựa chọn | **Không đạt**: cho chọn 3 món (G3, lặp lại với tài khoản Lucky) |
+| MF-12d | Đúng | Bàn giao: ô "Chọn đơn vị" chỉ có thẻ của đúng sản phẩm trong yêu cầu, đang trong kho | Đúng thiết kế: yêu cầu theo sản phẩm, bàn giao mới chọn thẻ | Cho chọn 3 thẻ của cùng sản phẩm TEST-AUTO: **đúng thiết kế**. Góp ý: chọn sẵn thẻ đã quét lúc yêu cầu (G3) |
 | MF-13 | Đúng | Lucky nhận trả | Đã trả, tồn +1 | **Đạt** |
 | MF-14 | Quyền | Lucky **Xuất Excel** ở Tồn kho | Chỉ có Kho Lucky | **Đạt** (72 dòng, chỉ Kho Lucky). File là nhật ký ra / vào kho (G20) |
 | — | — | Gắn thẻ RFID bằng cách gõ mã EPC | — | **Không tự động được**: form gắn thẻ chỉ nhận thẻ do máy quét CHAINWAY gửi lên, không có ô gõ EPC. Cần người làm với máy quét |

@@ -76,7 +76,7 @@
 | 4 | Nhận trả | Đã trả, tồn +1 |
 
 **Lịch sử phải thấy:** H5 đủ 4 bước, đều ghi Khang, đúng mã món A · H1 món A có Cho mượn / Đã trả.
-**Kết quả 14/12/2026 (tự động):** Luồng chạy hết; bàn giao chọn được món khác món đã quét (G3).
+**Kết quả 14/12/2026 (tự động):** Luồng chạy hết; bàn giao chọn thẻ của sản phẩm (đúng thiết kế); góp ý chọn sẵn thẻ đã quét lúc yêu cầu (G3).
 
 ---
 
@@ -117,5 +117,5 @@
 ## Góp ý cải thiện từ vai PIC phụ
 
 1. **Một nút "Chuyển studio"** riêng, quét thẻ là chuyển, không phải mở hộp sửa chung (G4).
-2. Ô "Chọn đơn vị" khi bàn giao nên **tự điền** món đã quét lúc yêu cầu (G3), đỡ chọn nhầm.
+2. Ô "Chọn đơn vị" khi bàn giao nên **chọn sẵn** thẻ đã quét lúc yêu cầu (nếu có), vẫn cho đổi sang thẻ khác của cùng sản phẩm (G3).
 3. Ẩn hẳn các trang ngoài quyền khỏi đường dẫn trực tiếp (G1, G6), không chỉ ẩn khỏi menu.

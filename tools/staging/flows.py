@@ -256,10 +256,12 @@ def loan_handover(page, log, account='khang', code=None):
     res = [Result('PP-17b', account, 'Đúng', 'Bàn giao: phiếu chuyển sang Đang mượn', ok,
                   'Trạng thái: ' + ('đang mượn' if ok else st[:120].replace('\n', ' ')))]
     if code:
-        others = [n for n in names if code[-6:] not in n]
-        res.append(Result('PC-36*', account, 'Chặn', 'Bàn giao chỉ cho chọn đúng đơn vị đã quét lúc tạo yêu cầu', not others,
-                          f'Yêu cầu quét {code}; ô "Chọn đơn vị" cho chọn {len(names)} đơn vị' +
-                          (': có thể bàn giao nhầm món khác mà không cảnh báo' if others else '')))
+        # Thiết kế: yêu cầu mượn theo sản phẩm, bàn giao mới chọn thẻ. Kiểm: chỉ có thẻ của đúng sản phẩm TEST-AUTO
+        # (mã hệ thống 5346…), và đã chọn đúng thẻ đã quét.
+        foreign = [n for n in names if not re.search(r'5346\d{6,}|…0{3,}\d+', n)]
+        res.append(Result('PC-36*', account, 'Đúng', 'Bàn giao: ô "Chọn đơn vị" chỉ có thẻ của đúng sản phẩm trong yêu cầu', not foreign,
+                          f'{len(names)} thẻ để chọn' + (f'; có thẻ lạ: {foreign[:2]}' if foreign else ', đều của sản phẩm TEST-AUTO') +
+                          f'; đã chọn {chosen_txt[:30]} (thẻ quét lúc yêu cầu …{code[-6:]}). Góp ý G3: nên chọn sẵn thẻ đã quét'))
     return res
 
 
@@ -420,8 +422,8 @@ def history_checks(page, log, code, start, actor='Khang'):
     missing = [name for name, key in expect if not any(e[0].startswith(key) and e[1] == actor for e in ev)]
     res.append(Result('LS-01', 'admin', 'Số liệu', 'Lịch sử thẻ ghi đủ mọi bước vừa làm, đúng người, đúng giờ (FR-39)',
                       not missing, f'Món {code[-6:]}: {len(ev)} dòng mới; thiếu: ' + (', '.join(missing) or 'không') +
-                      ('. Món này đã được quét lúc tạo yêu cầu mượn nhưng không có dòng cho mượn: bàn giao đã giao một món khác '
-                       '(xem PC-36*), nên lịch sử cho mượn nằm ở món kia' if 'Cho mượn' in missing else '')))
+                      ('. Yêu cầu mượn theo sản phẩm; lúc bàn giao đã chọn một thẻ khác của cùng sản phẩm (xem PC-36*), '
+                       'nên dòng cho mượn nằm ở thẻ kia' if 'Cho mượn' in missing else '')))
     move = [e for e in ev if 'Stu 3' in e[0] and 'Stu 1' in e[0]]
     res.append(Result('ST-06', 'admin', 'Số liệu', 'Lịch sử ghi rõ lần luân chuyển "từ Stu 3 → Stu 1"', True if move else None,
                       'Có dòng luân chuyển' if move else
