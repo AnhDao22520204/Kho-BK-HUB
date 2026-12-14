@@ -68,10 +68,12 @@ def scope(page, account):
 
 
 # ------------------------------------------------------------------ 3. số liệu khớp nhau
-def _cmp(tc, account, title, a_name, a, b_name, b):
-    ok = a is not None and a == b
-    return Result(tc, account, 'Số liệu', title, ok if a is not None and b is not None else None,
-                  f'{a_name} = {a}; {b_name} = {b}')
+def _cmp(tc, account, title, a_name, a, b_name, b, *more):
+    """So 2 (hoặc nhiều) con số cùng ý nghĩa. Tên mỗi số ghi rõ trang › khung › ô để người đọc tìm được."""
+    pairs = [(a_name, a), (b_name, b)] + [(more[i], more[i + 1]) for i in range(0, len(more), 2)]
+    vals = [v for _, v in pairs]
+    ok = None if None in vals else len(set(vals)) == 1
+    return Result(tc, account, 'Số liệu', title, ok, '; '.join(f'{n} = {v}' for n, v in pairs))
 
 
 def reconcile(t):
@@ -97,10 +99,16 @@ def numbers(page, account):
         goto(page, home + '/stock', wait=2500)
         s = main_text(page)
         studio_stock = (lambda m: int(m.group(1)) if m else None)(re.search(r'(\d+) ở studio', s))
-        out.append(_cmp(f'{pre}-08' if pre == 'QK' else 'AD-80', account, 'Tổng quan "Trong kho" khớp Tồn kho "Đang trong kho"',
-                        'Tổng quan', num_after(d, 'Trong kho'), 'Tồn kho', num_after(s, 'Đang trong kho')))
-        out.append(_cmp(f'{pre}-09' if pre == 'QK' else 'AD-81', account, 'Tổng quan "Đang ở studio" khớp Tồn kho "… ở studio"',
-                        'Tổng quan', num_after(d, 'Đang ở studio'), 'Tồn kho', studio_stock))
+        chart = (lambda m: int(m.group(1)) if m else None)(re.search(r'(\d+)\s*\n?\s*thẻ\s*\n?\s*đang có trong kho', d))
+        by_state = d[d.find('Thẻ theo trạng thái'):]
+        out.append(_cmp(f'{pre}-08' if pre == 'QK' else 'AD-80', account,
+                        'Số món đang trong kho khớp nhau ở 3 chỗ: Tổng quan (ô Tồn kho và khung Thẻ theo trạng thái) và trang Tồn kho',
+                        'Tổng quan › ô Tồn kho "… thẻ đang có trong kho"', chart,
+                        'Tổng quan › khung Thẻ theo trạng thái › Trong kho', num_after(by_state, 'Trong kho'),
+                        'Tồn kho › ô Đang trong kho', num_after(s, 'Đang trong kho')))
+        out.append(_cmp(f'{pre}-09' if pre == 'QK' else 'AD-81', account, 'Số món đang ở studio khớp giữa Tổng quan và Tồn kho',
+                        'Tổng quan › khung Thẻ theo trạng thái › Đang ở studio', num_after(by_state, 'Đang ở studio'),
+                        'Tồn kho › ô Đã xuất, chưa về › "… ở studio"', studio_stock))
         ok, note = reconcile(s)
         out.append(Result('QK-38' if pre == 'QK' else 'AD-82', account, 'Số liệu', 'Đối soát tồn cộng trừ ra đúng Tồn cuối', ok, note))
     if account in ('lucky', 'khang'):
@@ -111,13 +119,15 @@ def numbers(page, account):
         m = re.search(r'(\d+) thẻ đã gán', u)
         out.append(_cmp('PC-56' if account == 'lucky' else 'PP-24a', account,
                         'Tổng quan "Thẻ RFID đã gán" khớp trang Đơn vị "… thẻ đã gán"',
-                        'Tổng quan', num_after(d, 'Thẻ RFID đã gán'), 'Đơn vị', int(m.group(1)) if m else None))
+                        'Tổng quan › ô Thẻ RFID đã gán', num_after(d, 'Thẻ RFID đã gán'),
+                        'Đơn vị của tôi › dòng "… thẻ đã gán" dưới tiêu đề', int(m.group(1)) if m else None))
         goto(page, '/staff/stock', wait=2500)
         s = main_text(page)
         m2 = re.search(r'(\d+) chưa về', s)
         out.append(_cmp('PC-57' if account == 'lucky' else 'PP-24b', account,
                         'Tồn kho: "Đã xuất, chưa về" khớp "Trong các lượt xuất: … chưa về"',
-                        'Đã xuất, chưa về', num_after(s, 'Đã xuất, chưa về'), 'Trong các lượt xuất', int(m2.group(1)) if m2 else None))
+                        'Tồn kho › ô Đã xuất, chưa về', num_after(s, 'Đã xuất, chưa về'),
+                        'Tồn kho › dòng "Trong các lượt xuất: … chưa về"', int(m2.group(1)) if m2 else None))
         ok, note = reconcile(s)
         out.append(Result('PC-58' if account == 'lucky' else 'PP-24c', account, 'Số liệu', 'Đối soát tồn cộng trừ ra đúng Tồn cuối', ok, note))
     return out

@@ -35,7 +35,7 @@
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
 | QK-07 | Số liệu | So thẻ **Thẻ RFID đã gán** với trang Đơn vị → Có thẻ | Bằng nhau (ngày 14/12/2026: 8 và 8) | |
-| QK-08 | Số liệu | So khung **Thẻ theo trạng thái** (Trong kho 6) với trang Tồn kho (Đang trong kho 5) | Phải bằng nhau. Ngày 14/12/2026 lệch 1: tìm đơn vị gây lệch, ghi mã EPC | |
+| QK-08 | Số liệu | So số món đang trong kho ở 3 chỗ: (1) **Tổng quan › ô Tồn kho** ("… thẻ đang có trong kho"); (2) **Tổng quan › khung Thẻ theo trạng thái › Trong kho** (cột phải, dưới "Sản phẩm theo shop"); (3) **trang Tồn kho › ô Đang trong kho** | Ba số bằng nhau | 14/12 trước 17:15: **Không đạt** ((1) = 7, (2) = 8, (3) = 7). 17:37 sau bản mới: **Đạt** (8 = 8 = 8) |
 | QK-09 | Số liệu | So **Đang ở studio 2** (Tổng quan) với trang Xuất studio | Phải bằng nhau. Ngày 14/12/2026 trang Xuất studio trống: ghi lại | |
 | QK-10 | Số liệu | Bấm lần lượt Toàn kho / LUCKY / MIN / MIT | Mọi thẻ số liệu, biểu đồ, danh sách Cần chú ý đổi theo kho; cộng 3 kho = Toàn kho | |
 | QK-11 | Số liệu | Thẻ từng kho (Kho Lucky, Min, Mit): % trong kho, sản phẩm, thẻ, đang mượn, sắp hết hạn, PIC chính, PIC phụ | Đúng với dữ liệu thật; PIC đúng người (Lucky: LUCKY / Khang; Min: MIN; Mit: MIT) | |

@@ -167,7 +167,7 @@ Nhập theo thứ tự: **Người dùng → Vị trí → Thương hiệu → S
 |---|---|---|---|---|
 | AD-78 | Số liệu | Sau mỗi phần ở trên, mở **Nhật ký thao tác**, lọc theo người thực hiện = Admin | Mọi thay đổi đều có dòng ghi: thời gian, người, đối tượng, nội dung. Không có mật khẩu hay mã bí mật nào trong nhật ký | |
 | AD-79 | Đúng | Lọc nhật ký theo đối tượng (ví dụ `loans`, `team`) và theo khoảng ngày | Lọc đúng | |
-| AD-80 | Số liệu | So **Tổng quan** với **Tồn kho** | Ngày 14/12/2026 lệch: khung "Thẻ theo trạng thái" ghi Trong kho **6**, trang Tồn kho ghi Đang trong kho **5**. Tìm đơn vị gây lệch và ghi lại | |
+| AD-80 | Số liệu | So số món đang trong kho ở 3 chỗ: (1) **Tổng quan › ô Tồn kho** ("… thẻ đang có trong kho", cột giữa bên trái); (2) **Tổng quan › khung Thẻ theo trạng thái › Trong kho** (cột phải, dưới "Sản phẩm theo shop"); (3) **trang Tồn kho › ô Đang trong kho** | Ba số bằng nhau | 14/12 15:27–16:51: **Không đạt** ((2) lớn hơn (1), (3) đúng 1 món). 17:37 sau bản mới `index-C7eGKNbO.js`: **Đạt** (8 = 8 = 8) |
 | AD-81 | Số liệu | So **Tổng quan** với **Xuất studio** | Ngày 14/12/2026 lệch: Tổng quan ghi Đang ở studio **2**, trang Xuất studio không có đơn vị nào. Tìm nguyên nhân và ghi lại | |
 | AD-82 | Số liệu | Trang Tồn kho → Đối soát tồn trong kỳ | Tồn đầu kỳ + Nhập mới + Nhập lại kho − Xuất kho − Tiêu huỷ = Tồn cuối kỳ (ngày 14/12/2026: 0 + 5 + 8 − 8 − 0 = 5) | |
 | AD-83 | Đúng | Trang Tồn kho → Xuất Excel | File mở được, số liệu khớp màn hình, tiếng Việt không lỗi font | |
