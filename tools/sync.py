@@ -187,7 +187,7 @@ def verify_pages(files, wait=180):
             try:
                 url = f'{PAGES_URL}{f}?v={int(time.time())}'
                 body = urllib.request.urlopen(urllib.request.Request(url, headers={'Cache-Control': 'no-cache'}), timeout=20).read()
-                if body == (SRC / f).read_bytes():
+                if body.replace(b'\r\n', b'\n') == (SRC / f).read_bytes().replace(b'\r\n', b'\n'):
                     pending.discard(f)
             except Exception:
                 pass
