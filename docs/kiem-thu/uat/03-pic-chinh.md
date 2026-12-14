@@ -137,7 +137,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
 | 1 | Vận chuyển → Tạo phiếu: quét 1 món `TEST`, lý do **Trả brand**, hãng **Tài xế riêng**, người nhận, mã vận đơn | Phiếu "Đang chuẩn bị"; món "Chờ xuất kho" |
-| 2 | Mở **Bàn giao shipper**, chưa chụp ảnh lúc đưa hàng, bấm **Xác nhận đã bàn giao** | Bị khoá (BR-23) |
+| 2 | Chưa chụp ảnh lúc đưa hàng ở mục Ảnh & video bàn giao shipper, bấm **Xác nhận đã bàn giao** | Bị khoá (BR-23) |
 | 3 | Bàn giao shipper: chụp ảnh lúc đưa hàng → Xác nhận → Đang giao → Đã giao | Món "Đã rời kho · Trả brand"; Tồn kho −1 |
 | 4 | Thêm vào phiếu một món đang ở phiếu khác hoặc đang mượn | Bị chặn |
 | 5 | Phiếu thứ hai: tạo rồi **Huỷ phiếu** | Món trở lại Trong kho |

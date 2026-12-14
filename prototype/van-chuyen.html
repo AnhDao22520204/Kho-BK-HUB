@@ -247,28 +247,25 @@ td small,.mut{color:var(--mut);font-size:12px}
 .steps li.cur b{color:#111;font-weight:600}
 .steps li.bad i{background:#C0392B;border-color:#C0392B;color:#fff}.steps li.bad b{color:#C0392B}
 .steps.off li i{background:#F3F4F6;border-color:#E5E7EB;color:#9CA3AF}.steps.off li:before{background:#E5E7EB}
-.nx{margin-top:16px;border-radius:18px;padding:18px 20px;display:flex;gap:16px;align-items:center;background:#FFF8DC;border:1px solid #F5E3A0}
-.nx .ic{width:44px;height:44px;border-radius:12px;background:var(--yel);display:grid;place-items:center;flex:none}
-.nx h3{margin:0 0 4px;font-size:15px}.nx p{margin:0;font-size:13px;color:#4B5563;line-height:1.5}
-.nx .acts{margin-left:auto;flex:none}
-.nx.calm{background:#fff;border-color:#ECEAE4}.nx.calm .ic{background:#F3F2EF}
-.ho{margin-top:16px;border:2px solid var(--yel);border-radius:18px;background:#fff;overflow:hidden}
-.ho>header{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#FFF8DC;font-weight:700;font-size:15px}
-.ho>header small{font-weight:400;color:#6B7280;font-size:12.5px}
-.ho .stp{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:16px 20px;border-top:1px solid #F1EFEA}
-.ho .stp>i{width:26px;height:26px;border-radius:50%;background:#1C1D21;color:#fff;display:grid;place-items:center;font:700 12px 'Roboto';font-style:normal}
-.ho .stp h4{margin:3px 0 2px;font-size:13.5px}.ho .stp .mut{line-height:1.5}
-.ho .stp .f input{max-width:420px}
-.ho>footer{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid #F1EFEA;background:#FAFAF7}
-.ho>footer .sp{flex:1;font-size:12.5px;color:var(--mut)}
 .cap{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips span{font-size:12px;background:#F3F2EF;border-radius:999px;padding:4px 10px}
-.dg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
 .dg .kv{grid-template-columns:110px 1fr}
 .mt.ph{background:linear-gradient(135deg,#E9E4D8,#D8D2C4)}.mt.vd{background:linear-gradient(135deg,#2A2C33,#1C1D21);color:#fff}
 .mt span{font-size:10.5px;display:block;margin-top:2px;opacity:.8}
 .hometa{font-size:12.5px;color:#374151;line-height:1.6;margin-top:4px}
-@media(max-width:900px){.dg{grid-template-columns:1fr}.nx{flex-wrap:wrap}.nx .acts{margin-left:0}.steps{padding:14px 8px}.steps li{font-size:11px}}
+@media(max-width:900px){.dg{grid-template-columns:1fr}.steps{padding:14px 8px}.steps li{font-size:11px}}
+.stepbox{margin-top:16px}.stepbox .steps{border:0;border-radius:0;margin:0}
+.stnote{font-size:12.5px;color:#4B5563;padding:10px 18px;border-top:1px solid var(--line);background:#FAFAF7}
+.box.hot{border:2px solid var(--yel)}.box.hot>header{background:#FFF8DC}
+.hohint{margin:0;font-size:13px;color:#374151;line-height:1.5}.hohint b{font-weight:600;color:#111}
+.addt{aspect-ratio:1;border:1.5px dashed #C9C5BC;border-radius:10px;background:#FAFAF7;display:grid;place-items:center;align-content:center;gap:4px;cursor:pointer;color:#374151;font:500 11.5px 'Roboto'}
+.addt:hover{border-color:#1C1D21;background:#fff}
+.horow{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #F1EFEA}.horow .f{flex:1;min-width:220px}
+#dMedia .media{grid-template-columns:repeat(auto-fill,104px)}
+.dg>div,.ng>div{min-width:0}
+.box>header small{white-space:nowrap}
+@media(max-width:1180px){.dg{grid-template-columns:1fr}}
 /* danh sách: redesign */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .kpi{text-align:left;border:1px solid #ECEAE4;border-radius:16px;background:#fff;padding:14px 16px;cursor:pointer;font:inherit;color:inherit}
@@ -362,22 +359,22 @@ td small,.mut{color:var(--mut);font-size:12px}
 </section>
 
 <!-- ===== CHI TIẾT ===== -->
-<section id="vDetail" hidden class="wrapc">
+<section id="vDetail" hidden class="wrapw">
  <div class="crumb"><a class="bk" href="#">‹</a><a href="#">Vận chuyển</a> › <b id="dCrumb"></b></div>
  <div class="dh"><h1 id="dId"></h1><span id="dPill"></span><span class="sp"></span><div class="acts" id="dTop"></div></div>
  <div class="mut" id="dSub" style="margin-top:4px"></div>
- <ol class="steps" id="dSteps"></ol>
- <div id="dNext"></div>
+ <section class="box stepbox"><ol class="steps" id="dSteps"></ol><div class="stnote" id="dNote" hidden></div></section>
  <div class="dg"><div>
+ <section class="box" id="dHoBox"><header><span>Ảnh &amp; video bàn giao shipper</span><small id="dMN"></small></header><div class="bb" id="dMedia"></div></section>
  <section class="box"><header><span>Đơn vị (<span id="dUN"></span>)</span></header><div class="bb">
   <div id="dAdd"><div class="scanbar"><span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 12h10"/></svg></span>
    <input id="dScan" placeholder="Quét thẻ RFID hoặc gõ EPC / mã đơn vị rồi nhấn Enter"/><button class="btn" type="button" onclick="scanFrom('dScan')">Thêm</button></div>
-   <div class="ps" id="dPS"><input id="dPQ" placeholder="Tìm theo tên, SKU hoặc thương hiệu…"/><div class="psl" id="dPL" hidden></div></div><div style="height:12px"></div></div>
+   <button class="linkb" type="button" onclick="togglePS('d')">Không có thẻ? Chọn theo sản phẩm</button>
+   <div class="ps" id="dPS" hidden><input id="dPQ" placeholder="Tìm theo tên, SKU hoặc thương hiệu…"/><div class="psl" id="dPL" hidden></div></div><div style="height:12px"></div></div>
   <div id="dUnits"></div></div></section>
- <section class="box"><header>Lịch sử</header><div class="bb"><ul class="hist" id="dHist"></ul></div></section>
  </div><div>
- <section class="box"><header><span>Ảnh &amp; video bàn giao shipper</span><small id="dMN"></small></header><div class="bb" id="dMedia"></div></section>
  <section class="box"><header>Thông tin</header><div class="bb"><div class="kv" id="dInfo"></div></div></section>
+ <section class="box"><header>Lịch sử</header><div class="bb"><ul class="hist" id="dHist"></ul></div></section>
  </div></div>
 </section>
 <div class="toast" id="toast" hidden></div>
@@ -535,11 +532,11 @@ function submitNew(){
  const n=Math.max(0,...VC.map(p=>+p.id.slice(3)))+1,t=stamp();
  const p={id:'VC-'+String(n).padStart(4,'0'),...v,by:ME,at:t,units:NW.units,media:[],st:'prep',h:[['Tạo phiếu',ME,t]]};
  if(p.units.length)p.h.push(['Thêm đơn vị',ME,t,[...p.units]]);
- VC.unshift(p);save();location.hash='vc='+p.id;toast(`Đã tạo phiếu ${Y(p.id)} · khi shipper tới, bấm Bàn giao shipper để chụp ảnh lúc đưa hàng`)}
+ VC.unshift(p);save();location.hash='vc='+p.id;toast(`Đã tạo phiếu ${Y(p.id)} · khi shipper tới, chụp ảnh lúc đưa hàng ngay trong phiếu`)}
 
 /* ---------- chi tiết ---------- */
 // Ảnh/video không chụp lúc tạo phiếu: chụp khi shipper tới, lúc đưa hàng cho shipper (bằng chứng bàn giao)
-let CUR=null,HO=false;
+let CUR=null;
 const mcount=m=>{const a=m.filter(x=>x!=='video').length,v=m.length-a;return [a?a+' ảnh':'',v?v+' video':''].filter(Boolean).join(', ')||'0 tệp'};
 const hAt=(p,l)=>{const r=[...p.h].reverse().find(x=>x[0].startsWith(l));return r?r[2]:''};
 const thumbs=(p,del)=>{let a=0,v=0;return `<div class="media">${p.media.map((m,j)=>`<div class="mt ${m==='video'?'vd':'ph'}">${m==='video'?`<div>▶<span>Video ${++v}</span></div>`:`<div>▣<span>Ảnh ${++a}</span></div>`}${del?`<button class="x" type="button" title="Xoá" onclick="delMedia(${j})">×</button>`:''}</div>`).join('')}</div>`};
@@ -559,47 +556,37 @@ function drawSteps(p){
   const cls=p.st==='cancel'?(j===0?'ok':''):bad?'bad':j<cur||p.st==='done'?'ok':j===cur?'cur':'';
   return `<li class="${cls}"><i>${cls==='ok'?'✓':cls==='bad'?'!':j+1}</i><b>${l}</b>${t||(p.st==='cancel'&&j===1?'Đã huỷ':'')}</li>`}).join('');
 }
-function drawDetail(){const p=CUR,c=carOf(p.car),prep=p.st==='prep';TGT=p;if(!prep)HO=false;
+function drawDetail(){const p=CUR,c=carOf(p.car),prep=p.st==='prep';TGT=p;
  $('dCrumb').textContent=$('dId').textContent=p.id;$('dPill').innerHTML=pill(p.st);$('dSub').textContent=rsName(p.r)+' · '+p.rcv;
- $('dTop').innerHTML=prep&&!HO?`<a class="btn" href="#sua=${p.id}">Sửa thông tin</a><button class="btn" type="button" onclick="act('cancel')">Huỷ phiếu</button>`:'';
  drawSteps(p);
- // bước tiếp theo
- const nx=NEXT[p.st]||[];let a='';
- if(prep&&HO){
-  const can=p.media.length>0;
-  a=`<section class="ho"><header>${IC.truck} Bàn giao cho shipper <small>· ${p.id} · ${c?c[1]:'chưa chọn đơn vị vận chuyển'}${p.way?' · '+e(p.way):''}</small></header>
-   <div class="stp"><i>1</i><div><h4>Kiểm đếm hàng đưa shipper</h4><div class="mut">${p.units.length} đơn vị · ${new Set(p.units.map(x=>uOf(x).i)).size} sản phẩm. Đối chiếu với danh sách đơn vị bên dưới trước khi đưa.</div>
-    <div class="chips">${[...new Set(p.units.map(x=>uOf(x).i))].map(i=>`<span>${e(D[i][3].slice(0,38))}${D[i][3].length>38?'…':''} × ${p.units.filter(x=>uOf(x).i===i).length}</span>`).join('')}</div></div></div>
-   <div class="stp"><i>2</i><div><h4>Chụp ảnh / quay video lúc đưa hàng <span class="mut" style="font-weight:400">(${p.media.length}/20)</span></h4>
-    <div class="mut">Chụp rõ kiện hàng, mã vận đơn dán trên kiện, và lúc shipper nhận hàng. Cần ít nhất 1 ảnh hoặc video. Ảnh đến 5 MB, video (MP4, MOV, WebM) đến 100 MB.</div>
-    ${p.media.length?thumbs(p,true):''}
-    <div class="cap"><button class="btn p" type="button" onclick="addMedia('photo')">${IC.cam} Chụp ảnh</button><button class="btn" type="button" onclick="addMedia('video')">${IC.vid} Quay video</button><button class="btn" type="button" onclick="addMedia('photo')">${IC.file} Chọn tệp</button></div></div></div>
-   <div class="stp"><i>3</i><div class="f"><h4>Shipper nhận hàng <span class="mut" style="font-weight:400">(không bắt buộc)</span></h4><input id="hoShp" placeholder="Tên, SĐT hoặc biển số xe của shipper" value="${e(p.shp)}"/></div></div>
-   <footer><button class="btn" type="button" onclick="closeHO()">Để sau</button><span class="sp">${can?`Sẵn sàng: ${mcount(p.media)}. Xác nhận xong, đơn vị chuyển sang Đã rời kho.`:'Chụp ít nhất 1 ảnh hoặc video để xác nhận.'}</span><button class="btn p" type="button" onclick="confirmHO()" ${can?'':'disabled'}>Xác nhận đã bàn giao</button></footer></section>`;
- }else if(prep){
-  const no=!p.units.length;
-  a=`<div class="nx"><div class="ic">${IC.truck}</div><div><h3>Chờ shipper tới lấy hàng</h3><p>${no?'Phiếu chưa có đơn vị nào: quét thẻ ở mục Đơn vị bên dưới trước.':'Khi shipper tới, bấm <b>Bàn giao shipper</b> rồi chụp ảnh hoặc quay video lúc đưa hàng. Ảnh là bằng chứng hàng đã rời kho đủ và nguyên vẹn.'}</p></div>
-   <div class="acts"><button class="btn p" type="button" onclick="openHO()" ${no?'disabled':''}>Shipper đã tới · Bàn giao</button></div></div>`;
- }else if(nx.length){
-  const m=c?c[2]:'';
-  a=`<div class="nx calm"><div class="ic">${IC.truck}</div><div><h3>${p.st==='fail'?'Giao thất bại':'Hàng đang ở chỗ vận chuyển'}</h3><p>${!c?'Cập nhật trạng thái bằng các nút bên cạnh.':m==='api'?`Theo dõi qua API ${c[1]} bằng mã vận đơn: phiếu tự chuyển khi ${c[1]} báo đã lấy, đã giao hoặc hoàn.`:m==='hook'?`Theo dõi qua webhook của ${c[1]} bằng mã vận đơn: phiếu tự chuyển khi ${c[1]} báo đã lấy, đã giao hoặc hoàn.`:m==='xe'?`${c[1]}: đặt xe từ điểm lấy hàng đến tọa độ điểm giao; cập nhật trạng thái bằng các nút bên cạnh.`:`${c[1]} chưa kết nối: cập nhật trạng thái bằng các nút bên cạnh.`}</p></div>
-   <div class="acts">${nx.map(([k,l],j)=>`<button class="btn${j?'':' p'}" type="button" onclick="act('${k}')">${l}</button>`).join('')}${m==='api'?'<button class="btn" type="button" onclick="pull()">Cập nhật trạng thái</button>':''}</div></div>`;
- }else a=`<div class="nx calm"><div class="ic">${p.st==='done'?IC.ok:IC.truck}</div><div><h3>${p.st==='done'?'Đã giao xong':'Phiếu đã kết thúc'}</h3><p>Không còn thao tác.</p></div></div>`;
- $('dNext').innerHTML=a;
- if(HO)$('hoShp').oninput=ev=>{p.shp=ev.target.value;save()};
+ // thao tác góc phải: phiếu đang chuẩn bị chỉ sửa / huỷ (bàn giao nằm ngay ở mục ảnh); phiếu đã đi thì chuyển bước
+ const nx=NEXT[p.st]||[],m=c?c[2]:'';
+ $('dTop').innerHTML=prep?`<a class="btn" href="#sua=${p.id}">Sửa thông tin</a><button class="btn" type="button" onclick="act('cancel')">Huỷ phiếu</button>`
+  :nx.map(([k,l],j)=>`<button class="btn${j?'':' p'}" type="button" onclick="act('${k}')">${l}</button>`).join('')+(nx.length&&m==='api'?'<button class="btn" type="button" onclick="pull()">Cập nhật trạng thái</button>':'');
+ const note=prep||!nx.length?'':!c?'Cập nhật trạng thái bằng các nút ở góc trên.':m==='api'?`Theo dõi qua API ${c[1]} bằng mã vận đơn: phiếu tự chuyển khi ${c[1]} báo đã lấy, đã giao hoặc hoàn.`:m==='hook'?`Theo dõi qua webhook của ${c[1]}: phiếu tự chuyển khi ${c[1]} báo đã lấy, đã giao hoặc hoàn.`:m==='xe'?`${c[1]}: đặt xe từ điểm lấy hàng đến tọa độ điểm giao; cập nhật trạng thái bằng các nút ở góc trên.`:`${c[1]} chưa kết nối: cập nhật trạng thái bằng các nút ở góc trên.`;
+ $('dNote').hidden=!note;$('dNote').textContent=note;
+ // ảnh & video bàn giao shipper: chụp ngay tại đây khi shipper tới, xác nhận xong là phiếu sang Đã gửi
+ $('dHoBox').classList.toggle('hot',prep);
+ $('dMN').textContent=p.media.length?mcount(p.media)+(prep?` · ${p.media.length}/20`:''):'';
+ if(prep){const can=p.media.length>0&&p.units.length>0;
+  $('dMedia').innerHTML=`<p class="hohint">Khi shipper tới, chụp ảnh hoặc quay video <b>lúc đưa hàng</b>: rõ kiện hàng, mã vận đơn trên kiện và shipper nhận hàng.</p>
+   <div class="media">${p.media.map((x,j)=>`<div class="mt ${x==='video'?'vd':'ph'}"><div>${x==='video'?'▶':'▣'}<span>${x==='video'?'Video':'Ảnh'} ${j+1}</span></div><button class="x" type="button" title="Xoá" onclick="delMedia(${j})">×</button></div>`).join('')}
+    <button type="button" class="addt" onclick="addMedia('photo')">${IC.cam}<span>Chụp ảnh</span></button><button type="button" class="addt" onclick="addMedia('video')">${IC.vid}<span>Quay video</span></button><button type="button" class="addt" onclick="addMedia('photo')">${IC.file}<span>Chọn tệp</span></button></div>
+   <div class="mut">Ảnh đến 5 MB, video (MP4, MOV, WebM) đến 100 MB, tối đa 20 tệp.</div>
+   <div class="horow"><div class="f"><label>Shipper nhận hàng <span class="mut">(không bắt buộc)</span></label><input id="hoShp" placeholder="Tên, SĐT hoặc biển số xe" value="${e(p.shp)}"/></div>
+    <button class="btn p" type="button" onclick="confirmHO()" ${can?'':'disabled'}>Xác nhận đã bàn giao</button></div>
+   <div class="need" ${can?'hidden':''}>${p.units.length?'Chụp ít nhất 1 ảnh hoặc video để xác nhận.':'Phiếu chưa có đơn vị: quét thẻ ở mục Đơn vị trước.'}</div>`;
+  $('hoShp').oninput=ev=>{p.shp=ev.target.value;save()};
+ }else $('dMedia').innerHTML=p.media.length?`${thumbs(p,false)}<div class="hometa">Bàn giao lúc <b>${p.sent}</b> · bởi ${e(p.hoBy||p.by)}${p.shp?` · Shipper: ${e(p.shp)}`:''}</div>`
+  :`<div class="mut">${p.st==='cancel'?'Phiếu huỷ trước khi bàn giao.':'Không có ảnh bàn giao.'}</div>`;
  // thông tin
  const [vv,vs]=valOf(p);
  $('dInfo').innerHTML=[['Lý do',rsName(p.r)],['Người nhận',e(p.rcv)],['Điện thoại',e(p.ph)],['Địa chỉ',e(p.addr)],['Tọa độ',e(p.geo)],['Người gửi',e([p.snd||p.by,p.sndP].filter(Boolean).join(' · '))],['Vận chuyển',c?c[1]:''],['Mã vận đơn',`<span class="mono">${e(p.way)}</span>`,p.way],['Phí',p.fee!==undefined&&p.fee!==''?vnd(p.fee):''],['Khối lượng',p.kg?p.kg+' g':''],['Giá trị hàng',vv+`<span class="mut">${vs}</span>`],['Ghi chú',e(p.note)],['Tạo',p.at+' · '+e(p.by)]]
   .filter(r=>(r.length>2?r[2]:r[1])).map(([k,v])=>`<span>${k}</span><div>${v}</div>`).join('');
- // ảnh & video bàn giao shipper
- $('dMN').textContent=prep?'':p.media.length?mcount(p.media):'';
- $('dMedia').innerHTML=prep?`<div class="mut">Chưa bàn giao. Ảnh và video được chụp lúc đưa hàng cho shipper, không cần khi tạo phiếu.</div>`
-  :p.media.length?`${thumbs(p,false)}<div class="hometa">Bàn giao lúc <b>${p.sent}</b> · bởi ${e(p.hoBy||p.by)}${p.shp?`<br>Shipper: ${e(p.shp)}`:''}</div><div class="mut" style="margin-top:6px">Được giữ lại sau khi hàng đã đi.</div>`
-  :`<div class="mut">${p.st==='cancel'?'Phiếu huỷ trước khi bàn giao.':'Không có ảnh bàn giao.'}</div>`;
  // đơn vị
- $('dUN').textContent=p.units.length;$('dAdd').hidden=!prep||HO;
- $('dUnits').innerHTML=unitRows(p,prep&&!HO)||'<div class="empty2">Chưa có đơn vị nào. Quét thẻ hoặc chọn sản phẩm ở trên.</div>';
- if(prep)drawPS('d');
+ $('dUN').textContent=p.units.length;$('dAdd').hidden=!prep;
+ $('dUnits').innerHTML=unitRows(p,prep)||'<div class="empty2">Chưa có đơn vị nào. Quét thẻ hoặc chọn sản phẩm ở trên.</div>';
+ if(prep&&!$('dPS').hidden)drawPS('d');
  // lịch sử
  $('dHist').innerHTML=[...p.h].reverse().map(([l,b,t,x])=>`<li>${l}<small>bởi ${e(b)} · ${t}</small>${x?x.map(y=>`<code>${y}</code>`).join(' '):''}</li>`).join('');
 }
@@ -607,10 +594,7 @@ function act(to){move(CUR,to);drawDetail()}
 function pull(){const p=CUR,to=p.st==='sent'?'ship':p.st==='ship'?'done':null;
  if(!to){toast(`${carOf(p.car)[1]} chưa báo trạng thái mới`);return}
  move(p,to,true);p.h[p.h.length-1][1]=carOf(p.car)[1]+' (tự động)';save();drawDetail();toast(`${carOf(p.car)[1]} báo: ${Y(ST[to])}`)}
-function openHO(){HO=true;drawDetail();$('dNext').scrollIntoView({behavior:'smooth',block:'start'})}
-// "Để sau": giữ ảnh đã chụp trong phiếu để lần sau mở lại tiếp
-function closeHO(){HO=false;drawDetail()}
-function confirmHO(){const p=CUR;if(!p.media.length)return;move(p,'sent',true);HO=false;drawDetail();toast(`${p.id} → ${Y('Đã bàn giao shipper')} · ${mcount(p.media)}`)}
+function confirmHO(){const p=CUR;if(p.st!=='prep'||!p.media.length)return;move(p,'sent',true);drawDetail();toast(`${p.id} → ${Y('Đã bàn giao shipper')} · ${mcount(p.media)}`)}
 function addMedia(t){if(CUR.media.length>=20){toast('Tối đa 20 tệp');return}CUR.media.push(t);save();drawDetail()}
 function delMedia(j){CUR.media.splice(j,1);save();drawDetail()}
 
@@ -626,9 +610,9 @@ function route(){
  let p;
  if(h==='new'){$('vNew').hidden=false;initNew();document.title='SampleFlow - Tạo phiếu vận chuyển'}
  else if(h.startsWith('sua=')&&(p=VC.find(x=>x.id===h.slice(4)))&&p.st==='prep'){$('vNew').hidden=false;initNew(p);document.title='SampleFlow - Sửa '+p.id}
- else if(h.startsWith('vc=')&&(CUR=VC.find(x=>x.id===h.slice(3).split('&')[0]))){$('vDetail').hidden=false;$('dPQ').value='';HO=/&bg$/.test(h)&&CUR.st==='prep'&&CUR.units.length>0;drawDetail();document.title='SampleFlow - '+CUR.id}
+ else if(h.startsWith('vc=')&&(CUR=VC.find(x=>x.id===h.slice(3).split('&')[0]))){$('vDetail').hidden=false;$('dPQ').value='';drawDetail();if(/&bg$/.test(h))setTimeout(()=>$('dHoBox').scrollIntoView({block:'start'}),0);document.title='SampleFlow - '+CUR.id}
  else{$('vList').hidden=false;drawList();document.title='SampleFlow - Vận chuyển'}
- window.scrollTo(0,0);
+ if(!/&bg$/.test(h))window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);route();
 </script>

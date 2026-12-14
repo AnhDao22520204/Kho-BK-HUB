@@ -117,7 +117,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
 | PC-41 | Đúng | **Tạo phiếu vận chuyển** lý do Trả brand: quét đơn vị, chọn hãng, mã vận đơn, người nhận | Phiếu "Đang chuẩn bị"; đơn vị "Chờ xuất kho" | |
-| PC-42 | Chặn | Mở **Bàn giao shipper**, chưa chụp ảnh / video lúc đưa hàng, bấm **Xác nhận đã bàn giao** | Nút bị khoá (BR-23) | |
+| PC-42 | Chặn | Chưa chụp ảnh / video lúc đưa hàng ở mục Ảnh & video bàn giao shipper, bấm **Xác nhận đã bàn giao** | Nút bị khoá (BR-23) | |
 | PC-43 | Đúng | Bàn giao shipper: chụp ảnh lúc đưa hàng → Xác nhận đã bàn giao → Đang giao → Đã giao | Đơn vị "Đã rời kho · Trả brand"; tồn kho −1; nhật ký "Gửi vận chuyển" | |
 | PC-44 | Biên | Ảnh > 5 MB, video > 100 MB, tệp thứ 21 | Bị chặn, báo rõ giới hạn | |
 | PC-45 | Chặn | Thêm đơn vị đang ở phiếu vận chuyển khác (PX-0003 đang giữ 1 đơn vị Dove) | Bị chặn | |

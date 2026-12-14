@@ -396,7 +396,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 - Từ trạng thái **Đã gửi** trở đi bắt buộc mã vận đơn.
 - Các trạng thái: Chờ duyệt, Đã duyệt, Đã đóng gói, Đã gửi, Đang giao, Đã giao, Thất bại, Hoàn về, Đã huỷ.
 - Khi phiếu Đã giao, các món hàng rời kho với lý do tương ứng.
-- **Bắt buộc ít nhất 1 ảnh "Hình ảnh gửi shipper"** chụp lúc bàn giao: không chụp khi tạo phiếu; khi shipper tới lấy hàng, người gửi bấm Bàn giao shipper, kiểm đếm, chụp ảnh / quay video lúc đưa hàng (ghi tên, SĐT hoặc biển số shipper nếu muốn), rồi xác nhận thì phiếu mới sang "Đã gửi"; có thể thêm video. Tối đa 20 tệp, ảnh đến 5 MB, video đến 100 MB; tệp được giữ lại sau khi hàng đã đi.
+- **Bắt buộc ít nhất 1 ảnh "Hình ảnh gửi shipper"** chụp lúc bàn giao: không chụp khi tạo phiếu; khi shipper tới lấy hàng, người gửi chụp ảnh / quay video lúc đưa hàng ngay trong mục Ảnh & video bàn giao shipper của phiếu (ghi tên, SĐT hoặc biển số shipper nếu muốn), rồi xác nhận thì phiếu mới sang "Đã gửi"; có thể thêm video. Tối đa 20 tệp, ảnh đến 5 MB, video đến 100 MB; tệp được giữ lại sau khi hàng đã đi.
 - Thêm món hàng bằng cách quét thẻ, hoặc chọn theo sản phẩm với hàng không có thẻ. Món đang nằm trong phiếu khác chưa kết thúc thì không thêm được.
 - Nghiên cứu **tích hợp đơn vị vận chuyển** để liên kết mã vận đơn và tự cập nhật trạng thái giao hàng. Hệ thống thử nghiệm BK HUB đang theo dõi GHN qua API và Viettel Post qua webhook; các hãng khác (GHTK, J&T, Grab Express, Ahamove, Lalamove, tài xế riêng) cập nhật bằng tay. Grab Express và Lalamove cần tọa độ điểm giao để đặt xe.
 - Danh sách trạng thái và bước duyệt đang khác giữa tài liệu và hệ thống thử nghiệm, xem ISS-18.
