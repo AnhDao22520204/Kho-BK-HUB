@@ -37,14 +37,14 @@ def main(name):
             urls = [pg.url.replace(BASE, '') for pg in ctx.pages]
             hit = [u for u in urls if u.startswith(('/panel', '/head', '/staff'))]
             if hit:
-                time.sleep(2)
+                page.wait_for_timeout(2000)
                 ctx.storage_state(path=str(AUTH / f'{name}.json'))
                 print(f'Đã lưu phiên {name}: vào {hit[0]}', flush=True)
                 b.close()
                 return
             if int(time.time()) % 10 == 0:
                 print('  trang đang mở:', urls, flush=True)
-            time.sleep(1)
+            page.wait_for_timeout(1000)   # phải chờ bằng Playwright để trang cập nhật URL
         b.close()
         sys.exit('Hết 10 phút mà chưa đăng nhập xong.')
 
