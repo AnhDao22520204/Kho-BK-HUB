@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
-import checks, flows, studio_tour, warnings_flow
+import checks, flows, studio_tour, warnings_flow, exit_flow
 
 ACCOUNTS = ['admin', 'phung', 'lucky', 'khang']
 SHOT_DIR = RESULT_DIR / 'anh'
@@ -50,6 +50,9 @@ def logged_in(page):
     page.goto(BASE + '/', wait_until='domcontentloaded')
     page.wait_for_timeout(2500)
     return '/login' not in page.url
+
+
+EXIT = False   # --exit: chạy bộ rời kho vĩnh viễn (RK) dù không có bản build mới
 
 
 def safe(results, fn, *args, tc='?', account='?', page=None):
@@ -151,6 +154,8 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     force, read_only, no_push = '--force' in sys.argv, '--read-only' in sys.argv, '--no-push' in sys.argv
     auto = '--auto' in sys.argv
+    global EXIT
+    EXIT = '--exit' in sys.argv
     started = time.time()
     state = load_state()
     build, wh = fingerprint(), watch_hash()
@@ -212,6 +217,13 @@ def go(build, wh, fresh, state, started, read_only, no_push):
                 ck = b.new_context(storage_state=str(AUTH / 'khang.json'), viewport={'width': 1440, 'height': 1100})
                 safe(results, warnings_flow.run, page, cp.new_page(), ck.new_page(), log, code, tc='CB', account='admin', page=page)
                 cp.close(); ck.close()
+            if (fresh or EXIT) and not any(x in expired for x in ('lucky', 'khang')):
+                print('  khang + lucky: rời kho vĩnh viễn (giao thật trả brand, xuất, tiêu hủy, thanh lý) trên 4 món TEST-AUTO mới')
+                ck = b.new_context(storage_state=str(AUTH / 'khang.json'), viewport={'width': 1440, 'height': 1100})
+                cl = b.new_context(storage_state=str(AUTH / 'lucky.json'), viewport={'width': 1440, 'height': 1100})
+                kp = ck.new_page()
+                safe(results, exit_flow.run, kp, cl.new_page(), page, log, tc='RK', account='khang', page=kp)
+                ck.close(); cl.close()
             ctx.close()
         b.close()
     for acc in expired:
