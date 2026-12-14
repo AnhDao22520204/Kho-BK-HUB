@@ -201,6 +201,9 @@ def run(khang, lucky, admin, log, codes=None):
     R('RK-01', 'lucky', 'Đúng', 'Xuất kho lý do Tặng / tiêu hao: món "Đã rời kho", tồn −1 (PC-51)',
       'rời kho' in st.lower() and c1['trong_kho'] == c0['trong_kho'] - 1,
       f'Trạng thái: {st}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}; lịch sử: ' + ' | '.join(ev))
+    R('RK-01b', 'lucky', 'Số liệu', 'Lịch sử thẻ ghi đúng cách xuất (xuất tại kho, không qua vận chuyển)',
+      bool(ev) and 'vận chuyển' not in ev[0], (ev[0] if ev else 'không có dòng') +
+      (' — món xuất thẳng tại kho nhưng lịch sử ghi "giao qua vận chuyển"' if ev and 'vận chuyển' in ev[0] else ''))
     res += run_rest(khang, lucky, admin, log, Y, Z, W)
     return res
 
@@ -260,6 +263,8 @@ def run_rest(khang, lucky, admin, log, Y, Z, W):
     R('RK-06', 'lucky', 'Đúng', 'Xuất kho lý do Thanh lý: món rời kho, tồn −1 (FR-37)',
       'rời kho' in st.lower() and c1['trong_kho'] == c0['trong_kho'] - 1,
       f'Trạng thái: {st}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}; lịch sử: ' + ' | '.join(ev))
+    R('RK-06b', 'lucky', 'Số liệu', 'Lịch sử thẻ ghi rõ "Thanh lý"', bool(ev) and 'thanh lý' in ev[0].lower(),
+      (ev[0] if ev else 'không có dòng') + ('' if ev and 'thanh lý' in ev[0].lower() else ' — trạng thái đơn vị ghi "Thanh lý" nhưng lịch sử thẻ chỉ ghi "khác"'))
 
     # --- thao tác lên món đã rời kho phải bị chặn
     goto(khang, '/staff/mine/units', wait=2500)

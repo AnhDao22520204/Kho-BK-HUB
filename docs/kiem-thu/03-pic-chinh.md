@@ -131,11 +131,33 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
-| PC-51 | Đúng | Đơn vị → chọn 1 đơn vị `TEST` → **Xuất** lý do Tặng / tiêu hao, ghi chú | Đơn vị "Đã rời kho"; tồn −1 | |
-| PC-52 | Chặn | Xuất với lý do bắt buộc ghi chú mà không ghi chú | Bị chặn | |
-| PC-53 | Đúng | **Tiêu huỷ** 1 đơn vị | Tồn −1; Đối soát tồn có cột Tiêu huỷ +1 | |
-| PC-54 | Biên | **Trả về kho** một đơn vị đã rời kho do làm nhầm | Ghi nhận có hoàn tác được không và nhật ký ghi thế nào | |
-| PC-55 | Đúng | Thao tác hàng loạt trên nhiều đơn vị khác trạng thái | Chỉ xử lý đơn vị hợp lệ, báo đơn vị bị bỏ qua | |
+| PC-51 | Đúng | Đơn vị → chọn 1 đơn vị `TEST` → **Xuất** lý do Tặng / tiêu hao, ghi chú | Đơn vị "Đã rời kho"; tồn −1 | **Đạt** (14/12, harness RK-01). Nhưng lịch sử thẻ ghi "Đã tặng / tiêu hao **(giao qua vận chuyển)**" dù món xuất thẳng tại kho (RK-01b, G13) |
+| PC-52 | Chặn | Xuất với lý do bắt buộc ghi chú mà không ghi chú | Bị chặn | **Đạt một phần** (RK-02): chỉ "Xuất kho (lý do khác)" bắt buộc ghi chú. Tặng / tiêu hao, Thanh lý, Trả brand xuất được khi để trống ghi chú: cần nhóm chốt |
+| PC-53 | Đúng | **Tiêu huỷ** 1 đơn vị | Tồn −1; Đối soát tồn có cột Tiêu huỷ +1 | **Đạt** (RK-03a/c): bắt buộc lý do; tồn −1; lịch sử thẻ "Đã tiêu hủy", nhật ký ra / vào kho "Tiêu hủy −1". Nhưng **PIC phụ (Khang) cũng tiêu hủy được** (RK-03b, G14) |
+| PC-54 | Biên | **Trả về kho** một đơn vị đã rời kho do làm nhầm | Ghi nhận có hoàn tác được không và nhật ký ghi thế nào | **Không đạt** (RK-04): món "Đã rời kho" không chọn được ở Tra cứu EPC, menu dòng trống, trang đơn vị chỉ có "Sửa thông tin". Xuất nhầm thì không đưa về kho được (G15) |
+| PC-55 | Đúng | Thao tác hàng loạt trên nhiều đơn vị khác trạng thái | Chỉ xử lý đơn vị hợp lệ, báo đơn vị bị bỏ qua | Chưa test: món đã rời kho không có ô chọn nên không trộn được |
+| PC-55a | Đúng | Xuất kho lý do **Thanh lý** | Món rời kho, tồn −1, lịch sử ghi "Thanh lý" | **Đạt một phần** (RK-06): rời kho, tồn −1, nhưng lịch sử thẻ chỉ ghi "Đã xuất kho (khác)" (RK-06b, G13) |
+| PC-55b | Đúng | **Giao thật** phiếu Trả brand: thêm ảnh đóng gói → Giao cho vận chuyển → Đang giao → Đã giao | Món "Đã rời kho · Trả brand"; tồn −1; nhật ký "Gửi vận chuyển −1"; lịch sử phiếu ghi từng bước | **Đạt** (RK-05b → e, PX-0014). Bấm Giao khi chưa có **mã vận đơn** thì bị chặn, nhưng chỉ báo sau khi bấm, và phiếu đi "Tài xế riêng" vẫn bị đòi mã vận đơn (RK-05f, G16) |
+
+## 6b. Cảnh báo: cận date, ngày mở bao bì, thời hạn sau mở, lưu kho lâu
+
+Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO cho rơi vào từng mốc, rồi xem trang **Cần chú ý** của Phụng và Khang. Cuối bộ trả món về như cũ. Không đổi cấu hình mốc của hệ thống (cận date 90 ngày, lưu kho cam 90, đỏ 270).
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả (14/12/2026) |
+|---|---|---|---|---|
+| CB-01 | Đúng | HSD còn 20 ngày | Hiện ở Sắp hết hạn, ghi "Còn 20 ngày" | **Đạt** |
+| CB-02 | Quyền | Cùng món, xem bằng Khang | Khang thấy (món Kho Lucky) | **Đạt** |
+| CB-03 | Biên | HSD đã qua 1 ngày | Vẫn hiện, ghi "Hết hạn 1 ngày trước" | **Đạt** |
+| CB-04 | Đúng | Ngày mở 30 ngày trước + PAO 2 tháng | Hiện mốc "Sau mở" = ngày mở + 2 tháng; nhãn "Đã mở bao bì" | **Đạt** ("Sau mở: 14 thg 1, 2027") |
+| CB-05 | Đúng | Ngày mở 30 ngày trước + PAO 12 tháng, HSD còn xa | Không cảnh báo | **Đạt** |
+| CB-06 | Biên | Ngày mở 30 ngày trước + PAO 15 ngày (đã quá hạn sau mở) | Cảnh báo, ghi đã hết hạn sau mở dù HSD còn xa | **Đạt** ("Sau mở 29/11 · Hết…") |
+| CB-07 | Chặn | Ngày mở bao bì ở tương lai | Không lưu được, có báo lỗi | **Đạt** (không lưu), nhưng **không có thông báo** nào cho người nhập |
+| CB-08 | Biên | Có PAO nhưng không có ngày mở | Không tính cảnh báo sau mở | **Đạt** |
+| CB-09 | Đúng | Ngày nhận lùi ~100 ngày (qua mốc cam 90) | Hiện ở Lưu kho lâu, màu cam | **Cần xem**: không hiện. Lưu kho lâu tính theo cột "Lên kệ từ" (lần cuối món về kệ), không theo Ngày nhận. Món nhận 3 tháng trước nhưng vừa đi live về sẽ không bị cảnh báo (G17) |
+| CB-10 | Số liệu | Lọc "Không di chuyển 30 ngày" | Chỉ ra món đã nằm kệ ≥ 30 ngày, cột "Đã lưu" đúng | **Đạt** (3 món, đã lưu 60 ngày) |
+| CB-11 | Biên | Mốc nhắc riêng hàng lưu trên 1 năm (recap 04/12) | Có mốc 1 năm | **Cần xem**: chỉ có cam, đỏ; chưa có mốc 1 năm (G11) |
+| CB-12 | Quyền | Khang xem Lưu kho lâu | Chỉ hàng Kho Lucky | **Đạt** |
+| CB-13 | Đúng | Xoá Ngày mở bao bì (nút "Xoá ngày") rồi Lưu | Ngày mở bị xoá | **Không đạt**: ô trống trên form nhưng lệnh lưu không gửi trường ngày mở, ngày cũ vẫn còn. Đã mở bao bì thì không gỡ được (G18) |
 
 ## 7. Tồn kho, cảnh báo, nhân viên
 

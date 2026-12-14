@@ -145,12 +145,13 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 
 **Lịch sử phải thấy:** H7 phiếu có đủ từng bước, người làm · H1 Đưa vào phiếu vận chuyển / Bỏ khỏi phiếu (khi huỷ) · H3 chỉ có dòng Gửi vận chuyển −1 khi giao thật.
 **Kết quả 14/12/2026 (tự động, bước 1, 2, 5):** Đạt (PX-0006, PX-0007 tạo rồi huỷ, tồn không đổi). Chưa có Chuyển kho (G11).
+**Bước 3, giao thật (RK-05, PX-0014):** Đạt: Giao cho vận chuyển → Đã gửi → Đang giao → Đã giao; món "Đã rời kho · Trả brand"; tồn 6 → 5; nhật ký "Gửi vận chuyển −1"; lịch sử phiếu có từng bước và người làm. Không giao được khi chưa có mã vận đơn, kể cả Tài xế riêng, và chỉ báo sau khi bấm (G16).
 
 ---
 
 ## UAT-PC-07 · Rời kho hẳn: trả brand, thanh lý, tiêu hủy
 
-| Mức | Bắt buộc · Không tự động (không hoàn tác được) |
+| Mức | Bắt buộc · Tự động khi staging có bản mới hoặc `run.py --exit` (RK-01 → RK-07): mỗi lần dùng 4 món TEST-AUTO mới |
 |---|---|
 
 | Bước | Thao tác | Kết quả mong đợi |
@@ -158,6 +159,11 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | 1 | Chọn 1 món `TEST` sắp hết hạn → **Tiêu hủy**, ghi lý do | Hỏi xác nhận; món "Đã tiêu hủy"; Tồn kho −1 |
 | 2 | PIC phụ thử tiêu hủy | Bị chặn (chỉ PIC chính quyết) |
 | 3 | Tìm lại món đã tiêu hủy | Vẫn tra cứu được, không dùng lại được |
+| 4 | **Xuất kho** lý do Tặng / tiêu hao, rồi lý do Thanh lý | Món "Đã rời kho" đúng lý do; tồn −1; lịch sử ghi đúng lý do |
+| 5 | Xuất với lý do cần ghi chú mà để trống | Bị chặn |
+| 6 | Món xuất nhầm: **Trả về kho** | Đưa về được, lịch sử ghi rõ |
+
+**Kết quả 14/12/2026 (tự động):** Bước 1 đạt (bắt buộc lý do; tồn −1; lịch sử, nhật ký đủ). Bước 2 **không đạt**: Khang tiêu hủy được (G14). Bước 3 đạt. Bước 4 đạt một phần: lịch sử ghi sai cách rời kho (G13). Bước 5: chỉ "lý do khác" bắt buộc ghi chú. Bước 6 **không đạt**: không có cách trả về kho (G15).
 
 **Lịch sử phải thấy:** H1 "Tiêu hủy" kèm người và lý do · H3 Tiêu hủy −1 · H4 có dòng.
 

@@ -59,6 +59,8 @@ Chạy nền nên lượt làm việc với Claude không phải đợi 5–6 ph
 | `tour` | `studio_tour.py` | Khang (+ Phụng xem chéo) | 2 món đi Stu 3 → Stu 1 → Stu 2 → về kho; đổi hạn, quá hạn; một món trả brand thẳng từ studio rồi huỷ phiếu | ST-01 → ST-13 |
 | `loan_create` / `approve` / `handover` / `return` | `flows.py` | Khang | Yêu cầu → duyệt → bàn giao (đúng món đã quét) → trả | PP-17a, PP-18, PP-17b, PC-36*, PP-17c |
 | `shipment_create_cancel` | `flows.py` | Khang | Tạo phiếu trả brand, không giao được khi chưa có ảnh, huỷ phiếu | PP-20a, BR-ảnh, PP-20b |
+| `warnings_flow.run` | `warnings_flow.py` | Admin sửa, Phụng + Khang xem | Cận date, ngày mở bao bì + PAO, lưu kho lâu; trả món về như cũ | CB-00 → CB-13 |
+| `exit_flow.run` | `exit_flow.py` | Khang, Lucky | **Không hoàn tác được**, chỉ chạy khi staging có bản mới hoặc `--exit`: nhập 4 món mới rồi giao thật phiếu trả brand, xuất tặng / tiêu hao, tiêu hủy (bằng PIC phụ), thanh lý | RK-01 → RK-07 |
 | `history_checks` | `flows.py` | Admin | Lịch sử thẻ đủ bước; luân chuyển ghi rõ studio cũ; nhật ký thao tác có dòng và có cũ → mới; lịch sử chỉnh sửa | LS-01 → LS-04, ST-06 |
 
 Mã có dấu `*` là biến thể tự động của trường hợp cùng số trong kịch bản. `ST`, `LS` là nhóm mới: luân chuyển studio và lịch sử.

@@ -72,6 +72,9 @@
 | 2 | Lưu kho lâu: màu cam (3 tháng), đỏ (9 tháng), nhắc 1 năm | Đúng mốc |
 | 3 | Giao PIC chính quyết trả brand / thanh lý | Theo FR-37 |
 | 4 | Thông báo 8 giờ sáng | Nhận một lần mỗi món, không lặp mỗi ngày (G thấp: hiện lặp) |
+| 5 | Món đã mở bao bì có thời hạn sau mở (PAO) | Cảnh báo theo ngày mở + PAO, kể cả khi HSD còn xa |
+
+**Kết quả 14/12/2026 (tự động, CB-01 → CB-13 trong [kịch bản PIC chính](../03-pic-chinh.md#6b-cảnh-báo-cận-date-ngày-mở-bao-bì-thời-hạn-sau-mở-lưu-kho-lâu)):** Bước 1 và 5 đạt (còn 20 ngày, hết hạn 1 ngày trước, sau mở + PAO đều cảnh báo đúng). Bước 2 cần xem: Lưu kho lâu đếm theo lần cuối món về kệ, không theo ngày nhận (G17); chưa có mốc 1 năm (G11). Không xoá được ngày mở bao bì (G18).
 
 ---
 
