@@ -1,0 +1,307 @@
+# -*- coding: utf-8 -*-
+"""
+Harness đồng bộ Kho BK: tìm file đã đổi -> test tự động -> đạt thì đẩy GitHub.
+
+Cách chạy:
+  python sync.py            chạy tay, in báo cáo dễ đọc
+  python sync.py --check    chỉ tìm thay đổi và test, KHÔNG commit/push
+  python sync.py --hook     chế độ hook cuối lượt của Claude Code (đọc JSON từ stdin)
+
+Xem giải thích đầy đủ ở docs/harness/README.md.
+"""
+import argparse, datetime, functools, http.server, json, os, re, shutil
+import socket, subprocess, sys, threading, time, urllib.request
+from pathlib import Path
+
+# ----------------------------------------------------------------- cấu hình
+HUB = Path(__file__).resolve().parent.parent                       # repo Kho-BK-HUB (tài liệu + bản sao prototype)
+PROTO = HUB.parent / 'kho-bk-prototype'                             # repo công khai, chạy GitHub Pages
+SRC = Path(os.environ.get('KHOBK_SRC', r'D:/Downloads/DLH/Kho BK'))  # thư mục đang sửa prototype
+PAGES_URL = 'https://anhdao22520204.github.io/kho-bk-prototype/'
+TRAILER = 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+# Menu trái bản desktop phải có đủ các mục này (trang nào có mục Tồn kho thì là menu desktop)
+MENU_CORE = ['brand.html', 'san-pham-chi-tiet.html', 'the-rfid-chi-tiet.html',
+             'ton-kho.html', 'van-chuyen.html', 'xuat-studio.html']
+LOG = SRC / '.claude' / 'sync-last.txt'
+
+for s in (sys.stdout, sys.stderr):
+    try: s.reconfigure(encoding='utf-8')
+    except Exception: pass
+
+
+def run(cmd, cwd=None, check=True):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if check and r.returncode:
+        raise RuntimeError(f"{' '.join(map(str, cmd))}\n{r.stdout}{r.stderr}")
+    return r.stdout
+
+
+def git_changed(repo):
+    """Các file đã đổi / mới trong repo (chưa commit)."""
+    # So nội dung với commit gần nhất (bỏ qua khác biệt xuống dòng CRLF/LF) + file mới chưa theo dõi
+    q = ['git', '-c', 'core.quotepath=off']
+    run(q + ['update-index', '-q', '--refresh'], cwd=repo, check=False)
+    out = run(q + ['diff', '--name-only', 'HEAD'], cwd=repo) + run(q + ['ls-files', '--others', '--exclude-standard'], cwd=repo)
+    return sorted(set(l.strip() for l in out.splitlines() if l.strip()))
+
+
+# ------------------------------------------------------- bước 1: tìm thay đổi
+def proto_files():
+    return sorted(list(SRC.glob('*.html')) + [SRC / 'xlsx-mini.js'])
+
+
+def same_text(a, b):
+    return a.read_bytes().replace(b'\r\n', b'\n') == b.read_bytes().replace(b'\r\n', b'\n')
+
+
+def copy_prototype():
+    """Chép file prototype nào khác bản trong 2 repo. Trả về danh sách tên file đã chép."""
+    copied = set()
+    for f in proto_files():
+        for dst_dir in (PROTO, HUB / 'prototype'):
+            dst = dst_dir / f.name
+            if not dst.exists() or same_text(f, dst) is False:
+                shutil.copy2(f, dst); copied.add(f.name)
+    return sorted(copied)
+
+
+# ----------------------------------------------------- bước 2: các bài test
+REF_RE = re.compile(r'(?<![\w./-])([a-z0-9-]+\.html)')
+
+
+def test_links(page, text):
+    """Mọi tên trang .html được nhắc tới trong trang phải tồn tại."""
+    errs = []
+    for ref in sorted(set(REF_RE.findall(text))):
+        if not (SRC / ref).exists():
+            errs.append(f'{page}: nhắc tới trang không tồn tại "{ref}"')
+    for js in re.findall(r'<script[^>]+src="([^":]+)"', text):
+        if not (SRC / js).exists():
+            errs.append(f'{page}: thiếu file script "{js}"')
+    return errs
+
+
+def test_menu(page, text):
+    m = re.search(r'<aside.*?</aside>', text, re.S)
+    if not m or 'ton-kho.html' not in m.group(0):
+        return []                      # không phải menu desktop
+    missing = [h for h in MENU_CORE if h not in m.group(0)]
+    return [f'{page}: menu trái thiếu mục {", ".join(missing)}'] if missing else []
+
+
+def free_port():
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
+
+
+def test_browser(pages):
+    """Mở từng trang bằng trình duyệt chạy ngầm; bắt lỗi JavaScript, lỗi tải file."""
+    from playwright.sync_api import sync_playwright
+    port = free_port()
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    handler = functools.partial(Quiet, directory=str(SRC))
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', port), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f'http://127.0.0.1:{port}/'
+    errs = []
+    try:
+        with sync_playwright() as p:
+            try:
+                b = p.chromium.launch(channel='msedge')
+            except Exception:
+                b = p.chromium.launch()
+            for page_name in pages:
+                pg = b.new_page(viewport={'width': 1440, 'height': 900})
+                found = []
+                pg.route('**/favicon.ico', lambda r: r.fulfill(status=204, body=''))
+                pg.on('pageerror', lambda e: found.append(f'lỗi JavaScript: {e}'))
+                pg.on('console', lambda m: m.type == 'error' and found.append(f'console: {m.text}'))
+                pg.on('requestfailed', lambda r: r.url.startswith(base) and found.append(f'không tải được {r.url[len(base):]}'))
+                pg.on('response', lambda r: r.url.startswith(base) and r.status >= 400 and found.append(f'HTTP {r.status} {r.url[len(base):]}'))
+                try:
+                    resp = pg.goto(base + page_name, wait_until='load', timeout=30000)
+                    if not resp or resp.status >= 400:
+                        found.append(f'trang không mở được (HTTP {resp.status if resp else "?"})')
+                    pg.wait_for_timeout(1200)
+                    if not pg.evaluate('document.body && document.body.innerText.trim().length > 0'):
+                        found.append('trang trắng, không có nội dung')
+                except Exception as e:
+                    found.append(f'không mở được: {str(e).splitlines()[0]}')
+                errs += [f'{page_name}: {x}' for x in dict.fromkeys(found)]
+                pg.close()
+            b.close()
+    finally:
+        srv.shutdown()
+    return errs
+
+
+MD_LINK = re.compile(r'\]\(([^)\s]+)\)')
+
+
+def test_markdown(md_paths):
+    errs = []
+    for rel in md_paths:
+        f = HUB / rel
+        if not f.exists():
+            continue
+        for link in MD_LINK.findall(f.read_text(encoding='utf-8')):
+            if re.match(r'^(https?:|mailto:|#)', link):
+                continue
+            target = (f.parent / link.split('#')[0]).resolve()
+            if not target.exists():
+                errs.append(f'{rel}: link gãy "{link}"')
+    return errs
+
+
+# ------------------------------------------------------ bước 3: dựng Word
+def rebuild_word(md_changed):
+    built = []
+    for mode, folder in (('tom-tat', 'docs/tom-tat/'), ('chi-tiet', 'docs/chi-tiet/')):
+        if any(m.startswith(folder) for m in md_changed):
+            run([sys.executable, str(HUB / 'tools' / 'md2docx_khobk.py'), mode, str(HUB)])
+            built.append(mode)
+    for docx in (HUB / 'bao-cao').glob('*.docx') if built else []:
+        ps = ("$w=New-Object -ComObject Word.Application;$w.Visible=$false;"
+              f"$d=$w.Documents.Open('{docx}');"
+              "foreach($t in $d.TablesOfContents){$t.Update()};$d.Fields.Update()|Out-Null;"
+              "$d.Save();$d.Close();$w.Quit()")
+        run(['powershell', '-NoProfile', '-Command', ps], check=False)
+    return built
+
+
+# ------------------------------------------------- bước 4: commit và đẩy
+def commit_push(repo, files):
+    if not git_changed(repo):
+        return None
+    run(['git', 'add', '-A'], cwd=repo)
+    short = ', '.join(files[:6]) + (f' và {len(files) - 6} file khác' if len(files) > 6 else '')
+    msg = f'Tự đồng bộ: {short}\n\nHarness tools/sync.py đã test đạt trước khi đẩy.\n\n{TRAILER}'
+    run(['git', 'commit', '-q', '-m', msg], cwd=repo)
+    run(['git', 'pull', '-q', '--rebase', 'origin', 'main'], cwd=repo)
+    run(['git', 'push', '-q', 'origin', 'main'], cwd=repo)
+    return run(['git', 'log', '--oneline', '-1'], cwd=repo).strip()
+
+
+def verify_pages(files, wait=180):
+    """Đợi GitHub Pages phục vụ đúng bản mới của các file vừa đẩy."""
+    pending = {f for f in files if f.endswith('.html')}
+    deadline = time.time() + wait
+    while pending and time.time() < deadline:
+        for f in sorted(pending):
+            try:
+                url = f'{PAGES_URL}{f}?v={int(time.time())}'
+                body = urllib.request.urlopen(urllib.request.Request(url, headers={'Cache-Control': 'no-cache'}), timeout=20).read()
+                if body == (SRC / f).read_bytes():
+                    pending.discard(f)
+            except Exception:
+                pass
+        if pending:
+            time.sleep(15)
+    return sorted(pending)
+
+
+# ------------------------------------------------------------- điều phối
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--hook', action='store_true')
+    ap.add_argument('--check', action='store_true', help='chỉ test, không đẩy')
+    ap.add_argument('--no-pages', action='store_true', help='không đợi GitHub Pages')
+    a = ap.parse_args()
+
+    hook_input = {}
+    if a.hook:
+        try: hook_input = json.loads(sys.stdin.read() or '{}')
+        except Exception: pass
+
+    lock = LOG.parent / 'sync.lock'
+    lock.parent.mkdir(exist_ok=True)
+    if lock.exists() and time.time() - lock.stat().st_mtime < 900:
+        return finish(a, hook_input, 'skip', 'Đang có một lần đồng bộ khác chạy, bỏ qua lượt này.')
+    lock.write_text(str(os.getpid()))
+    try:
+        return work(a, hook_input)
+    except Exception as e:
+        return finish(a, hook_input, 'fail', f'Harness gặp lỗi khi chạy:\n{e}')
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def work(a, hook_input):
+    t0 = time.time()
+    copy_prototype()
+    proto_changed = [f for f in git_changed(PROTO)]
+    hub_changed = git_changed(HUB)
+    md_changed = [f for f in hub_changed if f.endswith('.md')]
+    if not proto_changed and not hub_changed:
+        return finish(a, hook_input, 'clean', 'Không có thay đổi nào cần đồng bộ.')
+
+    # Chỉ test trang đã đổi. Nếu file dùng chung (xlsx-mini.js) đổi thì test các trang dùng nó.
+    pages = [f for f in proto_changed if f.endswith('.html')]
+    if 'xlsx-mini.js' in proto_changed:
+        pages += [p.name for p in SRC.glob('*.html') if 'xlsx-mini.js' in p.read_text(encoding='utf-8')]
+    if pages and 'index.html' not in pages:
+        pages.append('index.html')     # mục lục luôn được kiểm lại khi có trang đổi
+    pages = sorted(set(p for p in pages if (SRC / p).exists()))
+
+    errs = []
+    for p in pages:
+        text = (SRC / p).read_text(encoding='utf-8')
+        errs += test_links(p, text) + test_menu(p, text)
+    if pages:
+        errs += test_browser(pages)
+    errs += test_markdown(md_changed)
+
+    report = [f'Đã đổi trong prototype: {", ".join(proto_changed) or "không"}',
+              f'Đã đổi trong tài liệu: {", ".join(hub_changed) or "không"}',
+              f'Đã test {len(pages)} trang: {", ".join(pages) or "không có"}'
+              + (f'; {len(md_changed)} file tài liệu' if md_changed else '')]
+    if errs:
+        report += ['', f'KHÔNG ĐẠT - {len(errs)} lỗi, chưa đẩy gì lên GitHub:'] + [f'  - {e}' for e in errs]
+        return finish(a, hook_input, 'fail', '\n'.join(report))
+    if a.check:
+        report.append('ĐẠT. Chế độ --check nên không đẩy.')
+        return finish(a, hook_input, 'ok', '\n'.join(report))
+
+    built = rebuild_word(md_changed)
+    if built:
+        report.append(f'Đã dựng lại Word: {", ".join(built)}')
+    hub_files = git_changed(HUB)
+    c1 = commit_push(PROTO, proto_changed)
+    c2 = commit_push(HUB, hub_files)
+    report.append('Đã đẩy: ' + '; '.join(x for x in [c1 and f'kho-bk-prototype {c1}', c2 and f'Kho-BK-HUB {c2}'] if x))
+
+    if proto_changed:
+        build = SRC / 'artifact-build' / 'build_artifact.py'
+        if build.exists():
+            run([sys.executable, str(build), str(SRC)], check=False)
+            report.append('Đã dựng lại bản Artifact trên máy (bản công khai chưa cập nhật, cần hỏi người dùng).')
+        if not a.no_pages and c1:
+            late = verify_pages(proto_changed)
+            report.append('GitHub Pages đã có bản mới.' if not late else
+                          f'GitHub Pages chưa cập nhật sau 3 phút: {", ".join(late)} (thường tự lên sau ít phút).')
+    report.append(f'Xong trong {time.time() - t0:.0f} giây.')
+    return finish(a, hook_input, 'ok', '\n'.join(report))
+
+
+def finish(a, hook_input, status, text):
+    stamp = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    try:
+        LOG.parent.mkdir(exist_ok=True); LOG.write_text(f'[{stamp}] {status}\n{text}\n', encoding='utf-8')
+    except Exception:
+        pass
+    if not a.hook:
+        print(text)
+        return 1 if status == 'fail' else 0
+    if status in ('clean', 'skip'):
+        return 0
+    if status == 'fail' and not hook_input.get('stop_hook_active'):
+        # exit 2: Claude Code chặn việc kết thúc lượt và đưa lỗi cho Claude sửa
+        print('Harness đồng bộ GitHub báo lỗi, hãy sửa rồi kết thúc lượt lại:\n' + text, file=sys.stderr)
+        return 2
+    head = 'Đồng bộ GitHub: ĐẠT' if status == 'ok' else 'Đồng bộ GitHub: KHÔNG ĐẠT (đã báo một lần, không chặn tiếp)'
+    print(json.dumps({'systemMessage': f'{head}\n{text}'}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"D:/Downloads/DLH/Kho-BK-HUB/tools/sync.py\" --hook",
+            "timeout": 600,
+            "statusMessage": "Đang test và đồng bộ GitHub..."
+          }
+        ]
+      }
+    ]
+  }
+}

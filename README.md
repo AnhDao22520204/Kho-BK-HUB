@@ -70,6 +70,11 @@ Kịch bản test hệ thống thử nghiệm BK HUB, mỗi tài khoản một k
 | 3 | [PIC chính](docs/kiem-thu/03-pic-chinh.md) | Nhập kho, xuất studio, cho mượn, vận chuyển, rời kho |
 | 4 | [PIC phụ](docs/kiem-thu/04-pic-phu.md) | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
 
+## Harness tự động đồng bộ
+
+Mỗi khi prototype hoặc tài liệu thay đổi, `tools/sync.py` tự tìm file đã đổi, test tự động (chỉ file đã đổi) và đạt thì mới đẩy lên GitHub.
+Giải thích chi tiết cho người mới, kèm sơ đồ: [docs/harness/README.md](docs/harness/README.md).
+
 ## Sơ đồ
 
 - [ERD_Kho_BK.drawio](diagrams/ERD_Kho_BK.drawio): sơ đồ quan hệ dữ liệu đầy đủ (mở bằng diagrams.net).
