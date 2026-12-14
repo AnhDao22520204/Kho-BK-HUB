@@ -88,6 +88,30 @@ a.kpi{color:inherit;text-decoration:none;cursor:pointer;transition:background .1
 .kpi:hover small em,.kpi:focus-visible small em{color:var(--yel)}
 .kpi:hover small em.neg,.kpi:focus-visible small em.neg{color:#FF8A7A}
 /* lưới */
+.stk2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:0 0 12px}
+.stk2 b{font-size:32px;line-height:1;font-weight:700}
+.stk2 em{font-style:normal;font-size:15px;font-weight:600}
+.stk2 .sd{font-size:12.5px;color:var(--mut)}
+.stk2 .seg2{margin-left:auto;align-self:center}
+.sfoot{text-align:right;margin-top:4px}.sfoot a{font-size:12px;color:#5C5A55;text-decoration:none}.sfoot a:hover{color:#1F1F22}
+.stk{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:2px 0 10px}
+.stk span{display:block;font-size:12.5px;color:var(--mut)}
+.stk b{display:block;font-size:34px;line-height:1.15;margin:3px 0}
+.sline{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:12px}
+.sline span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;border-radius:999px;background:#F7F6F2;font-size:12.5px;color:#5C5A55;white-space:nowrap}
+.sline b{color:#1F1F22;font-size:13.5px}
+.sline i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sline i svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sline i.i-in{background:#F5C842;color:#1F1F22}.sline i.i-out{background:#303030;color:#fff}.sline i.i-st{background:#E9E6DF;color:#5C5A55}
+.scap{font-size:12px;color:var(--mut);margin-bottom:2px}
+#stock{position:relative;flex:1 1 0;min-height:0;display:flex;flex-direction:column}#stock .swrap{position:relative;flex:1 1 0;min-height:200px;display:flex}#stock .sscr{flex:1 1 0;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}#stock #area{display:block}#stock #sax{position:absolute;left:0;top:0;pointer-events:none}.card.s2:has(#stock){display:flex;flex-direction:column}
+.stip{position:absolute;z-index:6;min-width:210px;background:#fff;border:1px solid #ECEAE4;border-radius:12px;box-shadow:0 10px 28px rgba(31,31,34,.14);padding:12px 14px 10px;font-size:13px;pointer-events:none;display:none}
+.stip h4{margin:0 0 6px;padding-bottom:9px;border-bottom:1px solid #EFEDE7;font-size:13.5px;color:#1F1F22}
+.stip div{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:4px 0;color:#5C5A55}
+.stip div span{display:inline-flex;align-items:center}
+.stip b{color:#1F1F22;font-size:13.5px}
+.stip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.stip .end{border-top:1px solid #EFEDE7;margin-top:6px;padding-top:9px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
 .s2{grid-column:span 2}.s3{grid-column:span 3}.r2{grid-row:span 2}
 svg text{font-family:'Roboto',sans-serif}
@@ -119,8 +143,8 @@ th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10
 td{padding:10px 8px;border-top:1px solid var(--line);font-size:12.5px;vertical-align:middle}
 tr:nth-child(2) td{border-top:0}
 .pn{display:flex;align-items:center;gap:10px}.pn img{width:34px;height:34px;border-radius:9px;object-fit:contain;background:#F3F1EC;flex:none}
-.pn span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:420px}
-.pt{min-width:0}.pt small.epc{display:block;margin-top:3px;font:500 11px ui-monospace,Consolas,monospace;color:var(--mut);letter-spacing:.02em;cursor:help}
+.pn span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt{min-width:0}#alerts th,#alerts td{padding-left:12px;padding-right:12px}#alerts th:first-child,#alerts td:first-child{width:100%;max-width:0}#alerts th:not(:first-child),#alerts td:not(:first-child){white-space:nowrap}.pt small.epc{display:block;margin-top:3px;font:500 11px ui-monospace,Consolas,monospace;color:var(--mut);letter-spacing:.02em;cursor:help}
 /* dòng bấm được + ngăn chi tiết bên phải */
 #alerts tr.rw{cursor:pointer}
 #alerts tr.rw:hover td,#alerts tr.rw:focus-visible td{background:#FAF8F3}
@@ -154,7 +178,7 @@ tr:nth-child(2) td{border-top:0}
 .dw-l dt{font-size:13px}.dw-l dd{margin:0;font-size:13px;font-weight:500;text-align:right}
 .dw-t{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .dw-t li{border:1px solid #ECE8E1;border-radius:12px;padding:10px 10px 10px 12px}
-.dw-t li.hi{border-color:#232325;box-shadow:inset 0 0 0 1px #232325}
+.dw-ea{display:flex;align-items:center;gap:6px;flex:none}.dw-k{border:1px solid #E7C9C4;background:#fff;color:var(--crit);border-radius:8px;padding:3px 9px;font:500 12px Roboto,system-ui,sans-serif;cursor:pointer}.dw-k:hover{background:var(--crit-bg)}.dw-kq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--crit-bg);font-size:12px;color:var(--crit)}.dw-kq span{flex:1;min-width:150px}.dw-kq button{border:1px solid #E7C9C4;background:#fff;color:#5C5A55;border-radius:8px;padding:4px 10px;font:500 12px Roboto,system-ui,sans-serif;cursor:pointer}.dw-kq button.p{background:var(--crit);border-color:var(--crit);color:#fff}.dw-kok{margin:6px 0 0;font-size:12px;color:var(--good)}.dw-t li.kd code{color:#A19E96;text-decoration:line-through}.st.x{background:#ECEAE5;color:#87847C}.dw-t li.hi{border-color:#232325;box-shadow:inset 0 0 0 1px #232325}
 .dw-e{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dw-e code{font:500 12.5px ui-monospace,Consolas,monospace;letter-spacing:.02em;word-break:break-all}
 .dw-c{position:relative;border:0;background:none;width:28px;height:28px;border-radius:8px;color:#87847C;cursor:pointer;display:grid;place-items:center;flex:none}
@@ -227,6 +251,7 @@ p.empty{color:#A19E96;margin:8px 0}
 .seg2{display:flex;gap:4px;padding:3px;background:#F3F1EC;border-radius:999px}
 .seg2 button{border:0;background:none;padding:6px 12px;border-radius:999px;font:500 12px 'Roboto';color:#5C5A55;cursor:pointer}
 .seg2 button.on{background:#232325;color:#fff}
+.card.r2{contain:size;display:flex;flex-direction:column}.card.r2 .feed{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}
 .feed{list-style:none;margin:0;padding:0}
 .feed li{display:grid;grid-template-columns:32px 1fr auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:12.5px;align-items:start}
 .feed li:first-child{border:0;padding-top:2px}
@@ -264,20 +289,21 @@ p.empty{color:#A19E96;margin:8px 0}
    <a href="the-rfid-chi-tiet.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M10 10v4M13 10v4M16.5 10v4"/></svg>Thẻ RFID<span class="bd">2 chờ nhập</span></a>
    <a href="ton-kho.html"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Tồn kho</a>
    <a href="xuat-studio.html"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Xuất studio</a>
+   <a href="van-chuyen.html"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7.5 3L21 3zM10.5 13.5L14 21l7-18"/></svg>Vận chuyển</a>
   </nav>
  </div>
 </aside>
 <main>
  <header class="topbar"><button type="button" class="tb-ic" title="Thông báo" aria-label="Thông báo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg></button><div class="acct" id="acct"><button type="button" class="acct-btn" aria-haspopup="menu" aria-expanded="false"><span class="acct-av">T</span><span><b>Trang</b><small>Quản kho LUCKY</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button><ul class="acct-menu" role="menu"><li><a role="menuitem" href="dang-nhap.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h11"/></svg>Đăng xuất</a></li></ul></div></header>
  <div class="top">
-  <div><h1>Tổng quan</h1><p>Theo dõi sản phẩm và thẻ RFID của kho bạn phụ trách · cập nhật 18/11/2026 17:40</p></div>
+  <div><h1>Tổng quan</h1><p>Theo dõi sản phẩm và thẻ RFID của kho bạn phụ trách · cập nhật <span id="upd">18/11/2026</span> 17:40</p></div>
   <div class="tools"><span class="scope">Kho LUCKY</span></div>
  </div>
 
  <div class="kpis" id="kpis"></div>
 
  <div class="grid">
-  <div class="card s2"><div class="hd"><div class="ttl"><div><h3>Thẻ được gán theo ngày</h3><small>1/11 – 18/11/2026 · rê chuột vào cột để xem từng ngày</small></div></div><div style="display:flex;align-items:center;gap:16px"><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#87847C;white-space:nowrap"><i style="width:10px;height:10px;border-radius:3px;background:#F5C842;display:inline-block"></i>Ngày cao nhất</span><b id="aTotal" style="font-size:20px"></b></div></div><svg id="area" width="100%" height="230"></svg></div>
+  <div class="card s2"><div class="hd"><div class="ttl"><div><h3>Tồn kho</h3></div></div><a href="bao-cao-ton-kho.html" id="stkMore" title="Chi tiết tồn kho: từng lượt ra / vào, hàng chưa về, thất lạc" style="font-size:12px;color:#5C5A55;text-decoration:none;white-space:nowrap">Xem chi tiết ›</a></div><div id="stock"></div></div>
   <div class="card"><div class="hd"><div class="ttl"><h3>Mục đích sử dụng</h3></div></div><div class="dn"><svg id="dPurpose" width="150" height="150"></svg><div class="dl" id="lPurpose"></div></div></div>
   <div class="card"><div class="hd"><div class="ttl"><h3>Sản phẩm theo shop</h3></div><a id="allB" href="san-pham-chi-tiet.html" style="font-size:12px;color:#5C5A55;text-decoration:none;white-space:nowrap"></a></div><div class="hbar" id="cNganh"></div>
    <div class="hd" style="margin:18px 0 10px"><div class="ttl"><h3>Thẻ theo trạng thái</h3></div><small id="tagTotal"></small></div><div class="hbar" id="cTags"></div><div class="legend" id="legTags"></div></div>
@@ -294,11 +320,14 @@ p.empty{color:#A19E96;margin:8px 0}
 const D=[["462006215", "45662488099", "ad54960d-c59b-4a42-b926-5f22e898e035", "⭐ MOOD BLUR BALM STICK - Son dưỡng môi họa tiết nhung, 9 màu, 3,5g", "⭐09 HIP BROWN", "CLIO", "HB", "Sắc Đẹp", "Trang điểm", "Hàng mẫu livestream tháng 11", "Clio", "https://shopee.vn/a-i.462006215.45662488099", "https://cdn2-retail-images.kiotviet.vn/2026/07/31/khosample/3a097ab2a82f44488a74217cc9758e7a.png", "392700", "274890", "MIN", "Uyên", "Thỏi", "L6", "22/04/2029", "Còn nguyên", "", "", ""], ["138781248", "43929381964", "92ac9a17-7678-4bdd-8c97-9b1ad81e9016", "Kem chống nắng body dưỡng trắng Sunplay Skin Aqua UV Body Whitening Lotion 150g + Minisize Nước tẩy trang", "150g", "Sunplay", "HB", "Sắc Đẹp", "Chăm sóc da cơ thể", "Kèm quà tặng tẩy trang 40ml", "Sunplay", "https://shopee.vn/a-i.138781248.43929381964", "https://cdn2-retail-images.kiotviet.vn/2026/06/04/khosample/29a0ca3622454d31844474be15f48984.png", "222000", "175000", "MIT", "Hân", "Chai", "G", "05/04/2027", "Còn nguyên", "", "", ""], ["1685796704", "48212724407", "6e39331f-7dc3-4029-b5a3-bde25b4390b0", "Rojukiss Nước Tẩy Trang Làm Sạch Sâu Deep Cleansing Micellar Water 400ml", "400ml", "rojukiss", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu dùng cho KOL review", "Rojukiss Vietnam", "https://shopee.vn/a-i.1685796704.48212724407", "https://placehold.co/600x600/png?text=rojukiss", "219000", "129000", "MIT", "Lê Duy", "Chai", "G", "12/03/2029", "Đã sử dụng", "05/10/2026", "12 tháng", "Đã dùng khoảng 1/4 chai để quay review, nắp bật còn kín, không rò rỉ"], ["1223085409", "51106019359", "379d141c-e681-4e11-839d-64f8b9b924b6", "Kem đánh răng trắng sáng EUTHYMOL Whitening 20G", "20g", "EUTHYMOL", "HB", "Sắc Đẹp", "Chăm sóc răng miệng", "Hàng tặng kèm combo", "LG Premium Care", "https://shopee.vn/-HB-GIFT-Kem-%C4%91%C3%A1nh-r%C4%83ng-tr%E1%BA%AFng-s%C3%A1ng-EUTHYMOL-Whitening-20G-i.1223085409.51106019359", "https://cdn2-retail-images.kiotviet.vn/2026/06/04/khosample/e5c534bdeaf64befbbd1b016b0d62f21.png", "45000", "35000", "MIN", "Uyên", "Tuýp", "L6", "05/03/2028", "Còn nguyên", "", "", ""], ["1306398160", "40522198934", "54cd890d-fa2d-4ebf-b182-8c7ef49fc72b", "Lotion Cân Bằng Ẩm & Hỗ Trợ Làm Dịu Da Snowy Region 160ml", "160ml", "CHANDO", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu chụp ảnh sản phẩm", "Chando Himalaya", "https://shopee.vn/a-i.1306398160.40522198934", "https://cdn2-retail-images.kiotviet.vn/2026/08/06/khosample/0f6f2e6ccfda43918dbf10deeec4e19b.png", "329000", "259000", "MIT", "Trang", "Chai", "G", "27/05/2028", "Còn nguyên", "", "", ""], ["462006215", "47612491570", "8ad3880c-f508-455e-bce3-15b61094222f", "⭐ PORELESS PRIMER POT - Primer hũ, 3 loại, che phủ lỗ chân lông 10g", "#01 Natural", "Peripera", "HB", "Sắc Đẹp", "Trang điểm", "Hàng mẫu livestream tháng 11", "Clio", "https://shopee.vn/a-i.462006215.47612491570", "https://cdn2-retail-images.kiotviet.vn/2026/07/31/khosample/dfed904254de46d5b17ba562286f2d44.png", "320000", "224000", "MIN", "Uyên", "Hũ", "L6", "15/12/2028", "Còn nguyên", "", "", ""], ["462006215", "28745081057", "1c567478-38c1-47c5-9233-0761f44311ca", "⭐ Bảng tạo khối V-shading Detail- 3 màu, 9,8g", "#01 Neutral", "Peripera", "HB", "Sắc Đẹp", "Trang điểm", "Mẫu quay video hướng dẫn", "Clio", "https://shopee.vn/a-i.462006215.28745081057", "https://cdn1-retail-images.kiotviet.vn/2026/07/31/khosample/523dcdd0480b4d4ba3f97473597849b5.png", "380000", "266000", "MIN", "Uyên", "Hộp", "L6", "29/04/2029", "Còn nguyên", "", "", ""], ["193849872", "42315753244", "76072fc9-3b51-453f-80a1-20e6536906d5", "Mặt Nạ Đất Sét Đậu Đỏ Beauty Of Joseon Red Bean Refreshing Pore Mask 140ml", "140ml", "Beauty of Joseon", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu dùng cho KOL review", "beautyhub.vn", "https://shopee.vn/a-i.193849872.42315753244", "https://cdn2-retail-images.kiotviet.vn/2026/07/02/khosample/d87d5eacbeb24d89af29e5b3e367c544.png", "395000", "299000", "MIT", "Hân", "Hũ", "G", "09/10/2027", "Đã sử dụng", "21/10/2026", "12 tháng", "Đã dùng 2 lần để quay video, mặt sản phẩm có vết lấy, nắp và màng trong còn giữ"], ["193849872", "56657358792", "5a536f4b-8434-48db-ae7c-ea5ed0aa0409", "Dầu Xả Chando Himalaya Volumizing & Hydrating Conditioner Cấp Ẩm & Làm Phồng Tóc 600g", "600g", "CHANDO", "HB", "Sắc Đẹp", "Chăm sóc tóc", "Hàng mẫu chương trình 12.12", "beautyhub.vn", "https://shopee.vn/D%E1%BA%A7u-X%E1%BA%A3-Chando-Himalaya-Volumizing-Hydrating-Conditioner-C%E1%BA%A5p-%E1%BA%A8m-L%C3%A0m-Ph%E1%BB%93ng-T%C3%B3c-600g-i.193849872.56657358792", "https://cdn2-retail-images.kiotviet.vn/2026/06/04/khosample/89bd0a37ba6c440c8819ef1a2f780eb5.png", "289000", "219000", "MIT", "Hân", "Chai", "G", "06/10/2028", "Còn nguyên", "", "", ""], ["1582983276", "52752493596", "7fc50d88-581a-46b2-a5d6-072edd6e72ae", "Bảng Phấn Mắt 12 màu CLIO Pro Eye Palette Air (7.2g)", "#02 Coral Pink", "CLIO", "HB", "Sắc Đẹp", "Trang điểm", "Mẫu chụp ảnh sản phẩm", "clio_beautystore", "https://shopee.vn/B%E1%BA%A3ng-Ph%E1%BA%A5n-M%E1%BA%AFt-12-m%C3%A0u-CLIO-Pro-Eye-Palette-Air-(7.2g)-i.1582983276.52752493596", "https://cdn2-retail-images.kiotviet.vn/2026/07/31/khosample/a5f6d44f07ae41b696ade01ea79195cd.png", "549000", "439000", "MIN", "Uyên", "Hộp", "L6", "17/02/2029", "Còn nguyên", "", "", ""], ["1771668082", "45013487618", "66b9fac6-e97d-405e-8fc6-3b701b6992eb", "Sữa Tắm Serum Dove Dưỡng Thể Tái Tạo Độ Ẩm Sáng Mịn Rạng Rỡ Chăm Sóc Dịu Nhẹ Cho Da Chai 500G", "500g", "Dove", "HB", "Sắc Đẹp", "Tắm & chăm sóc cơ thể", "Hàng tặng kèm combo", "dove_store", "https://shopee.vn/S%E1%BB%AFa-T%E1%BA%AFm-Serum-Dove-D%C6%B0%E1%BB%A1ng-Th%E1%BB%83-T%C3%A1i-T%E1%BA%A1o-%C4%90%E1%BB%99-%E1%BA%A8m-S%C3%A1ng-M%E1%BB%8Bn-R%E1%BA%A1ng-R%E1%BB%A1-Ch%C4%83m-S%C3%B3c-D%E1%BB%8Bu-Nh%E1%BA%B9-Cho-Da-Chai-500G-i.1771668082.45013487618", "https://cdn2-retail-images.kiotviet.vn/2026/07/15/khosample/739bb2c508864c02a0781da7b5515ff1.png", "245000", "189000", "LUCKY", "Trang", "Chai", "L6", "19/10/2027", "Còn nguyên", "", "", ""], ["1794130819", "48259589572", "eb5b8b14-49b1-49e4-abec-854a84e79cce", "Son Dưỡng Hiệu Chỉnh Sắc Môi Tự Nhiên LipIce Sheer Color (2.4g)", "Đỏ cherry", "LipIce Sheer Color", "HB", "Sắc Đẹp", "Trang điểm", "Mẫu dùng cho KOL review", "rohto_mentholatum_official", "https://shopee.vn/Son-D%C6%B0%E1%BB%A1ng-Hi%E1%BB%87u-Ch%E1%BB%89nh-S%E1%BA%AFc-M%C3%B4i-T%E1%BB%B1-Nhi%C3%AAn-LipIce-Sheer-Color-(2.4g)-i.1794130819.48259589572", "https://cdn2-retail-images.kiotviet.vn/2026/06/03/khosample/6e24b8668f50483bb7b1ecce9a053987.png", "85000", "69000", "MIT", "Đức", "Thỏi", "G", "26/04/2027", "Còn nguyên", "", "", ""], ["1794130819", "40730320119", "486a3c30-c607-417e-9285-4859bf360f5e", "Son Dưỡng Môi Có Màu LipIce Sheer Color Q 2.4g Hiệu Chỉnh Sắc Môi Tự Nhiên Hương Trà Ngọt Ngào", "Hồng đào", "LipIce Sheer Color", "HB", "Sắc Đẹp", "Trang điểm", "Hàng mẫu livestream tháng 11", "rohto_mentholatum_official", "https://shopee.vn/Son-D%C6%B0%E1%BB%A1ng-M%C3%B4i-C%C3%B3-M%C3%A0u-LipIce-Sheer-Color-Q-2.4g-Hi%E1%BB%87u-Ch%E1%BB%89nh-S%E1%BA%AFc-M%C3%B4i-T%E1%BB%B1-Nhi%C3%AAn-H%C6%B0%C6%A1ng-Tr%C3%A0-Ng%E1%BB%8Dt-Ng%C3%A0o-i.1794130819.40730320119", "https://cdn2-retail-images.kiotviet.vn/2026/06/03/khosample/1adce990e7fd4b75aad5584d92e1bcb3.png", "89000", "72000", "MIT", "Đức", "Thỏi", "G", "28/03/2027", "Còn nguyên", "", "", ""], ["1794130819", "47809620239", "71523c16-e49e-4dce-bfff-e5b922c1c3cc", "Xịt khử mùi hương nước hoa Refre Whitening Perfume 30ml (Tùy chọn)", "Hương Sweet Floral", "Refre", "HB", "Sắc Đẹp", "Tắm & chăm sóc cơ thể", "Mẫu quay video hướng dẫn", "rohto_mentholatum_official", "https://shopee.vn/X%E1%BB%8Bt-Kh%E1%BB%AD-M%C3%B9i-H%C6%B0%C6%A1ng-Hoa-H%C6%B0%C6%A1ng-T%E1%BB%B1-Nhi%C3%AAn-Refre-Ng%E1%BB%8Dt-Ng%C3%A0o-To%E1%BA%A3-H%C6%B0%C6%A1ng-L%C3%A2u-30ml-i.1794130819.47809620239", "https://cdn2-retail-images.kiotviet.vn/2026/06/03/khosample/1ed34ad3087f40e9852f3883a6dab7f9.png", "99000", "79000", "MIT", "Đức", "Chai", "G", "09/01/2027", "Đã sử dụng", "20/06/2026", "6 tháng", "Đã xịt thử khoảng 5 lần khi quay video hướng dẫn, chai còn khoảng 95%, nắp còn kín"], ["1794130819", "57359538769", "9696eb4a-52f9-4853-a19c-c59951d2e156", "Dung Dịch Dưỡng Da MELANO CC Brightening Lotion Rich 170ml Dưỡng Ẩm Làm Đều Màu Da", "170ml", "melano cc", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Hàng mẫu chương trình 12.12", "rohto_mentholatum_official", "https://shopee.vn/Dung-D%E1%BB%8Bch-D%C6%B0%E1%BB%A1ng-Da-MELANO-CC-Brightening-Lotion-Rich-170ml-D%C6%B0%E1%BB%A1ng-%E1%BA%A8m-L%C3%A0m-%C4%90%E1%BB%81u-M%C3%A0u-Da-i.1794130819.57359538769", "https://cdn2-retail-images.kiotviet.vn/2026/06/03/khosample/88bc2bd7363344339240653280ebeae0.png", "385000", "309000", "MIT", "Đức", "Chai", "G", "30/04/2028", "Còn nguyên", "", "", ""], ["1833626766", "44911614313", "48624a7b-fd9b-426b-b3f0-ee465a835713", "Combo 1 Bột Tẩy Vết Bẩn Quần Áo Oxi Action 500g+1 Xịt Tẩy Vết Bẩn Trước Khi Giặt Vanish Oxi Action Everyday Stains 500ml", "500g + 500ml", "Vanish", "FMCG", "Nhà cửa & Đời sống", "Chất tẩy rửa", "Hàng tặng kèm combo", "vanish_official", "https://shopee.vn/a-i.1833626766.44911614313", "https://cdn2-retail-images.kiotviet.vn/2026/07/16/khosample/0363e24901bb4b409fb31e5f4395a980.png", "259000", "199000", "LUCKY", "Khang", "Bộ", "L6", "04/03/2028", "Còn nguyên", "", "", ""], ["1431787676", "55608930074", "247ce034-ece3-4eb9-966b-b41fd646866f", "Sữa chống nắng dành cho mặt Cancer Council invisible fluid SPF50+ kết cấu mỏng nhẹ, thấm nhanh 50ml CA0002", "50ml", "Cancer Council", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu chụp ảnh sản phẩm", "cancercouncil.vn", "https://shopee.vn/S%E1%BB%AFa-ch%E1%BB%91ng-n%E1%BA%AFng-Cancer-Council-SPF50-k%E1%BA%BFt-c%E1%BA%A5u-m%E1%BB%8Fng-nh%E1%BA%B9-50ml-CA0002-i.1431787676.55608930074", "https://cdn2-retail-images.kiotviet.vn/2026/06/17/khosample/7eaecd03cbd94652b06a1d1b698c0515.png", "490000", "399000", "MIN", "Lan Thi", "Tuýp", "L6", "01/07/2027", "Còn nguyên", "", "", ""], ["1431787676", "42430081245", "ee8e84e5-0695-43ef-bf27-ff8febabeb5e", "Son dưỡng môi chống nắng chiết xuất Raspberry Cancer Council SPF50+ 15g CA0009", "15g", "Cancer Council", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu dùng cho KOL review", "cancercouncil.vn", "https://shopee.vn/Son-d%C6%B0%E1%BB%A1ng-m%C3%B4i-ch%E1%BB%91ng-n%E1%BA%AFng-chi%E1%BA%BFt-xu%E1%BA%A5t-Raspberry-Cancer-Council-SPF50-15g-CA0009-i.1431787676.42430081245", "https://cdn2-retail-images.kiotviet.vn/2026/06/17/khosample/67ca6265c70546dc9e1bbbdf508c9e27.png", "220000", "179000", "MIN", "Lan Thi", "Thỏi", "L6", "01/08/2027", "Còn nguyên", "", "", ""], ["1334586912", "44717720580", "3cb08e9f-318e-4184-86a9-c7d133d71f6d", "Khăn Len Quàng Cổ WHO.A.U Steve Cable Muffler_WHAMGBT21A", "(20) Red", "WHO.A.U", "Fashion", "Thời Trang Nữ", "Phụ kiện thời trang", "Mẫu chụp lookbook thu đông", "whoau_vietnam", "https://shopee.vn/a-i.1334586912.44717720580", "https://placehold.co/600x600/png?text=WHO.A.U", "929000", "836100", "MIN", "Đức", "Cái", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["1334586912", "55668612447", "089e84da-eed7-4dfd-88db-1840221304ec", "Áo Khoác Phao WHO.A.U Steve Corduroy Padding_WHJPGBV13F", "(39) Ivory,(85) S", "WHO.A.U", "Fashion", "Thời Trang Nữ", "Áo khoác", "Mẫu chụp lookbook thu đông", "whoau_vietnam", "https://shopee.vn/a-i.1334586912.55668612447", "https://placehold.co/600x600/png?text=WHO.A.U", "2319000", "2087100", "MIN", "Đức", "Cái", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["1334586912", "48369241784", "3be64871-1dc5-4bc6-9a3c-a9d848a5ab71", "Áo Khoác 2 Mặt WHO.A.U Steve Reversible Puffer Padding(U)[B]_WHJPGBV11U", "(39) Ivory,(100) L", "WHO.A.U", "Fashion", "Thời Trang Nữ", "Áo khoác", "Mẫu livestream thời trang", "whoau_vietnam", "https://shopee.vn/a-i.1334586912.48369241784", "https://placehold.co/600x600/png?text=WHO.A.U", "2319000", "2087100", "MIN", "Đức", "Cái", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["174232562", "49218825272", "9dd75b0d-83f1-4fc7-8f71-ca8eb1e39116", "Giày Clog Nữ Skechers Foamies Max Cushioning Elite Carnations Thường Ngày - 111699-OWBL", "Off White/Blue,US: 5", "Skechers", "Fashion", "Giày Dép Nữ", "Giày đế bằng", "Mẫu quay video try-on", "skechers_official", "https://shopee.vn/a-i.174232562.49218825272", "https://placehold.co/600x600/png?text=Skechers", "1790000", "1253000", "MIN", "Đức", "Đôi", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["174232562", "55518018637", "e126149b-59f7-4e73-92c4-e3e4c82d1374", "Giày Búp Bê Nữ Skechers Slip-Ins Modern Comfort Graceful Trend Seeker Thường Ngày - 100970-LIL Air-Cooled Memory Foam", "Lilac,US: 7", "Skechers", "Fashion", "Giày Dép Nữ", "Giày đế bằng", "Mẫu quay video try-on", "skechers_official", "https://shopee.vn/a-i.174232562.55518018637", "https://placehold.co/600x600/png?text=Skechers", "1790000", "1700500", "MIN", "Đức", "Đôi", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["174232562", "41634959154", "95d9c14d-a8f4-4656-aa70-959acd07e534", "Giày Thể Thao Nữ Skechers Slip-Ins Sport Active Virtue Mystic Thường Ngày - 104747-BKGY Air-Cooled Memory Foam", "Black/Gray,US: 7", "Skechers", "Fashion", "Giày Dép Nữ", "Giày thể thao", "Mẫu livestream thời trang", "skechers_official", "https://shopee.vn/a-i.174232562.41634959154", "https://placehold.co/600x600/png?text=Skechers", "1990000", "1990000", "MIN", "Đức", "Đôi", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["1664782144", "57868253630", "f82fe8a7-0ba5-42d5-983c-7251facb72d1", "Nước hoa nam Carolina Herrera Bad Boy Cobalt Absolute Eau de Parfum Absolute 50ml", "50ML", "Carolina Herrera", "HB", "Sắc Đẹp", "Nước hoa", "Mẫu test mùi cho KOL", "Carolina Herrera", "https://shopee.vn/a-i.1664782144.57868253630", "https://placehold.co/600x600/png?text=Carolina+Herrera", "3400000", "3399000", "MIN", "Uyên", "Chai", "L6", "15/06/2029", "Đã sử dụng", "12/09/2026", "36 tháng", "Đã xịt test mùi khoảng 10 lần, chai còn khoảng 90%, hộp giấy hơi móp góc"]];
 const KHO=['LUCKY','MIN','MIT'],MD=['Daily','SBE','Mega','Minigame','Trả brand','Event'];
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const TODAY=new Date(2026,10,18);
+// "hôm nay" của dữ liệu mẫu = ngày thật; các ngày mẫu (dựng quanh 18/11/2026) dời theo SH ngày cho khớp
+const SH=Math.max(0,Math.round(((d=>(d.setHours(0,0,0,0),d))(new Date())-new Date(2026,10,18))/864e5));
+const TODAY=new Date(2026,10,18+SH);
 const pd=s=>{if(!s)return null;const[d,m,y]=s.split('/').map(Number);return new Date(y,m-1,d)};
 const days=d=>Math.round((d-TODAY)/864e5);
 // hạn dùng thực tế: ngày đến sớm hơn giữa HSD (cột 19) và ngày mở bao bì (cột 21) + thời hạn sau mở (cột 22, vd "12 tháng")
 const fd=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+document.getElementById('upd').textContent=fd(TODAY);
 const exp=r=>{const hsd=pd(r[19]),m=parseInt(r[22]);let pao=null;if(r[21]&&m){pao=pd(r[21]);pao.setMonth(pao.getMonth()+m)}
  return pao&&(!hsd||pao<hsd)?{d:pao,by:'pao'}:{d:hsd,by:'hsd'}};
 // thẻ: cùng cách tạo với trang Thẻ RFID (kể cả ngày gán)
@@ -307,12 +336,12 @@ const T=[];D.forEach((r,i)=>{const n=1+(i%3);for(let k=1;k<=n;k++){const out=(i%
 // người mượn của thẻ đang mượn — tên lấy từ danh sách "Người mượn" ở trang admin (gán tạm theo sản phẩm)
 const BW=['KOC-Thu Trang','KOL-Vy','Host-Bảo Ngọc','Team Social','KOL-Linh'];
 T.forEach(t=>{if(t.st==='Đang mượn')t.bw=BW[t.i%BW.length]});
-// ngày gán thẻ: phần lớn gán trong 1–18/11/2026; khoảng 1/3 sản phẩm gán từ trước (lùi 35–235 ngày) để tab Tồn kho có hàng lưu kho lâu
-T.forEach(t=>{const k=+t.epc.slice(-2);t.gd=t.i%3===0?new Date(2026,10,18-(35+(t.i*41)%200)+k):new Date(2026,10,t.day);
- t.day=t.gd.getFullYear()===2026&&t.gd.getMonth()===10&&t.gd.getDate()<=18?t.gd.getDate():0});
+// ngày gán thẻ: phần lớn gán trong 18 ngày gần nhất; khoảng 1/3 sản phẩm gán từ trước (lùi 35–235 ngày) để tab Tồn kho có hàng lưu kho lâu
+T.forEach(t=>{const k=+t.epc.slice(-2);t.gd=t.i%3===0?new Date(2026,10,SH+18-(35+(t.i*41)%200)+k):new Date(2026,10,SH+t.day);
+ t.day=(x=>x>=1&&x<=18?x:0)(18+days(t.gd))});
 // 2 sản phẩm tồn lâu nhất có thêm thẻ gán sau đó (77 và 8 ngày trước) — để thấy trường hợp nhiều thẻ cùng tồn kho
 [...new Set(T.filter(t=>t.i%3===0).map(t=>t.i))].sort((a,b)=>(b*41)%200-(a*41)%200).slice(0,2).forEach(i=>{const r=D[i],n=T.filter(t=>t.i===i).length;
- [[n+1,77],[n+2,8]].forEach(([k,ago])=>{const gd=new Date(2026,10,18-ago);T.push({r,i,epc:'E2003412'+String(r[1]).padStart(14,'0')+String(k).padStart(2,'0'),md:MD[i%MD.length],st:'Trong kho',kho:r[15],gd,day:gd.getMonth()===10?gd.getDate():0})})});
+ [[n+1,77],[n+2,8]].forEach(([k,ago])=>{const gd=new Date(2026,10,SH+18-ago);T.push({r,i,epc:'E2003412'+String(r[1]).padStart(14,'0')+String(k).padStart(2,'0'),md:MD[i%MD.length],st:'Trong kho',kho:r[15],gd,day:(x=>x>=1&&x<=18?x:0)(18+days(gd))})})});
 // ngày mượn / hạn trả (mượn 14 ngày) / ngày thất lạc — dữ liệu mẫu, sau này lấy từ phiếu mượn và lịch sử quét
 T.forEach(t=>{if(t.st==='Trong kho')return;
  t.tf=new Date(t.gd);t.tf.setDate(t.tf.getDate()+t.i%4);if(t.tf>TODAY)t.tf=new Date(TODAY);
@@ -326,11 +355,42 @@ function ring(svg,pct,size,stroke,color,track,lb){const r=(size-stroke)/2,c=size
 const cur='LUCKY';
 function tabs(){document.getElementById('tabs').innerHTML=[['ALL','Tất cả kho'],...KHO.map(k=>[k,'Kho '+k])].map(([k,l])=>`<button class="${cur===k?'on':''}" onclick="cur='${k}';render()">${l}</button>`).join('')}
 const IC={tag:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M10 10v4M13 10v4M16.5 10v4"/>',box:'<path d="M3.5 7.5h17v-3h-17zM5 7.5l.7 11a2 2 0 0 0 2 1.9h8.6a2 2 0 0 0 2-1.9l.7-11"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>'};
+// thẻ đã xuất studio rồi mang về trong 18 ngày gần nhất (dữ liệu mẫu) — để khung Tồn kho có cả lượt nhận lại; rt = [ngày xuất, ngày nhận lại]
+T.forEach(t=>{if(t.st!=='Trong kho')return;const k=+t.epc.slice(-2),g=t.day;if((t.i+k)%3)return;const o=g+1+t.i%5,b=o+1+(t.i+k)%3;if(b<=18)t.rt=[o,b]});
+// === DỮ LIỆU MẪU THÊM: lịch sử ~11 tháng, nhiều lượt ra / vào và nhiều trạng thái ===
+// mỗi thẻ thêm: gán thẻ (nhập mới) → nằm kho một thời gian → đi live studio (về trong 0–2 ngày) hoặc cho mượn (3–20 ngày) → về kho … lặp lại;
+// lượt cuối có thể đang ở studio, đang mượn (quá hạn hay chưa), thất lạc, hoặc thẻ đã tiêu hủy. hx = các lượt đã xong: [ngày, s|b|r, nơi đến]
+{const rnd=(x=>()=>(x=(x*1103515245+12345)%2147483648)/2147483648)(20261118),pick=a=>a[Math.floor(rnd()*a.length)];
+ const SD=['Studio 2','Studio 3','Studio 5'],BY=['Khang','Lucky','Min'],BR=['KOC-Thu Trang','KOL-Vy','Host-Bảo Ngọc','Team Social','KOL-Linh'];
+ const ago=(dd,h)=>new Date(2026,10,SH+18-dd,h||0,0),seq={},NW=new Date(2026,10,SH+18,10,0); // NW = "bây giờ" của dữ liệu mẫu (10:00 hôm nay)
+ [['LUCKY',24],['MIN',36],['MIT',30]].forEach(([kh,N])=>{const P=D.map((r,i)=>i).filter(i=>D[i][15]===kh);if(!P.length)return;
+  for(let q=0;q<N;q++){const i=pick(P),r=D[i],k=seq[i]=(seq[i]||9)+1,g0=Math.floor(Math.pow(rnd(),1.5)*330)+1,gd=ago(g0,8+Math.floor(rnd()*9));
+   const t={r,i,epc:'E2003412'+String(r[1]).padStart(14,'0')+String(k).padStart(2,'0'),md:MD[(i+k)%MD.length],st:'Trong kho',kho:kh,gd,hx:[],x:1};
+   let dd=g0;
+   for(;;){dd-=2+Math.floor(rnd()*28);if(dd<0)break; // nằm kho 2–30 ngày rồi mới có lượt tiếp theo
+    if(rnd()<.012){t.kill={was:'Trong kho',d:ago(dd,16)};break} // hết hạn / hỏng → tiêu hủy
+    const live=rnd()<.68,out=ago(dd,live?(rnd()<.5?13:19):9),len=live?Math.floor(rnd()*3):3+Math.floor(rnd()*18),back=ago(dd-len,live?(len?10:out.getHours()+4):15),pl=live?pick(SD):pick(BR);
+    if(!live&&dd>20&&rnd()<.07){t.st='Thất lạc';t.tf=out;t.bw=pl;break} // cho mượn rồi không trả lại được → thất lạc
+    if(back<=NW&&dd-len>=0){t.hx.push([out,live?'s':'b',pl],[back,'r',pl]);dd-=len;continue}
+    // lượt cuối chưa về
+    if(live){t.st='Đang ở studio';t.sd=pl;t.by=pick(BY);t.tf=out;t.end=new Date(out);t.end.setHours(out.getHours()+4);t.px='PX-'+String(out.getDate()).padStart(2,'0')+String(out.getMonth()+1).padStart(2,'0')+'-0'+(1+q%3)}
+    else{t.tf=out;t.bw=pl;t.due=new Date(out);t.due.setDate(out.getDate()+14);t.st=dd>35&&rnd()<.6?'Thất lạc':'Đang mượn'}
+    break}
+   t.day=(x=>x>=1&&x<=18?x:0)(18+days(gd));T.push(t)}})}
+// thêm 3 lượt tiêu hủy trong 30 ngày gần nhất (mỗi kho 1 lượt) để nhật ký có đủ mọi nghiệp vụ: chọn thẻ đang trong kho, lượt cuối cách ngày hủy ≥ 3 ngày
+{const ag=(dd,h)=>new Date(2026,10,SH+18-dd,h,0);
+ [['LUCKY',[4,9,15]],['MIN',[11,6,20]],['MIT',[19,8,25,2]]].forEach(([kh,L])=>L.some(dd=>{const d=ag(dd,16),t=T.find(t=>t.x&&t.kho===kh&&!t.kill&&t.st==='Trong kho'&&Math.max(+t.gd,...t.hx.map(h=>+h[0]))<d-3*864e5);if(t)t.kill={was:'Trong kho',d};return t}));
+ // kho LUCKY: 1 món đang cho mượn không trả được → báo thất lạc trong tháng này
+ const lk=T.find(t=>t.x&&t.kho==='LUCKY'&&t.st==='Đang mượn'&&t.tf<ag(10,0)&&t.tf>ag(28,0))||T.find(t=>t.x&&t.kho==='LUCKY'&&t.st==='Đang mượn'&&t.tf>ag(20,0));if(lk){lk.st='Thất lạc';delete lk.due}}
+// === HẾT DỮ LIỆU MẪU THÊM ===
+// khung Tồn kho: cột đang xem theo 'd' ngày (1 tháng gần nhất: 30–31 ngày, cuộn ngang nếu không đủ chỗ) · 'w' tuần (8 tuần gần nhất) · 'm' tháng (12 tháng gần nhất) · 'q' quý (4 quý của năm nay) · 'y' năm (năm trước, năm nay)
+let stkP='d';
+document.addEventListener('click',ev=>{if(!ev.target.closest('#area')){const t=document.getElementById('stip'),l=document.getElementById('sgd');if(t)t.style.display='none';if(l)l.style.display='none';const o=document.getElementById('sdot');if(o)o.style.display='none'}});
 function render(){
- const P=D.filter(r=>cur==='ALL'||r[15]===cur), TT=T.filter(t=>cur==='ALL'||t.kho===cur);
+ const P=D.filter(r=>cur==='ALL'||r[15]===cur), TA=T.filter(t=>cur==='ALL'||t.kho===cur), TT=TA.filter(t=>!t.kill);
  const soon=P.filter(r=>{const d=exp(r).d;return d&&days(d)<=90&&days(d)>=0});
  const used=P.filter(r=>r[20]&&r[20]!=='Còn nguyên');
- const out=TT.filter(t=>t.st==='Đang mượn'),lost=TT.filter(t=>t.st==='Thất lạc'),inn=TT.length-out.length-lost.length;
+ const out=TT.filter(t=>t.st==='Đang mượn'),lost=TT.filter(t=>t.st==='Thất lạc'),std=TT.filter(t=>t.st==='Đang ở studio'),inn=TT.length-out.length-lost.length-std.length;
  const byDay=Array.from({length:18},(_,d)=>TT.filter(t=>t.day===d+1).length);
  let acc=0;const cum=byDay.map(v=>acc+=v);const last7=byDay.slice(-7).reduce((a,b)=>a+b,0);
  // KPI
@@ -341,15 +401,66 @@ function render(){
   {ic:'swap',l:'Thẻ đang mượn',v:out.length,s:`${lost.length} thẻ thất lạc`,m:null,ak:'tag'}];
  // 2 ô đầu mở trang chi tiết; 2 ô cuối nhảy xuống bảng "Cần chú ý" đúng tab
  document.getElementById('kpis').innerHTML=K.map(k=>`<a class="card kpi" href="${k.href||'#alerts'}"${k.ak?` data-ak="${k.ak}"`:''}><div class="ic"><svg viewBox="0 0 24 24">${IC[k.ic]}</svg></div><span>${k.l}</span><b>${k.v}</b><small>${k.s}</small></a>`).join('');
- // CỘT theo ngày
- const svg=document.getElementById('area');const W=svg.clientWidth||600,H=230,pl=30,pr=6,pt=26,pb=26;const mx=Math.max(...byDay,1),yT=Math.ceil(mx/2)*2||2;
- const bw=(W-pl-pr)/byDay.length,Y=v=>H-pb-v/yT*(H-pt-pb);let g='';
- for(let v=0;v<=yT;v+=yT/2){g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EFEDE7" stroke-dasharray="3 4"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#A19E96">${v}</text>`}
- byDay.forEach((v,i)=>{const x=pl+i*bw+bw*.2,w=bw*.6,y=Y(v),h=H-pb-y,hi=v===mx&&v>0;
-  g+=`<rect x="${x}" y="${y}" width="${w}" height="${Math.max(h,0)}" rx="5" fill="${hi?'#F5C842':'var(--bar-soft)'}" data-t="${i+1}/11/2026: ${v} thẻ được gán"/>`;
-  if(hi&&v)g+=`<text x="${x+w/2}" y="${y-7}" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1F22">${v}</text>`;
-  if(i%3===0||i===byDay.length-1)g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="#A19E96">${i+1}/11</text>`});
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;document.getElementById('aTotal').textContent=TT.length+' thẻ';
+ // TỒN KHO: số thẻ đang có trong kho + cột nhập / xuất mỗi ngày / tuần / tháng / năm (tính đến hôm nay)
+ // nhập = gán thẻ mới (n) + nhận lại từ studio (r); xuất = xuất studio (s) + cho mượn (b, thẻ thất lạc tính vào mượn)
+ const ev=[];TA.forEach(t=>{ev.push([t.gd,'n']);const st0=t.kill?t.kill.was:t.st;if(st0!=='Trong kho')ev.push([t.tf,st0==='Đang ở studio'?'s':'b']);else if(t.kill)ev.push([t.kill.d,'h']);
+  if(t.rt){ev.push([new Date(2026,10,SH+t.rt[0]),'s']);ev.push([new Date(2026,10,SH+t.rt[1]),'r'])}(t.hx||[]).forEach(x=>ev.push([x[0],x[1]]))});
+ const D0=(y,m,d)=>new Date(y,m,d),dm=x=>x.getDate()+'/'+(x.getMonth()+1);
+ // mỗi cột: [từ ngày, đến trước ngày, nhãn dưới cột, tên đầy đủ]
+ let BK;
+ if(stkP==='d'){const s0=D0(TODAY.getFullYear(),TODAY.getMonth()-1,TODAY.getDate()+1),n=Math.round((TODAY-s0)/864e5)+1;BK=Array.from({length:n},(_,j)=>{const s=D0(s0.getFullYear(),s0.getMonth(),s0.getDate()+j);return[s,D0(s0.getFullYear(),s0.getMonth(),s0.getDate()+j+1),j===n-1?'Hôm nay':dm(s),dm(s)]})}
+ else if(stkP==='w'){const mon=SH+18-(TODAY.getDay()+6)%7;BK=Array.from({length:8},(_,i)=>{const s=D0(2026,10,mon-7*(7-i)),l=D0(2026,10,mon-7*(7-i)+6);return[s,D0(2026,10,mon-7*(7-i)+7),i===7?'Tuần này':dm(s),`Tuần ${dm(s)} – ${dm(l)}`]})}
+ else if(stkP==='m')BK=Array.from({length:12},(_,i)=>{const s=D0(TODAY.getFullYear(),TODAY.getMonth()-11+i,1);return[s,D0(TODAY.getFullYear(),TODAY.getMonth()-10+i,1),'T'+(s.getMonth()+1),`Tháng ${s.getMonth()+1}/${s.getFullYear()}`]});
+ else if(stkP==='q'){const Yr=TODAY.getFullYear(),q0=Math.floor(TODAY.getMonth()/3);BK=Array.from({length:4},(_,q)=>[D0(Yr,3*q,1),D0(Yr,3*q+3,1),q===q0?'Quý này':`Q${q+1}/${String(Yr).slice(2)}`,`Quý ${q+1}/${Yr}`])}
+ else BK=[TODAY.getFullYear()-1,TODAY.getFullYear()].map(y=>[D0(y,0,1),D0(y+1,0,1),''+y,'Năm '+y]);
+ const U={d:['ngày','14 ngày trước có'],w:['tuần','8 tuần trước có'],m:['tháng','12 tháng trước có'],y:['năm','Trước năm '+(TODAY.getFullYear()-1)+' có']}[stkP];
+ const cnt=(s,e,k)=>ev.filter(x=>x[0]>=s&&x[0]<e&&k.includes(x[1])).length;
+ const first=BK[0][0],lastE=BK[BK.length-1][1],open=cnt(new Date(0),first,'nr')-cnt(new Date(0),first,'sbh'),rgc=k=>cnt(first,lastE,k);
+ let run=open;const col=BK.map(([s,e,l,tp])=>{const a=cnt(s,e,'nr'),b=cnt(s,e,'sbh');run+=a-b;return{d0:s,l,tp,a,b,v:run,n:cnt(s,e,'n'),r:cnt(s,e,'r'),s:cnt(s,e,'s'),m:cnt(s,e,'b'),h:cnt(s,e,'h')}});
+ const sNow=run,tN=rgc('nr'),tX=rgc('sbh'),sPr=new Set(TT.filter(t=>t.st==='Trong kho').map(t=>t.r)).size;
+ // bố cục: tiêu đề + link trang Tồn kho (góc trên phải) · số lớn + "đang có trong kho · N sản phẩm" + nút kỳ trên một dòng · chú thích màu ngay trên biểu đồ
+ document.getElementById('stkMore').href=`bao-cao-ton-kho.html?kho=LUCKY&lock=1&p=${stkP}`; // mở Chi tiết tồn kho đúng kho, đúng phạm vi, đúng kiểu kỳ
+ const segH=[['d','Ngày'],['w','Tuần'],['m','Tháng'],['q','Quý'],['y','Năm']].map(([k,l])=>`<button type="button" class="${stkP===k?'on':''}" onclick="stkP='${k}';render()">${l}</button>`).join('');
+ document.getElementById('stock').innerHTML=`<div class="stk2"><b>${sNow}</b><em>thẻ</em><span class="sd">đang có trong kho · ${sPr} sản phẩm</span><div class="seg2" id="stkSeg">${segH}</div></div><div class="scap">`
+  +`<i style="width:9px;height:9px;border-radius:2px;display:inline-block;vertical-align:-1px;margin:0 4px 0 0;background:#303030"></i>Nhập mới<i style="width:9px;height:9px;border-radius:2px;display:inline-block;vertical-align:-1px;margin:0 4px 0 8px;background:#B4AFA5"></i>Nhập lại kho<i style="width:9px;height:9px;border-radius:2px;display:inline-block;vertical-align:-1px;margin:0 4px 0 8px;background:#F5C842"></i>Xuất kho<i style="width:9px;height:9px;border-radius:2px;display:inline-block;vertical-align:-1px;margin:0 4px 0 8px;background:#C0392B"></i>Tiêu hủy<i style="display:inline-block;width:14px;height:2px;background:#1D8A7A;vertical-align:middle;margin:0 4px 0 8px"></i>Tồn kho</div><div class="swrap"><div class="sscr" id="sscr"><svg id="area"></svg></div><svg id="sax" aria-hidden="true"></svg></div><div class="stip" id="stip"></div>`;
+ // mỗi kỳ 2 cột nhập (than) / xuất (vàng) + đường tồn cuối kỳ (xanh, cong mềm, số đen ở mỗi điểm), chung một trục; rê chuột / chạm vào kỳ để xem chi tiết
+ const svg=document.getElementById('area'),box=document.getElementById('sscr'),W0=box.clientWidth||516,W=Math.max(W0,/* mọi phạm vi: mỗi kỳ tối thiểu 80px, không đủ chỗ thì cuộn ngang */34+col.length*/* mỗi ngày đủ rộng cho 2 số trên đỉnh cột, kể cả hàng trăm / hàng nghìn */Math.max(80,String(Math.max(...col.map(c=>Math.max(c.a,c.b)),1)).length*16+36)),H=(box.style.overflowX=W>W0?'auto':'hidden',svg.style.width=W+'px',svg.style.height='1px',box.clientHeight)||230,/* đặt bề ngang trước rồi mới đo cao: thanh cuộn ngang (nếu có) không che nhãn ngày */pl=Math.max(26,String(Math.max(...col.map(c=>Math.max(c.a,c.b,c.v)),1)).length*6.5+14),pr=8,pt=30,pb=20,mx=Math.max(...col.map(c=>Math.max(c.a,c.b,c.v)),1),yT=mx>10?Math.ceil(mx/10)*10:Math.ceil(mx/2)*2||2,bw=(W-pl-pr)/col.length,Y=v=>H-pb-v/yT*(H-pt-pb);let g='';
+ for(let v=0;v<=yT;v+=yT/2)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EFEDE7" stroke-dasharray="3 4"/><text x="${pl-7}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#A19E96">${v}</text>`;
+ col.forEach((c,i)=>{const w=Math.min(bw*.3,22),cx=pl+(i+.5)*bw;
+  // cột chồng: Nhập = nhập mới (đen) + nhập lại (xám, hàng đi live / cho mượn mang về) · Xuất = xuất kho (vàng: studio, cho mượn) + tiêu hủy (đỏ); số trên đỉnh = tổng
+  [[[c.n,'#303030'],[c.r,'#B4AFA5']],[[c.s+c.m,'#F5C842'],[c.h,'#C0392B']]].forEach((seg,k)=>{const gp=Math.min(bw*.12,10),x=k?cx+gp/2:cx-w-gp/2 /* 2 cột tách nhau để số trên đỉnh không đè số của đường tồn */,tot=seg[0][0]+seg[1][0];if(!tot)return;let acc=0;
+   seg.forEach(([v,f])=>{if(!v)return;const y0=Y(acc),y1=Y(acc+v);acc+=v;g+=`<rect x="${x}" y="${y1}" width="${w}" height="${Math.max(y0-y1-(acc<tot?1:0),1)}" rx="${acc<tot?0:2}" fill="${f}"/>`});
+   g+=`<text x="${x+w/2}" y="${Y(tot)-3}" text-anchor="middle" font-size="9.5" fill="#87847C">${tot}</text>`})});
+ const LP=col.map((c,i)=>[pl+(i+.5)*bw,Y(c.v)]);
+ // đường tồn kho: cong mềm (không vượt quá điểm thật), chấm nhỏ, số mỗi điểm màu đen
+ const mono=P=>{const n=P.length;if(n<2)return `M${P[0][0]} ${P[0][1]}`;const d=[],m=[];for(let i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));
+  m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){if(!d[i]){m[i]=m[i+1]=0;continue}const a=m[i]/d[i],b=m[i+1]/d[i],q=a*a+b*b;if(q>9){const t=3/Math.sqrt(q);m[i]=t*a*d[i];m[i+1]=t*b*d[i]}}
+  let p=`M${P[0][0]} ${P[0][1]}`;for(let i=0;i<n-1;i++){const h=(P[i+1][0]-P[i][0])/3;p+=`C${P[i][0]+h} ${P[i][1]+m[i]*h} ${P[i+1][0]-h} ${P[i+1][1]-m[i+1]*h} ${P[i+1][0]} ${P[i+1][1]}`}return p};
+ const lp=mono(LP),lx=LP[LP.length-1];
+ g+=`<path d="${lp}" fill="none" stroke="#1D8A7A" stroke-width="2.2" stroke-linecap="round"/>`;
+ // mỗi điểm: chấm nhỏ + số màu đen (viền trắng mảnh để dễ đọc khi gần cột)
+ LP.forEach(([x,y],i)=>{const t=String(col[i].v),last=i===LP.length-1;
+  g+=`<circle cx="${x}" cy="${y}" r="${last?4.5:3}" fill="#1D8A7A"/><text x="${x}" y="${y-9}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F1F22" stroke="#fff" stroke-width="3" paint-order="stroke">${t}</text>`});
+ 
+ col.forEach((c,i)=>{const cx=pl+(i+.5)*bw,last=i===col.length-1;
+  if(c.l)g+=`<text x="${cx}" y="${H-5}" text-anchor="middle" font-size="10.5" font-weight="${last?700:400}" fill="${last?'#1F1F22':'#A19E96'}">${c.l}</text>`;
+  g+=`<rect x="${pl+i*bw}" y="0" width="${bw}" height="${H-pb}" fill="transparent" data-k="${i}" style="cursor:pointer"/>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.width=W+'px';svg.style.height=H+'px';
+ // cuộn ngang (tab Ngày): mở sẵn ở cuối (hôm nay); trục số vẽ lại trên lớp nền trắng cố định bên trái
+ const ax=document.getElementById('sax');if(W>W0){let a=`<rect width="${pl}" height="${H}" fill="#fff"/>`;for(let v=0;v<=yT;v+=yT/2)a+=`<text x="${pl-7}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#A19E96">${v}</text>`;ax.setAttribute('width',pl);ax.setAttribute('height',H);ax.innerHTML=a;ax.style.display=''}else ax.style.display='none';
+ requestAnimationFrame(()=>box.scrollLeft=box.scrollWidth);
+ svg.innerHTML=g+`<line id="sgd" y1="${pt-6}" y2="${H-pb}" stroke="#1D8A7A" stroke-dasharray="3 3" opacity=".55" style="display:none"/><circle id="sdot" r="4.5" fill="#fff" stroke="#1D8A7A" stroke-width="2.5" style="display:none"/>`;
+ // khung chi tiết khi rê chuột / chạm vào một kỳ: tồn đầu kỳ, nhập, xuất, tồn cuối kỳ
+ const tip=document.getElementById('stip'),gd=document.getElementById('sgd'),hd={d:'ngày',w:'tuần',m:'tháng',y:'năm'}[stkP];
+ const showK=i=>{const c=col[i],cx=pl+(i+.5)*bw;gd.setAttribute('x1',cx);gd.setAttribute('x2',cx);gd.style.display='';const dt=document.getElementById('sdot');dt.setAttribute('cx',cx);dt.setAttribute('cy',Y(c.v));dt.style.display='';
+  tip.innerHTML=`<h4>${stkP==='d'?'Ngày '+fd(c.d0):c.tp}</h4><div><span>Tồn đầu ${hd}</span><b>${c.v-c.a+c.b}</b></div>`
+   +`<div><span><i style="background:#303030"></i>Nhập mới</span><b>+${c.n}</b></div><div><span><i style="background:#B4AFA5"></i>Nhập lại kho</span><b>+${c.r}</b></div>`+`<div><span><i style="background:#F5C842"></i>Xuất kho</span><b>−${c.s+c.m}</b></div>${c.h?`<div><span><i style="background:#C0392B"></i>Tiêu hủy</span><b>−${c.h}</b></div>`:''}`
+   +`<div class="end"><span><i style="background:#1D8A7A"></i>Tồn cuối ${hd}</span><b>${c.v}</b></div>`;
+  tip.style.display='block';const sb=document.getElementById('stock'),sr=svg.getBoundingClientRect(),br=sb.getBoundingClientRect(),x=sr.left-br.left+cx,tw=tip.offsetWidth,box=sb.clientWidth;
+  tip.style.left=Math.max(0,Math.min(box-tw,x>box/2?x-tw-14:x+14))+'px';tip.style.top=(sr.top-br.top+4)+'px'};
+ const hideK=()=>{tip.style.display='none';gd.style.display='none';document.getElementById('sdot').style.display='none'};
+ svg.onmousemove=svg.onclick=ev=>{const k=ev.target.closest('[data-k]');k?showK(+k.dataset.k):hideK()};svg.onmouseleave=hideK;
  // DONUT
  const parts=MD.map((m,i)=>({l:m,n:TT.filter(t=>t.md===m).length,c:`var(--m-${i})`}));const tot=Math.max(TT.length,1);
  let a=-Math.PI/2,h='';parts.forEach(p=>{if(!p.n)return;const sw=p.n/tot*2*Math.PI;h+=`<path d="${arc(65,65,48,a+.02,a+sw-.02)}" fill="none" stroke="${p.c}" stroke-width="20" data-t="${p.l}: ${p.n} thẻ (${Math.round(p.n/tot*100)}%)"/>`;a+=sw});
@@ -360,7 +471,7 @@ function render(){
  const shE=Object.values(shA).sort((a,b)=>b.n-a.n||a.nm.localeCompare(b.nm));const sh=shE.slice(0,5);const nm=Math.max(...sh.map(s=>s.n),1);
  document.getElementById('allB').textContent='Xem tất cả ›';
  document.getElementById('cNganh').innerHTML=sh.map(s=>`<a href="san-pham-chi-tiet.html?shop=${encodeURIComponent(s.id)}" style="display:block;color:inherit;text-decoration:none"><div class="lb"><span>${e(s.nm)}</span><b>${s.n}</b></div><div class="tr"><i style="width:${s.n/nm*100}%;background:var(--bar);border-radius:5px" data-t="${e(s.nm)} · Shop ID ${e(s.id)}: ${s.n} sản phẩm"></i></div></a>`).join('');
- const SC=[['Trong kho','var(--ok)',inn],['Đang mượn','var(--borrow)',out.length],['Thất lạc','var(--lost)',lost.length]];
+ const SC=[['Trong kho','var(--ok)',inn],['Đang ở studio','var(--studio)',std.length],['Đang mượn','var(--borrow)',out.length],['Thất lạc','var(--lost)',lost.length]];
  document.getElementById('tagTotal').textContent=TT.length+' thẻ';
  document.getElementById('cTags').innerHTML=`<div class="tr" style="height:14px;border-radius:7px">${SC.map(([s,c,n])=>n?`<i style="width:${n/tot*100}%;background:${c}" data-t="${s}: ${n} thẻ"></i>`:'').join('')}</div>`;
  document.getElementById('legTags').innerHTML=SC.map(([s,c,n])=>`<span><span class="dot" style="background:${c}"></span>${s} ${n}</span>`).join('');
@@ -391,12 +502,13 @@ const pager=n=>{if(n<=5)return'';const s=Math.min(aN,n),u=ak==='tag'?'thẻ':'s�
 let ak='hsd';
 function drawAlerts(P,TT){
  const img=r=>r[12]?`<img src="${e(r[12])}" alt="">`:'<img alt="">';
- // tên sản phẩm + đuôi EPC (6 ký tự cuối, thẻ đang trong kho đứng trước); rê chuột để xem EPC đầy đủ của mọi thẻ
+ // ảnh + tên sản phẩm (không ghi mã thẻ; xem từng thẻ trong ngăn chi tiết)
  const tg=r=>TT.filter(x=>x.r===r);
- const nm=(r,tags)=>{const t=[...tags].sort((a,b)=>(a.st!=='Trong kho')-(b.st!=='Trong kho')),f=t[0];
-  return `<div class="pn">${img(r)}<div class="pt"><span>${e(r[3])}</span>${f?`<small class="epc" title="${t.map(x=>x.epc+' · '+x.st).join('&#10;')}">EPC …${f.epc.slice(-6)}${t.length>1?` · +${t.length-1} thẻ`:''}</small>`:''}</div></div>`};let h='';
+ const nm=(r,tags)=>`<div class="pn">${img(r)}<div class="pt"><span>${e(r[3])}</span></div></div>`;
+ // số thẻ sắp hết hạn của sản phẩm (mọi thẻ cùng hạn dùng); rê chuột xem thẻ đang ở đâu
+ const qty=tags=>{const c={};tags.forEach(t=>c[t.st]=(c[t.st]||0)+1);return `<td class="qn" title="${Object.entries(c).map(([k,v])=>v+' '+k.toLowerCase()).join(' · ')}">${tags.length} thẻ</td>`};let h='';
  if(ak==='hsd'){const L=P.map(r=>[r,exp(r)]).filter(x=>x[1].d&&inHsd(x[1].d)&&(!hsdOpen||x[0][21])).sort((a,b)=>a[1].d-b[1].d);hsdLast=L;
-  h=hsdBar(L.length)+(L.length?`<table><tr><th>Sản phẩm</th><th>PIC chính</th><th>Ngày mở</th><th>Hạn dùng</th><th>Còn lại</th></tr>${L.slice(0,aN).map(([r,x])=>`<tr class="rw" tabindex="0" title="Xem chi tiết" data-i="${D.indexOf(r)}"><td>${nm(r,tg(r))}</td><td>${e(r[15]||'—')}</td><td>${r[21]?r[21]:'<span class="mt">Chưa mở</span>'}</td><td>${fd(x.d)}${x.by==='pao'?`<small class="sub" title="HSD ${r[19]}">theo hạn sau mở ${e(r[22])}</small>`:r[21]&&r[22]?`<small class="sub" title="Mở ${r[21]} + ${e(r[22])} sau HSD nên tính theo HSD">theo HSD trên bao bì</small>`:''}</td><td>${leftBadge(days(x.d))}</td></tr>`).join('')}</table>${pager(L.length)}`:`<p class="empty">Không có sản phẩm ${hsdOpen?'đã mở bao bì ':''}nào hết hạn ${hsdTxt()}.</p>`)}
+  h=hsdBar(L.length)+(L.length?`<table><tr><th>Sản phẩm</th><th class="qn">Số lượng</th><th>PIC chính</th><th>Ngày mở</th><th>Hạn dùng</th><th>Còn lại</th></tr>${L.slice(0,aN).map(([r,x])=>`<tr class="rw" tabindex="0" title="Xem chi tiết" data-i="${D.indexOf(r)}"><td>${nm(r,tg(r))}</td>${qty(tg(r))}<td>${e(r[15]||'—')}</td><td>${r[21]?r[21]:'<span class="mt">Chưa mở</span>'}</td><td>${fd(x.d)}${x.by==='pao'?`<small class="sub" title="HSD ${r[19]}">theo hạn sau mở ${e(r[22])}</small>`:r[21]&&r[22]?`<small class="sub" title="Mở ${r[21]} + ${e(r[22])} sau HSD nên tính theo HSD">theo HSD trên bao bì</small>`:''}</td><td>${leftBadge(days(x.d))}</td></tr>`).join('')}</table>${pager(L.length)}`:`<p class="empty">Không có sản phẩm ${hsdOpen?'đã mở bao bì ':''}nào hết hạn ${hsdTxt()}.</p>`)}
  else if(ak==='open'){const L=P.filter(r=>r[21]).map(r=>[r,exp(r).d]).sort((a,b)=>a[1]-b[1]);
   h=L.length?`<table><tr><th>Sản phẩm</th><th>Ngày mở</th><th>Hạn sau mở</th><th>Dùng được đến</th></tr>${L.slice(0,aN).map(([r,ex])=>`<tr class="rw" tabindex="0" title="Xem chi tiết" data-i="${D.indexOf(r)}"><td>${nm(r,tg(r))}</td><td>${r[21]}</td><td>${e(r[22])}</td><td><span class="st ${days(ex)<=90?'c':'w'}">${fd(ex)}</span></td></tr>`).join('')}</table>${pager(L.length)}`:'<p style="color:#A19E96">Kho LUCKY chưa có sản phẩm nào đã mở bao bì.</p>'}
  else{// thẻ đang ở ngoài kho: thất lạc lên đầu, rồi quá hạn trả, rồi mượn lâu nhất
@@ -464,10 +576,10 @@ document.body.insertAdjacentHTML('beforeend','<div class="dw-bg" id="dwBg" hidde
    :[...(q?[['c','Quá hạn trả',`Hạn trả ${fd(t.due)}`,t.due]]:[]),['w','Cho mượn',`${e(t.bw)} · ${e(t.md)}`,t.tf]];
   hist.push(['','Gán thẻ',`Kho ${e(t.kho)}`,t.gd]);
   const others=tags.filter(o=>o!==t);
-  return `<header class="dw-h">${r[12]?`<img src="${e(r[12])}" alt="">`:'<img alt="">'}<div><h2 id="dwT">${e(r[3])}</h2><p class="dw-bk" title="Mã BK">${e(r[2]||'—')}</p></div><button type="button" class="dw-x" aria-label="Đóng">✕</button></header>
+  return `<header class="dw-h">${r[12]?`<img src="${e(r[12])}" alt="">`:'<img alt="">'}<div><h2 id="dwT">${e(r[3])}</h2></div><button type="button" class="dw-x" aria-label="Đóng">✕</button></header>
   <div class="dw-b">
    <section><h3>Thẻ này</h3><div class="dw-me"><div class="dw-e"><code>${t.epc}</code><button type="button" class="dw-c" data-copy="${t.epc}" aria-label="Sao chép mã EPC" title="Sao chép mã EPC">${COPY}</button></div><span class="st ${lost?'c':'w'}">${lost?'⚠ ':''}${t.st}</span>
-    <dl class="dw-l">${lost?kv('Quét thấy lần cuối',fd(t.tf))+kv('Ở đâu',pos)+kv('Quét bởi',`Máy cầm tay · ${e(r[16]||'—')}`)+kv('Đã mất',`<span class="st c">${n} ngày</span>`)
+    <dl class="dw-l">${lost?kv('Quét thấy lần cuối',fd(t.tf))+kv('Vị trí',pos)+kv('Quét bởi',`Máy cầm tay · ${e(r[16]||'—')}`)+kv('Đã mất',`<span class="st c">${n} ngày</span>`)
      :kv('Người mượn',`<b>${e(t.bw)}</b>${PH[t.bw]?` · ${PH[t.bw]}`:''}`)+kv('Mục đích sử dụng',e(t.md))+kv('Ngày ra kho',fd(t.tf))+kv('Hạn trả',fd(t.due))+kv('Đã bao lâu',`<span class="st ${q?'c':'n'}">${n} ngày</span>`)}</dl></div></section>
    <section><h3>Lịch sử thẻ</h3><ol class="dw-tl">${hist.map(([c,a,b,d])=>`<li class="${c}"><b>${a}</b><time>${fd(d)}</time><small>${b}</small></li>`).join('')}</ol></section>
    ${others.length?`<section><h3>Thẻ khác của sản phẩm <span>${others.length}</span></h3><ul class="dw-o">${others.map(o=>`<li><code>…${o.epc.slice(-6)}</code><span class="st ${o.st==='Thất lạc'?'c':o.st==='Đang mượn'?'w':'g'}">${o.st}</span><span>${o.st==='Trong kho'?'vị trí '+e(r[18]||'—'):o.bw?e(o.bw):''}</span></li>`).join('')}</ul></section>`:''}
@@ -478,28 +590,28 @@ document.body.insertAdjacentHTML('beforeend','<div class="dw-bg" id="dwBg" hidde
  // ngăn dạng lưu kho: mở từ tab "Tồn kho" — món này nằm bao lâu, đã ai dùng chưa, nên làm gì
  const tonView=(r,tags)=>{const inn=tags.filter(t=>t.st==='Trong kho').sort((a,b)=>a.gd-b.gd),g=new Date((inn[0]||tags[0]).gd),s=-days(g),x=exp(r).d,old=inn.filter(t=>-days(t.gd)>=tonN).length;
   const ever=tags.filter(t=>t.tf),last=ever.length?new Date(Math.max(...ever.map(t=>t.tf))):null;
-  return `<header class="dw-h">${r[12]?`<img src="${e(r[12])}" alt="">`:'<img alt="">'}<div><h2 id="dwT">${e(r[3])}</h2><p class="dw-bk" title="Mã BK">${e(r[2]||'—')}</p></div><button type="button" class="dw-x" aria-label="Đóng">✕</button></header>
+  return `<header class="dw-h">${r[12]?`<img src="${e(r[12])}" alt="">`:'<img alt="">'}<div><h2 id="dwT">${e(r[3])}</h2></div><button type="button" class="dw-x" aria-label="Đóng">✕</button></header>
   <div class="dw-b">
-   <section><h3>Lưu kho</h3><dl class="dw-l flat">${kv('Lưu kho',`<span class="st ${s>90?'c':s>=60?'w':'n'}">${s} ngày</span>${inn.length>1?'<small class="dw-sm">thẻ lâu nhất</small>':''}`)+kv('Ngày gán thẻ',fd(g))+(inn.length>1?kv('Thẻ tồn',`${old} / ${inn.length} thẻ từ ${tonN} ngày`):'')+kv('Ở đâu',`Kho ${e(r[15])}`)
+   <section><h3>Lưu kho</h3><dl class="dw-l flat">${kv('Lưu kho',`<span class="st ${s>90?'c':s>=60?'w':'n'}">${s} ngày</span>${inn.length>1?'<small class="dw-sm">thẻ lâu nhất</small>':''}`)+kv('Ngày gán thẻ',fd(g))+(inn.length>1?kv('Thẻ tồn',`${old} / ${inn.length} thẻ từ ${tonN} ngày`):'')+kv('Vị trí',`Kho ${e(r[15])}`)
     +kv('PIC chính',e(r[15]||'—'))+kv('PIC phụ',e(r[16]||'—'))+kv('Đã được mượn',last?`${ever.length} lần · lần cuối ${fd(last)}`:'<b>Chưa từng</b>')}</dl></section>
    <section><h3>Thẻ trong kho <span>${inn.length}</span></h3><ul class="dw-o dw-o2">${inn.map((t,k)=>{const d=-days(t.gd);return `<li${k>4?' hidden':''}><code>${t.epc}</code><button type="button" class="dw-c" data-copy="${t.epc}" aria-label="Sao chép mã EPC" title="Sao chép mã EPC">${COPY}</button><span class="gd">gán ${fd(t.gd)}</span><span class="st ${d>90?'c':d>=60?'w':'n'}">${d} ngày</span></li>`}).join('')}</ul>${inn.length>5?`<button type="button" class="dw-more" data-moretags>Xem thêm ${inn.length-5} thẻ</button>`:''}</section>
    <section><h3>Hạn dùng</h3>${expBlock(r)}</section>
    ${r[23]?`<section><h3>Ghi chú tình trạng sản phẩm</h3><p class="dw-n">${e(r[23])}</p></section>`:''}
   </div>
   <footer class="dw-f dw-act"><button type="button" data-act="Đã thêm vào danh sách gợi ý cho mượn">Gợi ý cho mượn</button><button type="button" class="p" data-act="Đã tạo yêu cầu trả lại shop ${e(r[10])}">Trả lại shop</button><p class="dw-toast" role="status" aria-live="polite"></p></footer>`};
- const where=t=>t.st==='Trong kho'?`Kho ${e(t.kho)} · vị trí ${e(t.r[18]||'—')}`:t.st==='Đang mượn'?`<b title="Người mượn">${e(t.bw)}</b>`:'Không quét thấy ở lần kiểm kho gần nhất';
- const open=(i,epc,mode)=>{const r=D[i],x=exp(r),n=x.d?days(x.d):null,m=parseInt(r[22]);
+ const where=t=>t.kill?`tiêu hủy ${fd(t.kill.d)}`:t.st==='Trong kho'?`Kho ${e(t.kho)} · vị trí ${e(t.r[18]||'—')}`:t.st==='Đang mượn'?`<b title="Người mượn">${e(t.bw)}</b>`:'Không quét thấy ở lần kiểm kho gần nhất';
+ let dwArg=null;const open=(i,epc,mode)=>{const r=D[i],x=exp(r),n=x.d?days(x.d):null,m=parseInt(r[22]);
   const tags=T.filter(t=>t.i===i).sort((a,b)=>(a.st!=='Trong kho')-(b.st!=='Trong kho'));
   let pao=null;if(r[21]&&m){pao=pd(r[21]);pao.setMonth(pao.getMonth()+m)}
   const why=!r[21]?'Chưa mở bao bì nên tính theo HSD trên bao bì.':!m?'Chưa có thời hạn sau mở nên tính theo HSD trên bao bì.'
    :x.by==='pao'?'Hạn sau mở đến trước HSD nên tính theo hạn sau mở.':`Hạn sau mở (${fd(pao)}) sau HSD nên tính theo HSD trên bao bì.`;
   const me=epc&&tags.find(t=>t.epc===epc);
-  dw.innerHTML=me&&me.st!=='Trong kho'?tagView(r,me,tags):mode==='ton'?tonView(r,tags):`<header class="dw-h">${r[12]?`<img src="${e(r[12])}" alt="">`:'<img alt="">'}<div><h2 id="dwT">${e(r[3])}</h2><p class="dw-bk" title="Mã BK">${e(r[2]||'—')}</p></div><button type="button" class="dw-x" aria-label="Đóng">✕</button></header>
+  dwArg=[i,epc,mode];dw.innerHTML=me&&me.st!=='Trong kho'&&!me.kill?tagView(r,me,tags):mode==='ton'?tonView(r,tags):`<header class="dw-h">${r[12]?`<img src="${e(r[12])}" alt="">`:'<img alt="">'}<div><h2 id="dwT">${e(r[3])}</h2></div><button type="button" class="dw-x" aria-label="Đóng">✕</button></header>
   <div class="dw-b">
-   <section><h3>Ở đâu</h3><dl class="dw-g"><div><dt>Kho</dt><dd>${e(r[15])}</dd></div><div><dt>PIC chính</dt><dd>${e(r[15]||'—')}</dd></div></dl></section>
+   <section><h3>Vị trí</h3><dl class="dw-g"><div><dt>Kho</dt><dd>${e(r[15])}</dd></div><div><dt>PIC chính</dt><dd>${e(r[15]||'—')}</dd></div></dl></section>
    <section><h3>Hạn dùng</h3><div class="dw-exp"><b>${x.d?fd(x.d):'—'}</b>${n!==null?leftBadge(n):''}</div><p class="dw-why">${why}</p>
     <dl class="dw-l"><div><dt>HSD trên bao bì</dt><dd>${e(r[19]||'—')}</dd></div><div><dt>Ngày mở bao bì</dt><dd>${r[21]?e(r[21]):'<span class="mt">Chưa mở</span>'}</dd></div><div><dt>Hạn sau mở</dt><dd>${r[22]?e(r[22])+(pao?` · đến ${fd(pao)}`:''):'—'}</dd></div><div><dt>Tình trạng</dt><dd>${e(r[20]||'Còn nguyên')}</dd></div></dl></section>
-   <section><h3>Thẻ RFID <span>${tags.length}</span></h3><ul class="dw-t">${tags.map(t=>`<li class="${t.epc===epc?'hi':''}"><div class="dw-e"><code>${t.epc}</code><button type="button" class="dw-c" data-copy="${t.epc}" aria-label="Sao chép mã EPC" title="Sao chép mã EPC">${COPY}</button></div><div class="dw-s"><span class="st ${t.st==='Thất lạc'?'c':t.st==='Đang mượn'?'w':'g'}">${t.st==='Thất lạc'?'⚠ ':''}${t.st}</span><small>${where(t)} · gán ${fd(t.gd)}</small></div></li>`).join('')}</ul></section>
+   <section><h3>Thẻ RFID <span>${tags.length}</span></h3><ul class="dw-t">${tags.map(t=>`<li class="${t.epc===epc?'hi':''}${t.kill?' kd':''}"><div class="dw-e"><code>${t.epc}</code><span class="dw-ea">${!t.kill&&(t.st==='Trong kho'||t.st==='Thất lạc')?`<button type="button" class="dw-k" data-kill="${t.epc}">Tiêu hủy</button>`:''}<button type="button" class="dw-c" data-copy="${t.epc}" aria-label="Sao chép mã EPC" title="Sao chép mã EPC">${COPY}</button></span></div><div class="dw-s"><span class="st ${t.kill?'x':t.st==='Thất lạc'?'c':t.st==='Đang mượn'?'w':'g'}">${t.st==='Thất lạc'?'⚠ ':''}${t.st}</span><small>${where(t)} · gán ${fd(t.gd)}</small></div></li>`).join('')}</ul></section>
    ${r[23]?`<section><h3>Ghi chú tình trạng sản phẩm</h3><p class="dw-n">${e(r[23])}</p></section>`:''}
   </div>
   <footer class="dw-f"><a href="san-pham-chi-tiet.html?shop=${encodeURIComponent(r[0])}">Xem sản phẩm của shop ›</a></footer>`;
@@ -509,7 +621,7 @@ document.body.insertAdjacentHTML('beforeend','<div class="dw-bg" id="dwBg" hidde
  al.addEventListener('click',ev=>{const tr=ev.target.closest('tr.rw');if(tr)open(+tr.dataset.i,tr.dataset.tag,tr.dataset.mode)});
  al.addEventListener('keydown',ev=>{const tr=ev.target.closest('tr.rw');if(tr&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open(+tr.dataset.i,tr.dataset.tag,tr.dataset.mode)}});
  bg.addEventListener('click',close);
- dw.addEventListener('click',ev=>{if(ev.target.closest('.dw-x'))return close();
+ dw.addEventListener('click',ev=>{if(ev.target.closest('.dw-x'))return close();const kb=ev.target.closest('[data-kill]');if(kb){const li=kb.closest('li'),t=T.find(x=>x.epc===kb.dataset.kill);if(!t)return;li.querySelector('.dw-kq')?.remove();li.insertAdjacentHTML('beforeend',`<div class="dw-kq"><span>Tiêu hủy thẻ …${t.epc.slice(-6)}? Thẻ sẽ không dùng lại được.</span><button type="button" data-kno>Hủy</button><button type="button" class="p" data-kyes="${t.epc}">Tiêu hủy</button></div>`);li.querySelector('[data-kyes]').focus();return}if(ev.target.closest('[data-kno]')){ev.target.closest('.dw-kq').remove();return}const ky=ev.target.closest('[data-kyes]');if(ky){const t=T.find(x=>x.epc===ky.dataset.kyes);if(t&&!t.kill){t.kill={was:t.st,d:new Date(TODAY)};t.st='Đã tiêu hủy'}const sc=dw.querySelector('.dw-b')?.scrollTop||0;render();open(...dwArg);const b=dw.querySelector('.dw-b');if(b)b.scrollTop=sc;const li=dw.querySelector(`[data-copy="${ky.dataset.kyes}"]`)?.closest('li');if(li){li.insertAdjacentHTML('beforeend','<p class="dw-kok">Đã tiêu hủy thẻ (bản mẫu, chưa lưu dữ liệu).</p>');li.scrollIntoView({block:'nearest'})}return}
   if(ev.target.closest('[data-moretags]')){dw.querySelectorAll('.dw-o2 li[hidden]').forEach(l=>l.hidden=false);ev.target.closest('[data-moretags]').remove();return}
   const ac=ev.target.closest('[data-act]');if(ac){const tt=dw.querySelector('.dw-toast');tt.textContent=ac.dataset.act+' (bản mẫu, chưa lưu dữ liệu).';tt.classList.add('on');clearTimeout(tt._t);tt._t=setTimeout(()=>tt.classList.remove('on'),2600);return}const c=ev.target.closest('[data-copy]');if(!c)return;
   navigator.clipboard?.writeText(c.dataset.copy);c.classList.add('ok');c.setAttribute('aria-label','Đã sao chép');
@@ -528,7 +640,7 @@ function exportHsd(){const L=hsdLast;if(!L.length)return;
   head:['Mã BK','Tên sản phẩm','Shop ID','Item ID','Shop','PIC chính','PIC phụ','Vị trí','HSD trên bao bì','Ngày mở bao bì','Hạn sau mở','Hạn dùng thực tế','Còn lại (ngày)','Số thẻ','Mã EPC','Ghi chú tình trạng sản phẩm'],
   rows,widths:[38,50,12,14,26,11,10,8,15,15,11,16,14,8,28,70]})}
 document.getElementById('alerts').addEventListener('click',ev=>{if(ev.target.closest('#hsdExport'))exportHsd()});
-render();addEventListener('resize',render);
+render();addEventListener('resize',render);requestAnimationFrame(()=>requestAnimationFrame(render));/* vẽ lại khi khung đã đủ cao để biểu đồ lấp kín phần dưới */
 </script>
 </body>
 </html>

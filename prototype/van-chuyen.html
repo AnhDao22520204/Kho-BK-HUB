@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SampleFlow - Vận chuyển</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--side:#1C1D21;--yel:#F5C400;--cream:#FFFBEA;--line:#EFEDE8;--mut:#6B7280;--ink:#1F2937}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Roboto',sans-serif;background:#fff;color:var(--ink);font-size:12.5px;-webkit-font-smoothing:antialiased}
+.app{display:flex;min-height:100vh}
+aside{width:240px;flex:none;background:var(--side);color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:20px 18px 26px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--yel);display:grid;place-items:center;color:#000}
+.brand b{font-size:16px;display:block}.brand small{color:#9CA3AF;font-size:11.5px}
+nav a{display:flex;align-items:center;gap:11px;margin:4px 12px;padding:10px 14px;border-radius:12px;color:#D1D5DB;text-decoration:none;font-weight:500;font-size:13px}
+nav a svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav a.on{background:var(--yel);color:#000;font-weight:700;border-radius:999px}
+nav a .bd{margin-left:auto;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.12)}
+nav a.on .bd{background:rgba(0,0,0,.14)}
+.user{margin:14px;padding:10px;border-radius:16px;background:#24262C;display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--yel);color:#000;font-weight:700;display:grid;place-items:center}
+.user b{font-size:12.5px;display:block}.user span{font-size:10px;background:#373A43;color:#FCD34D;padding:2px 6px;border-radius:6px}
+main{flex:1;min-width:0;padding:28px 32px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1{font-size:26px;margin:0;display:flex;align-items:baseline;gap:10px}h1 small{font-size:14px;color:var(--mut);font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:12px;border:1px solid #D1D5DB;background:#fff;font:600 12.5px 'Roboto';color:#374151;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--yel);border-color:var(--yel);color:#000;font-weight:700}
+.btn .n{background:#111;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
+/* banner thẻ chờ nhập */
+.wait{display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px 16px;border-radius:14px;background:#1C1D21;color:#fff}
+.wait .wi{width:36px;height:36px;border-radius:10px;background:var(--yel);color:#000;display:grid;place-items:center;flex:none}
+.wait b{font-weight:500;font-size:13.5px}.wait small{display:block;color:#9CA3AF;font-size:12px;margin-top:2px}
+.wait .eps{display:flex;gap:6px;margin-left:8px;flex-wrap:wrap}
+.wait .eps span{font-size:11.5px;background:#2A2C33;border:1px solid #3A3D45;border-radius:8px;padding:4px 8px;letter-spacing:.02em}
+.wait .btn{margin-left:auto;flex:none}
+.filters{display:flex;gap:12px;align-items:center;margin:16px 0 10px}
+/* bộ lọc chi tiết dưới ô tìm kiếm */
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+@media(max-width:1100px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fgrid select,.fgrid .num{height:42px;border:1px solid #E5E7EB;border-radius:9px;background:#fff;font:14px 'Roboto';color:#4B5563;outline:0}
+.fgrid select{appearance:none;-webkit-appearance:none;padding:0 40px 0 14px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l4-4 4 4M8 15l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
+.fgrid .num{display:flex;align-items:center;gap:8px;padding:0 14px;cursor:text}
+.fgrid .num input{flex:1;min-width:0;border:0;outline:0;font:14px 'Roboto';color:#111;background:none;-moz-appearance:textfield}
+.fgrid .num input::-webkit-outer-spin-button,.fgrid .num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fgrid .num b{font-size:13px;color:#374151}
+.fgrid select:focus,.fgrid .num:focus-within{border-color:var(--yel);box-shadow:0 0 0 3px rgba(245,196,0,.18)}
+.fgrid .act{border-color:#111;color:#111;font-weight:500}
+.search{flex:1 1 320px;display:flex;align-items:center;gap:8px;border:1px solid #E5E7EB;border-radius:12px;padding:0 12px;height:38px;color:#9CA3AF}
+.search input{border:0;outline:0;flex:1;font:13px 'Roboto'}
+.tabs{display:inline-flex;flex:none;gap:2px;padding:4px;background:#F3F4F6;border:1px solid #E5E7EB;border-radius:12px}
+.tabs button{border:0;background:none;padding:7px 14px;border-radius:9px;font:500 12.5px 'Roboto';color:#4B5563;cursor:pointer}
+.tabs button i{font-style:normal;color:#9CA3AF;margin-left:6px;font-size:11.5px}
+.tabs button.on{background:#000;color:#fff;font-weight:600}.tabs button.on i{color:#D1D5DB}
+.card{border:1px solid #ECEAE4;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(30,25,10,.04)}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sel{display:inline-flex;align-items:center;gap:6px;background:#FFDE73;padding:5px 12px;border-radius:999px;font-weight:600;font-size:12px}
+.bar a{color:#374151;padding-left:12px;border-left:1px solid #D9D6CF;text-decoration:underline;text-underline-offset:3px}
+.bar .r{margin-left:auto;color:var(--mut)}
+/* hàng nút thao tác ngay trên bảng */
+.abar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.abar .an{font-size:13px;color:#374151;margin-right:4px}.abar .an b{font-weight:600;color:#111}
+.abtn{height:38px;padding:0 16px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font:500 14px 'Roboto';color:#374151;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.abtn:hover:not([disabled]){border-color:#C9C5BC;background:#FAF8F2}
+.abtn[disabled]{color:#6B7280;cursor:not-allowed}
+.abtn.red{background:#DC2626;border-color:#DC2626;color:#fff}.abtn.red:hover:not([disabled]){background:#B91C1C;border-color:#B91C1C}
+.abtn.red[disabled]{background:#E3958D;border-color:#E3958D;color:#fff}
+.abtn .k{font-size:12px;opacity:.65}
+.xp{position:relative}.xpm{position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.12);padding:6px;z-index:20}
+.xpm button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font:13px 'Roboto';color:#1F2937;cursor:pointer}.xpm button:hover:not([disabled]){background:#FAF8F2}.xpm button[disabled]{color:#B0B4BB;cursor:not-allowed}
+.xpm hr{border:0;border-top:1px solid #F0EEE8;margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;min-width:100%}
+th{background:#FCFBF8;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#8A8F98;text-align:left;font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th .h{display:inline-flex;align-items:center;gap:4px;line-height:1}
+th .s{display:inline-block;width:10px;height:10px;opacity:.55;background:no-repeat center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%23333' stroke-width='1.4'/%3E%3C/svg%3E")}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap;background:#fff;font-size:12.5px;font-weight:400;color:#1F2937}
+tr.sel-r td{background:var(--cream)}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--cream)}tbody tr.sel-r:hover td{background:#FFF7DA}
+.c0{position:sticky;left:0;z-index:2;width:46px;min-width:46px;text-align:center;padding-right:4px}
+.c1{position:sticky;left:46px;z-index:2;min-width:340px;max-width:340px;box-shadow:6px 0 8px -6px rgba(0,0,0,.12)}
+th.c0,th.c1{z-index:3}
+.ck{width:18px;height:18px;border-radius:50%;border:1.6px solid #BFC3CA;display:grid;place-items:center;margin:auto;font-size:11px}
+.sel-r .ck,.ckall{background:#111;border-color:#111;color:#fff}
+.pr{display:flex;gap:12px;align-items:center;white-space:normal}
+.th{width:60px;height:60px;flex:none;border-radius:12px;background:#F6F3EC;padding:4px;display:grid;place-items:center;overflow:hidden}
+.th img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.nm{font-weight:600;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.epc{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;color:#4B5563;letter-spacing:.02em}
+.epc i{font-style:normal;font-size:10px;font-weight:700;background:#1C1D21;color:var(--yel);padding:1px 5px;border-radius:4px;letter-spacing:0}
+.st2{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px}
+.st2:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.in{background:#E3F6EC;color:#0F7A47}.out{background:#FEF1D6;color:#B45309}.lost{background:#FDECEC;color:#C0392B}
+.kdot{display:inline-flex;align-items:center;gap:7px}.kdot:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+.c0 .ck{cursor:pointer}[hidden]{display:none!important}
+.ph{font-size:10.5px;background:#EEECE7;color:#374151;padding:3px 8px;border-radius:999px}
+.cano{margin-top:3px;font-size:10.5px;color:#9A978F;letter-spacing:.01em}
+.lk{display:inline-block;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;color:#1F2937;text-decoration:none}
+.lk:hover{color:#8A6A00;text-decoration:underline}
+.wrap{white-space:normal;min-width:180px;max-width:240px;line-height:1.4}
+.money{text-align:right}
+.dash{color:#C4C4C4}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:var(--mut)}
+.pg{display:flex;gap:6px;align-items:center}.pg span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#374151}
+.pg span.on{background:#111;color:#fff;font-weight:700}
+.ar-i{flex:none;display:block}
+.ar-i{flex:none;display:block}
+.lt h2{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
+.lt{margin:26px 0 -4px}
+/* hàng không gắn thẻ */
+.epc.nt i{background:#E7E5DF;color:#4B5563}
+.epc .qty{color:#8A8F98}
+.st2.none{background:#F1EFEA;color:#6B7280}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1C1D21;color:#fff;padding:11px 16px;border-radius:12px;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:90}
+/* thanh trên cùng: chuông thông báo + tài khoản */
+.topbar{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin:-28px -32px 20px;padding:10px 32px;border-bottom:1px solid #E6E2DA}
+.tb-ic{width:38px;height:38px;border:0;border-radius:50%;background:none;color:#5C5A55;display:grid;place-items:center;cursor:pointer}
+.tb-ic:hover,.tb-ic:focus-visible{background:rgba(0,0,0,.05);outline:none}
+.acct{position:relative}
+.acct-btn{display:flex;align-items:center;gap:12px;padding:4px 6px 4px 4px;border:0;border-radius:999px;background:none;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.acct-btn:hover,.acct-btn:focus-visible{background:rgba(0,0,0,.04);outline:none}
+.acct-av{width:42px;height:42px;border-radius:50%;background:var(--yel);color:#000;font-weight:700;font-size:16px;display:grid;place-items:center;flex:none}
+.acct-btn b{display:block;font-size:13.5px;font-weight:700}.acct-btn small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.acct-btn svg.chev{color:#87847C;margin-left:8px}
+.acct-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:180px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #ECE8E1;border-radius:12px;box-shadow:0 10px 28px rgba(30,25,10,.12);z-index:30}
+.acct.open .acct-menu{display:block}
+.acct-menu a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13px}
+.acct-menu a:hover,.acct-menu a:focus{background:#F5F2EC;outline:none}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div>
+  <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9zm5-4.5A1.5 1.5 0 1 0 8 10.5 1.5 1.5 0 0 0 8 7.5z"/></svg></div><div><b>SampleFlow</b><small>Kho mẫu BeyondK</small></div></div>
+  <nav>
+   <a href="tong-quan.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Tổng quan</a>
+   <a href="brand.html"><svg viewBox="0 0 24 24"><path d="M4 9.5L5.6 4h12.8L20 9.5M4 9.5V20h16V9.5M4 9.5c0 1.4 1.1 2.5 2.7 2.5S9.3 10.9 9.3 9.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1.1 2.5 2.6 2.5S20 10.9 20 9.5M10 20v-4.5h4V20"/></svg>Brand</a>
+   <a href="san-pham-chi-tiet.html"><svg viewBox="0 0 24 24"><path d="M3.5 7.5h17v-3h-17zM5 7.5l.7 11a2 2 0 0 0 2 1.9h8.6a2 2 0 0 0 2-1.9l.7-11M10 11.5h4"/></svg>Sản phẩm<span class="bd">25</span></a>
+   <a href="the-rfid-chi-tiet.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M10 10v4M13 10v4M16.5 10v4"/></svg>Thẻ RFID<span class="bd">5 chờ nhập</span></a>
+   <a href="ton-kho.html"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Tồn kho</a>
+   <a href="xuat-studio.html"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Xuất studio</a>
+   <a href="van-chuyen.html" class="on"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7.5 3L21 3zM10.5 13.5L14 21l7-18"/></svg>Vận chuyển</a>
+  </nav>
+ </div>
+</aside>
+<main>
+ <header class="topbar"><button type="button" class="tb-ic" title="Thông báo" aria-label="Thông báo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg></button><div class="acct" id="acct"><button type="button" class="acct-btn" aria-haspopup="menu" aria-expanded="false"><span class="acct-av">A</span><span><b>Anh Đào</b><small>Quản kho</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button><ul class="acct-menu" role="menu"><li><a role="menuitem" href="dang-nhap.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h11"/></svg>Đăng xuất</a></li></ul></div></header>
+<script>
+const D=[["462006215", "45662488099", "ad54960d-c59b-4a42-b926-5f22e898e035", "⭐ MOOD BLUR BALM STICK - Son dưỡng môi họa tiết nhung, 9 màu, 3,5g", "⭐09 HIP BROWN", "CLIO", "HB", "Sắc Đẹp", "Trang điểm", "Hàng mẫu livestream tháng 11", "Clio", "https://shopee.vn/a-i.462006215.45662488099", "https://cdn2-retail-images.kiotviet.vn/2026/07/31/khosample/3a097ab2a82f44488a74217cc9758e7a.png", "392700", "274890", "MIN", "Uyên", "Thỏi", "L6", "22/04/2029", "Còn nguyên", "", "", ""], ["138781248", "43929381964", "92ac9a17-7678-4bdd-8c97-9b1ad81e9016", "Kem chống nắng body dưỡng trắng Sunplay Skin Aqua UV Body Whitening Lotion 150g + Minisize Nước tẩy trang", "150g", "Sunplay", "HB", "Sắc Đẹp", "Chăm sóc da cơ thể", "Kèm quà tặng tẩy trang 40ml", "Sunplay", "https://shopee.vn/a-i.138781248.43929381964", "https://cdn2-retail-images.kiotviet.vn/2026/06/04/khosample/29a0ca3622454d31844474be15f48984.png", "222000", "175000", "MIT", "Hân", "Chai", "G", "05/04/2027", "Còn nguyên", "", "", ""], ["1685796704", "48212724407", "6e39331f-7dc3-4029-b5a3-bde25b4390b0", "Rojukiss Nước Tẩy Trang Làm Sạch Sâu Deep Cleansing Micellar Water 400ml", "400ml", "rojukiss", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu dùng cho KOL review", "Rojukiss Vietnam", "https://shopee.vn/a-i.1685796704.48212724407", "https://placehold.co/600x600/png?text=rojukiss", "219000", "129000", "MIT", "Lê Duy", "Chai", "G", "12/03/2029", "Đã sử dụng", "05/10/2026", "12 tháng", "Đã dùng khoảng 1/4 chai để quay review, nắp bật còn kín, không rò rỉ"], ["1223085409", "51106019359", "379d141c-e681-4e11-839d-64f8b9b924b6", "Kem đánh răng trắng sáng EUTHYMOL Whitening 20G", "20g", "EUTHYMOL", "HB", "Sắc Đẹp", "Chăm sóc răng miệng", "Hàng tặng kèm combo", "LG Premium Care", "https://shopee.vn/-HB-GIFT-Kem-%C4%91%C3%A1nh-r%C4%83ng-tr%E1%BA%AFng-s%C3%A1ng-EUTHYMOL-Whitening-20G-i.1223085409.51106019359", "https://cdn2-retail-images.kiotviet.vn/2026/06/04/khosample/e5c534bdeaf64befbbd1b016b0d62f21.png", "45000", "35000", "MIN", "Uyên", "Tuýp", "L6", "05/03/2028", "Còn nguyên", "", "", ""], ["1306398160", "40522198934", "54cd890d-fa2d-4ebf-b182-8c7ef49fc72b", "Lotion Cân Bằng Ẩm & Hỗ Trợ Làm Dịu Da Snowy Region 160ml", "160ml", "CHANDO", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu chụp ảnh sản phẩm", "Chando Himalaya", "https://shopee.vn/a-i.1306398160.40522198934", "https://cdn2-retail-images.kiotviet.vn/2026/08/06/khosample/0f6f2e6ccfda43918dbf10deeec4e19b.png", "329000", "259000", "MIT", "Trang", "Chai", "G", "27/05/2028", "Còn nguyên", "", "", ""], ["462006215", "47612491570", "8ad3880c-f508-455e-bce3-15b61094222f", "⭐ PORELESS PRIMER POT - Primer hũ, 3 loại, che phủ lỗ chân lông 10g", "#01 Natural", "Peripera", "HB", "Sắc Đẹp", "Trang điểm", "Hàng mẫu livestream tháng 11", "Clio", "https://shopee.vn/a-i.462006215.47612491570", "https://cdn2-retail-images.kiotviet.vn/2026/07/31/khosample/dfed904254de46d5b17ba562286f2d44.png", "320000", "224000", "MIN", "Uyên", "Hũ", "L6", "15/12/2028", "Còn nguyên", "", "", ""], ["462006215", "28745081057", "1c567478-38c1-47c5-9233-0761f44311ca", "⭐ Bảng tạo khối V-shading Detail- 3 màu, 9,8g", "#01 Neutral", "Peripera", "HB", "Sắc Đẹp", "Trang điểm", "Mẫu quay video hướng dẫn", "Clio", "https://shopee.vn/a-i.462006215.28745081057", "https://cdn1-retail-images.kiotviet.vn/2026/07/31/khosample/523dcdd0480b4d4ba3f97473597849b5.png", "380000", "266000", "MIN", "Uyên", "Hộp", "L6", "29/04/2029", "Còn nguyên", "", "", ""], ["193849872", "42315753244", "76072fc9-3b51-453f-80a1-20e6536906d5", "Mặt Nạ Đất Sét Đậu Đỏ Beauty Of Joseon Red Bean Refreshing Pore Mask 140ml", "140ml", "Beauty of Joseon", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu dùng cho KOL review", "beautyhub.vn", "https://shopee.vn/a-i.193849872.42315753244", "https://cdn2-retail-images.kiotviet.vn/2026/07/02/khosample/d87d5eacbeb24d89af29e5b3e367c544.png", "395000", "299000", "MIT", "Hân", "Hũ", "G", "09/10/2027", "Đã sử dụng", "21/10/2026", "12 tháng", "Đã dùng 2 lần để quay video, mặt sản phẩm có vết lấy, nắp và màng trong còn giữ"], ["193849872", "56657358792", "5a536f4b-8434-48db-ae7c-ea5ed0aa0409", "Dầu Xả Chando Himalaya Volumizing & Hydrating Conditioner Cấp Ẩm & Làm Phồng Tóc 600g", "600g", "CHANDO", "HB", "Sắc Đẹp", "Chăm sóc tóc", "Hàng mẫu chương trình 12.12", "beautyhub.vn", "https://shopee.vn/D%E1%BA%A7u-X%E1%BA%A3-Chando-Himalaya-Volumizing-Hydrating-Conditioner-C%E1%BA%A5p-%E1%BA%A8m-L%C3%A0m-Ph%E1%BB%93ng-T%C3%B3c-600g-i.193849872.56657358792", "https://cdn2-retail-images.kiotviet.vn/2026/06/04/khosample/89bd0a37ba6c440c8819ef1a2f780eb5.png", "289000", "219000", "MIT", "Hân", "Chai", "G", "06/10/2028", "Còn nguyên", "", "", ""], ["1582983276", "52752493596", "7fc50d88-581a-46b2-a5d6-072edd6e72ae", "Bảng Phấn Mắt 12 màu CLIO Pro Eye Palette Air (7.2g)", "#02 Coral Pink", "CLIO", "HB", "Sắc Đẹp", "Trang điểm", "Mẫu chụp ảnh sản phẩm", "clio_beautystore", "https://shopee.vn/B%E1%BA%A3ng-Ph%E1%BA%A5n-M%E1%BA%AFt-12-m%C3%A0u-CLIO-Pro-Eye-Palette-Air-(7.2g)-i.1582983276.52752493596", "https://cdn2-retail-images.kiotviet.vn/2026/07/31/khosample/a5f6d44f07ae41b696ade01ea79195cd.png", "549000", "439000", "MIN", "Uyên", "Hộp", "L6", "17/02/2029", "Còn nguyên", "", "", ""], ["1771668082", "45013487618", "66b9fac6-e97d-405e-8fc6-3b701b6992eb", "Sữa Tắm Serum Dove Dưỡng Thể Tái Tạo Độ Ẩm Sáng Mịn Rạng Rỡ Chăm Sóc Dịu Nhẹ Cho Da Chai 500G", "500g", "Dove", "HB", "Sắc Đẹp", "Tắm & chăm sóc cơ thể", "Hàng tặng kèm combo", "dove_store", "https://shopee.vn/S%E1%BB%AFa-T%E1%BA%AFm-Serum-Dove-D%C6%B0%E1%BB%A1ng-Th%E1%BB%83-T%C3%A1i-T%E1%BA%A1o-%C4%90%E1%BB%99-%E1%BA%A8m-S%C3%A1ng-M%E1%BB%8Bn-R%E1%BA%A1ng-R%E1%BB%A1-Ch%C4%83m-S%C3%B3c-D%E1%BB%8Bu-Nh%E1%BA%B9-Cho-Da-Chai-500G-i.1771668082.45013487618", "https://cdn2-retail-images.kiotviet.vn/2026/07/15/khosample/739bb2c508864c02a0781da7b5515ff1.png", "245000", "189000", "LUCKY", "Trang", "Chai", "L6", "19/10/2027", "Còn nguyên", "", "", ""], ["1794130819", "48259589572", "eb5b8b14-49b1-49e4-abec-854a84e79cce", "Son Dưỡng Hiệu Chỉnh Sắc Môi Tự Nhiên LipIce Sheer Color (2.4g)", "Đỏ cherry", "LipIce Sheer Color", "HB", "Sắc Đẹp", "Trang điểm", "Mẫu dùng cho KOL review", "rohto_mentholatum_official", "https://shopee.vn/Son-D%C6%B0%E1%BB%A1ng-Hi%E1%BB%87u-Ch%E1%BB%89nh-S%E1%BA%AFc-M%C3%B4i-T%E1%BB%B1-Nhi%C3%AAn-LipIce-Sheer-Color-(2.4g)-i.1794130819.48259589572", "https://cdn2-retail-images.kiotviet.vn/2026/06/03/khosample/6e24b8668f50483bb7b1ecce9a053987.png", "85000", "69000", "MIT", "Đức", "Thỏi", "G", "26/04/2027", "Còn nguyên", "", "", ""], ["1794130819", "40730320119", "486a3c30-c607-417e-9285-4859bf360f5e", "Son Dưỡng Môi Có Màu LipIce Sheer Color Q 2.4g Hiệu Chỉnh Sắc Môi Tự Nhiên Hương Trà Ngọt Ngào", "Hồng đào", "LipIce Sheer Color", "HB", "Sắc Đẹp", "Trang điểm", "Hàng mẫu livestream tháng 11", "rohto_mentholatum_official", "https://shopee.vn/Son-D%C6%B0%E1%BB%A1ng-M%C3%B4i-C%C3%B3-M%C3%A0u-LipIce-Sheer-Color-Q-2.4g-Hi%E1%BB%87u-Ch%E1%BB%89nh-S%E1%BA%AFc-M%C3%B4i-T%E1%BB%B1-Nhi%C3%AAn-H%C6%B0%C6%A1ng-Tr%C3%A0-Ng%E1%BB%8Dt-Ng%C3%A0o-i.1794130819.40730320119", "https://cdn2-retail-images.kiotviet.vn/2026/06/03/khosample/1adce990e7fd4b75aad5584d92e1bcb3.png", "89000", "72000", "MIT", "Đức", "Thỏi", "G", "28/03/2027", "Còn nguyên", "", "", ""], ["1794130819", "47809620239", "71523c16-e49e-4dce-bfff-e5b922c1c3cc", "Xịt khử mùi hương nước hoa Refre Whitening Perfume 30ml (Tùy chọn)", "Hương Sweet Floral", "Refre", "HB", "Sắc Đẹp", "Tắm & chăm sóc cơ thể", "Mẫu quay video hướng dẫn", "rohto_mentholatum_official", "https://shopee.vn/X%E1%BB%8Bt-Kh%E1%BB%AD-M%C3%B9i-H%C6%B0%C6%A1ng-Hoa-H%C6%B0%C6%A1ng-T%E1%BB%B1-Nhi%C3%AAn-Refre-Ng%E1%BB%8Dt-Ng%C3%A0o-To%E1%BA%A3-H%C6%B0%C6%A1ng-L%C3%A2u-30ml-i.1794130819.47809620239", "https://cdn2-retail-images.kiotviet.vn/2026/06/03/khosample/1ed34ad3087f40e9852f3883a6dab7f9.png", "99000", "79000", "MIT", "Đức", "Chai", "G", "09/01/2027", "Đã sử dụng", "20/06/2026", "6 tháng", "Đã xịt thử khoảng 5 lần khi quay video hướng dẫn, chai còn khoảng 95%, nắp còn kín"], ["1794130819", "57359538769", "9696eb4a-52f9-4853-a19c-c59951d2e156", "Dung Dịch Dưỡng Da MELANO CC Brightening Lotion Rich 170ml Dưỡng Ẩm Làm Đều Màu Da", "170ml", "melano cc", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Hàng mẫu chương trình 12.12", "rohto_mentholatum_official", "https://shopee.vn/Dung-D%E1%BB%8Bch-D%C6%B0%E1%BB%A1ng-Da-MELANO-CC-Brightening-Lotion-Rich-170ml-D%C6%B0%E1%BB%A1ng-%E1%BA%A8m-L%C3%A0m-%C4%90%E1%BB%81u-M%C3%A0u-Da-i.1794130819.57359538769", "https://cdn2-retail-images.kiotviet.vn/2026/06/03/khosample/88bc2bd7363344339240653280ebeae0.png", "385000", "309000", "MIT", "Đức", "Chai", "G", "30/04/2028", "Còn nguyên", "", "", ""], ["1833626766", "44911614313", "48624a7b-fd9b-426b-b3f0-ee465a835713", "Combo 1 Bột Tẩy Vết Bẩn Quần Áo Oxi Action 500g+1 Xịt Tẩy Vết Bẩn Trước Khi Giặt Vanish Oxi Action Everyday Stains 500ml", "500g + 500ml", "Vanish", "FMCG", "Nhà cửa & Đời sống", "Chất tẩy rửa", "Hàng tặng kèm combo", "vanish_official", "https://shopee.vn/a-i.1833626766.44911614313", "https://cdn2-retail-images.kiotviet.vn/2026/07/16/khosample/0363e24901bb4b409fb31e5f4395a980.png", "259000", "199000", "LUCKY", "Khang", "Bộ", "L6", "04/03/2028", "Còn nguyên", "", "", ""], ["1431787676", "55608930074", "247ce034-ece3-4eb9-966b-b41fd646866f", "Sữa chống nắng dành cho mặt Cancer Council invisible fluid SPF50+ kết cấu mỏng nhẹ, thấm nhanh 50ml CA0002", "50ml", "Cancer Council", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu chụp ảnh sản phẩm", "cancercouncil.vn", "https://shopee.vn/S%E1%BB%AFa-ch%E1%BB%91ng-n%E1%BA%AFng-Cancer-Council-SPF50-k%E1%BA%BFt-c%E1%BA%A5u-m%E1%BB%8Fng-nh%E1%BA%B9-50ml-CA0002-i.1431787676.55608930074", "https://cdn2-retail-images.kiotviet.vn/2026/06/17/khosample/7eaecd03cbd94652b06a1d1b698c0515.png", "490000", "399000", "MIN", "Lan Thi", "Tuýp", "L6", "01/07/2027", "Còn nguyên", "", "", ""], ["1431787676", "42430081245", "ee8e84e5-0695-43ef-bf27-ff8febabeb5e", "Son dưỡng môi chống nắng chiết xuất Raspberry Cancer Council SPF50+ 15g CA0009", "15g", "Cancer Council", "HB", "Sắc Đẹp", "Chăm sóc da mặt", "Mẫu dùng cho KOL review", "cancercouncil.vn", "https://shopee.vn/Son-d%C6%B0%E1%BB%A1ng-m%C3%B4i-ch%E1%BB%91ng-n%E1%BA%AFng-chi%E1%BA%BFt-xu%E1%BA%A5t-Raspberry-Cancer-Council-SPF50-15g-CA0009-i.1431787676.42430081245", "https://cdn2-retail-images.kiotviet.vn/2026/06/17/khosample/67ca6265c70546dc9e1bbbdf508c9e27.png", "220000", "179000", "MIN", "Lan Thi", "Thỏi", "L6", "01/08/2027", "Còn nguyên", "", "", ""], ["1334586912", "44717720580", "3cb08e9f-318e-4184-86a9-c7d133d71f6d", "Khăn Len Quàng Cổ WHO.A.U Steve Cable Muffler_WHAMGBT21A", "(20) Red", "WHO.A.U", "Fashion", "Thời Trang Nữ", "Phụ kiện thời trang", "Mẫu chụp lookbook thu đông", "whoau_vietnam", "https://shopee.vn/a-i.1334586912.44717720580", "https://placehold.co/600x600/png?text=WHO.A.U", "929000", "836100", "MIN", "Đức", "Cái", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["1334586912", "55668612447", "089e84da-eed7-4dfd-88db-1840221304ec", "Áo Khoác Phao WHO.A.U Steve Corduroy Padding_WHJPGBV13F", "(39) Ivory,(85) S", "WHO.A.U", "Fashion", "Thời Trang Nữ", "Áo khoác", "Mẫu chụp lookbook thu đông", "whoau_vietnam", "https://shopee.vn/a-i.1334586912.55668612447", "https://placehold.co/600x600/png?text=WHO.A.U", "2319000", "2087100", "MIN", "Đức", "Cái", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["1334586912", "48369241784", "3be64871-1dc5-4bc6-9a3c-a9d848a5ab71", "Áo Khoác 2 Mặt WHO.A.U Steve Reversible Puffer Padding(U)[B]_WHJPGBV11U", "(39) Ivory,(100) L", "WHO.A.U", "Fashion", "Thời Trang Nữ", "Áo khoác", "Mẫu livestream thời trang", "whoau_vietnam", "https://shopee.vn/a-i.1334586912.48369241784", "https://placehold.co/600x600/png?text=WHO.A.U", "2319000", "2087100", "MIN", "Đức", "Cái", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["174232562", "49218825272", "9dd75b0d-83f1-4fc7-8f71-ca8eb1e39116", "Giày Clog Nữ Skechers Foamies Max Cushioning Elite Carnations Thường Ngày - 111699-OWBL", "Off White/Blue,US: 5", "Skechers", "Fashion", "Giày Dép Nữ", "Giày đế bằng", "Mẫu quay video try-on", "skechers_official", "https://shopee.vn/a-i.174232562.49218825272", "https://placehold.co/600x600/png?text=Skechers", "1790000", "1253000", "MIN", "Đức", "Đôi", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["174232562", "55518018637", "e126149b-59f7-4e73-92c4-e3e4c82d1374", "Giày Búp Bê Nữ Skechers Slip-Ins Modern Comfort Graceful Trend Seeker Thường Ngày - 100970-LIL Air-Cooled Memory Foam", "Lilac,US: 7", "Skechers", "Fashion", "Giày Dép Nữ", "Giày đế bằng", "Mẫu quay video try-on", "skechers_official", "https://shopee.vn/a-i.174232562.55518018637", "https://placehold.co/600x600/png?text=Skechers", "1790000", "1700500", "MIN", "Đức", "Đôi", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["174232562", "41634959154", "95d9c14d-a8f4-4656-aa70-959acd07e534", "Giày Thể Thao Nữ Skechers Slip-Ins Sport Active Virtue Mystic Thường Ngày - 104747-BKGY Air-Cooled Memory Foam", "Black/Gray,US: 7", "Skechers", "Fashion", "Giày Dép Nữ", "Giày thể thao", "Mẫu livestream thời trang", "skechers_official", "https://shopee.vn/a-i.174232562.41634959154", "https://placehold.co/600x600/png?text=Skechers", "1990000", "1990000", "MIN", "Đức", "Đôi", "L6", "31/12/2030", "Còn nguyên", "", "", ""], ["1664782144", "57868253630", "f82fe8a7-0ba5-42d5-983c-7251facb72d1", "Nước hoa nam Carolina Herrera Bad Boy Cobalt Absolute Eau de Parfum Absolute 50ml", "50ML", "Carolina Herrera", "HB", "Sắc Đẹp", "Nước hoa", "Mẫu test mùi cho KOL", "Carolina Herrera", "https://shopee.vn/a-i.1664782144.57868253630", "https://placehold.co/600x600/png?text=Carolina+Herrera", "3400000", "3399000", "MIN", "Uyên", "Chai", "L6", "15/06/2029", "Đã sử dụng", "12/09/2026", "36 tháng", "Đã xịt test mùi khoảng 10 lần, chai còn khoảng 90%, hộp giấy hơi móp góc"]];
+</script>
+<style>
+/* ===== Vận chuyển (dựng theo flow BK HUB, chưa redesign) ===== */
+.crumb{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;margin-bottom:12px}.crumb a{color:var(--mut);text-decoration:none}.crumb a:hover{color:#111}.crumb b{color:#111;font-weight:500}
+.bk{width:30px;height:30px;border:1px solid #E5E7EB;border-radius:9px;display:grid;place-items:center;color:#374151;text-decoration:none;background:#fff}
+.lead{color:var(--mut);font-size:13px;margin:6px 0 16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-prep{background:#FEF1D6;color:#B45309}.s-sent{background:#E0EDFF;color:#1D4ED8}.s-ship{background:#DDF3F8;color:#0E7490}.s-done{background:#E3F6EC;color:#0F7A47}
+.s-fail{background:#FDECEC;color:#C0392B}.s-back{background:#F1E8FF;color:#6D28D9}.s-cancel{background:#EEECE7;color:#4B5563}.s-lost{background:#1C1D21;color:#F87171}
+.u-wait{background:#FEF1D6;color:#B45309}.u-out{background:#E0EDFF;color:#1D4ED8}.u-in{background:#E3F6EC;color:#0F7A47}
+.fl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+/* dropdown lý do: nút + menu tự vẽ, bo tròn (thay select mặc định của trình duyệt) */
+.dd{position:relative;flex:none}
+.dd-b{height:38px;min-width:190px;border:1px solid #E5E7EB;border-radius:12px;padding:0 38px 0 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;font:400 13px 'Roboto';color:#1F2937;text-align:left;cursor:pointer}
+.dd.open .dd-b,.dd-b:focus-visible{outline:none;border-color:var(--yel);box-shadow:0 0 0 3px rgba(245,196,0,.2)}
+.dd-m{position:absolute;right:0;top:calc(100% + 6px);min-width:100%;width:max-content;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #ECEAE4;border-radius:14px;box-shadow:0 10px 28px rgba(30,25,10,.12);z-index:30}
+.dd-m[hidden]{display:none}
+.dd-m button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:9px;font:400 13px 'Roboto';color:#1F2937;cursor:pointer;white-space:nowrap}
+.dd-m button:hover,.dd-m button:focus{background:#F5F2EC;outline:none}
+.dd-m button.on{background:#FFF3C4;font-weight:500}
+.tscr{overflow-x:auto;max-width:100%;scrollbar-width:none}.tscr::-webkit-scrollbar{display:none}
+/* tab trạng thái: chip rời, bo tròn */
+.chipt{display:flex;gap:8px;flex:none}
+.chipt button{height:36px;padding:0 18px;border:0;border-radius:999px;background:#F3F2EF;font:500 13px 'Roboto';color:#3F3F46;cursor:pointer;white-space:nowrap}
+.chipt button:hover{background:#E9E7E2}
+.chipt button.on{background:#1C1D21;color:#fff;font-weight:600}
+.bulk{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#1C1D21;color:#fff;margin-bottom:12px;font-size:13px}
+.bulk .sp{margin-left:auto}.bulk .sm{background:#2A2C33;border-color:#3A3D45;color:#fff}.bulk .sm:hover{background:#3A3D45}
+.sm{height:30px;padding:0 10px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font:500 12px 'Roboto';color:#374151;cursor:pointer;white-space:nowrap}.sm:hover{background:#FAF8F2;border-color:#C9C5BC}
+.sm:disabled,.btn:disabled{opacity:.45;cursor:not-allowed}
+.sm.y{background:var(--yel);border-color:var(--yel);color:#000;font-weight:600}
+input.ck{width:16px;height:16px;accent-color:#1C1D21;cursor:pointer}
+td small,.mut{color:var(--mut);font-size:12px}
+.mono{letter-spacing:.03em}
+.empty2{padding:22px;text-align:center;color:var(--mut)}
+/* thẻ nội dung */
+.box{border:1px solid #ECEAE4;border-radius:18px;background:#fff;margin-top:16px;overflow:hidden}
+.box>header{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.box>header small{margin-left:auto;font-weight:400;color:var(--mut);font-size:12px}
+.bb{padding:16px 18px}
+.wrapc{max-width:980px}
+.f label{display:block;font-size:12px;color:#374151;margin-bottom:6px;font-weight:500}.f label b{color:#DC2626;font-weight:500}
+.f input,.f select,.f textarea{width:100%;height:38px;border:1px solid #E5E7EB;border-radius:10px;padding:0 12px;font:13px 'Roboto';color:#1F2937;background:#fff;outline:0}
+.f textarea{height:70px;padding:9px 12px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--yel);box-shadow:0 0 0 3px rgba(245,196,0,.2)}
+.f .hint{font-size:11.5px;color:var(--mut);margin-top:5px;line-height:1.45}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g2 .full{grid-column:1/-1}
+.seg{display:flex;gap:6px}.seg button{flex:1;height:38px;border:1px solid #E5E7EB;border-radius:10px;background:#fff;font:500 12.5px 'Roboto';color:#374151;cursor:pointer;white-space:nowrap;padding:0 8px}
+.seg button.on{background:#1C1D21;border-color:#1C1D21;color:#fff}
+.row3{display:flex;gap:8px}.row3 input{flex:1}
+.scanbar{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#1C1D21;color:#fff}
+.scanbar .si{width:34px;height:34px;border-radius:10px;background:var(--yel);color:#000;display:grid;place-items:center;flex:none}
+.scanbar input{flex:1;min-width:0;height:38px;border:1px solid #3A3D45;border-radius:10px;background:#2A2C33;color:#fff;padding:0 12px;font:13px 'Roboto';outline:0;letter-spacing:.02em}
+.scanbar input:focus{border-color:var(--yel)}.scanbar input::placeholder{color:#8A8F98}
+.scanbar .btn{flex:none;background:#2A2C33;border-color:#3A3D45;color:#fff}
+.linkb{border:0;background:none;color:#8A6A00;font:500 12.5px 'Roboto';cursor:pointer;padding:8px 0 0;text-decoration:underline}
+.ps{margin-top:10px}.ps input{width:100%;height:38px;border:1px solid #E5E7EB;border-radius:10px;padding:0 12px;font:13px 'Roboto';outline:0}
+.psl{border:1px solid #ECEAE4;border-radius:12px;margin-top:8px;max-height:280px;overflow:auto}
+.psr{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #F1EFEA}.psr:last-child{border-bottom:0}
+.th{width:38px;height:38px;border-radius:9px;background:#F3F4F6;overflow:hidden;flex:none}.th img{width:100%;height:100%;object-fit:cover}
+.pn{flex:1;min-width:0}.pn b{display:block;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pn small{font-size:11.5px;color:var(--mut)}
+.ul{border:1px solid #ECEAE4;border-radius:12px;overflow:hidden}
+.ur{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #F1EFEA}.ur:last-child{border-bottom:0}
+.ur code{font:500 11px ui-monospace,Consolas,monospace;color:#6B7280}
+.x{border:0;background:#F3F4F6;width:26px;height:26px;border-radius:8px;cursor:pointer;color:#6B7280;flex:none}.x:hover{background:#FDECEC;color:#C0392B}
+.zero{display:grid;place-items:center;text-align:center;gap:6px;padding:26px;border:1.5px dashed #DCD8CF;border-radius:14px;color:var(--mut);font-size:12.5px}.zero b{color:#111;font-weight:500;font-size:13.5px}
+.sbar{position:sticky;bottom:0;display:flex;align-items:center;gap:22px;margin:16px -32px -40px;padding:12px 32px;background:#fff;border-top:1px solid #ECEAE4;box-shadow:0 -6px 16px rgba(0,0,0,.04);font-size:13px;color:#374151}
+.sbar b{font-weight:600;color:#111}.sbar .sp{margin-left:auto;color:var(--mut);font-size:12.5px}
+/* chi tiết */
+.dh{display:flex;align-items:center;gap:12px}.dh h1{margin:0}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:9px 16px;font-size:13px}.kv span{color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:12.5px;color:#374151;background:#F7F6F2;border-radius:10px;padding:10px 12px;margin-top:12px;display:flex;align-items:center;gap:10px}
+.note .sm{margin-left:auto}
+.need{font-size:12px;color:#B45309;margin-top:8px}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}
+.mt{position:relative;aspect-ratio:1;border-radius:10px;background:#EEECE7;display:grid;place-items:center;color:#6B7280;font-size:11px;text-align:center}
+.mt .x{position:absolute;top:4px;right:4px;width:22px;height:22px;background:#fff}
+.hist{list-style:none;margin:0;padding:0}.hist li{position:relative;padding:0 0 14px 20px;font-size:13px}
+.hist li:before{content:"";position:absolute;left:4px;top:5px;width:8px;height:8px;border-radius:50%;background:#1C1D21}
+.hist li:after{content:"";position:absolute;left:7.5px;top:15px;bottom:2px;width:1px;background:#E5E7EB}.hist li:last-child:after{display:none}
+.hist small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.hist code{font:500 11px ui-monospace,Consolas,monospace;background:#F1EFEA;border-radius:6px;padding:1px 6px;margin-top:4px;display:inline-block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1C1D21;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:min(620px,90vw)}
+</style>
+
+<!-- ===== DANH SÁCH ===== -->
+<section id="vList">
+ <div class="top"><h1>Vận chuyển</h1><a class="btn p" href="#new">＋ Tạo phiếu vận chuyển</a></div>
+ <p class="lead">Phiếu vận chuyển: đơn vị gửi đi qua đơn vị vận chuyển: trả brand, tặng hoặc chuyển kho.</p>
+ <div class="fl">
+  <label class="search">⌕<input id="lQ" type="search" placeholder="Mã phiếu, người nhận, số điện thoại, mã vận đơn…"/></label>
+  <div class="dd" id="lRw"><button type="button" class="dd-b" id="lR" data-v="" aria-haspopup="listbox" aria-expanded="false" aria-label="Lý do">Mọi lý do</button><ul class="dd-m" id="lRm" role="listbox" hidden></ul></div>
+ </div>
+ <div class="bulk" id="lBulk" hidden><span id="lSel"></span><button class="sm" type="button" onclick="clearSel()">Bỏ chọn</button><span class="sp"></span>
+  <button class="sm" type="button" data-b="sent">Giao cho vận chuyển</button><button class="sm" type="button" data-b="ship">Đang giao</button><button class="sm" type="button" data-b="done">Đã giao</button><button class="sm" type="button" data-b="cancel">Huỷ phiếu</button></div>
+ <div class="fl tscr"><div class="chipt" id="lTabs"></div></div>
+ <div class="card"><div class="scroll"><table>
+  <thead><tr><th style="width:36px"><input type="checkbox" class="ck" id="lAll" aria-label="Chọn các phiếu trong trang này"></th><th>Mã</th><th>Lý do</th><th>Người nhận</th><th>Đơn vị</th><th>Vận chuyển</th><th>Trạng thái</th><th>Tạo lúc</th><th>Thao tác</th></tr></thead>
+  <tbody id="lRows"></tbody></table></div>
+  <div class="empty2" id="lEmpty" hidden>Chưa có phiếu vận chuyển nào.</div></div>
+</section>
+
+<!-- ===== TẠO / SỬA PHIẾU ===== -->
+<section id="vNew" hidden class="wrapc">
+ <div class="crumb"><a class="bk" href="#">‹</a><a href="#">Vận chuyển</a> › <b id="nCrumb">Tạo phiếu vận chuyển</b></div>
+ <div class="top"><h1 id="nH1">Tạo phiếu vận chuyển</h1></div>
+ <div id="nUnitsWrap">
+  <div class="scanbar"><span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 12h10"/></svg></span>
+   <input id="nScan" placeholder="Quét hoặc gõ EPC…"/><button class="btn" type="button" onclick="scanFrom('nScan')">Thêm</button></div>
+  <button class="linkb" type="button" onclick="togglePS('n')">Không có thẻ? Chọn theo sản phẩm</button>
+  <div class="ps" id="nPS" hidden><input id="nPQ" placeholder="Tìm theo tên, SKU hoặc thương hiệu…"/><div class="psl" id="nPL"></div></div>
+  <section class="box"><header><span>Đã quét (<span id="nCnt">0</span>)</span></header><div class="bb" id="nList"></div></section>
+ </div>
+ <section class="box"><header>Phiếu vận chuyển</header><div class="bb"><div class="g2">
+  <div class="f full"><label>Lý do</label><div class="seg" id="nReason"></div></div>
+  <div class="f full"><label>Đơn vị vận chuyển</label><select id="nCar"></select></div>
+  <div class="f"><label>Mã vận đơn</label><input id="nWay"/></div>
+  <div class="f"><label>Phí vận chuyển (VND)</label><input id="nFee" type="number" min="0"/></div>
+  <div class="f"><label>Khối lượng (gram)</label><input id="nKg" type="number" min="0"/><div class="hint">Cân khi đóng gói. Không bắt buộc với Ahamove, Grab, Lalamove; cần cho hàng nặng.</div></div>
+  <div class="f"><label>Giá trị hàng (VND)</label><input id="nVal" type="number" min="0" placeholder="Tự tính theo giá sản phẩm"/><div class="hint">Để bảo hiểm khi mất hoặc hỏng. Để trống: tính theo giá sản phẩm.</div></div>
+  <div class="full"><button class="sm" type="button" onclick="fillMe()">Điền từ tài khoản của tôi (Anh Đào)</button></div>
+  <div class="f"><label>Người gửi</label><input id="nSnd" placeholder="Điểm lấy hàng"/><div class="hint">Người tài xế đến lấy hàng và gọi; mặc định là bạn. Để trống: dùng điểm lấy hàng ở Cài đặt › Đặt xe vận chuyển.</div></div>
+  <div class="f"><label>SĐT người gửi</label><input id="nSndP" type="tel" placeholder="Điểm lấy hàng"/></div>
+  <div class="f"><label>Tên người nhận <b>*</b></label><input id="nRcv"/></div>
+  <div class="f"><label>Số điện thoại</label><input id="nRcvP" type="tel"/></div>
+  <div class="f full"><label>Địa chỉ</label><input id="nAddr"/></div>
+  <div class="f full"><label>Tọa độ điểm giao <b id="nGeoReq" hidden>*</b></label><div class="row3"><input id="nGeo" placeholder="10.7769, 106.7009"/><a class="sm" style="display:inline-flex;align-items:center;height:38px;text-decoration:none" href="https://www.google.com/maps" target="_blank" rel="noopener">Mở Google Maps</a><button class="sm" style="height:38px" type="button" onclick="pasteGeo()">Dán tọa độ</button></div>
+   <div class="hint">Bấm Mở Google Maps, nhấp chuột phải vào đúng điểm giao, bấm dòng tọa độ đầu tiên để sao chép, rồi bấm Dán tọa độ. Grab Express và Lalamove cần có để đặt xe.</div></div>
+  <div class="f full"><label>Ghi chú</label><textarea id="nNote"></textarea></div>
+ </div></div></section>
+ <div class="sbar"><span>Số sản phẩm <b id="sP">0</b></span><span>Phí vận chuyển <b id="sF">—</b></span><span>Tổng đơn vị <b id="sU">0</b></span><span class="sp" id="sMsg"></span><a class="btn" href="#">Hủy</a><button class="btn p" type="button" id="nGo" onclick="submitNew()">Tạo phiếu</button></div>
+</section>
+
+<!-- ===== CHI TIẾT ===== -->
+<section id="vDetail" hidden class="wrapc">
+ <div class="crumb"><a class="bk" href="#">‹</a><a href="#">Vận chuyển</a> › <b id="dCrumb"></b></div>
+ <div class="dh"><h1 id="dId"></h1><span id="dPill"></span></div>
+ <div class="mut" id="dSub" style="margin-top:4px"></div>
+ <section class="box"><header>Thao tác</header><div class="bb" id="dAct"></div></section>
+ <section class="box"><header>Thông tin</header><div class="bb"><div class="kv" id="dInfo"></div></div></section>
+ <section class="box"><header><span>Ảnh &amp; video đóng gói (<span id="dMN"></span>/20)</span></header><div class="bb" id="dMedia"></div></section>
+ <section class="box"><header><span>Đơn vị (<span id="dUN"></span>)</span></header><div class="bb">
+  <div id="dAdd"><div class="scanbar"><span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 12h10"/></svg></span>
+   <input id="dScan" placeholder="Quét thẻ RFID hoặc gõ EPC / mã đơn vị rồi nhấn Enter"/><button class="btn" type="button" onclick="scanFrom('dScan')">Thêm</button></div>
+   <div class="ps" id="dPS"><input id="dPQ" placeholder="Tìm theo tên, SKU hoặc thương hiệu…"/><div class="psl" id="dPL" hidden></div></div><div style="height:12px"></div></div>
+  <div id="dUnits"></div></div></section>
+ <section class="box"><header>Lịch sử</header><div class="bb"><ul class="hist" id="dHist"></ul></div></section>
+</section>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const e=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const stamp=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)};
+const vnd=n=>Number(n).toLocaleString('vi-VN')+' ₫';
+const ME='Anh Đào',ME_P='0938 112 233';
+// đơn vị vận chuyển: cách theo dõi trạng thái (api: hỏi API bằng mã vận đơn · hook: hãng tự báo về · xe: đặt xe công nghệ, cần tọa độ · tay: cập nhật bằng tay)
+const CAR=[['ghn','GHN','api'],['ghtk','GHTK','tay'],['vtp','Viettel Post','hook'],['jt','J&T Express','tay'],['own','Tài xế riêng','tay'],['grab','Grab Express','xe'],['aha','Ahamove','xe'],['lala','Lalamove','xe']];
+const carOf=c=>CAR.find(x=>x[0]===c);
+const RS=[['ret','Trả brand'],['gift','Tặng / tiêu hao'],['other','Xuất kho (lý do khác)']],RS_ALL=[['tr','Chuyển kho'],...RS];
+const rsName=k=>(RS_ALL.find(r=>r[0]===k)||[k,k])[1];
+const ST={prep:'Đang chuẩn bị',sent:'Đã gửi',ship:'Đang giao',done:'Đã giao',fail:'Thất bại',back:'Hoàn về',cancel:'Đã huỷ',lost:'Thất lạc'};
+const pill=s=>`<span class="pill s-${s}">${ST[s]}</span>`;
+// bước tiếp theo của từng trạng thái (minh hoạ; trạng thái do hãng báo về thì tự chuyển)
+const NEXT={prep:[['sent','Giao cho vận chuyển']],sent:[['ship','Đang giao'],['lost','Thất lạc']],ship:[['done','Đã giao'],['fail','Thất bại'],['lost','Thất lạc']],fail:[['ship','Giao lại'],['back','Hoàn về']]};
+const HL={sent:'Giao cho vận chuyển',ship:'Đang giao',done:'Đã giao',fail:'Giao thất bại',back:'Hoàn về kho',lost:'Báo thất lạc',cancel:'Huỷ phiếu'};
+// đơn vị: mỗi sản phẩm 1–3 thẻ, cùng công thức mã EPC với trang Thẻ RFID / Xuất studio
+const U=[];D.forEach((r,i)=>{const n=1+(i%3);for(let k=1;k<=n;k++)U.push({epc:'E2003412'+String(r[1]).padStart(14,'0')+pad(k),i})});
+const uOf=epc=>U.find(u=>u.epc===epc);
+const ep=(i,k)=>'E2003412'+String(D[i][1]).padStart(14,'0')+pad(k||1);
+const price=i=>Number(D[i][13])||0;
+const brand=i=>D[i][5]||'—';
+const SEED=[
+ {id:'VC-0007',r:'ret',rcv:brand(1)+' Việt Nam',ph:'028 3822 4455',addr:'Tầng 5, 72 Lê Thánh Tôn, Q.1, TP.HCM',car:'ghn',way:'GHN5K7Q2XA',fee:32000,kg:450,by:ME,at:'09:10 11/12',units:[ep(1,1),ep(1,2)],media:[],h:[['Tạo phiếu',ME,'09:10 11/12'],['Thêm đơn vị',ME,'09:12 11/12',[ep(1,1),ep(1,2)]]],st:'prep'},
+ {id:'VC-0006',r:'gift',rcv:'Ngọc Trâm (KOC)',ph:'0901 234 567',addr:'12 Nguyễn Trãi, P. Bến Thành, Q.1, TP.HCM',geo:'10.7712, 106.6935',car:'grab',fee:41000,by:'Min',at:'08:40 11/12',units:[ep(3,1),ep(4,1)],media:['photo'],h:[['Tạo phiếu','Min','08:40 11/12'],['Thêm đơn vị','Min','08:41 11/12',[ep(3,1),ep(4,1)]],['Đã thêm ảnh/video đóng gói','Min','08:52 11/12']],st:'prep'},
+ {id:'VC-0005',r:'ret',rcv:brand(2),ph:'0283 999 1020',addr:'15 Tôn Đức Thắng, Q.1, TP.HCM',car:'vtp',way:'VTP2412001',fee:28000,kg:600,by:ME,at:'16:05 10/12',sent:'16:30 10/12',units:[ep(2,1)],media:['photo','video'],h:[['Tạo phiếu',ME,'16:05 10/12'],['Thêm đơn vị',ME,'16:06 10/12',[ep(2,1)]],['Đã thêm ảnh/video đóng gói',ME,'16:20 10/12'],['Giao cho vận chuyển',ME,'16:30 10/12']],st:'sent'},
+ {id:'VC-0004',r:'other',rcv:'Kho đối tác Thủ Đức',ph:'0912 777 808',addr:'Lô B2, KCN Cát Lái, TP. Thủ Đức',car:'ghtk',way:'S22781.HN04',fee:36000,kg:1200,by:'Mít',at:'10:15 10/12',sent:'11:00 10/12',units:[ep(5,1),ep(7,1),ep(7,2)],media:['photo'],note:'Hàng dễ vỡ, giao giờ hành chính',h:[['Tạo phiếu','Mít','10:15 10/12'],['Thêm đơn vị','Mít','10:16 10/12',[ep(5,1),ep(7,1),ep(7,2)]],['Đã thêm ảnh/video đóng gói','Mít','10:40 10/12'],['Giao cho vận chuyển','Mít','11:00 10/12'],['Đang giao','Mít','14:20 10/12']],st:'ship'},
+ {id:'VC-0003',r:'ret',rcv:brand(9),ph:'0909 456 120',addr:'201 Nam Kỳ Khởi Nghĩa, Q.3, TP.HCM',car:'jt',way:'JT0866123456',fee:25000,kg:300,by:'Uyên',at:'09:00 08/12',sent:'09:30 08/12',done:'15:10 09/12',units:[ep(9,1)],media:['photo'],h:[['Tạo phiếu','Uyên','09:00 08/12'],['Đã thêm ảnh/video đóng gói','Uyên','09:05 08/12'],['Thêm đơn vị','Uyên','09:06 08/12',[ep(9,1)]],['Giao cho vận chuyển','Uyên','09:30 08/12'],['Đang giao','Uyên','08:10 09/12'],['Đã giao','Uyên','15:10 09/12']],st:'done'},
+ {id:'VC-0002',r:'gift',rcv:'Hải Yến (Creator)',ph:'0977 100 200',addr:'88 Phan Xích Long, Phú Nhuận, TP.HCM',geo:'10.8007, 106.6873',car:'aha',fee:38000,by:'Min',at:'13:30 06/12',sent:'14:00 06/12',units:[ep(12,1)],media:['photo'],h:[['Tạo phiếu','Min','13:30 06/12'],['Thêm đơn vị','Min','13:31 06/12',[ep(12,1)]],['Đã thêm ảnh/video đóng gói','Min','13:45 06/12'],['Giao cho vận chuyển','Min','14:00 06/12'],['Đang giao','Min','14:25 06/12'],['Giao thất bại','Min','15:40 06/12']],st:'fail',},
+ {id:'VC-0001',r:'ret',rcv:brand(16),ph:'0283 888 7766',car:'ghn',by:ME,at:'13:30 04/12',units:[ep(16,1)],media:[],h:[['Tạo phiếu',ME,'13:30 04/12'],['Thêm đơn vị',ME,'13:31 04/12',[ep(16,1)]],['Huỷ phiếu',ME,'14:02 04/12']],st:'cancel'},
+];
+let VC;try{VC=JSON.parse(sessionStorage.getItem('sfVC1')||'null')}catch(_){}
+if(!Array.isArray(VC))VC=SEED;
+const save=()=>{try{sessionStorage.setItem('sfVC1',JSON.stringify(VC))}catch(_){}};
+// đơn vị đang nằm trong 1 phiếu còn hiệu lực (chưa huỷ, chưa hoàn về) thì không thêm vào phiếu khác
+const holder=epc=>VC.find(p=>!['cancel','back'].includes(p.st)&&p.units.includes(epc));
+const uState=p=>p.st==='prep'?['Chờ xuất kho','u-wait']:p.st==='cancel'||p.st==='back'?['Trong kho','u-in']:['Đã rời kho','u-out'];
+const valOf=p=>p.val?[vnd(p.val),'']:[vnd(p.units.reduce((a,x)=>a+price(uOf(x).i),0)),' (theo giá sản phẩm)'];
+function toast(h){const el=$('toast');el.innerHTML=h;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3600)}
+const Y=h=>`<b style="color:#F5C400;font-weight:500">${h}</b>`;
+const prod=(i,epc,tail)=>{const r=D[i];return `<div class="th">${r[12]?`<img src="${e(r[12])}" alt="">`:''}</div><div class="pn"><b title="${e(r[3])}">${e(r[3])}</b><small>${epc?`<code>${epc}</code> · `:''}${e(brand(i))}${tail||''}</small></div>`};
+
+/* ---------- danh sách ---------- */
+let LT='all';const SEL=new Set();
+// dropdown lý do
+{const w=$('lRw'),b=$('lR'),m=$('lRm'),O=[['','Mọi lý do'],...RS_ALL];
+ const set=o=>{w.classList.toggle('open',o);m.hidden=!o;b.setAttribute('aria-expanded',o)};
+ const draw=()=>m.innerHTML=O.map(([k,l])=>`<li><button type="button" role="option" data-v="${k}" class="${b.dataset.v===k?'on':''}">${l}</button></li>`).join('');
+ b.onclick=()=>{const o=m.hidden;draw();set(o);if(o)(m.querySelector('.on')||m.querySelector('button')).focus()};
+ m.onclick=ev=>{const x=ev.target.closest('[data-v]');if(!x)return;b.dataset.v=x.dataset.v;b.textContent=x.textContent;set(false);b.focus();drawList()};
+ m.onkeydown=ev=>{const L=[...m.querySelectorAll('button')],i=L.indexOf(document.activeElement);
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();L[(i+(ev.key==='ArrowDown'?1:-1)+L.length)%L.length].focus()}
+  else if(ev.key==='Escape'){set(false);b.focus()}};
+ document.addEventListener('click',ev=>{if(!ev.target.closest('#lRw'))set(false)})}
+function drawList(){
+ const q=$('lQ').value.trim().toLowerCase(),rr=$('lR').dataset.v;
+ const B=VC.filter(p=>(!rr||p.r===rr)&&(!q||[p.id,p.rcv,p.ph,p.way].join(' ').toLowerCase().includes(q)));
+ const L=B.filter(p=>LT==='all'||p.st===LT);
+ $('lTabs').innerHTML=[['all','Tất cả'],...Object.entries(ST)].map(([k,l])=>`<button type="button" class="${LT===k?'on':''}" data-k="${k}">${l}</button>`).join('');
+ $('lRows').innerHTML=L.map(p=>{const c=carOf(p.car),nx=(NEXT[p.st]||[])[0];
+  const blk=nx&&nx[0]==='sent'&&!p.media.length;
+  return `<tr data-id="${p.id}"><td><input type="checkbox" class="ck" data-ck="${p.id}" ${SEL.has(p.id)?'checked':''} aria-label="Chọn ${p.id}"></td><td class="mono"><b style="font-weight:600">${p.id}</b></td><td>${rsName(p.r)}</td><td>${e(p.rcv)}${p.ph?`<br><small>${e(p.ph)}</small>`:''}</td><td>${p.units.length} đơn vị</td><td>${c?c[1]:'—'}${p.way?`<br><small class="mono">${e(p.way)}</small>`:''}</td><td>${pill(p.st)}</td><td>${p.at}<br><small>${e(p.by)}</small></td><td>${nx?`<button class="sm${blk?'':' y'}" data-go="${nx[0]}" ${blk?'disabled title="Cần ít nhất 1 ảnh hoặc video đóng gói trước khi giao cho vận chuyển."':''}>${nx[1]}</button>`:''}</td></tr>`}).join('');
+ $('lEmpty').hidden=L.length>0;
+ $('lAll').checked=L.length>0&&L.every(p=>SEL.has(p.id));
+ $('lBulk').hidden=!SEL.size;$('lSel').textContent='Đã chọn '+SEL.size+' phiếu vận chuyển';
+}
+$('lTabs').onclick=ev=>{const b=ev.target.closest('button');if(b){LT=b.dataset.k;drawList()}};
+$('lQ').oninput=drawList;
+$('lAll').onchange=ev=>{document.querySelectorAll('#lRows [data-ck]').forEach(c=>ev.target.checked?SEL.add(c.dataset.ck):SEL.delete(c.dataset.ck));drawList()};
+function clearSel(){SEL.clear();drawList()}
+$('lRows').onclick=ev=>{const tr=ev.target.closest('tr');if(!tr)return;
+ const ck=ev.target.closest('[data-ck]');if(ck){ck.checked?SEL.add(ck.dataset.ck):SEL.delete(ck.dataset.ck);drawList();return}
+ const go=ev.target.closest('[data-go]');if(go){move(VC.find(p=>p.id===tr.dataset.id),go.dataset.go);drawList();return}
+ location.hash='vc='+tr.dataset.id};
+// thao tác hàng loạt: chỉ áp dụng cho phiếu đang ở đúng bước trước đó, phiếu khác bỏ qua
+const FROM={sent:['prep'],ship:['sent','fail'],done:['ship'],cancel:['prep']};
+$('lBulk').onclick=ev=>{const b=ev.target.closest('[data-b]');if(!b)return;const to=b.dataset.b;let ok=0,skip=0;
+ if(to==='cancel'&&!confirm('Huỷ các phiếu đang chuẩn bị đã chọn? Đơn vị trong phiếu trở lại kho.'))return;
+ VC.filter(p=>SEL.has(p.id)).forEach(p=>{if(FROM[to].includes(p.st)&&!(to==='sent'&&!p.media.length)){move(p,to,true);ok++}else skip++});
+ SEL.clear();save();drawList();toast(`${Y(ok+' phiếu')} → ${ST[to]}${skip?` · bỏ qua ${skip} phiếu không ở bước phù hợp hoặc chưa có ảnh đóng gói`:''}`)};
+
+/* ---------- chuyển trạng thái ---------- */
+function move(p,to,quiet){
+ if(to==='sent'&&!p.media.length){toast('Cần ít nhất 1 ảnh hoặc video đóng gói trước khi giao cho vận chuyển.');return}
+ if(to==='cancel'&&!quiet&&!confirm(`Huỷ phiếu ${p.id}? Đơn vị trong phiếu trở lại kho.`))return;
+ const t=stamp();p.st=to;p.h.push([HL[to],ME,t]);if(to==='sent')p.sent=t;if(to==='done')p.done=t;
+ save();if(!quiet)toast(`${p.id} → ${Y(ST[to])}`);
+}
+
+/* ---------- chọn đơn vị: quét EPC hoặc chọn theo sản phẩm ---------- */
+let TGT=null; // danh sách đơn vị đang soạn: phiếu mới hoặc phiếu đang xem
+function addUnit(epc){epc=epc.trim().toUpperCase();if(!epc)return;
+ const u=uOf(epc);if(!u){toast(`Không tìm thấy đơn vị ${Y(epc)}`);return}
+ if(TGT.units.includes(epc)){toast(`Đơn vị ${Y('…'+epc.slice(-6))} đã có trong phiếu`);return}
+ const h=holder(epc);if(h&&h!==TGT){toast(`Đơn vị ${Y('…'+epc.slice(-6))} đang ở phiếu ${h.id} (${ST[h.st]})`);return}
+ TGT.units.push(epc);
+ if(TGT.id){TGT.h.push(['Thêm đơn vị',ME,stamp(),[epc]]);save();drawDetail()}else drawNew();
+ toast(`Đã thêm ${Y('…'+epc.slice(-6))}`)}
+function scanFrom(id){addUnit($(id).value);$(id).value='';$(id).focus()}
+['nScan','dScan'].forEach(id=>$(id).addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();scanFrom(id)}}));
+function togglePS(k){$(k+'PS').hidden=!$(k+'PS').hidden;if(!$(k+'PS').hidden){$(k+'PQ').focus();drawPS(k)}}
+function drawPS(k){const q=$(k+'PQ').value.trim().toLowerCase();const L=$(k+'PL');
+ if(k==='d'){L.hidden=!q;if(!q)return}
+ const rows=D.map((r,i)=>i).filter(i=>!q||[D[i][3],D[i][0],D[i][1],brand(i)].join(' ').toLowerCase().includes(q)).slice(0,8);
+ L.innerHTML=rows.map(i=>{const free=U.filter(u=>u.i===i&&!TGT.units.includes(u.epc)&&!holder(u.epc));
+  return `<div class="psr">${prod(i,'',` · còn ${free.length} đơn vị trong kho`)}<button class="sm" type="button" ${free.length?`onclick="addUnit('${free[0].epc}')"`:'disabled'}>＋ Thêm 1</button></div>`}).join('')||'<div class="empty2">Không có sản phẩm phù hợp</div>'}
+$('nPQ').oninput=()=>drawPS('n');$('dPQ').oninput=()=>drawPS('d');
+const unitRows=(p,canDel)=>p.units.length?`<div class="ul">${p.units.map(x=>{const u=uOf(x),s=p.id?uState(p):null;
+ return `<div class="ur">${prod(u.i,x)}${s?`<span class="pill ${s[1]}">${s[0]}</span>`:''}${canDel?`<button class="x" type="button" title="Bỏ khỏi phiếu" onclick="delUnit('${x}')">×</button>`:''}</div>`}).join('')}</div>`:'';
+function delUnit(x){TGT.units=TGT.units.filter(y=>y!==x);if(TGT.id){TGT.h.push(['Bỏ đơn vị',ME,stamp(),[x]]);save();drawDetail()}else drawNew()}
+
+/* ---------- tạo / sửa phiếu ---------- */
+let NW=null,EDIT=null;
+$('nCar').innerHTML='<option value="">— Không chọn —</option>'+CAR.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+const F=['Way','Fee','Kg','Val','Snd','SndP','Rcv','RcvP','Addr','Geo','Note'],K=['way','fee','kg','val','snd','sndP','rcv','ph','addr','geo','note'];
+function initNew(p){
+ EDIT=p||null;NW=p?{units:p.units,r:p.r}:{units:[],r:'ret'};TGT=NW;
+ $('nH1').textContent=$('nCrumb').textContent=p?'Sửa phiếu '+p.id:'Tạo phiếu vận chuyển';
+ $('nUnitsWrap').hidden=!!p;$('nGo').textContent=p?'Lưu thay đổi':'Tạo phiếu';
+ $('nCar').value=p?p.car||'':'';F.forEach((f,j)=>$('n'+f).value=p?(p[K[j]]??''):'');
+ if(!p){$('nSnd').value=ME;$('nSndP').value=''}
+ $('nPS').hidden=true;$('nPQ').value='';drawNew();
+}
+function drawNew(){
+ $('nReason').innerHTML=RS.map(r=>`<button type="button" class="${NW.r===r[0]?'on':''}" data-r="${r[0]}">${r[1]}</button>`).join('');
+ $('nCnt').textContent=NW.units.length;
+ $('nList').innerHTML=unitRows(NW,true)||'<div class="zero"><span style="font-size:20px">((·))</span><b>Quét thẻ để bắt đầu</b>Đưa thẻ RFID qua đầu đọc, hoặc gõ EPC / mã đơn vị rồi nhấn Enter.</div>';
+ if(!$('nPS').hidden)drawPS('n');
+ sumNew()}
+function sumNew(){const geoReq=['grab','lala'].includes($('nCar').value);$('nGeoReq').hidden=!geoReq;
+ $('sP').textContent=new Set(NW.units.map(x=>uOf(x).i)).size;$('sU').textContent=NW.units.length;
+ $('sF').textContent=$('nFee').value?vnd($('nFee').value):'—';
+ const miss=!$('nRcv').value.trim()?'Nhập tên người nhận để tạo phiếu.':geoReq&&!$('nGeo').value.trim()?'Grab Express và Lalamove cần tọa độ điểm giao để đặt xe.':'';
+ $('sMsg').textContent=miss;$('nGo').disabled=!!miss}
+$('nReason').onclick=ev=>{const b=ev.target.closest('[data-r]');if(b){NW.r=b.dataset.r;drawNew()}};
+['nCar','nFee','nRcv','nGeo'].forEach(id=>$(id).addEventListener('input',sumNew));
+function fillMe(){$('nSnd').value=ME;$('nSndP').value=ME_P}
+async function pasteGeo(){try{const t=(await navigator.clipboard.readText()).trim();if(/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(t)){$('nGeo').value=t;sumNew()}else toast('Bộ nhớ tạm chưa có tọa độ (dạng 10.7769, 106.7009)')}catch(_){toast('Trình duyệt chưa cho đọc bộ nhớ tạm: dán tọa độ vào ô bằng Ctrl+V')}}
+function submitNew(){
+ const v={car:$('nCar').value,r:NW.r};F.forEach((f,j)=>{const x=$('n'+f).value.trim();v[K[j]]=['fee','kg','val'].includes(K[j])?(x?Number(x):''):x});
+ if(EDIT){Object.assign(EDIT,v);EDIT.h.push(['Sửa thông tin',ME,stamp()]);save();location.hash='vc='+EDIT.id;toast('Đã lưu thay đổi');return}
+ const n=Math.max(0,...VC.map(p=>+p.id.slice(3)))+1,t=stamp();
+ const p={id:'VC-'+String(n).padStart(4,'0'),...v,by:ME,at:t,units:NW.units,media:[],st:'prep',h:[['Tạo phiếu',ME,t]]};
+ if(p.units.length)p.h.push(['Thêm đơn vị',ME,t,[...p.units]]);
+ VC.unshift(p);save();location.hash='vc='+p.id;toast(`Đã tạo phiếu ${Y(p.id)} · thêm ảnh đóng gói rồi giao cho vận chuyển`)}
+
+/* ---------- chi tiết ---------- */
+let CUR=null;
+function drawDetail(){const p=CUR,c=carOf(p.car),prep=p.st==='prep';TGT=p;
+ $('dCrumb').textContent=$('dId').textContent=p.id;$('dPill').innerHTML=pill(p.st);$('dSub').textContent=rsName(p.r)+' · '+p.rcv;
+ // thao tác theo trạng thái
+ const nx=NEXT[p.st]||[];
+ let a=nx.length||prep?`<div class="acts">${nx.map(([k,l],j)=>`<button class="btn${j?'':' p'}" type="button" onclick="act('${k}')" ${k==='sent'&&!p.media.length?'disabled':''}>${l}</button>`).join('')}${prep?`<button class="btn" type="button" onclick="act('cancel')">Huỷ phiếu</button><a class="btn" href="#sua=${p.id}">Sửa thông tin</a>`:''}</div>`:'<div class="mut">Phiếu đã kết thúc, không còn thao tác.</div>';
+ if(prep&&!p.media.length)a+='<div class="need">Cần ít nhất 1 ảnh hoặc video đóng gói trước khi giao cho vận chuyển.</div>';
+ if(c&&nx.length){const m=c[2];a+=`<div class="note">${m==='api'?`Theo dõi qua API ${c[1]} bằng mã vận đơn: phiếu tự chuyển khi ${c[1]} báo đã lấy, đã giao hoặc hoàn.<button class="sm" type="button" onclick="pull()">Cập nhật trạng thái</button>`:m==='hook'?`Theo dõi qua webhook của ${c[1]} bằng mã vận đơn: phiếu tự chuyển khi ${c[1]} báo đã lấy, đã giao hoặc hoàn.`:m==='xe'?`${c[1]}: đặt xe từ điểm lấy hàng đến tọa độ điểm giao; cập nhật trạng thái bằng các nút ở trên.`:`${c[1]} chưa kết nối: cập nhật trạng thái bằng các nút ở trên.`}</div>`}
+ $('dAct').innerHTML=a;
+ // thông tin
+ const [vv,vs]=valOf(p);
+ $('dInfo').innerHTML=[['Lý do',rsName(p.r)],['Người nhận',e(p.rcv)],['Điện thoại',e(p.ph)],['Địa chỉ',e(p.addr)],['Tọa độ điểm giao',e(p.geo)],['Người gửi',e([p.snd||p.by,p.sndP].filter(Boolean).join(' · '))],['Vận chuyển',c?c[1]:''],['Mã vận đơn',`<span class="mono">${e(p.way)}</span>`,p.way],['Phí',p.fee!==undefined&&p.fee!==''?vnd(p.fee):''],['Khối lượng',p.kg?p.kg+' g':''],['Giá trị hàng',vv+`<span class="mut">${vs}</span>`],['Ghi chú',e(p.note)],['Tạo',p.at+' · '+e(p.by)],['Gửi',p.sent],['Giao',p.done]]
+  .filter(r=>(r.length>2?r[2]:r[1])).map(([k,v])=>`<span>${k}</span><div>${v}</div>`).join('');
+ // ảnh & video đóng gói
+ $('dMN').textContent=p.media.length;
+ $('dMedia').innerHTML=`<div class="mut">Tối đa 20 tệp: ảnh đến 5 MB, video (MP4, MOV, WebM) đến 100 MB. Được giữ lại sau khi hàng đã đi.</div>${p.media.length?`<div class="media">${p.media.map((m,j)=>`<div class="mt">${m==='video'?'▶<br>video':'▣<br>ảnh'}${prep?`<button class="x" type="button" title="Xoá" onclick="delMedia(${j})">×</button>`:''}</div>`).join('')}</div>`:prep?'<div class="need">Cần ít nhất 1 ảnh hoặc video đóng gói trước khi giao cho vận chuyển.</div>':''}${prep?`<div class="acts" style="margin-top:10px"><button class="sm" type="button" onclick="addMedia('photo')">Chụp ảnh</button><button class="sm" type="button" onclick="addMedia('video')">Quay video</button><button class="sm" type="button" onclick="addMedia('photo')">Chọn tệp</button></div>`:''}`;
+ // đơn vị
+ $('dUN').textContent=p.units.length;$('dAdd').hidden=!prep;
+ $('dUnits').innerHTML=unitRows(p,prep)||'<div class="empty2">Chưa có đơn vị nào. Quét thẻ hoặc chọn sản phẩm ở trên.</div>';
+ if(prep)drawPS('d');
+ // lịch sử
+ $('dHist').innerHTML=p.h.map(([l,b,t,x])=>`<li>${l}<small>bởi ${e(b)} · ${t}</small>${x?x.map(y=>`<code>${y}</code>`).join(' '):''}</li>`).join('');
+}
+function act(to){move(CUR,to);drawDetail()}
+function pull(){const p=CUR,to=p.st==='sent'?'ship':p.st==='ship'?'done':null;
+ if(!to){toast(`${carOf(p.car)[1]} chưa báo trạng thái mới`);return}
+ move(p,to,true);p.h[p.h.length-1][1]=carOf(p.car)[1]+' (tự động)';save();drawDetail();toast(`${carOf(p.car)[1]} báo: ${Y(ST[to])}`)}
+function addMedia(t){if(CUR.media.length>=20){toast('Tối đa 20 tệp');return}CUR.media.push(t);CUR.h.push(['Đã thêm ảnh/video đóng gói',ME,stamp()]);save();drawDetail()}
+function delMedia(j){CUR.media.splice(j,1);save();drawDetail()}
+
+/* ---------- máy quét kiểu bàn phím ---------- */
+{let kb='',kt=0;document.addEventListener('keydown',ev=>{if(ev.target.closest&&ev.target.closest('input,textarea,select'))return;
+ const t=Date.now();if(t-kt>1500)kb='';kt=t;
+ if(ev.key==='Enter'){if(/^E[0-9A-F]{15,}$/i.test(kb)&&TGT&&(!$('vNew').hidden&&!EDIT||!$('vDetail').hidden&&CUR.st==='prep'))addUnit(kb);kb='';return}
+ if(ev.key.length===1)kb+=ev.key})}
+
+/* ---------- điều hướng ---------- */
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));$('vList').hidden=$('vNew').hidden=$('vDetail').hidden=true;TGT=null;
+ let p;
+ if(h==='new'){$('vNew').hidden=false;initNew();document.title='SampleFlow - Tạo phiếu vận chuyển'}
+ else if(h.startsWith('sua=')&&(p=VC.find(x=>x.id===h.slice(4)))&&p.st==='prep'){$('vNew').hidden=false;initNew(p);document.title='SampleFlow - Sửa '+p.id}
+ else if(h.startsWith('vc=')&&(CUR=VC.find(x=>x.id===h.slice(3)))){$('vDetail').hidden=false;$('dPQ').value='';drawDetail();document.title='SampleFlow - '+CUR.id}
+ else{$('vList').hidden=false;drawList();document.title='SampleFlow - Vận chuyển'}
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+</script>
+
+<script>
+// menu tài khoản trên thanh trên cùng
+{const ac=document.getElementById('acct'),bt=ac.querySelector('.acct-btn');
+ const set=o=>{ac.classList.toggle('open',o);bt.setAttribute('aria-expanded',o)};
+ bt.addEventListener('click',()=>{const o=!ac.classList.contains('open');set(o);if(o)ac.querySelector('.acct-menu a').focus()});
+ document.addEventListener('click',ev=>{if(!ev.target.closest('#acct'))set(false)});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ac.classList.contains('open')){set(false);bt.focus()}})}
+</script>
+</main>
+</div>
+</body>
+</html>
