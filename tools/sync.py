@@ -202,6 +202,7 @@ def main():
     ap.add_argument('--hook', action='store_true')
     ap.add_argument('--check', action='store_true', help='chỉ test, không đẩy')
     ap.add_argument('--no-pages', action='store_true', help='không đợi GitHub Pages')
+    ap.add_argument('--no-staging', action='store_true', help='không gọi harness test staging sau khi đẩy')
     a = ap.parse_args()
 
     hook_input = {}
@@ -215,7 +216,10 @@ def main():
         return finish(a, hook_input, 'skip', 'Đang có một lần đồng bộ khác chạy, bỏ qua lượt này.')
     lock.write_text(str(os.getpid()))
     try:
-        return work(a, hook_input)
+        code = work(a, hook_input)
+        if not a.check and not a.no_staging:
+            start_staging()
+        return code
     except Exception as e:
         return finish(a, hook_input, 'fail', f'Harness gặp lỗi khi chạy:\n{e}')
     finally:
@@ -276,6 +280,19 @@ def work(a, hook_input):
                           f'GitHub Pages chưa cập nhật sau 3 phút: {", ".join(late)} (thường tự lên sau ít phút).')
     report.append(f'Xong trong {time.time() - t0:.0f} giây.')
     return finish(a, hook_input, 'ok', '\n'.join(report))
+
+
+def start_staging():
+    """Gọi harness test staging chạy nền (không bắt lượt này phải đợi 5–6 phút).
+    run.py --auto tự quyết: chỉ xem mỗi lần; luồng ghi dữ liệu chỉ khi staging có bản mới
+    hoặc chính harness / kịch bản kiểm thử vừa đổi."""
+    runner = HUB / 'tools' / 'staging' / 'run.py'
+    if not runner.exists():
+        return
+    out = open(LOG.parent / 'staging-last.log', 'w', encoding='utf-8')
+    flags = 0x00000008 | 0x00000200 if os.name == 'nt' else 0      # DETACHED_PROCESS | NEW_PROCESS_GROUP
+    subprocess.Popen([sys.executable, str(runner), '--auto'], cwd=str(HUB), stdout=out, stderr=out,
+                     stdin=subprocess.DEVNULL, creationflags=flags)
 
 
 def finish(a, hook_input, status, text):

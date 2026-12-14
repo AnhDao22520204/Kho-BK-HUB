@@ -13,12 +13,19 @@ Bộ kịch bản kiểm thử hệ thống thử nghiệm **BK HUB** (https://s
 
 Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người phụ trách môi trường thử nghiệm.
 
+**Thêm:**
+- [UAT · nghiệm thu người dùng](uat/README.md): kịch bản nghiệp vụ trọn vẹn cho 4 tài khoản, có bản đồ **lịch sử lưu ở đâu, hiển thị ở đâu** và bảng ký nghiệm thu.
+- [Kết quả test tự động mới nhất](ket-qua/moi-nhat.md): do harness `tools/staging/run.py` chạy trên staging ([cách hoạt động](../harness/staging.md)).
+- Luân chuyển giữa các studio: mục [3b trong kịch bản PIC chính](03-pic-chinh.md#3b-luân-chuyển-giữa-các-studio) (ST-01 → ST-11).
+
 ## Lỗi nặng nhất tìm được khi khảo sát (14/12/2026)
 
 | Mức | Nội dung | Kịch bản |
 |---|---|---|
 | Cao | PIC chính và PIC phụ mở `/panel/samples` thấy sản phẩm của cả 3 kho | PC-04, PP-04 |
 | Cao | Số liệu lệch giữa các trang: Tổng quan "Trong kho 6" và Tồn kho "5"; Tổng quan "Đang ở studio 2" nhưng trang Xuất studio trống; dashboard 1 thẻ nhưng trang Đơn vị 2 thẻ | AD-80, AD-81, QK-08, QK-09, PC-56 |
+| Cao | Bàn giao cho mượn chọn được đơn vị khác với đơn vị đã quét lúc tạo yêu cầu, không cảnh báo (phát hiện khi chạy tự động 14/12) | PC-36* |
+| Trung bình | Luân chuyển giữa các studio không để lại dấu "từ studio nào"; nhật ký thao tác không ghi giá trị cũ → mới | ST-06, LS-03 |
 | Trung bình | PIC chính mở được `/head`; PIC phụ mở được trang Nhân viên của tôi và có nút Xoá phiếu mượn | PC-06, PP-06, PP-19 |
 | Trung bình | Chưa có mốc cảnh báo 1 năm; còn Minigame trong mục đích sử dụng; chưa có lý do Chuyển kho; chưa đặt xe được | AD-29, AD-53, AD-59, AD-39 |
 | Thấp | Phiếu mượn quá hạn trả vẫn chờ duyệt; phiếu vận chuyển để 13 ngày không cảnh báo; thông báo cận date lặp mỗi ngày | QK-26, QK-22, QK-47 |

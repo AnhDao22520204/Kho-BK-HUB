@@ -31,3 +31,7 @@ Chạy lệnh trong nền nếu có thể quá 2 phút (nhiều trang đổi cù
 - `GitHub Pages chưa cập nhật sau 3 phút` → chỉ là cảnh báo, Pages thường lên sau ít phút.
 
 Không ghi mật khẩu hay thông tin đăng nhập vào file nào được đẩy lên.
+
+## Test staging BK HUB
+
+Sau khi đồng bộ, `sync.py` tự gọi `tools/staging/run.py --auto` chạy nền (log: `Kho BK/.claude/staging-last.log`). Nó chỉ chạy khi staging có bản build mới hoặc harness / kịch bản / UAT vừa đổi. Kết quả: `docs/kiem-thu/ket-qua/moi-nhat.md`. Chạy tay: `python tools/staging/run.py --force` (thêm `--read-only` để không ghi dữ liệu). Phiên đăng nhập hết hạn thì nhờ người dùng chạy `python tools/staging/login.py <tài khoản>` và tự đăng nhập. Chi tiết: `docs/harness/staging.md`.

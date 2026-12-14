@@ -50,6 +50,7 @@ Các nghiệp vụ nhập / xuất giống PIC chính đã viết chi tiết ở
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
 | PP-16 | Đúng | Mang 2 đơn vị ra studio, rồi mang về (chọn tình trạng sử dụng) | Tồn kho trừ rồi cộng lại; nhật ký ghi Khang | |
+| PP-16s | Đúng | Giữa phiên chuyển 1 đơn vị từ Stu 3 sang Stu 1, rồi mang về. Chạy đủ bộ **ST-01 → ST-11** trong [kịch bản PIC chính](03-pic-chinh.md#3b-luân-chuyển-giữa-các-studio) bằng tài khoản Khang | Tồn không đổi khi chuyển; lịch sử ghi Khang và ghi rõ studio cũ → mới | |
 | PP-17 | Đúng | Tạo yêu cầu mượn cho người mượn, bàn giao, ghi nhận trả | Đúng như PC-32 → PC-36 | |
 | PP-18 | Quyền | Khang **duyệt** phiếu mượn (bulk bar ngày 14/12/2026 có nút Duyệt) | Theo chốt 04/12 "ai cũng duyệt được": được. Ghi lại kết quả thật | |
 | PP-19 | Quyền | Khang **Xoá** phiếu mượn (bulk bar ngày 14/12/2026 có nút Xoá) | Ghi nhận PIC phụ có nên xoá phiếu không. Đề xuất: chỉ Huỷ, không Xoá; nếu xoá được thì hỏi lại người chốt | |

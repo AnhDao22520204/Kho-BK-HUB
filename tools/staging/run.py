@@ -6,6 +6,8 @@ Harness test staging BK HUB (https://sampleflow.trysyncore.xyz).
   python tools/staging/run.py --force      chạy dù staging chưa đổi
   python tools/staging/run.py --read-only  chỉ chạy các tool chỉ xem, không ghi dữ liệu
   python tools/staging/run.py --no-push    không đẩy GitHub
+  python tools/staging/run.py --auto       chế độ hook (do tools/sync.py gọi chạy nền): chỉ chạy khi staging
+                                           có bản mới, hoặc harness / kịch bản kiểm thử vừa đổi
 
 Quy trình:
   1. Lấy "dấu vân tay" bản build staging (tên file index-XXXX.js). Không đổi → dừng.
@@ -13,7 +15,7 @@ Quy trình:
   3. Chạy các luồng có ghi dữ liệu TEST-AUTO trong flows.py (tự hoàn tác sau mỗi luồng).
   4. Viết báo cáo docs/kiem-thu/ket-qua/, so với lần trước, đẩy GitHub bằng tools/sync.py.
 """
-import re, subprocess, sys, time, traceback, urllib.request
+import hashlib, os, re, subprocess, sys, time, traceback, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -30,6 +32,18 @@ def fingerprint():
     html = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'ignore')
     m = re.search(r'/assets/(index-[\w-]+\.js)', html)
     return m.group(1) if m else 'không rõ'
+
+
+WATCH = ['tools/staging/*.py', 'docs/kiem-thu/0*.md', 'docs/kiem-thu/uat/*.md']
+
+
+def watch_hash():
+    """Dấu vân tay của harness + kịch bản: đổi thì chạy lại dù staging chưa có bản mới."""
+    h = hashlib.sha1()
+    for pat in WATCH:
+        for f in sorted(HUB.glob(pat)):
+            h.update(f.name.encode() + f.read_bytes().replace(b'\r\n', b'\n'))
+    return h.hexdigest()[:12]
 
 
 def logged_in(page):
@@ -60,10 +74,13 @@ def safe(results, fn, *args, tc='?', account='?', page=None):
         return None
 
 
-def write_flows(page, log, results):
-    """Các luồng ghi dữ liệu, chạy bằng tài khoản Khang (PIC phụ). Mỗi luồng tự hoàn tác."""
+def write_flows(page, log, results, fresh):
+    """Các luồng ghi dữ liệu, chạy bằng tài khoản Khang (PIC phụ). Mỗi luồng tự hoàn tác.
+    Chỉ nhập thêm 1 món mới khi staging có bản mới (fresh) hoặc chưa có món TEST-AUTO nào,
+    để dữ liệu test không phình ra mỗi lần chạy."""
     a = 'khang'
-    safe(results, flows.import_untagged, page, log, tc='PP-10*', account=a, page=page)
+    if fresh or not flows.unit_code(page):
+        safe(results, flows.import_untagged, page, log, tc='PP-10*', account=a, page=page)
     code = flows.unit_code(page)               # mọi luồng sau dùng cùng một đơn vị TEST-AUTO
     out = None
     try:
@@ -77,7 +94,7 @@ def write_flows(page, log, results):
         safe(results, flows.studio_back, page, log, out, tc='PP-16b', account=a, page=page)
     safe(results, flows.loan_create, page, log, a, code, tc='PP-17a', account=a, page=page)
     safe(results, flows.loan_approve, page, log, tc='PP-18', account=a, page=page)
-    safe(results, flows.loan_handover, page, log, tc='PP-17b', account=a, page=page)
+    safe(results, flows.loan_handover, page, log, a, code, tc='PP-17b', account=a, page=page)
     safe(results, flows.loan_return, page, log, tc='PP-17c', account=a, page=page)
     safe(results, flows.shipment_create_cancel, page, log, a, code, tc='PP-20', account=a, page=page)
     return code
@@ -128,13 +145,27 @@ def report(build, results, log, prev, started, read_only):
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     force, read_only, no_push = '--force' in sys.argv, '--read-only' in sys.argv, '--no-push' in sys.argv
+    auto = '--auto' in sys.argv
     started = time.time()
     state = load_state()
-    build = fingerprint()
-    if build == state.get('build') and not force:
-        print(f'Staging chưa có bản mới ({build}). Không chạy.')
+    build, wh = fingerprint(), watch_hash()
+    fresh = build != state.get('build')
+    if not force and not fresh and (not auto or wh == state.get('watch')):
+        print(f'Staging chưa có bản mới ({build}), harness và kịch bản không đổi. Không chạy.')
         return 0
-    print(f'Bản build staging: {build}')
+    lock = AUTH.parent / 'staging.lock'
+    if lock.exists() and time.time() - lock.stat().st_mtime < 1200:
+        print('Đang có một lượt test staging khác chạy. Bỏ qua.')
+        return 0
+    lock.write_text(str(os.getpid()))
+    try:
+        return go(build, wh, fresh, state, started, read_only, no_push)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def go(build, wh, fresh, state, started, read_only, no_push):
+    print(f'Bản build staging: {build}' + (' (mới)' if fresh else ''))
     results, log, expired, code, write_start = [], WriteLog(), [], None, None
     with sync_playwright() as p:
         b = p.chromium.launch(channel='msedge')
@@ -162,7 +193,7 @@ def main():
             if acc == 'khang' and not read_only:
                 print('  khang: các luồng ghi dữ liệu')
                 write_start = time.localtime()
-                code = write_flows(page, log, results)
+                code = write_flows(page, log, results, fresh)
             ctx.storage_state(path=str(f))          # gia hạn phiên
             ctx.close()
         if not read_only and code and 'admin' not in expired:
@@ -176,11 +207,11 @@ def main():
         results.append(Result('Đăng nhập', acc, 'Lỗi chạy', 'Phiên đăng nhập hết hạn hoặc chưa có', None,
                               f'Chạy: python tools/staging/login.py {acc}'))
     cur, cnt, stamp = report(build, results, log, state.get('results', {}), started, read_only)
-    save_state({'build': build, 'results': cur, 'last_run': stamp})
+    save_state({'build': build, 'watch': wh, 'results': cur, 'last_run': stamp})
     print(f'Đạt {cnt["Đạt"]} · Không đạt {cnt["Không đạt"]} · Cần xem {cnt["Cần xem"]}. '
           f'Báo cáo: docs/kiem-thu/ket-qua/{stamp}.md. Ghi {len(log.rows)} thao tác lên staging.')
     if not no_push:
-        subprocess.run([sys.executable, str(HUB / 'tools' / 'sync.py'), '--no-pages'])
+        subprocess.run([sys.executable, str(HUB / 'tools' / 'sync.py'), '--no-pages', '--no-staging'])
     return 0
 
 

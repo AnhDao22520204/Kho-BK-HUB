@@ -65,6 +65,26 @@
 | PC-30 | Đúng | **Báo thất lạc** 1 đơn vị ở studio, sau đó **Báo đã tìm thấy** | Thất lạc: trừ khỏi tồn, hiện ở tab Thất lạc; tìm thấy: về lại đúng trạng thái | |
 | PC-31 | Biên | Thẻ chung có món con (son gom rổ): mang về, ghi tình trạng từng món (BR-29) | Ghi nhận hệ thống đã hỗ trợ chưa | |
 
+### 3b. Luân chuyển giữa các studio
+
+Món đang ở studio này chuyển sang studio khác mà không về kho (FR-26). Trên staging làm bằng nút sửa trên dòng ở Xuất studio → **Vị trí studio**. Mã `ST` dùng chung cho PIC chính và PIC phụ; harness tự chạy ST-02, ST-03, ST-06.
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
+|---|---|---|---|---|
+| ST-01 | Đúng | Mang 2 đơn vị `TEST` ra **Stu 3** | 2 dòng "Đang ở studio", vị trí Stu 3 | |
+| ST-02 | Đúng | Chuyển 1 đơn vị sang **Stu 1** (nút sửa → Vị trí studio → Lưu) | Dòng hiện Stu 1; đơn vị còn lại vẫn Stu 3 | |
+| ST-03 | Số liệu | Xem Tồn kho sau ST-02 | Đang trong kho và Đã xuất chưa về **không đổi** | |
+| ST-04 | Số liệu | Lọc Xuất studio theo Vị trí studio; mở ô chọn vị trí | Mỗi studio đúng số món; ô ghi "Stu N · x món" đúng | |
+| ST-05 | Đúng | Chuyển tiếp Stu 1 → **Stu 2** và đổi hạn mang về | Lưu được cả vị trí và hạn | |
+| ST-06 | Số liệu | Lịch sử thẻ của đơn vị đã chuyển | Có dòng ghi rõ **từ Stu 3 → Stu 1**, người, giờ; hồ sơ xuất studio giữ đủ các chặng | |
+| ST-07 | Chặn | Chuyển studio một đơn vị đã báo thất lạc hoặc đã mang về | Không có nút sửa hoặc bị chặn | |
+| ST-08 | Biên | Chuyển sang đúng studio đang đứng (Stu 2 → Stu 2) | Không tạo thêm dòng lịch sử thừa | |
+| ST-09 | Biên | Đơn vị đã quá hạn mang về rồi mới chuyển studio | Vẫn ở tab Quá hạn cho tới khi đổi hạn | |
+| ST-10 | Quyền | Chị Phụng và Lucky cùng xem sau ST-02 | Cả hai thấy vị trí mới ngay (Cần chú ý → Đang ở studio) | |
+| ST-11 | Số liệu | Mang về đơn vị đã chuyển | Nhật ký ra / vào kho ghi "Nhập lại kho" **từ studio cuối** (Stu 2 → Kho Lucky); tồn +1 | |
+
+Ngày 14/12/2026 harness chạy ST-02, ST-03: đạt. ST-06: lịch sử thẻ ghi "Đã đưa lên studio → Stu 1" như một lần đưa lên mới, không ghi studio cũ; hồ sơ xuất studio bị ghi đè chỉ còn Stu 1; nhật ký ra / vào kho không có dòng cho lần chuyển.
+
 ## 4. Cho mượn
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |

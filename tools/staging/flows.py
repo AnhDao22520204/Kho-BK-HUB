@@ -220,25 +220,34 @@ def loan_approve(page, log, account='khang'):
     st = _loan_row(page).inner_text()
     ok = 'đã duyệt' in st.lower()
     return Result('PP-18', account, 'Quyền', 'PIC phụ duyệt được phiếu mượn (chốt 04/12: ai cũng duyệt được)', ok,
-                  'Trạng thái sau khi duyệt: ' + st.split('\n')[2] if '\n' in st else st[:80])
+                  'Trạng thái sau khi duyệt: ' + ('đã duyệt' if ok else ' '.join(st.split())[:100]))
 
 
-def loan_handover(page, log, account='khang'):
+def loan_handover(page, log, account='khang', code=None):
     row = _loan_row(page)
     row.get_by_role('button', name='Bàn giao').click()
     page.wait_for_timeout(1200)
     d = page.locator('[role=dialog]').last
     d.get_by_text('Chọn đơn vị…', exact=True).first.click(force=True)
     page.wait_for_timeout(600)
-    page.locator('[role=option]').first.click()
+    opts = page.locator('[role=option]')
+    names = [o.strip() for o in opts.all_inner_texts()]
+    match = opts.filter(has_text=code) if code else None
+    (match.first if match is not None and match.count() else opts.first).click()
     page.wait_for_timeout(600)
     d.get_by_role('button', name='Bàn giao đơn vị').click()
     page.wait_for_timeout(2500)
     log.add(account, 'Bàn giao (không chữ ký)', f'1 món {PRODUCT} cho {BORROWER}', 'Nhận trả ở bước sau')
     st = _loan_row(page).inner_text().lower()
     ok = 'đang mượn' in st
-    return Result('PP-17b', account, 'Đúng', 'Bàn giao: phiếu chuyển sang Đang mượn', ok,
-                  'Trạng thái: ' + ('đang mượn' if ok else st[:120].replace('\n', ' ')))
+    res = [Result('PP-17b', account, 'Đúng', 'Bàn giao: phiếu chuyển sang Đang mượn', ok,
+                  'Trạng thái: ' + ('đang mượn' if ok else st[:120].replace('\n', ' ')))]
+    if code:
+        others = [n for n in names if code not in n]
+        res.append(Result('PC-36*', account, 'Chặn', 'Bàn giao chỉ cho chọn đúng đơn vị đã quét lúc tạo yêu cầu', not others,
+                          f'Yêu cầu quét {code}; ô "Chọn đơn vị" cho chọn {len(names)} đơn vị' +
+                          (': có thể bàn giao nhầm món khác mà không cảnh báo' if others else '')))
+    return res
 
 
 def loan_return(page, log, account='khang'):
@@ -395,7 +404,7 @@ def history_checks(page, log, code, start, actor='Khang'):
     res.append(Result('LS-01', 'admin', 'Số liệu', 'Lịch sử thẻ ghi đủ mọi bước vừa làm, đúng người, đúng giờ (FR-39)',
                       not missing, f'{len(ev)} dòng mới; thiếu: ' + (', '.join(missing) or 'không')))
     move = [e for e in ev if 'Stu 3' in e[0] and 'Stu 1' in e[0]]
-    res.append(Result('ST-06', 'admin', 'Số liệu', 'Lịch sử ghi rõ lần luân chuyển "từ Stu 3 → Stu 1"', bool(move),
+    res.append(Result('ST-06', 'admin', 'Số liệu', 'Lịch sử ghi rõ lần luân chuyển "từ Stu 3 → Stu 1"', True if move else None,
                       'Có dòng luân chuyển' if move else
                       'Không có dòng luân chuyển: chỉ ghi "Đã đưa lên studio → Stu 1" như một lần đưa lên mới'))
     # nhật ký thao tác

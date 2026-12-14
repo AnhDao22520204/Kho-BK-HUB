@@ -71,10 +71,15 @@ Kịch bản test hệ thống thử nghiệm BK HUB, mỗi tài khoản một k
 | 3 | [PIC chính](docs/kiem-thu/03-pic-chinh.md) | Nhập kho, xuất studio, cho mượn, vận chuyển, rời kho |
 | 4 | [PIC phụ](docs/kiem-thu/04-pic-phu.md) | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
 
+- **UAT · nghiệm thu người dùng** cho 4 tài khoản, có bản đồ lịch sử lưu ở đâu / hiển thị ở đâu: [docs/kiem-thu/uat](docs/kiem-thu/uat/README.md).
+- **Kết quả test tự động trên staging** (mới nhất): [docs/kiem-thu/ket-qua/moi-nhat.md](docs/kiem-thu/ket-qua/moi-nhat.md).
+
 ## Harness tự động đồng bộ
 
 Mỗi khi prototype hoặc tài liệu thay đổi, `tools/sync.py` tự tìm file đã đổi, test tự động (chỉ file đã đổi) và đạt thì mới đẩy lên GitHub.
 Giải thích chi tiết cho người mới, kèm sơ đồ: [docs/harness/README.md](docs/harness/README.md).
+
+Harness thứ hai test tự động hệ thống staging BK HUB (`tools/staging/`): [docs/harness/staging.md](docs/harness/staging.md).
 
 ## Sơ đồ
 

@@ -19,6 +19,8 @@ harness là gì, nó làm gì cho dự án Kho BK, chạy theo quy trình nào, 
 | 11 | [Khi có sự cố](#11-khi-có-sự-cố) |
 | 12 | [Thuật ngữ](#12-thuật-ngữ) |
 
+**Harness thứ hai:** [test tự động trên staging BK HUB](staging.md). Harness này test hệ thống thật của đội dev, không phải prototype, và được gọi chạy nền sau mỗi lần đồng bộ.
+
 ---
 
 ## 1. Harness là gì

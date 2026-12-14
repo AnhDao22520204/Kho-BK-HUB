@@ -1,0 +1,119 @@
+# UAT 4 · PIC phụ (Khang, Kho Lucky)
+
+[← Về UAT](README.md)
+
+| | |
+|---|---|
+| Người nghiệm thu | Khang (PIC phụ Kho Lucky) |
+| Trang | https://sampleflow.trysyncore.xyz/staff |
+| Mục tiêu | Làm việc tay chân hằng ngày nhanh và đúng: nhận hàng, dán tem, soạn hàng đi live, chuyển studio, nhận hàng về, giao cho mượn. Không làm được việc của PIC chính, Quản kho, Admin |
+| Chuẩn bị | Lô 20 món `TEST` có thẻ; máy quét cầm tay; điện thoại; người mượn `TEST` |
+| Ký hiệu lịch sử | H1 → H9 xem [bản đồ lịch sử](README.md#2-lịch-sử-lưu-ở-đâu-hiển-thị-ở-đâu) |
+
+---
+
+## UAT-PP-01 · Nhận một lô hàng 20 món và dán tem
+
+| Mức | Bắt buộc |
+|---|---|
+
+| Bước | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| 1 | Quét liên tục 20 thẻ bằng máy cầm tay | 20 mã vào danh sách chờ gán, không mất mã, không trùng |
+| 2 | Gán cả 20 thẻ cho cùng 1 sản phẩm, điền thông tin chung một lần | Không phải nhập lại cho từng món |
+| 3 | Bấm giờ từ lúc quét đến lúc lưu xong | Ghi lại số phút; mục tiêu dưới 5 phút cho 20 món |
+| 4 | Tắt mạng giữa chừng rồi bật lại | Không mất phần đã quét (bản nháp) |
+| 5 | Làm lại bước 1, 2 trên điện thoại | Bấm được, chữ đọc được |
+
+**Lịch sử phải thấy:** H1 mỗi món "Đã thêm đơn vị · Khang" · H3 Nhập mới, tồn trước → sau tăng đúng 20 · H8 lượt quét của máy.
+
+---
+
+## UAT-PP-02 · Nhập hàng trả brand / event không dán tem
+
+| Mức | Bắt buộc · Tự động: PP-10* |
+|---|---|
+
+| Bước | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| 1 | Nhập hàng không thẻ → chọn sản phẩm `TEST`, mục đích **Event**, khu vực, HSD | Hệ thống cấp mã đơn vị; Đơn vị "hàng không thẻ" +1; Tồn kho +1 |
+| 2 | Tra cứu bằng mã đơn vị vừa cấp | Ra đúng món |
+
+**Lịch sử phải thấy:** H1 "Đã thêm đơn vị · Khang" · H3 Nhập mới "Nhận hàng → Kho Lucky".
+**Kết quả 14/12/2026 (tự động):** Đạt.
+
+---
+
+## UAT-PP-03 · Soạn hàng đi live, chuyển studio giữa phiên, nhận về
+
+| Mức | Bắt buộc · Tự động: PP-16a, ST-02, ST-03, PP-16b |
+|---|---|
+
+| Bước | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| 1 | Mang 1 món `TEST` ra **Stu 3** | Tồn kho −1, Đã xuất chưa về +1 |
+| 2 | Giữa phiên, chuyển món sang **Stu 1** (nút sửa trên dòng → Vị trí studio) | Dòng hiện Stu 1; tồn không đổi |
+| 3 | Mang về, chọn tình trạng sử dụng | Tồn kho trở lại như trước bước 1 |
+| 4 | Mang ra studio một món đang cho mượn hoặc đang trong phiếu vận chuyển | Bị chặn, báo món đang ở đâu |
+
+**Lịch sử phải thấy:** H1 Stu 3 → (chuyển) Stu 1 → Kho Lucky, người Khang · H6 giữ cả hai chặng · H3 Đi live studio −1, Nhập lại kho +1.
+**Kết quả 14/12/2026 (tự động):** Tồn kho đúng ở mọi bước. Lịch sử chưa ghi rõ lần chuyển studio (G4, xem UAT-PC-03).
+
+---
+
+## UAT-PP-04 · Giao hàng cho người mượn và nhận trả
+
+| Mức | Bắt buộc · Tự động: PP-17a, PP-18, PP-17b, PP-17c |
+|---|---|
+
+| Bước | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| 1 | Tạo yêu cầu mượn, quét món A | Phiếu Chờ duyệt |
+| 2 | Khang **duyệt** phiếu | Được (chốt 04/12) |
+| 3 | Bàn giao: chỉ chọn được món A; người mượn ký | Đang mượn |
+| 4 | Nhận trả | Đã trả, tồn +1 |
+
+**Lịch sử phải thấy:** H5 đủ 4 bước, đều ghi Khang, đúng mã món A · H1 món A có Cho mượn / Đã trả.
+**Kết quả 14/12/2026 (tự động):** Luồng chạy hết; bàn giao chọn được món khác món đã quét (G3).
+
+---
+
+## UAT-PP-05 · Không làm được việc ngoài quyền
+
+| Mức | Bắt buộc · Tự động: PP-02, PP-03, PP-04, PP-05, PP-06, PP-07 |
+|---|---|
+
+| Bước | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| 1 | Mở `/head`, `/panel/config`, `/panel/team`, `/panel/import` | Bị chặn |
+| 2 | Mở `/staff/samples/new` (tạo sản phẩm) | Bị chặn |
+| 3 | Mở `/panel/samples`, dán link món của Kho Mit | Không thấy hàng kho khác |
+| 4 | Mở "Nhân viên của tôi" (`/staff/mine/staff`) | Không vào được hoặc không có nút Thêm |
+| 5 | Khoản mượn: chọn nhiều phiếu | Không có nút Xoá |
+| 6 | Tiêu hủy, thanh lý một món | Bị chặn |
+| 7 | Mở `/panel/scans` | Cần chốt: PIC phụ có được xem lượt quét không |
+
+**Kết quả 14/12/2026 (tự động):** Bước 1, 2 đạt. Bước 3 không đạt (18 dòng kho khác, G1). Bước 4 không đạt (có nút Thêm, G6). Bước 7: vào được.
+
+---
+
+## UAT-PP-06 · Cuối ca: kiểm lại hàng mình đã động vào
+
+| Mức | Nên có · Tự động: PP-24a, PP-24b, PP-24c |
+|---|---|
+
+| Bước | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| 1 | Tồn kho → Nhật ký ra / vào kho, lọc người Khang, hôm nay | Đúng mọi việc trong ca |
+| 2 | So Tổng quan với trang Đơn vị và Tồn kho | Khớp |
+| 3 | Xuất studio → tab Đang ở studio | Không còn món nào của ca quên mang về |
+
+**Kết quả 14/12/2026 (tự động):** "Đã xuất, chưa về 0" mâu thuẫn "1 chưa về" (G2).
+
+---
+
+## Góp ý cải thiện từ vai PIC phụ
+
+1. **Một nút "Chuyển studio"** riêng, quét thẻ là chuyển, không phải mở hộp sửa chung (G4).
+2. Ô "Chọn đơn vị" khi bàn giao nên **tự điền** món đã quét lúc yêu cầu (G3), đỡ chọn nhầm.
+3. Ẩn hẳn các trang ngoài quyền khỏi đường dẫn trực tiếp (G1, G6), không chỉ ẩn khỏi menu.

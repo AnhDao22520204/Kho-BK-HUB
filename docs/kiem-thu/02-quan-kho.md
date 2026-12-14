@@ -79,6 +79,7 @@ Recap 04/12 chốt **ai cũng duyệt được phiếu mượn** (BR-24), nhưng
 |---|---|---|---|---|
 | QK-33 | Số liệu | Trang **Xuất studio**, các tab Đang ở studio / Quá hạn / Đã mang về / Thất lạc | Số món khớp Tổng quan và Tồn kho | |
 | QK-34 | Đúng | Lucky mang 1 món `TEST` ra studio (cửa sổ khác) | Phụng thấy ngay ở Xuất studio, Tổng quan (Đang ở studio +1), Tồn kho (Đã xuất chưa về +1) | |
+| QK-34s | Số liệu | Lucky chuyển món đó từ Stu 3 sang Stu 1 (ST-02) | Phụng thấy vị trí mới ở Xuất studio và Cần chú ý; lọc theo Stu 1 ra đúng món; lịch sử món cho biết đã qua Stu 3 rồi Stu 1 | |
 | QK-35 | Số liệu | Trang **Vận chuyển**: đếm theo tab trạng thái | Ngày 14/12/2026: Tất cả 4, Đang chuẩn bị 2, Đã giao 1, Đã huỷ 1. Trang Tồn kho lại ghi "1 đang giao": đối chiếu xem món nào được tính "đang giao" | |
 | QK-36 | Đúng | Bộ lọc Lý do ở Vận chuyển | Có Chuyển kho, Trả brand, Tặng / tiêu hao, Xuất kho (lý do khác), Thanh lý. Chuyển kho có ở bộ lọc nhưng chưa tạo phiếu được (ISS-19) | |
 | QK-37 | Quyền | Thao tác hàng loạt trên phiếu vận chuyển của kho khác (Giao cho vận chuyển, Huỷ) | Ghi nhận Quản kho có được làm thay PIC không, và có ghi nhật ký người làm không | |
