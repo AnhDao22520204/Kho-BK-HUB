@@ -7,7 +7,7 @@ Bộ kịch bản kiểm thử hệ thống thử nghiệm **BK HUB** (https://s
 | # | Kịch bản | Tài khoản | Vai trò trong hệ thống | Trang | Trọng tâm |
 |---|---|---|---|---|---|
 | 1 | [Admin](01-admin.md) | admin@sampleflow.local | Admin | `/panel` | Cấu hình, danh mục, nhân sự, nhập file, truy vết |
-| 2 | Quản kho *(đang viết)* | phung@sampleflow.local | Quản kho | `/head` | Dashboard cả 3 kho, duyệt, cảnh báo, báo cáo |
+| 2 | [Quản kho](02-quan-kho.md) | phung@sampleflow.local | Quản kho | `/head` | Dashboard cả 3 kho, duyệt, cảnh báo, báo cáo |
 | 3 | PIC chính *(đang viết)* | lucky@sampleflow.local | PIC chính · Kho Lucky | `/staff` | Nhập kho, xuất studio, cho mượn, vận chuyển, rời kho |
 | 4 | PIC phụ *(đang viết)* | khang@sampleflow.local | PIC phụ · Kho Lucky | `/staff` | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
 
