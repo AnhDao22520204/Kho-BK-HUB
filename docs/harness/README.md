@@ -50,7 +50,7 @@ Trước khi có harness, mỗi lần sửa prototype hoặc tài liệu, phải
 
 1. Chép file đã sửa sang 2 repo GitHub (`kho-bk-prototype` và `Kho-BK-HUB`).
 2. Mở từng trang xem có hỏng không.
-3. Dựng lại file Word nếu tài liệu đổi.
+3. Ghép lại 2 bản tài liệu gộp nếu tài liệu đổi.
 4. Commit và push.
 5. Mở GitHub Pages xem bản mới đã lên chưa.
 
@@ -78,7 +78,7 @@ flowchart TD
     F -- Không --> G[KHÔNG đẩy<br/>báo trang nào lỗi, lỗi gì]
     G --> H[Claude đọc lỗi, sửa,<br/>rồi harness chạy lại]
     H --> C
-    F -- Có --> I[Bước 3: Dựng lại Word<br/>nếu tài liệu đổi]
+    F -- Có --> I[Bước 3: Ghép lại bản gộp<br/>nếu tài liệu đổi]
     I --> J[Bước 4: Commit + push<br/>2 repo GitHub]
     J --> K[Bước 5: Đợi GitHub Pages<br/>có bản mới]
     K --> L[Dựng lại Artifact trên máy<br/>bản công khai: hỏi bạn trước]
@@ -150,11 +150,12 @@ sequenceDiagram
 Chỉ test file đã đổi, cộng thêm `index.html` (mục lục) vì nó trỏ tới mọi trang. Riêng
 `xlsx-mini.js` là file dùng chung: nếu nó đổi thì mọi trang dùng nó đều được test lại.
 
-### Bước 3. Dựng lại Word
+### Bước 3. Ghép lại bản gộp
 
-Nếu file trong `docs/tom-tat/` đổi thì dựng lại `bao-cao/01_Ban_tom_tat...docx`; nếu
-`docs/chi-tiet/` đổi thì dựng lại `bao-cao/02_Ban_chi_tiet...docx`. Sau đó Word tự cập nhật
-mục lục. Tài liệu không đổi thì bỏ qua bước này.
+Hai file `docs/01_Ban_tom_tat_He_thong_Kho_BK.md` và `docs/02_Ban_chi_tiet_He_thong_Kho_BK.md` là các chương trong `docs/tom-tat/`,
+`docs/chi-tiet/` và `issues/van-de-mo.md` ghép lại thành một file đọc liền mạch, có mục lục. Khi chương
+nào (hoặc `README.md`) đổi, harness chạy `tools/build_reports.py` để ghép lại **trước** khi test, nên
+link trong bản gộp cũng được kiểm. Không sửa tay 2 file gộp: lần ghép sau sẽ ghi đè.
 
 ### Bước 4. Commit và push
 
@@ -233,7 +234,7 @@ Harness tiết kiệm bằng 2 cách:
 | `van-chuyen.html` | `van-chuyen.html`, `index.html` | 17 trang còn lại |
 | Menu trái ở cả 13 trang desktop | 13 trang đó + `index.html` | 5 trang không đổi |
 | `xlsx-mini.js` | Mọi trang có dùng `xlsx-mini.js` + `index.html` | Trang không dùng |
-| Một file trong `docs/chi-tiet/` | Link trong file đó; dựng lại Word bản chi tiết | Toàn bộ prototype, Word bản tóm tắt |
+| Một file trong `docs/chi-tiet/` | Ghép lại 2 bản gộp; kiểm link trong file đó và trong bản gộp | Toàn bộ prototype |
 | Không sửa gì | Không test gì (khoảng 3 giây) | Tất cả |
 
 Đo thực tế: test 1 trang mất khoảng 5 đến 8 giây; test cả 17 trang khoảng 2 phút.
@@ -244,7 +245,7 @@ Harness tiết kiệm bằng 2 cách:
 Kho-BK-HUB/                          (repo GitHub, có lưu phiên bản)
 ├── tools/
 │   ├── sync.py                      ← CHÍNH LÀ HARNESS: khung chạy + 4 tool kiểm tra
-│   ├── md2docx_khobk.py             ← dựng file Word từ tài liệu .md (harness gọi tới)
+│   ├── build_reports.py             ← ghép các chương thành 2 bản gộp trong docs/ (harness gọi tới)
 │   └── claude/
 │       ├── settings.json            ← bản lưu cấu hình hook (để cài lại khi cần)
 │       └── SKILL-sync.md            ← bản lưu skill /sync
@@ -263,7 +264,7 @@ D:/Downloads/DLH/Kho BK/             (thư mục làm việc, không phải repo
 | `tools/sync.py` | Làm toàn bộ quy trình ở mục 4; chứa 4 tool kiểm tra ở [mục 5](#các-tool-trong-harness) | Hook, skill `/sync`, hoặc bạn chạy tay |
 | `.claude/settings.json` | Khai báo hook **Stop**: "Claude làm xong lượt thì chạy `sync.py --hook`" | Claude Code đọc khi mở dự án |
 | `.claude/skills/sync/SKILL.md` | Dạy Claude cách chạy tay và cách đọc từng loại lỗi | Claude, khi bạn gõ `/sync` |
-| `tools/md2docx_khobk.py` | Chuyển tài liệu `.md` thành 2 file Word | `sync.py` gọi khi tài liệu đổi |
+| `tools/build_reports.py` | Ghép các chương thành `docs/01_Ban_tom_tat_He_thong_Kho_BK.md` và `docs/02_Ban_chi_tiet_He_thong_Kho_BK.md` | `sync.py` gọi khi tài liệu đổi |
 | `.claude/sync-last.txt` | Xem lại lần chạy gần nhất ra sao | Bạn hoặc Claude |
 | `tools/claude/*` | Bản lưu trên GitHub của hook và skill, phòng khi máy mất cấu hình | Người cài lại |
 
@@ -347,7 +348,6 @@ GitHub không bao giờ có nửa bản tốt nửa bản lỗi.
 | Báo "Đang có một lần đồng bộ khác chạy" | Lần trước bị dừng giữa chừng để lại khoá | Đợi 15 phút khoá tự hết hạn, hoặc xoá `.claude/sync.lock` |
 | Lỗi `push` bị từ chối | Mất mạng, hoặc hết phiên đăng nhập GitHub | Kiểm tra mạng; đăng nhập lại GitHub trên máy |
 | Lỗi mở trình duyệt | Thiếu Microsoft Edge hoặc thư viện Playwright | `pip install playwright` |
-| Không dựng được Word | Thiếu Microsoft Word hoặc `python-docx` | `pip install python-docx`; mục lục cần Word |
 | Hook không chạy | Claude Code chưa nạp cấu hình mới | Mở một phiên Claude Code mới trong thư mục dự án |
 | GitHub Pages "chưa cập nhật sau 3 phút" | GitHub Pages đôi khi chậm | Chỉ là cảnh báo, đợi thêm vài phút |
 

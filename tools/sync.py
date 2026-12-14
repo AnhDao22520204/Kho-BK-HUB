@@ -153,20 +153,16 @@ def test_markdown(md_paths):
     return errs
 
 
-# ------------------------------------------------------ bước 3: dựng Word
-def rebuild_word(md_changed):
-    built = []
-    for mode, folder in (('tom-tat', 'docs/tom-tat/'), ('chi-tiet', 'docs/chi-tiet/')):
-        if any(m.startswith(folder) for m in md_changed):
-            run([sys.executable, str(HUB / 'tools' / 'md2docx_khobk.py'), mode, str(HUB)])
-            built.append(mode)
-    for docx in (HUB / 'bao-cao').glob('*.docx') if built else []:
-        ps = ("$w=New-Object -ComObject Word.Application;$w.Visible=$false;"
-              f"$d=$w.Documents.Open('{docx}');"
-              "foreach($t in $d.TablesOfContents){$t.Update()};$d.Fields.Update()|Out-Null;"
-              "$d.Save();$d.Close();$w.Quit()")
-        run(['powershell', '-NoProfile', '-Command', ps], check=False)
-    return built
+# ------------------------------------------ ghép bản tài liệu gộp (docs/0*_He_thong_Kho_BK.md)
+REPORT_SOURCES = ('docs/tom-tat/', 'docs/chi-tiet/', 'issues/', 'README.md')
+
+
+def rebuild_reports(hub_changed):
+    """Chương nguồn đổi thì ghép lại 2 bản gộp. Trả về True nếu đã ghép."""
+    if not any(f.startswith(REPORT_SOURCES) for f in hub_changed if not f.endswith('_He_thong_Kho_BK.md')):
+        return False
+    run([sys.executable, str(HUB / 'tools' / 'build_reports.py'), str(HUB)])
+    return True
 
 
 # ------------------------------------------------- bước 4: commit và đẩy
@@ -231,6 +227,8 @@ def work(a, hook_input):
     copy_prototype()
     proto_changed = [f for f in git_changed(PROTO)]
     hub_changed = git_changed(HUB)
+    if rebuild_reports(hub_changed):           # ghép trước khi test để kiểm cả link trong bản gộp
+        hub_changed = git_changed(HUB)
     md_changed = [f for f in hub_changed if f.endswith('.md')]
     if not proto_changed and not hub_changed:
         return finish(a, hook_input, 'clean', 'Không có thay đổi nào cần đồng bộ.')
@@ -262,9 +260,6 @@ def work(a, hook_input):
         report.append('ĐẠT. Chế độ --check nên không đẩy.')
         return finish(a, hook_input, 'ok', '\n'.join(report))
 
-    built = rebuild_word(md_changed)
-    if built:
-        report.append(f'Đã dựng lại Word: {", ".join(built)}')
     hub_files = git_changed(HUB)
     c1 = commit_push(PROTO, proto_changed)
     c2 = commit_push(HUB, hub_files)

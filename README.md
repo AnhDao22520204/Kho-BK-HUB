@@ -22,15 +22,15 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 |---|---|---|
 | 1.0 | 01/12/2026 | Bản tóm tắt 7 trang, tổng hợp từ tài liệu dự án |
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
-| 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản Word đã dựng lại theo bản này. Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
+| 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
 
 ## Cách đọc bộ tài liệu
 
 - **Người mới** đọc **Bản tóm tắt** để hiểu hệ thống trong khoảng 20 phút.
 - **Đội phát triển, kiểm thử, người duyệt nghiệp vụ** đọc **Bản chi tiết**: mỗi yêu cầu có mã, mức ưu tiên và tiêu chí nghiệm thu.
-- Hai bản Word tương ứng nằm trong thư mục [bao-cao](bao-cao/):
-  - [01_Ban_tom_tat_He_thong_Kho_BK.docx](bao-cao/01_Ban_tom_tat_He_thong_Kho_BK.docx)
-  - [02_Ban_chi_tiet_He_thong_Kho_BK.docx](bao-cao/02_Ban_chi_tiet_He_thong_Kho_BK.docx)
+- Muốn đọc liền một mạch, mỗi bản có một file gộp tất cả các chương (ghép tự động bằng `tools/build_reports.py`, không sửa tay):
+  - [01_Ban_tom_tat_He_thong_Kho_BK.md](docs/01_Ban_tom_tat_He_thong_Kho_BK.md)
+  - [02_Ban_chi_tiet_He_thong_Kho_BK.md](docs/02_Ban_chi_tiet_He_thong_Kho_BK.md)
 
 ## Bản tóm tắt
 
