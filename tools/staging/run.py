@@ -1,0 +1,188 @@
+# -*- coding: utf-8 -*-
+"""
+Harness test staging BK HUB (https://sampleflow.trysyncore.xyz).
+
+  python tools/staging/run.py              chạy nếu staging có bản mới, rồi đẩy báo cáo lên GitHub
+  python tools/staging/run.py --force      chạy dù staging chưa đổi
+  python tools/staging/run.py --read-only  chỉ chạy các tool chỉ xem, không ghi dữ liệu
+  python tools/staging/run.py --no-push    không đẩy GitHub
+
+Quy trình:
+  1. Lấy "dấu vân tay" bản build staging (tên file index-XXXX.js). Không đổi → dừng.
+  2. Mỗi tài khoản (phiên đã lưu bằng login.py): lặp qua các tool chỉ xem trong checks.TOOLS.
+  3. Chạy các luồng có ghi dữ liệu TEST-AUTO trong flows.py (tự hoàn tác sau mỗi luồng).
+  4. Viết báo cáo docs/kiem-thu/ket-qua/, so với lần trước, đẩy GitHub bằng tools/sync.py.
+"""
+import re, subprocess, sys, time, traceback, urllib.request
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).parent))
+from common import AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
+import checks, flows
+
+ACCOUNTS = ['admin', 'phung', 'lucky', 'khang']
+SHOT_DIR = RESULT_DIR / 'anh'
+
+
+def fingerprint():
+    req = urllib.request.Request(BASE + '/login', headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edg/130.0'})
+    html = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'ignore')
+    m = re.search(r'/assets/(index-[\w-]+\.js)', html)
+    return m.group(1) if m else 'không rõ'
+
+
+def logged_in(page):
+    page.goto(BASE + '/', wait_until='domcontentloaded')
+    page.wait_for_timeout(2500)
+    return '/login' not in page.url
+
+
+def safe(results, fn, *args, tc='?', account='?', page=None):
+    """Chạy một tool/luồng; lỗi kỹ thuật thành một dòng 'Cần xem' kèm ảnh, không làm dừng cả lượt."""
+    try:
+        r = fn(*args)
+        if isinstance(r, tuple):
+            r = r[0]
+        results.extend(r if isinstance(r, list) else [r])
+        return r
+    except Exception as e:
+        shot = None
+        if page is not None:
+            SHOT_DIR.mkdir(parents=True, exist_ok=True)
+            shot = f'anh/loi-{fn.__name__}-{account}.png'
+            try:
+                page.screenshot(path=str(RESULT_DIR / shot))
+            except Exception:
+                shot = None
+        results.append(Result(tc, account, 'Lỗi chạy', f'{fn.__name__} không chạy hết',
+                              None, str(e).splitlines()[0][:200], shot))
+        return None
+
+
+def write_flows(page, log, results):
+    """Các luồng ghi dữ liệu, chạy bằng tài khoản Khang (PIC phụ). Mỗi luồng tự hoàn tác."""
+    a = 'khang'
+    safe(results, flows.import_untagged, page, log, tc='PP-10*', account=a, page=page)
+    code = flows.unit_code(page)               # mọi luồng sau dùng cùng một đơn vị TEST-AUTO
+    out = None
+    try:
+        out_res, before = flows.studio_out(page, log, code=code)
+        results.append(out_res)
+        out = before
+    except Exception as e:
+        results.append(Result('PP-16a', a, 'Lỗi chạy', 'studio_out không chạy hết', None, str(e).splitlines()[0][:200]))
+    if out is not None:
+        safe(results, flows.studio_move, page, log, tc='ST-02', account=a, page=page)
+        safe(results, flows.studio_back, page, log, out, tc='PP-16b', account=a, page=page)
+    safe(results, flows.loan_create, page, log, a, code, tc='PP-17a', account=a, page=page)
+    safe(results, flows.loan_approve, page, log, tc='PP-18', account=a, page=page)
+    safe(results, flows.loan_handover, page, log, tc='PP-17b', account=a, page=page)
+    safe(results, flows.loan_return, page, log, tc='PP-17c', account=a, page=page)
+    safe(results, flows.shipment_create_cancel, page, log, a, code, tc='PP-20', account=a, page=page)
+    return code
+
+
+def report(build, results, log, prev, started, read_only):
+    RESULT_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime('%Y-%m-%d-%H%M')
+    cnt = {m: sum(1 for r in results if r.mark == m) for m in ('Đạt', 'Không đạt', 'Cần xem')}
+    cur = {f'{r.tc}|{r.account}': r.mark for r in results}
+    new_fail = [k for k, v in cur.items() if v == 'Không đạt' and prev.get(k) != 'Không đạt']
+    fixed = [k for k, v in cur.items() if v == 'Đạt' and prev.get(k) == 'Không đạt']
+    L = [f'# Kết quả test staging BK HUB · {time.strftime("%d/%m/%Y %H:%M")}', '',
+         f'- Bản build staging: `{build}`',
+         f'- Chế độ: {"chỉ xem" if read_only else "chỉ xem + có ghi dữ liệu TEST-AUTO"}',
+         f'- Thời gian chạy: {int(time.time() - started)} giây',
+         f'- Tổng: **{len(results)}** trường hợp · Đạt **{cnt["Đạt"]}** · Không đạt **{cnt["Không đạt"]}** · Cần xem **{cnt["Cần xem"]}**',
+         '', 'Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC, PP, ST) khớp các file kịch bản trong '
+         '[docs/kiem-thu](../README.md); mã có dấu `*` là biến thể tự động của trường hợp cùng số.', '']
+    if prev:
+        L += ['## So với lần chạy trước', '',
+              '- Lỗi mới: ' + (', '.join(k.replace('|', ' / ') for k in new_fail) or 'không có'),
+              '- Đã được sửa: ' + (', '.join(k.replace('|', ' / ') for k in fixed) or 'không có'), '']
+    names = {'admin': 'Admin', 'phung': 'Quản kho (phung)', 'lucky': 'PIC chính (lucky)', 'khang': 'PIC phụ (khang)'}
+    for acc in ACCOUNTS:
+        rows = [r for r in results if r.account == acc]
+        if not rows:
+            continue
+        L += [f'## {names[acc]}', '', '| Mã | Loại | Nội dung | Kết quả | Ghi chú |', '|---|---|---|---|---|']
+        for r in rows:
+            mark = {'Đạt': '✅ Đạt', 'Không đạt': '❌ Không đạt', 'Cần xem': '⚠️ Cần xem'}[r.mark]
+            note = r.note.replace('|', '/') + (f' ([ảnh]({r.shot}))' if r.shot else '')
+            L.append(f'| {r.tc} | {r.kind} | {r.title} | {mark} | {note} |')
+        L.append('')
+    L += ['## Dữ liệu đã ghi lên staging trong lần chạy này', '']
+    if log.rows:
+        L += ['| Giờ | Tài khoản | Thao tác | Đối tượng | Hoàn tác |', '|---|---|---|---|---|']
+        L += [f'| {t} | {a} | {act} | {tg} | {u} |' for t, a, act, tg, u in log.rows]
+    else:
+        L.append('Không ghi gì.')
+    L += ['', 'Mọi dữ liệu do harness tạo có tên bắt đầu bằng `TEST-AUTO`. Harness không xoá, tiêu huỷ hay thanh lý gì.', '']
+    text = '\n'.join(L)
+    (RESULT_DIR / f'{stamp}.md').write_text(text, encoding='utf-8')
+    (RESULT_DIR / 'moi-nhat.md').write_text(text, encoding='utf-8')
+    return cur, cnt, stamp
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    force, read_only, no_push = '--force' in sys.argv, '--read-only' in sys.argv, '--no-push' in sys.argv
+    started = time.time()
+    state = load_state()
+    build = fingerprint()
+    if build == state.get('build') and not force:
+        print(f'Staging chưa có bản mới ({build}). Không chạy.')
+        return 0
+    print(f'Bản build staging: {build}')
+    results, log, expired, code, write_start = [], WriteLog(), [], None, None
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel='msedge')
+        for acc in ACCOUNTS:
+            f = AUTH / f'{acc}.json'
+            if not f.exists():
+                expired.append(acc)
+                continue
+            ctx = b.new_context(storage_state=str(f), viewport={'width': 1440, 'height': 1100})
+            page = ctx.new_page()
+            if not logged_in(page):
+                expired.append(acc)
+                ctx.close()
+                continue
+            for tool in checks.TOOLS:
+                print(f'  {acc}: {tool.__name__}')
+                safe(results, tool, page, acc, tc=tool.__name__, account=acc, page=page)
+            if acc == 'admin' and not read_only:
+                for fn in (flows.ensure_borrower, flows.ensure_product):
+                    try:
+                        if fn(page, log) == 'đã tạo':
+                            print(f'  admin: {fn.__name__} đã tạo')
+                    except Exception as e:
+                        results.append(Result('Chuẩn bị', acc, 'Lỗi chạy', fn.__name__, None, str(e).splitlines()[0][:200]))
+            if acc == 'khang' and not read_only:
+                print('  khang: các luồng ghi dữ liệu')
+                write_start = time.localtime()
+                code = write_flows(page, log, results)
+            ctx.storage_state(path=str(f))          # gia hạn phiên
+            ctx.close()
+        if not read_only and code and 'admin' not in expired:
+            print('  admin: kiểm tra lịch sử và nhật ký')
+            ctx = b.new_context(storage_state=str(AUTH / 'admin.json'), viewport={'width': 1440, 'height': 1100})
+            page = ctx.new_page()
+            safe(results, flows.history_checks, page, log, code, write_start, tc='LS', account='admin', page=page)
+            ctx.close()
+        b.close()
+    for acc in expired:
+        results.append(Result('Đăng nhập', acc, 'Lỗi chạy', 'Phiên đăng nhập hết hạn hoặc chưa có', None,
+                              f'Chạy: python tools/staging/login.py {acc}'))
+    cur, cnt, stamp = report(build, results, log, state.get('results', {}), started, read_only)
+    save_state({'build': build, 'results': cur, 'last_run': stamp})
+    print(f'Đạt {cnt["Đạt"]} · Không đạt {cnt["Không đạt"]} · Cần xem {cnt["Cần xem"]}. '
+          f'Báo cáo: docs/kiem-thu/ket-qua/{stamp}.md. Ghi {len(log.rows)} thao tác lên staging.')
+    if not no_push:
+        subprocess.run([sys.executable, str(HUB / 'tools' / 'sync.py'), '--no-pages'])
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

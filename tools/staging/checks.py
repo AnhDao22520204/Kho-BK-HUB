@@ -1,0 +1,126 @@
+# -*- coding: utf-8 -*-
+"""
+Các tool kiểm tra CHỈ XEM (không ghi dữ liệu) trên staging.
+Mỗi tool nhận (page) đã đăng nhập đúng tài khoản và trả về danh sách Result.
+"""
+import re
+from common import goto, main_text, num_after, Result
+
+# ------------------------------------------------------------------ 1. quyền vào trang
+# (mã TC, tài khoản, đường dẫn, mong đợi, nội dung). mong đợi: 'chan' = phải bị chuyển đi nơi khác
+ACCESS = [
+    ('PP-02', 'khang', ['/head'], 'chan', 'PIC phụ không vào được trang Quản kho'),
+    ('PP-03', 'khang', ['/panel/config', '/panel/team', '/panel/import'], 'chan', 'PIC phụ không vào được Cấu hình, Nhân sự, Nhập file'),
+    ('PP-07', 'khang', ['/staff/samples/new'], 'chan', 'PIC phụ không tạo được sản phẩm'),
+    ('PC-05', 'lucky', ['/panel/config', '/panel/team'], 'chan', 'PIC chính không vào được Cấu hình, Nhân sự'),
+    ('PC-06', 'lucky', ['/head'], 'chan', 'PIC chính không vào giao diện Quản kho (chờ người chốt xác nhận)'),
+    ('QK-03', 'phung', ['/panel/config', '/panel/team', '/panel/import', '/panel/samples/exit-reasons'], 'chan',
+     'Quản kho không vào được Cấu hình, Nhân sự, Nhập file, Lý do xuất kho'),
+]
+
+
+def access(page, account):
+    out = []
+    for tc, acc, paths, expect, title in ACCESS:
+        if acc != account:
+            continue
+        leaked = []
+        for p in paths:
+            final = goto(page, p, wait=1200)
+            if final.rstrip('/') == p.rstrip('/'):
+                leaked.append(p)
+        ok = not leaked
+        out.append(Result(tc, account, 'Quyền', title, ok,
+                          'Bị chặn đúng ở: ' + ', '.join(paths) if ok else 'Vẫn vào được: ' + ', '.join(leaked)))
+    if account == 'khang':                     # trang "Nhân viên của tôi" không có trong menu PIC phụ
+        final = goto(page, '/staff/mine/staff', wait=1200)
+        has_add = final == '/staff/mine/staff' and page.get_by_role('button', name='Thêm').count() > 0
+        out.append(Result('PP-06', account, 'Quyền', 'PIC phụ không mở được "Nhân viên của tôi" / không có nút Thêm',
+                          not has_add, 'Vào được và có nút Thêm' if has_add else 'Bị chặn hoặc không có nút Thêm'))
+    return out
+
+
+# ------------------------------------------------------------------ 2. phạm vi kho
+OTHER = re.compile(r'\b(MIN|MIT|Kho Min|Kho Mit)\b')
+
+
+def scope(page, account):
+    if account not in ('lucky', 'khang'):
+        return []
+    out = []
+    tc = {'lucky': 'PC-04', 'khang': 'PP-04'}[account]
+    final = goto(page, '/panel/samples', wait=2000)
+    rows = page.locator('tbody tr')
+    n = rows.count()
+    leak = [r for r in (rows.nth(i).inner_text() for i in range(n)) if OTHER.search(r)]
+    ok = final != '/panel/samples' or not leak
+    out.append(Result(tc, account, 'Quyền', 'Trang /panel/samples không lộ sản phẩm của Kho Min, Kho Mit', ok,
+                      f'Thấy {n} dòng, trong đó {len(leak)} dòng thuộc kho khác' if not ok else
+                      ('Bị chặn' if final != '/panel/samples' else f'{n} dòng, đều thuộc Kho Lucky')))
+    stock = '/staff/stock' if account == 'lucky' else '/panel/stock'
+    tc2 = {'lucky': 'PC-02', 'khang': 'PP-05'}[account]
+    final = goto(page, stock)
+    t = main_text(page)
+    ok = final != stock or not re.search(r'Kho Min|Kho Mit', t)
+    out.append(Result(tc2, account, 'Quyền', f'Trang Tồn kho ({stock}) chỉ có Kho Lucky trong bộ lọc kho', ok,
+                      'Chỉ có Kho Lucky' if ok else 'Bộ lọc có Kho Min / Kho Mit'))
+    return out
+
+
+# ------------------------------------------------------------------ 3. số liệu khớp nhau
+def _cmp(tc, account, title, a_name, a, b_name, b):
+    ok = a is not None and a == b
+    return Result(tc, account, 'Số liệu', title, ok if a is not None and b is not None else None,
+                  f'{a_name} = {a}; {b_name} = {b}')
+
+
+def reconcile(t):
+    """Đối soát tồn: Tồn đầu + Nhập mới + Nhập lại − Xuất − Tiêu huỷ = Tồn cuối."""
+    sec = t[t.find('Đối soát tồn'):]
+    def v(label):
+        m = re.search(re.escape(label) + r'\s*\n?\s*([+−-]?\s*\d+)', sec)
+        return int(m.group(1).replace('−', '').replace('+', '').replace('-', '').strip()) if m else None
+    vals = [v('Tồn đầu kỳ'), v('Nhập mới'), v('Nhập lại kho'), v('Xuất kho'), v('Tiêu hủy'), v('Tồn cuối kỳ (trong kho)')]
+    if None in vals:
+        return None, 'Không đọc được bảng đối soát'
+    d, n, r, x, h, c = vals
+    return d + n + r - x - h == c, f'{d} + {n} + {r} − {x} − {h} = {d + n + r - x - h}; trang ghi Tồn cuối {c}'
+
+
+def numbers(page, account):
+    out = []
+    if account in ('phung', 'admin'):
+        home = {'phung': '/head', 'admin': '/panel'}[account]
+        pre = {'phung': 'QK', 'admin': 'AD'}[account]
+        goto(page, home, wait=2500)
+        d = main_text(page)
+        goto(page, home + '/stock', wait=2500)
+        s = main_text(page)
+        studio_stock = (lambda m: int(m.group(1)) if m else None)(re.search(r'(\d+) ở studio', s))
+        out.append(_cmp(f'{pre}-08' if pre == 'QK' else 'AD-80', account, 'Tổng quan "Trong kho" khớp Tồn kho "Đang trong kho"',
+                        'Tổng quan', num_after(d, 'Trong kho'), 'Tồn kho', num_after(s, 'Đang trong kho')))
+        out.append(_cmp(f'{pre}-09' if pre == 'QK' else 'AD-81', account, 'Tổng quan "Đang ở studio" khớp Tồn kho "… ở studio"',
+                        'Tổng quan', num_after(d, 'Đang ở studio'), 'Tồn kho', studio_stock))
+        ok, note = reconcile(s)
+        out.append(Result('QK-38' if pre == 'QK' else 'AD-82', account, 'Số liệu', 'Đối soát tồn cộng trừ ra đúng Tồn cuối', ok, note))
+    if account in ('lucky', 'khang'):
+        goto(page, '/staff', wait=2500)
+        d = main_text(page)
+        goto(page, '/staff/mine/units')
+        u = main_text(page)
+        m = re.search(r'(\d+) thẻ đã gán', u)
+        out.append(_cmp('PC-56' if account == 'lucky' else 'PP-24a', account,
+                        'Tổng quan "Thẻ RFID đã gán" khớp trang Đơn vị "… thẻ đã gán"',
+                        'Tổng quan', num_after(d, 'Thẻ RFID đã gán'), 'Đơn vị', int(m.group(1)) if m else None))
+        goto(page, '/staff/stock', wait=2500)
+        s = main_text(page)
+        m2 = re.search(r'(\d+) chưa về', s)
+        out.append(_cmp('PC-57' if account == 'lucky' else 'PP-24b', account,
+                        'Tồn kho: "Đã xuất, chưa về" khớp "Trong các lượt xuất: … chưa về"',
+                        'Đã xuất, chưa về', num_after(s, 'Đã xuất, chưa về'), 'Trong các lượt xuất', int(m2.group(1)) if m2 else None))
+        ok, note = reconcile(s)
+        out.append(Result('PC-58' if account == 'lucky' else 'PP-24c', account, 'Số liệu', 'Đối soát tồn cộng trừ ra đúng Tồn cuối', ok, note))
+    return out
+
+
+TOOLS = [access, scope, numbers]          # harness lặp qua danh sách này cho từng tài khoản
