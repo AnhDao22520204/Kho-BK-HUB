@@ -22,7 +22,7 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 |---|---|---|
 | 1.0 | 01/12/2026 | Bản tóm tắt 7 trang, tổng hợp từ tài liệu dự án |
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
-| 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản Word chưa cập nhật theo bản này |
+| 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản Word đã dựng lại theo bản này. Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
 
 ## Cách đọc bộ tài liệu
 
@@ -58,6 +58,17 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 | 8 | [Yêu cầu phi chức năng](docs/chi-tiet/08-phi-chuc-nang.md) | Bảo mật, toàn vẹn, hiệu năng, thiết bị, sao lưu |
 | 9 | [Ma trận truy vết](docs/chi-tiet/09-ma-tran-truy-vet.md) | UC ↔ FR ↔ BR ↔ màn hình ↔ vấn đề mở |
 | 10 | [Danh sách vấn đề mở](issues/van-de-mo.md) | ISS-01 → ISS-21, người chốt, hạn, trạng thái |
+
+## Kịch bản kiểm thử
+
+Kịch bản test hệ thống thử nghiệm BK HUB, mỗi tài khoản một kịch bản: [docs/kiem-thu](docs/kiem-thu/README.md).
+
+| # | Kịch bản | Trọng tâm |
+|---|---|---|
+| 1 | [Admin](docs/kiem-thu/01-admin.md) | Cấu hình, danh mục, nhân sự, nhập file, truy vết |
+| 2 | Quản kho *(đang viết)* | Dashboard cả 3 kho, duyệt, cảnh báo, báo cáo |
+| 3 | PIC chính *(đang viết)* | Nhập kho, xuất studio, cho mượn, vận chuyển, rời kho |
+| 4 | PIC phụ *(đang viết)* | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
 
 ## Sơ đồ
 
