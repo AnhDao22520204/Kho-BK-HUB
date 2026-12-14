@@ -25,7 +25,15 @@ def edit_unit(page, log, code, hsd=None, mo=None, pao=None, nhan_back=None, note
     if hsd is not None:
         page.get_by_label('Hạn sử dụng').fill(hsd); what.append(f'HSD {hsd}')
     if mo is not None:
-        page.get_by_label('Ngày mở bao bì / bóc seal').fill(mo); what.append(f'ngày mở {mo or "(trống)"}')
+        box = page.get_by_label('Ngày mở bao bì / bóc seal')
+        if mo:
+            box.fill(mo)
+        elif box.input_value():
+            box.locator('xpath=ancestor::*[@data-slot="input-group"][1]//button').last.click(force=True)
+            page.wait_for_timeout(500)
+            page.locator('[data-radix-popper-content-wrapper]').last.locator('button', has_text='Xoá ngày').first.click()
+            page.wait_for_timeout(300)
+        what.append(f'ngày mở {mo or "(xoá)"}')
     if pao is not None:
         page.get_by_placeholder('Nếu có').fill(str(pao[0]))
         if pao[1]:
@@ -50,8 +58,12 @@ def edit_unit(page, log, code, hsd=None, mo=None, pao=None, nhan_back=None, note
         page.wait_for_timeout(300)
     page.get_by_role('button', name='Lưu', exact=True).last.click()
     _confirm_missing(page)
-    page.wait_for_timeout(2500)
     err = ''
+    try:                                          # lưu được thì trang rời form sửa
+        page.wait_for_url(lambda u: '/edit' not in u, timeout=8000)
+    except Exception:
+        pass
+    page.wait_for_timeout(800)
     if '/edit' in page.url:                       # vẫn ở form: bị chặn
         t = main_text(page)
         m = re.findall(r'[^\n]*(?:phải|không được|không hợp lệ|sau ngày|trước ngày)[^\n]*', t)
@@ -114,21 +126,34 @@ def run(admin, phung, khang, log, code):
     R('CB-08', 'Biên', 'Có PAO mà không có ngày mở: không tính hạn sau mở, không cảnh báo', not row,
       (err or 'Lưu được') + '; ' + (row[:100] or 'không cảnh báo'))
 
-    # --- lưu kho lâu theo ngày nhận
-    edit_unit(admin, log, code, mo='', pao=('', None), nhan_back=(3, 4))
+    # --- lưu kho lâu
+    edit_unit(admin, log, code, mo='', pao=('', None), nhan_back=(3, 4), note='ngày nhận lùi ~100 ngày')
     row, tone = attention(phung, 'head', 'Lưu kho lâu', code)
-    R('CB-09', 'Đúng', 'Ngày nhận lùi ~100 ngày (mốc cam 90): hiện ở Lưu kho lâu, màu cam', bool(row),
-      (row[:140] + (f' · màu {tone}' if tone else '')) if row else 'Không có trong Lưu kho lâu (có thể đếm theo lần di chuyển cuối, không theo ngày nhận)')
-    edit_unit(admin, log, code, nhan_back=(9, 10))
-    row, tone = attention(phung, 'head', 'Lưu kho lâu', code)
-    R('CB-10', 'Đúng', 'Ngày nhận lùi ~280 ngày (mốc đỏ 270): hiện màu đỏ, Cần thanh lý', bool(row) and tone == 'đỏ' if row else False,
-      (row[:140] + f' · màu {tone or "không rõ"}') if row else 'Không có trong Lưu kho lâu')
-    edit_unit(admin, log, code, nhan_back=(13, 10))
-    row, tone = attention(phung, 'head', 'Lưu kho lâu', code)
-    R('CB-11', 'Biên', 'Lưu trên 1 năm (~400 ngày): có nhắc riêng mốc 1 năm (recap 04/12)', bool(row) and ('năm' in row) or None,
-      (row[:140] + f' · màu {tone or "không rõ"}') if row else 'Không có trong Lưu kho lâu')
-    krow, _ = attention(khang, 'staff', 'Lưu kho lâu', code)
-    R('CB-12', 'Quyền', 'PIC phụ (Khang) thấy món lưu kho lâu của kho mình', bool(krow), krow[:100] or 'Khang không thấy')
+    R('CB-09', 'Đúng', 'Ngày nhận lùi ~100 ngày (mốc cam 90): hiện ở Lưu kho lâu', bool(row) or None,
+      row[:140] if row else 'Không hiện: Lưu kho lâu tính theo "Lên kệ từ" (lần cuối món về kệ), không theo Ngày nhận. '
+      'Món nhận từ 3 tháng trước nhưng vừa đi live về sẽ không bị cảnh báo: cần nhóm chốt cách tính')
+    goto(phung, '/head', wait=2500)
+    phung.locator('main button', has_text='Lưu kho lâu').first.click()
+    phung.wait_for_timeout(1500)
+    t0 = main_text(phung)
+    box = phung.locator('main input').first
+    box.fill('30'); box.press('Enter'); phung.wait_for_timeout(2200)
+    t = main_text(phung)
+    days = [int(x) for x in re.findall(r'(\d+) ngày\n', t[t.find('Đã lưu'):])]
+    R('CB-10', 'Số liệu', 'Lọc "Không di chuyển 30 ngày": chỉ ra món đã nằm kệ từ 30 ngày, cột "Đã lưu" đúng',
+      bool(days) and min(days) >= 30, f'{len(days)} món, đã lưu {sorted(set(days))} ngày' if days else 'Không có món nào')
+    R('CB-11', 'Biên', 'Có mốc nhắc riêng cho hàng lưu trên 1 năm (recap 04/12)', ('1 năm' in t0 or '365' in t0) or None,
+      'Không thấy mốc 1 năm trong trang Cần chú ý và Cấu hình (chỉ có cam, đỏ)')
+    others = [k for k in ('Kho Min', 'Kho Mit') if k in t]
+    goto(khang, '/staff', wait=2500)
+    khang.locator('main button', has_text='Lưu kho lâu').first.click()
+    khang.wait_for_timeout(1500)
+    kb = khang.locator('main input').first
+    kb.fill('30'); kb.press('Enter'); khang.wait_for_timeout(2200)
+    kt = main_text(khang)
+    kother = [k for k in ('Kho Min', 'Kho Mit') if k in kt]
+    R('CB-12', 'Quyền', 'PIC phụ (Khang) chỉ thấy hàng lưu kho lâu của Kho Lucky', not kother,
+      'Thấy: ' + (', '.join(kother) if kother else 'chỉ Kho Lucky hoặc không có món'))
 
     # --- trả về như cũ
     edit_unit(admin, log, code, hsd='31/12/2027', mo='', pao=('', None), nhan_back='today', note='trả về như cũ')
