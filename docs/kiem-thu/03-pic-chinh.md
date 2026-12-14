@@ -117,8 +117,8 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
 | PC-41 | Đúng | **Tạo phiếu vận chuyển** lý do Trả brand: quét đơn vị, chọn hãng, mã vận đơn, người nhận | Phiếu "Đang chuẩn bị"; đơn vị "Chờ xuất kho" | |
-| PC-42 | Chặn | Bấm **Giao cho vận chuyển** khi chưa có ảnh / video đóng gói | Nút bị khoá (BR-23) | |
-| PC-43 | Đúng | Thêm ảnh đóng gói → Giao cho vận chuyển → Đang giao → Đã giao | Đơn vị "Đã rời kho · Trả brand"; tồn kho −1; nhật ký "Gửi vận chuyển" | |
+| PC-42 | Chặn | Mở **Bàn giao shipper**, chưa chụp ảnh / video lúc đưa hàng, bấm **Xác nhận đã bàn giao** | Nút bị khoá (BR-23) | |
+| PC-43 | Đúng | Bàn giao shipper: chụp ảnh lúc đưa hàng → Xác nhận đã bàn giao → Đang giao → Đã giao | Đơn vị "Đã rời kho · Trả brand"; tồn kho −1; nhật ký "Gửi vận chuyển" | |
 | PC-44 | Biên | Ảnh > 5 MB, video > 100 MB, tệp thứ 21 | Bị chặn, báo rõ giới hạn | |
 | PC-45 | Chặn | Thêm đơn vị đang ở phiếu vận chuyển khác (PX-0003 đang giữ 1 đơn vị Dove) | Bị chặn | |
 | PC-46 | Chặn | Chọn Grab Express / Lalamove mà không có tọa độ điểm giao | Không tạo được phiếu | |
@@ -137,7 +137,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 | PC-54 | Biên | **Trả về kho** một đơn vị đã rời kho do làm nhầm | Ghi nhận có hoàn tác được không và nhật ký ghi thế nào | **Không đạt** (RK-04): món "Đã rời kho" không chọn được ở Tra cứu EPC, menu dòng trống, trang đơn vị chỉ có "Sửa thông tin". Xuất nhầm thì không đưa về kho được (G15) |
 | PC-55 | Đúng | Thao tác hàng loạt trên nhiều đơn vị khác trạng thái | Chỉ xử lý đơn vị hợp lệ, báo đơn vị bị bỏ qua | Chưa test: món đã rời kho không có ô chọn nên không trộn được |
 | PC-55a | Đúng | Xuất kho lý do **Thanh lý** | Món rời kho, tồn −1, lịch sử ghi "Thanh lý" | **Đạt một phần** (RK-06): rời kho, tồn −1, nhưng lịch sử thẻ chỉ ghi "Đã xuất kho (khác)" (RK-06b, G13) |
-| PC-55b | Đúng | **Giao thật** phiếu Trả brand: thêm ảnh đóng gói → Giao cho vận chuyển → Đang giao → Đã giao | Món "Đã rời kho · Trả brand"; tồn −1; nhật ký "Gửi vận chuyển −1"; lịch sử phiếu ghi từng bước | **Đạt** (RK-05b → e, PX-0014). Bấm Giao khi chưa có **mã vận đơn** thì bị chặn, nhưng chỉ báo sau khi bấm, và phiếu đi "Tài xế riêng" vẫn bị đòi mã vận đơn (RK-05f, G16) |
+| PC-55b | Đúng | **Giao thật** phiếu Trả brand: Bàn giao shipper, chụp ảnh lúc đưa hàng → Xác nhận đã bàn giao → Đang giao → Đã giao | Món "Đã rời kho · Trả brand"; tồn −1; nhật ký "Gửi vận chuyển −1"; lịch sử phiếu ghi từng bước | **Đạt** (RK-05b → e, PX-0014). Bấm Giao khi chưa có **mã vận đơn** thì bị chặn, nhưng chỉ báo sau khi bấm, và phiếu đi "Tài xế riêng" vẫn bị đòi mã vận đơn (RK-05f, G16) |
 
 ## 6b. Cảnh báo: cận date, ngày mở bao bì, thời hạn sau mở, lưu kho lâu
 

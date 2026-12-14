@@ -54,7 +54,7 @@ Các nghiệp vụ nhập / xuất giống PIC chính đã viết chi tiết ở
 | PP-17 | Đúng | Tạo yêu cầu mượn cho người mượn, bàn giao, ghi nhận trả | Đúng như PC-32 → PC-36 | |
 | PP-18 | Quyền | Khang **duyệt** phiếu mượn (bulk bar ngày 14/12/2026 có nút Duyệt) | Theo chốt 04/12 "ai cũng duyệt được": được. Ghi lại kết quả thật | |
 | PP-19 | Quyền | Khang **Xoá** phiếu mượn (bulk bar ngày 14/12/2026 có nút Xoá) | Ghi nhận PIC phụ có nên xoá phiếu không. Đề xuất: chỉ Huỷ, không Xoá; nếu xoá được thì hỏi lại người chốt | |
-| PP-20 | Đúng | Tạo phiếu vận chuyển trả brand, chụp ảnh đóng gói bằng điện thoại, giao cho vận chuyển | Ảnh tải lên từ điện thoại được; phiếu đi đúng các bước | |
+| PP-20 | Đúng | Tạo phiếu vận chuyển trả brand; khi shipper tới, bấm Bàn giao shipper, chụp ảnh lúc đưa hàng bằng điện thoại, xác nhận đã bàn giao | Ảnh tải lên từ điện thoại được; phiếu đi đúng các bước | |
 | PP-21 | Biên | Phiếu PX-0003 Khang tạo từ 01/12 vẫn "Đang chuẩn bị" | Khang tiếp tục được hoặc huỷ được; nhắc việc còn dở (nếu có) | |
 | PP-22 | Chặn | Mang ra studio / cho mượn đơn vị đang trong phiếu vận chuyển (đơn vị Dove "Chờ xuất kho") | Bị chặn | |
 

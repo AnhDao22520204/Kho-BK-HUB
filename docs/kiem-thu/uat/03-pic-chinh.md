@@ -80,7 +80,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 |---|---|---|
 | 11 | Vận chuyển → Tạo phiếu, quét món đang ở Stu 3, lý do **Trả brand** | Hệ thống nhắc món đang ở Stu 3, hỏi có trả thẳng từ studio không |
 | 12 | Tạo phiếu | Món rời "Đang ở studio", sang "Chờ xuất kho"; tồn kho **không** cộng lại (món chưa về kho) |
-| 13 | Thêm ảnh đóng gói → Giao → Đã giao | Món "Đã rời kho · Trả brand"; lịch sử ghi "Stu 3 → Trả brand" |
+| 13 | Bàn giao shipper: chụp ảnh lúc đưa hàng → Xác nhận → Đã giao | Món "Đã rời kho · Trả brand"; lịch sử ghi "Stu 3 → Trả brand" |
 | 14 | (Phiếu khác) Tạo rồi huỷ phiếu | Món về lại Stu 3, không tự thành "Trong kho" |
 
 **Kết quả chạy tự động 14/12/2026 15:46 (2 món, Stu 3 → Stu 1 → Stu 2 → về kho, và trả brand từ Stu 3):** chuyển studio, đổi hạn, ô lọc từng studio, Quản kho xem chéo: đạt. Lịch sử chỉ ghi điểm đến của mỗi chặng; hồ sơ xuất studio chỉ còn Stu 2 (G4). **Trả brand từ studio** (G12): hệ thống không nhắc, tự ghi "Đã mang về từ studio → Kho Lucky" và "Nhập lại kho · Stu 3 → Kho Lucky +1" lúc quét vào phiếu dù món vẫn ở studio; huỷ phiếu thì món thành "Trong kho". Bước 13 (giao thật) chưa chạy vì không hoàn tác được.
@@ -137,8 +137,8 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
 | 1 | Vận chuyển → Tạo phiếu: quét 1 món `TEST`, lý do **Trả brand**, hãng **Tài xế riêng**, người nhận, mã vận đơn | Phiếu "Đang chuẩn bị"; món "Chờ xuất kho" |
-| 2 | Bấm **Giao cho vận chuyển** khi chưa có ảnh đóng gói | Bị khoá (BR-23) |
-| 3 | Thêm ảnh đóng gói → Giao → Đang giao → Đã giao | Món "Đã rời kho · Trả brand"; Tồn kho −1 |
+| 2 | Mở **Bàn giao shipper**, chưa chụp ảnh lúc đưa hàng, bấm **Xác nhận đã bàn giao** | Bị khoá (BR-23) |
+| 3 | Bàn giao shipper: chụp ảnh lúc đưa hàng → Xác nhận → Đang giao → Đã giao | Món "Đã rời kho · Trả brand"; Tồn kho −1 |
 | 4 | Thêm vào phiếu một món đang ở phiếu khác hoặc đang mượn | Bị chặn |
 | 5 | Phiếu thứ hai: tạo rồi **Huỷ phiếu** | Món trở lại Trong kho |
 | 6 | Tìm lý do **Chuyển kho** | Theo FR-34 phải có (ISS-19) |

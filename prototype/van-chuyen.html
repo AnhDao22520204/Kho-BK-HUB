@@ -269,13 +269,40 @@ td small,.mut{color:var(--mut);font-size:12px}
 .mt span{font-size:10.5px;display:block;margin-top:2px;opacity:.8}
 .hometa{font-size:12.5px;color:#374151;line-height:1.6;margin-top:4px}
 @media(max-width:900px){.dg{grid-template-columns:1fr}.nx{flex-wrap:wrap}.nx .acts{margin-left:0}.steps{padding:14px 8px}.steps li{font-size:11px}}
+/* danh sách: redesign */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{text-align:left;border:1px solid #ECEAE4;border-radius:16px;background:#fff;padding:14px 16px;cursor:pointer;font:inherit;color:inherit}
+.kpi:hover{border-color:#C9C5BC}.kpi.on{border-color:#1C1D21;box-shadow:0 0 0 1px #1C1D21}
+.kpi small{display:block;font-size:12.5px;color:#4B5563;font-weight:500}.kpi b{display:block;font-size:26px;font-weight:700;margin:4px 0 2px}.kpi span{font-size:11.5px;color:var(--mut)}
+.kpi.hot{background:#FFF8DC;border-color:#F5E3A0}.kpi.hot.on{border-color:#B45309;box-shadow:0 0 0 1px #B45309}
+.kpi.bad b{color:#C0392B}
+.chipt button em{font-style:normal;font-size:11px;opacity:.65;margin-left:2px}
+.stk{display:flex;align-items:center}.stk .th{width:30px;height:30px;border-radius:8px;border:2px solid #fff;margin-left:-8px}.stk .th:first-child{margin-left:0}.stk small{margin-left:8px;white-space:nowrap}
+.hoc{display:inline-flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}.hoc.wait{color:#B45309}.hoc.ok{color:#0F7A47}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tạo phiếu: redesign */
+.wrapw{max-width:1180px}
+.ng{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.ng .box:first-child{margin-top:0}
+.box>header i.no{font-style:normal;width:22px;height:22px;border-radius:50%;background:#1C1D21;color:#fff;display:grid;place-items:center;font-size:11.5px}
+.sum{position:sticky;top:16px}.sum .box{margin-top:0}
+.sumr{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px dashed #ECEAE4}.sumr span{color:var(--mut)}.sumr b{color:#111;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+.tip{display:flex;gap:10px;font-size:12px;line-height:1.5;color:#374151;background:#F7F6F2;border-radius:12px;padding:10px 12px;margin:14px 0 4px}.tip svg{flex:none;margin-top:2px}.tip b{font-weight:600;color:#111}
+.btn.wide{width:100%;justify-content:center;margin-top:8px;display:flex;align-items:center}
+.carg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.carg button{text-align:left;border:1px solid #E5E7EB;border-radius:12px;background:#fff;padding:9px 12px;font:500 13px 'Roboto';color:#1F2937;cursor:pointer}
+.carg button small{display:block;font-weight:400;font-size:11px;color:var(--mut);margin-top:2px}
+.carg button:hover{border-color:#C9C5BC}.carg button.on{border-color:#1C1D21;box-shadow:0 0 0 1px #1C1D21;background:#FFFBEA}
+.sub{font-size:12.5px;font-weight:600;color:#111;display:flex;align-items:center;gap:10px;padding-top:6px;border-top:1px solid #F1EFEA}
+@media(max-width:1000px){.ng{grid-template-columns:1fr}.sum{position:static}.carg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1C1D21;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:min(620px,90vw)}
 </style>
 
 <!-- ===== DANH SÁCH ===== -->
 <section id="vList">
  <div class="top"><h1>Vận chuyển</h1><a class="btn p" href="#new">＋ Tạo phiếu vận chuyển</a></div>
- <p class="lead">Phiếu vận chuyển: đơn vị gửi đi qua đơn vị vận chuyển: trả brand, tặng hoặc chuyển kho.</p>
+ <p class="lead">Phiếu vận chuyển: đơn vị gửi đi qua đơn vị vận chuyển: trả brand, tặng hoặc chuyển kho. Ảnh và video được chụp lúc bàn giao cho shipper.</p>
+ <div class="kpis" id="lKpi"></div>
  <div class="fl">
   <label class="search">⌕<input id="lQ" type="search" placeholder="Mã phiếu, người nhận, số điện thoại, mã vận đơn…"/></label>
   <div class="dd" id="lRw"><button type="button" class="dd-b" id="lR" data-v="" aria-haspopup="listbox" aria-expanded="false" aria-label="Lý do">Mọi lý do</button><ul class="dd-m" id="lRm" role="listbox" hidden></ul></div>
@@ -284,32 +311,24 @@ td small,.mut{color:var(--mut);font-size:12px}
   <button class="sm" type="button" data-b="ship">Đang giao</button><button class="sm" type="button" data-b="done">Đã giao</button><button class="sm" type="button" data-b="cancel">Huỷ phiếu</button></div>
  <div class="fl tscr"><div class="chipt" id="lTabs"></div></div>
  <div class="card"><div class="scroll"><table>
-  <thead><tr><th style="width:36px"><input type="checkbox" class="ck" id="lAll" aria-label="Chọn các phiếu trong trang này"></th><th>Mã</th><th>Lý do</th><th>Người nhận</th><th>Đơn vị</th><th>Vận chuyển</th><th>Trạng thái</th><th>Tạo lúc</th><th>Thao tác</th></tr></thead>
+  <thead><tr><th style="width:36px"><input type="checkbox" class="ck" id="lAll" aria-label="Chọn các phiếu trong trang này"></th><th>Phiếu</th><th>Người nhận</th><th>Hàng</th><th>Vận chuyển</th><th>Trạng thái</th><th>Bàn giao</th><th style="text-align:right">Thao tác</th></tr></thead>
   <tbody id="lRows"></tbody></table></div>
   <div class="empty2" id="lEmpty" hidden>Chưa có phiếu vận chuyển nào.</div></div>
 </section>
 
 <!-- ===== TẠO / SỬA PHIẾU ===== -->
-<section id="vNew" hidden class="wrapc">
+<section id="vNew" hidden class="wrapw">
  <div class="crumb"><a class="bk" href="#">‹</a><a href="#">Vận chuyển</a> › <b id="nCrumb">Tạo phiếu vận chuyển</b></div>
  <div class="top"><h1 id="nH1">Tạo phiếu vận chuyển</h1></div>
- <div id="nUnitsWrap">
+ <div class="ng"><div>
+ <section class="box" id="nUnitsWrap"><header><i class="no">1</i>Hàng gửi <small><span id="nCnt">0</span> đơn vị</small></header><div class="bb">
   <div class="scanbar"><span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 12h10"/></svg></span>
    <input id="nScan" placeholder="Quét hoặc gõ EPC…"/><button class="btn" type="button" onclick="scanFrom('nScan')">Thêm</button></div>
   <button class="linkb" type="button" onclick="togglePS('n')">Không có thẻ? Chọn theo sản phẩm</button>
   <div class="ps" id="nPS" hidden><input id="nPQ" placeholder="Tìm theo tên, SKU hoặc thương hiệu…"/><div class="psl" id="nPL"></div></div>
-  <section class="box"><header><span>Đã quét (<span id="nCnt">0</span>)</span></header><div class="bb" id="nList"></div></section>
- </div>
- <section class="box"><header>Phiếu vận chuyển</header><div class="bb"><div class="g2">
+  <div style="margin-top:12px" id="nList"></div></div></section>
+ <section class="box"><header><i class="no">2</i>Người nhận</header><div class="bb"><div class="g2">
   <div class="f full"><label>Lý do</label><div class="seg" id="nReason"></div></div>
-  <div class="f full"><label>Đơn vị vận chuyển</label><select id="nCar"></select></div>
-  <div class="f"><label>Mã vận đơn</label><input id="nWay"/></div>
-  <div class="f"><label>Phí vận chuyển (VND)</label><input id="nFee" type="number" min="0"/></div>
-  <div class="f"><label>Khối lượng (gram)</label><input id="nKg" type="number" min="0"/><div class="hint">Cân khi đóng gói. Không bắt buộc với Ahamove, Grab, Lalamove; cần cho hàng nặng.</div></div>
-  <div class="f"><label>Giá trị hàng (VND)</label><input id="nVal" type="number" min="0" placeholder="Tự tính theo giá sản phẩm"/><div class="hint">Để bảo hiểm khi mất hoặc hỏng. Để trống: tính theo giá sản phẩm.</div></div>
-  <div class="full"><button class="sm" type="button" onclick="fillMe()">Điền từ tài khoản của tôi (Anh Đào)</button></div>
-  <div class="f"><label>Người gửi</label><input id="nSnd" placeholder="Điểm lấy hàng"/><div class="hint">Người tài xế đến lấy hàng và gọi; mặc định là bạn. Để trống: dùng điểm lấy hàng ở Cài đặt › Đặt xe vận chuyển.</div></div>
-  <div class="f"><label>SĐT người gửi</label><input id="nSndP" type="tel" placeholder="Điểm lấy hàng"/></div>
   <div class="f"><label>Tên người nhận <b>*</b></label><input id="nRcv"/></div>
   <div class="f"><label>Số điện thoại</label><input id="nRcvP" type="tel"/></div>
   <div class="f full"><label>Địa chỉ</label><input id="nAddr"/></div>
@@ -317,7 +336,29 @@ td small,.mut{color:var(--mut);font-size:12px}
    <div class="hint">Bấm Mở Google Maps, nhấp chuột phải vào đúng điểm giao, bấm dòng tọa độ đầu tiên để sao chép, rồi bấm Dán tọa độ. Grab Express và Lalamove cần có để đặt xe.</div></div>
   <div class="f full"><label>Ghi chú</label><textarea id="nNote"></textarea></div>
  </div></div></section>
- <div class="sbar"><span>Số sản phẩm <b id="sP">0</b></span><span>Phí vận chuyển <b id="sF">—</b></span><span>Tổng đơn vị <b id="sU">0</b></span><span class="sp" id="sMsg"></span><a class="btn" href="#">Hủy</a><button class="btn p" type="button" id="nGo" onclick="submitNew()">Tạo phiếu</button></div>
+ <section class="box"><header><i class="no">3</i>Vận chuyển</header><div class="bb"><div class="g2">
+  <div class="f full"><label>Đơn vị vận chuyển</label><div class="carg" id="nCarG"></div><select id="nCar" hidden></select></div>
+  <div class="f"><label>Mã vận đơn</label><input id="nWay"/></div>
+  <div class="f"><label>Phí vận chuyển (VND)</label><input id="nFee" type="number" min="0"/></div>
+  <div class="f"><label>Khối lượng (gram)</label><input id="nKg" type="number" min="0"/><div class="hint">Cân khi đóng gói. Không bắt buộc với Ahamove, Grab, Lalamove; cần cho hàng nặng.</div></div>
+  <div class="f"><label>Giá trị hàng (VND)</label><input id="nVal" type="number" min="0" placeholder="Tự tính theo giá sản phẩm"/><div class="hint">Để bảo hiểm khi mất hoặc hỏng. Để trống: tính theo giá sản phẩm.</div></div>
+  <div class="full sub">Người gửi <button class="sm" type="button" onclick="fillMe()">Điền từ tài khoản của tôi (Anh Đào)</button></div>
+  <div class="f"><label>Người gửi</label><input id="nSnd" placeholder="Điểm lấy hàng"/><div class="hint">Người tài xế đến lấy hàng và gọi; mặc định là bạn. Để trống: dùng điểm lấy hàng ở Cài đặt › Đặt xe vận chuyển.</div></div>
+  <div class="f"><label>SĐT người gửi</label><input id="nSndP" type="tel" placeholder="Điểm lấy hàng"/></div>
+ </div></div></section>
+ </div>
+ <div class="sum"><section class="box"><header>Tóm tắt phiếu</header><div class="bb">
+  <div class="sumr"><span>Số sản phẩm</span><b id="sP">0</b></div>
+  <div class="sumr"><span>Tổng đơn vị</span><b id="sU">0</b></div>
+  <div class="sumr"><span>Vận chuyển</span><b id="sC">—</b></div>
+  <div class="sumr"><span>Phí vận chuyển</span><b id="sF">—</b></div>
+  <div class="sumr"><span>Người nhận</span><b id="sR">—</b></div>
+  <div class="tip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div><b>Chưa cần ảnh lúc này.</b> Ảnh và video được chụp khi shipper tới, lúc đưa hàng cho shipper, ở trang chi tiết phiếu.</div></div>
+  <div class="need" id="sMsg"></div>
+  <button class="btn p wide" type="button" id="nGo" onclick="submitNew()">Tạo phiếu</button>
+  <a class="btn wide" href="#">Hủy</a>
+ </div></section></div>
+ </div>
 </section>
 
 <!-- ===== CHI TIẾT ===== -->
@@ -400,14 +441,20 @@ function drawList(){
  const q=$('lQ').value.trim().toLowerCase(),rr=$('lR').dataset.v;
  const B=VC.filter(p=>(!rr||p.r===rr)&&(!q||[p.id,p.rcv,p.ph,p.way].join(' ').toLowerCase().includes(q)));
  const L=B.filter(p=>LT==='all'||p.st===LT);
- $('lTabs').innerHTML=[['all','Tất cả'],...Object.entries(ST)].map(([k,l])=>`<button type="button" class="${LT===k?'on':''}" data-k="${k}">${l}</button>`).join('');
+ const cnt=k=>B.filter(p=>k==='all'||p.st===k).length;
+ $('lTabs').innerHTML=[['all','Tất cả'],...Object.entries(ST)].map(([k,l])=>`<button type="button" class="${LT===k?'on':''}" data-k="${k}">${l}${cnt(k)?` <em>${cnt(k)}</em>`:''}</button>`).join('');
+ const K=[['prep','Chờ shipper tới',VC.filter(p=>p.st==='prep').length,'cần chụp ảnh khi bàn giao','hot'],['ship','Đang trên đường',VC.filter(p=>['sent','ship'].includes(p.st)).length,'đã bàn giao shipper',''],['fail','Cần xử lý',VC.filter(p=>['fail','lost'].includes(p.st)).length,'giao thất bại, thất lạc','bad'],['done','Đã giao',VC.filter(p=>p.st==='done').length,'đã đến người nhận','']];
+ $('lKpi').innerHTML=K.map(([k,l,n,s,c])=>`<button type="button" class="kpi ${c} ${LT===k?'on':''}" data-k="${k}"><small>${l}</small><b>${n}</b><span>${s}</span></button>`).join('');
  $('lRows').innerHTML=L.map(p=>{const c=carOf(p.car),nx=(NEXT[p.st]||[])[0];
-  return `<tr data-id="${p.id}"><td><input type="checkbox" class="ck" data-ck="${p.id}" ${SEL.has(p.id)?'checked':''} aria-label="Chọn ${p.id}"></td><td class="mono"><b style="font-weight:600">${p.id}</b></td><td>${rsName(p.r)}</td><td>${e(p.rcv)}${p.ph?`<br><small>${e(p.ph)}</small>`:''}</td><td>${p.units.length} đơn vị</td><td>${c?c[1]:'—'}${p.way?`<br><small class="mono">${e(p.way)}</small>`:''}</td><td>${pill(p.st)}</td><td>${p.at}<br><small>${e(p.by)}</small></td><td>${nx?nx[0]==='sent'?`<a class="sm y" style="display:inline-flex;align-items:center;text-decoration:none" href="#vc=${p.id}&bg" title="Khi shipper tới: chụp ảnh lúc đưa hàng rồi xác nhận">${nx[1]}</a>`:`<button class="sm y" data-go="${nx[0]}">${nx[1]}</button>`:''}</td></tr>`}).join('');
+  const ii=[...new Set(p.units.map(x=>uOf(x).i))];
+  const ho=p.st==='prep'?'<span class="hoc wait">Chưa bàn giao</span>':p.media.length?`<span class="hoc ok" title="Bàn giao lúc ${p.sent}">${IC.cam} ${mcount(p.media)}</span>`:'<span class="mut">—</span>';
+  return `<tr data-id="${p.id}"><td><input type="checkbox" class="ck" data-ck="${p.id}" ${SEL.has(p.id)?'checked':''} aria-label="Chọn ${p.id}"></td><td><b class="mono" style="font-weight:600">${p.id}</b><br><small>${rsName(p.r)} · ${p.at}</small></td><td>${e(p.rcv)}${p.ph?`<br><small>${e(p.ph)}</small>`:''}</td><td><div class="stk">${ii.slice(0,3).map(i=>`<span class="th">${D[i][12]?`<img src="${e(D[i][12])}" alt="">`:''}</span>`).join('')}<small>${p.units.length} đơn vị</small></div></td><td>${c?c[1]:'—'}${p.way?`<br><small class="mono">${e(p.way)}</small>`:''}</td><td>${pill(p.st)}</td><td>${ho}</td><td style="text-align:right">${nx?nx[0]==='sent'?`<a class="sm y" style="display:inline-flex;align-items:center;gap:5px;text-decoration:none" href="#vc=${p.id}&bg" title="Khi shipper tới: chụp ảnh lúc đưa hàng rồi xác nhận">${IC.cam} ${nx[1]}</a>`:`<button class="sm" data-go="${nx[0]}">${nx[1]}</button>`:''}</td></tr>`}).join('');
  $('lEmpty').hidden=L.length>0;
  $('lAll').checked=L.length>0&&L.every(p=>SEL.has(p.id));
  $('lBulk').hidden=!SEL.size;$('lSel').textContent='Đã chọn '+SEL.size+' phiếu vận chuyển';
 }
 $('lTabs').onclick=ev=>{const b=ev.target.closest('button');if(b){LT=b.dataset.k;drawList()}};
+$('lKpi').onclick=ev=>{const b=ev.target.closest('button');if(b){LT=LT===b.dataset.k?'all':b.dataset.k;drawList()}};
 $('lQ').oninput=drawList;
 $('lAll').onchange=ev=>{document.querySelectorAll('#lRows [data-ck]').forEach(c=>ev.target.checked?SEL.add(c.dataset.ck):SEL.delete(c.dataset.ck));drawList()};
 function clearSel(){SEL.clear();drawList()}
@@ -467,14 +514,17 @@ function initNew(p){
 function drawNew(){
  $('nReason').innerHTML=RS.map(r=>`<button type="button" class="${NW.r===r[0]?'on':''}" data-r="${r[0]}">${r[1]}</button>`).join('');
  $('nCnt').textContent=NW.units.length;
+ $('nCarG').innerHTML=CAR.map(c=>`<button type="button" class="${$('nCar').value===c[0]?'on':''}" data-c="${c[0]}">${c[1]}<small>${{api:'Tự cập nhật (API)',hook:'Tự cập nhật (webhook)',xe:'Đặt xe · cần tọa độ',tay:'Cập nhật bằng tay'}[c[2]]}</small></button>`).join('');
  $('nList').innerHTML=unitRows(NW,true)||'<div class="zero"><span style="font-size:20px">((·))</span><b>Quét thẻ để bắt đầu</b>Đưa thẻ RFID qua đầu đọc, hoặc gõ EPC / mã đơn vị rồi nhấn Enter.</div>';
  if(!$('nPS').hidden)drawPS('n');
  sumNew()}
 function sumNew(){const geoReq=['grab','lala'].includes($('nCar').value);$('nGeoReq').hidden=!geoReq;
  $('sP').textContent=new Set(NW.units.map(x=>uOf(x).i)).size;$('sU').textContent=NW.units.length;
  $('sF').textContent=$('nFee').value?vnd($('nFee').value):'—';
+ const cc=carOf($('nCar').value);$('sC').textContent=cc?cc[1]:'—';$('sR').textContent=$('nRcv').value.trim()||'—';
  const miss=!$('nRcv').value.trim()?'Nhập tên người nhận để tạo phiếu.':geoReq&&!$('nGeo').value.trim()?'Grab Express và Lalamove cần tọa độ điểm giao để đặt xe.':'';
  $('sMsg').textContent=miss;$('nGo').disabled=!!miss}
+$('nCarG').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b)return;$('nCar').value=$('nCar').value===b.dataset.c?'':b.dataset.c;drawNew()};
 $('nReason').onclick=ev=>{const b=ev.target.closest('[data-r]');if(b){NW.r=b.dataset.r;drawNew()}};
 ['nCar','nFee','nRcv','nGeo'].forEach(id=>$(id).addEventListener('input',sumNew));
 function fillMe(){$('nSnd').value=ME;$('nSndP').value=ME_P}

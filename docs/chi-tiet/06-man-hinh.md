@@ -139,7 +139,7 @@ Menu theo thứ tự công việc của kho. Mọi dữ liệu chỉ thuộc kho
 | SCR-S11 | Người mượn | Danh sách người mượn, link riêng, mã QR, thu hồi | FR-28 |
 | SCR-S12 | Kiểm kê | Đợt kiểm kê, chênh lệch | FR-43 |
 | SCR-S13 | Tồn kho | Lọc kho và kỳ; thẻ số liệu; biểu đồ biến động; đối soát; nhật ký ra / vào kho | FR-44 |
-| SCR-S14 | Vận chuyển · tạo và chi tiết phiếu | Quét thẻ hoặc chọn theo sản phẩm; người gửi, người nhận, tọa độ; ảnh / video đóng gói; thao tác theo trạng thái; lịch sử phiếu | FR-34 |
+| SCR-S14 | Vận chuyển · tạo và chi tiết phiếu | Quét thẻ hoặc chọn theo sản phẩm; người gửi, người nhận, tọa độ; ảnh / video chụp lúc bàn giao shipper (không chụp khi tạo phiếu); thanh tiến trình và thao tác theo trạng thái; lịch sử phiếu | FR-34 |
 
 **Kiểm tra dữ liệu chính trên SCR-S03 (Nhận hàng & gắn thẻ):**
 
