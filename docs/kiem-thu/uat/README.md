@@ -106,7 +106,7 @@ Chi tiết từng điểm ở mục "Góp ý" cuối mỗi file UAT. Tổng hợ
 | G9 | Thấp | SĐT lúc mượn hiển thị "84900000009" thay vì "0900 000 009" | UAT-PC-05 |
 | G10 | Thấp | Lịch sử thẻ 10 dòng một trang, không lọc theo loại việc; món đi lại nhiều lần khó đọc | UAT-QK-06 |
 | G13 | Trung bình | Lịch sử thẻ ghi sai cách rời kho: xuất thẳng tại kho lý do Tặng / tiêu hao lại ghi "(giao qua vận chuyển)"; Thanh lý chỉ ghi "Đã xuất kho (khác)" | UAT-PC-07 |
-| G14 | Cao | **PIC phụ tiêu hủy được hàng** (Khang tiêu hủy 1 món TEST-AUTO thành công). Thiết kế: quyết định trả brand / thanh lý / hủy là của PIC chính | UAT-PP-05, UAT-PC-07 |
+| G14 | Đã chốt | PIC phụ tiêu hủy được hàng: **chấp nhận** (chốt 15/12/2026), không phải lỗi | UAT-PP-05, UAT-PC-07 |
 | G15 | Cao | **Xuất nhầm thì không đưa về kho được**: món "Đã rời kho" không có ô chọn, không có "Trả về kho", trong khi màn xuất ghi "Không thể hoàn tác" | UAT-PC-07 |
 | G16 | Trung bình | Giao phiếu vận chuyển đòi **mã vận đơn**, kể cả "Tài xế riêng"; nút Giao không báo trước, chỉ hiện lỗi sau khi bấm | UAT-PC-06 |
 | G17 | Trung bình | **Lưu kho lâu đếm theo lần cuối món về kệ**, không theo Ngày nhận: hàng nhận 3 tháng nhưng mới đi live về không bị cảnh báo. Cần nhóm chốt cách tính | UAT-QK-04 |

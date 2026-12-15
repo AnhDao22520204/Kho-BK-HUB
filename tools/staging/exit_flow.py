@@ -247,13 +247,13 @@ def run_rest(khang, lucky, admin, log, Y, Z, W):
         c1 = counts(khang)
         st, ev = unit_state(admin, Z)
         done = c1['trong_kho'] == c0['trong_kho'] - 1
-        R('RK-03b', 'khang', 'Quyền', 'PIC phụ không tự tiêu hủy được (quyết định trả brand / thanh lý / hủy là của PIC chính)', not done,
-          f'PIC phụ tiêu hủy được: trạng thái {st}, trong kho {c0["trong_kho"]} → {c1["trong_kho"]}' if done else 'Bị chặn')
+        R('RK-03b', 'khang', 'Quyền', 'PIC phụ tự tiêu hủy được (chốt 15/12/2026)', done,
+          f'Tiêu hủy được: trạng thái {st}, trong kho {c0["trong_kho"]} → {c1["trong_kho"]}' if done else 'Bấm Xác nhận nhưng tồn không giảm')
         R('RK-03c', 'khang', 'Số liệu', 'Tiêu hủy: tồn −1, lịch sử thẻ và nhật ký ra / vào kho có dòng Tiêu hủy (PC-53)',
           done and any('hủy' in e.lower() for e in ev[:2]),
           f'Lịch sử: ' + ' | '.join(ev) + '; nhật ký: ' + ((ledger_rows(khang, Z) or ['không có'])[0][:120]))
     else:
-        R('RK-03b', 'khang', 'Quyền', 'PIC phụ không tự tiêu hủy được', True, 'Menu không có Tiêu hủy')
+        R('RK-03b', 'khang', 'Quyền', 'PIC phụ tự tiêu hủy được (chốt 15/12/2026)', False, 'Menu không có Tiêu hủy')
 
     # --- W: thanh lý (Lucky)
     c0 = counts(lucky)

@@ -64,7 +64,7 @@ NOTES = {
     'RK-01b': ('Đơn vị, chọn 1 món đang trong kho, bấm Xuất, lý do Tặng / tiêu hao. Mở món đó, xem Lịch sử thẻ.',
                'Ghi đúng cách xuất. **Ví dụ:** đưa quà tận tay tại kho thì ghi "Đã tặng / tiêu hao tại kho", không ghi "giao qua vận chuyển" vì không có phiếu vận chuyển nào (G13).'),
     'RK-03b': ('Đăng nhập PIC phụ (Khang), chọn 1 món, bấm Tiêu hủy, ghi lý do, Xác nhận.',
-               'PIC chính là người quyết định xử lý hàng (FR-37). **Ví dụ:** Khang muốn hủy 1 món thì phải chờ Lucky duyệt. Hiện Khang bấm là hủy luôn, tồn kho giảm 1 (G14, mức Cao).'),
+               'Món chuyển sang Đã tiêu hủy, tồn kho giảm 1, không cần PIC chính duyệt.'),
     'RK-04': ('Xuất 1 món TEST ra khỏi kho, rồi tìm cách đưa về: Tra cứu EPC, menu Thao tác, trang chi tiết của món.',
               'Có nút Trả về kho cho món đã rời kho, và lịch sử ghi rõ ai trả về, vì sao. **Ví dụ:** bấm nhầm Xuất cho 1 món còn trên kệ: kệ có 5 món, hệ thống đếm 4 và không sửa lại được (G15, mức Cao).'),
     'RK-06b': ('Đơn vị, chọn 1 món đang trong kho, bấm Xuất, lý do Thanh lý. Mở món đó, xem Lịch sử thẻ.',
