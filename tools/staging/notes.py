@@ -44,8 +44,7 @@ NOTES = {
               'Mỗi dòng ghi đủ từ đâu → đến đâu, kể cả tên kho. **Ví dụ** thẻ 534600000000000000000018, ngày 15/12: '
               '10:27 "Đưa lên studio: Kho Lucky → Stu 3"; 10:28 "Chuyển studio: Stu 3 → Stu 1"; 10:29 "Chuyển studio: Stu 1 → Stu 2"; 10:30 "Mang về kho: Stu 2 → Kho Lucky". '
               'Hiện chỉ ghi nơi đến: "Đã đưa lên studio → Stu 3 / Stu 1 / Stu 2", "Đã mang về từ studio → Kho Lucky" (G4).'),
-    'ST-06b': ('Chuyển món qua Stu 3 → Stu 1 → Stu 2, xem đơn vị › mục Xuất studio.',
-               'Giữ đủ các chặng. **Ví dụ:** món đã qua Stu 3, Stu 1, Stu 2 nhưng hồ sơ chỉ còn ghi Stu 2. Mất đồ thì không biết món từng ở Stu 3 và Stu 1 nếu chỉ xem hồ sơ này (G4).'),
+    'ST-06b': ('Chuyển món qua Stu 3 → Stu 1 → Stu 2, mở món đó, xem Lịch sử thẻ.', 'Lịch sử thẻ có đủ Stu 3, Stu 1, Stu 2 và lần mang về kho.'),
     'ST-09': ('Sửa dòng xuất studio, đặt hạn mang về là hôm qua, xem tab Quá hạn.',
               'Món hiện ở tab Quá hạn, hoặc form báo không nhận ngày đã qua. Cần thử tay để biết là trường hợp nào.'),
     'PC-57': ('Mở trang Tồn kho, xem dải "Trong 30 ngày qua".',
@@ -62,6 +61,16 @@ NOTES = {
               'Cần nhóm chốt: tính từ Ngày nhận hay từ lần cuối món về kệ. Hiện tính theo lần cuối về kệ (G17).'),
     'CB-11': ('Admin xem Cấu hình cảnh báo và trang Cần chú ý.', 'Có mốc nhắc riêng cho hàng lưu trên 1 năm (recap 04/12). Hiện chỉ có mốc cam và đỏ.'),
     'CB-13': ('Admin mở sửa đơn vị có Ngày mở bao bì, bấm "Xoá ngày", Lưu, mở lại.', 'Ngày mở trống. **Ví dụ:** lỡ điền ngày mở 15/11 cho hộp chưa mở, bấm xoá rồi Lưu, mở lại vẫn thấy 15/11 (G18).'),
+    'RK-01b': ('Đơn vị, chọn 1 món đang trong kho, bấm Xuất, lý do Tặng / tiêu hao. Mở món đó, xem Lịch sử thẻ.',
+               'Ghi đúng cách xuất. **Ví dụ:** đưa quà tận tay tại kho thì ghi "Đã tặng / tiêu hao tại kho", không ghi "giao qua vận chuyển" vì không có phiếu vận chuyển nào (G13).'),
+    'RK-03b': ('Đăng nhập PIC phụ (Khang), chọn 1 món, bấm Tiêu hủy, ghi lý do, Xác nhận.',
+               'PIC chính là người quyết định xử lý hàng (FR-37). **Ví dụ:** Khang muốn hủy 1 món thì phải chờ Lucky duyệt. Hiện Khang bấm là hủy luôn, tồn kho giảm 1 (G14, mức Cao).'),
+    'RK-04': ('Xuất 1 món TEST ra khỏi kho, rồi tìm cách đưa về: Tra cứu EPC, menu Thao tác, trang chi tiết của món.',
+              'Có nút Trả về kho cho món đã rời kho, và lịch sử ghi rõ ai trả về, vì sao. **Ví dụ:** bấm nhầm Xuất cho 1 món còn trên kệ: kệ có 5 món, hệ thống đếm 4 và không sửa lại được (G15, mức Cao).'),
+    'RK-06b': ('Đơn vị, chọn 1 món đang trong kho, bấm Xuất, lý do Thanh lý. Mở món đó, xem Lịch sử thẻ.',
+               'Lịch sử ghi "Thanh lý", đúng lý do đã chọn. Hiện ghi "Đã xuất kho (khác)" nên sau này không biết món đã bán thanh lý (G13).'),
+    'RK-08': ('Mở một món đã rời kho, ví dụ 53460000000000000000001C (Tặng / tiêu hao) hoặc 53460000000000000000001D (Trả brand), xem Lịch sử thẻ. So với món còn trong kho 534600000000000000000012.',
+              'Lịch sử chỉ thêm, không mất. **Ví dụ:** món …001C ngày 14/12 còn ghi "Đã thêm đơn vị" và "Đã tặng / tiêu hao", nay trống, ghi "tổng 0". Món còn trong kho …0012 vẫn đủ 8 dòng. Mất lịch sử thì không biết ai đã xuất món, lúc nào (mức Cao).'),
     'PP-06': ('Đăng nhập Khang, xem menu bên trái.', 'Menu không có mục Nhân viên.'),
     'PP-18': ('Đăng nhập Khang, tạo yêu cầu mượn, bấm Duyệt ở phiếu đó.', 'Phiếu chuyển sang Đã duyệt (chốt 04/12: ai cũng duyệt được).'),
 }

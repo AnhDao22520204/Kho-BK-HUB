@@ -721,6 +721,27 @@ def _(p):
     return blocked_out(p)
 
 
+@case('RK-08', 'lucky', 'Số liệu', 'Món đã rời kho vẫn xem lại được Lịch sử thẻ (FR-39: chỉ thêm, không xoá)')
+def _(p):
+    goto(p, '/staff/mine/units')
+    r = p.locator('tbody tr').filter(has_text=TAG).filter(has_text='Đã rời kho')
+    if not r.count():
+        return None, 'Không có món TEST-AUTO đã rời kho để xem'
+    code = EPC.search(r.first.inner_text()).group()
+    goto(p, '/staff/search')
+    i = p.locator('main input').last
+    i.fill(code)
+    i.press('Enter')
+    p.wait_for_timeout(2500)
+    p.get_by_text('Xem đơn vị', exact=True).first.click()
+    p.wait_for_timeout(5000)
+    t = main_text(p)
+    m = re.search(r'Trang \d+/\d+ · tổng (\d+)', t[t.find('LỊCH SỬ THẺ'):]) if 'LỊCH SỬ THẺ' in t else None
+    if not m:
+        return None, 'Không đọc được mục Lịch sử thẻ'
+    return int(m.group(1)) > 0, f'Món {code}: Lịch sử thẻ có {m.group(1)} dòng'
+
+
 @case('PC-25', 'lucky', 'Chặn', 'Mang ra studio: quét mã không tồn tại và món của kho khác thì báo')
 def _(p):
     unk = 'không xác định' in scan_studio(p, NO_EPC)[0]

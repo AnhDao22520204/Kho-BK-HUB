@@ -206,8 +206,8 @@ def _tour(res, page, phung, viewer, log, A, B, account):
       '; 8 dòng mới nhất: ' + ' | '.join(ev[:8]))
     sec = full[full.find('Xuất studio ('):full.find('Vận chuyển (', full.find('Xuất studio ('))]
     first = ' '.join(sec.split('Đã mang về')[0].split())
-    R('ST-06b', 'Số liệu', 'Hồ sơ xuất studio của B giữ đủ các chặng, không ghi đè vị trí', 'Stu 3' in first and 'Stu 2' in first,
-      'Hồ sơ mới nhất ghi: ' + first[:80])
+    R('ST-06b', 'Số liệu', 'Xem lại được đủ các studio món đã qua (Stu 3, Stu 1, Stu 2)', len(have) == 4,     # chốt 15/12/2026: có ở Lịch sử thẻ là đạt
+      f'Lịch sử thẻ có {len(have)}/4 chặng. Ghi nhận: mục Xuất studio chỉ hiện vị trí cuối: ' + first[:80])
     return res
 
 
