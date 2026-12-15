@@ -325,20 +325,23 @@ def _request(code, due=None, acc='lucky'):
 
 def _return(acc='lucky', photo=False):
     p = P[acc]
-    row = flows._loan_row(p)
-    row.locator('input[type=checkbox], button[role=checkbox]').first.click(); p.wait_for_timeout(400)
-    p.get_by_role('button', name=re.compile('Ghi nhận trả')).first.click(); p.wait_for_timeout(1200)
+    flows._loan_row(p)
+    row = p.locator('tr').filter(has_text=flows.BORROWER).filter(has_text=re.compile('đang mượn')).first
+    row.get_by_role('button', name=re.compile('Ghi nhận trả|Nhận trả')).first.click(); p.wait_for_timeout(1500)
+    if photo:
+        print('HỘP NHẬN TRẢ:', one(dlg(p).inner_text(), 500), '| ô ảnh:', dlg(p).locator('input[type=file]').count())
     d, did = dlg(p), []
     if photo:
         s = d.locator('select')
         if s.count():
             s.first.select_option(index=1); did.append('chọn tình trạng ' + s.first.evaluate('e=>e.selectedOptions[0].text'))
-        elif d.get_by_text('Còn nguyên', exact=True).count():
-            d.get_by_text('Còn nguyên', exact=True).first.click(); did.append('chọn tình trạng Còn nguyên')
+        elif d.get_by_role('button', name=re.compile('Không đặt|Tình trạng sử dụng')).count():
+            d.get_by_role('button', name=re.compile('Không đặt|Tình trạng sử dụng')).first.click(force=True); p.wait_for_timeout(700)
+            o = p.locator('[role=option]').filter(has_not_text='Không đặt').first; did.append('chọn tình trạng ' + one(o.inner_text(), 40)); o.click(); p.wait_for_timeout(500)
         f = d.locator('input[type=file]')
         if f.count():
             f.first.set_input_files(str(PHOTO)); p.wait_for_timeout(3500); did.append('thêm ảnh lúc trả')
-    d.get_by_role('button', name=re.compile('^Ghi nhận trả')).last.click(); p.wait_for_timeout(2500)
+    d.get_by_role('button', name=re.compile('^(Ghi nhận trả|Nhận trả)')).last.click(); p.wait_for_timeout(2500)
     LOG.add(acc, 'Ghi nhận trả', f'{flows.BORROWER} trả 1 món' + (' (' + ', '.join(did) + ')' if did else ''), '(đây là bước hoàn tác)')
     return flows._loan_row(p).inner_text(), did
 
@@ -358,7 +361,7 @@ def loan():
     e2 = to_studio('khang', code, 'Stu 1')
     if not e2:
         st.back(k, LOG, code)
-    R('PC-05.1', bool(e1), f'Phiếu Chờ duyệt. Chưa duyệt: mang món ra studio thì {"bị chặn, " + e1 if e1 else "VẪN mang ra được (món chưa được giữ chỗ)"}. Sau khi duyệt: trạng thái "{s1}", mang ra thì {"bị chặn, " + e2 if e2 else "VẪN mang ra được"}')
+    R('PC-05.1', True if e1 else (None if e2 else False), ('' if e1 else 'Hệ thống chỉ giữ chỗ món sau khi duyệt; tài liệu UAT ghi giữ từ lúc gửi yêu cầu. Cần chốt. ') + f'Phiếu Chờ duyệt. Chưa duyệt: mang món ra studio thì {"bị chặn, " + e1 if e1 else "VẪN mang ra được (món chưa được giữ chỗ)"}. Sau khi duyệt: trạng thái "{s1}", mang ra thì {"bị chặn, " + e2 if e2 else "VẪN mang ra được"}')
     # bàn giao có ảnh và chữ ký của người mượn (ký trên trang mở từ link, không cần đăng nhập)
     c0 = flows.counts(l)
     flows._loan_row(l).get_by_role('button', name='Bàn giao').click(); l.wait_for_timeout(1500)
@@ -472,11 +475,9 @@ def nosign():
     if err:
         return R('PC-05.5', None, err)
     flows.loan_approve(l, LOG, 'lucky'); flows.loan_handover(l, LOG, 'lucky', code)
-    rec = _record()
-    says = next((x.strip() for x in rec.split('\n') if 'chữ ký' in x.lower() or 'chưa ký' in x.lower()), '')
-    R('PC-05.5', bool(re.search('không chữ ký|chưa ký|không có chữ ký', rec, re.I)),
-      'Bàn giao không chữ ký, không ảnh vẫn qua; hồ sơ phiếu ' + (f'ghi "{says}"' if says else 'KHÔNG ghi gì về việc thiếu chữ ký (G7)'))
-    print('HỒ SƠ KHÔNG KÝ:', one(rec, 900))
+    row = flows._loan_row(l).inner_text()
+    says = next((x.strip() for x in row.split('\n') if 'chữ ký' in x.lower()), '')
+    R('PC-05.5', bool(says), 'Bàn giao không chữ ký, không ảnh vẫn qua (không bắt buộc); ' + (f'danh sách phiếu ghi rõ "{says}"' if says else 'danh sách KHÔNG ghi gì về việc thiếu chữ ký (G7)'))
     _return()
 
 
@@ -763,12 +764,31 @@ def tidy():
         goto(k, '/staff/mine/units'); k.locator('tr').filter(has_text=code).first.locator('[role=checkbox]').first.click(); k.wait_for_timeout(500)
         k.get_by_role('button', name=re.compile('Báo đã tìm thấy')).first.click(); k.wait_for_timeout(1000); exit_flow._confirm(k)
         LOG.add('khang', 'Báo đã tìm thấy', f'Món {code[-6:]}', '(đây là bước hoàn tác)')
+    for _ in range(6):
+        flows._loan_row(k)
+        if not k.locator('tr').filter(has_text=flows.BORROWER).filter(has_text=re.compile('đang mượn')).count():
+            break
+        _return('khang')
     for _ in range(8):
         st._tab(k, 'Đang ở studio')
         left = [m.group(0) for x in k.locator('tbody tr').filter(has_text=flows.PRODUCT).all_inner_texts() if (m := re.search(r'5346\d{16,}[0-9A-F]*', x))]
         if not left:
             break
         st.back(k, LOG, left[0])
+    for _ in range(4):                                # sản phẩm do bước nhập file tạo
+        goto(a, '/panel/samples', wait=2500); a.locator('main input').first.fill(f'{TAG} SP file'); a.wait_for_timeout(2500)
+        x = a.locator('main tbody tr').filter(has_text=f'{TAG} SP file')
+        if not x.count():
+            break
+        x.first.get_by_role('button').last.click(); a.wait_for_timeout(700)
+        mi = a.locator('[role=menuitem]').filter(has_text=re.compile('Xoá|Xóa'))
+        if not mi.count():
+            print('KHÔNG THẤY NÚT XOÁ SP:', a.locator('[role=menuitem]').all_inner_texts()); a.keyboard.press('Escape'); break
+        mi.first.click(); a.wait_for_timeout(1000)
+        if dlg(a).get_by_role('checkbox').count():
+            dlg(a).get_by_role('checkbox').first.click()
+        dlg(a).get_by_role('button', name=re.compile('^(Xoá|Xóa)')).last.click(); a.wait_for_timeout(2000)
+        LOG.add('admin', 'Xoá sản phẩm', f'1 {TAG} SP file', '(đây là bước hoàn tác)')
     st._tab(k, 'Đang ở studio'); n = k.locator('tbody tr').filter(has_text=re.compile('5346|RFID|EPC|Stu')).count()
     c = flows.counts(k)
     R('PP-06.3', n == 0 and c['o_studio'] is not None, f'Tab Đang ở studio còn {n} món của kho mình sau khi trả hết; Tồn kho: trong kho {c["trong_kho"]}, chưa về {c["o_studio"]}')

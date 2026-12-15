@@ -38,7 +38,7 @@
   "PC-04.1": {
    "ok": true,
    "note": "Món …00001E ở Stu 2",
-   "luc": "15/12 15:47"
+   "luc": "15/12 15:51"
   },
   "PC-03.9": {
    "ok": false,
@@ -53,17 +53,17 @@
   "PC-04.2": {
    "ok": false,
    "note": "Báo bằng nút Báo thất lạc trong hộp sửa của dòng (Xuất studio); tab Thất lạc: có món; ô Thất lạc 0 → 1; chưa về 3 → 2; lý do gõ ở ô Ghi chú KHÔNG được lưu",
-   "luc": "15/12 15:48"
+   "luc": "15/12 15:52"
   },
   "PC-03.7": {
    "ok": true,
    "note": "Dòng đã báo thất lạc có 0 nút sửa; dòng đã mang về không có nút sửa (ST-07)",
-   "luc": "15/12 15:48"
+   "luc": "15/12 15:52"
   },
   "PC-04.3": {
    "ok": false,
    "note": "Cần chú ý của Quản kho: TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000001E Kho Lucky LUCKY Thất lạc Event 15 thg 12, 2026 0 ngày. Không ghi vị trí cuối Stu 2. Lịch sử thẻ: Đã báo thất lạc → Stu 2 | Đã đưa lên studio → Stu 2",
-   "luc": "15/12 15:48"
+   "luc": "15/12 15:52"
   },
   "AD-04.1": {
    "ok": null,
@@ -146,19 +146,39 @@
    "luc": "15/12 15:45"
   },
   "AD-05.1": {
-   "ok": false,
-   "note": "Đúng thứ tự 4 file; kiểm tra file xong hiện bản xem trước, chưa ghi (đúng); bấm Nhập mới ghi (không thấy ghi). Trang: thêm mới. Cho phép dòng không có Tên shop: lấy Username làm tên Cập nhật cả các thương hiệu đã có (PIC); nếu không thì chỉ thêm thương hiệu mới 1 mới, 0 cập nhật, 0 không đổi Dòng Thương hiệu Thay đổi 2 TEST-AUTO Thương ",
-   "luc": "15/12 15:50"
+   "ok": true,
+   "note": "Đúng thứ tự 4 file; kiểm tra file xong hiện bản xem trước, chưa ghi (đúng); bấm Nhập mới ghi (được). Trang: thêm mới. Cho phép dòng không có Tên shop: lấy Username làm tên Cập nhật cả các thương hiệu đã có (PIC); nếu không thì chỉ thêm thương hiệu mới 1 mới, 0 cập nhật, 0 không đổi Dòng Thương hiệu Thay đổi 2 TEST-AUTO Thương ",
+   "luc": "15/12 15:51"
   },
   "AD-05.3": {
-   "ok": true,
-   "note": "2 dòng trùng Item ID, dòng 2 thiếu PIC: bản xem trước ghi \"sẵn sàng để nhập\", không cảnh báo; bấm Nhập thì vào 0 sản phẩm",
-   "luc": "15/12 15:50"
+   "ok": false,
+   "note": "2 dòng trùng Item ID, dòng 2 thiếu PIC: bản xem trước ghi \"sẵn sàng để nhập\", không cảnh báo; bấm Nhập thì vào 2 sản phẩm",
+   "luc": "15/12 15:51"
   },
   "PC-04.4": {
    "ok": true,
    "note": "Tìm thấy xong món ở trạng thái \"Trong kho\"; lịch sử: Đã tìm thấy → Kho Lucky | Đã báo thất lạc → Stu 2. Cần chốt: về kho hay về lại studio",
-   "luc": "15/12 15:48"
+   "luc": "15/12 15:53"
+  },
+  "PC-05.1": {
+   "ok": false,
+   "note": "Phiếu Chờ duyệt. Chưa duyệt: mang món ra studio thì VẪN mang ra được (món chưa được giữ chỗ). Sau khi duyệt: trạng thái \"Trong kho\", mang ra thì bị chặn, không cho mang ra, báo: 1 đơn vị sẽ mang ra TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000001E HSD 31 thg 12, 2027 PAO — Nhãn: Event Ghi chú: Dữ liệu do harness test tự động tạo. Không dùng cho hàng thật. Hạn mang ",
+   "luc": "15/12 15:53"
+  },
+  "PC-05.4": {
+   "ok": true,
+   "note": "Trong kho 6 → 5; trang ký: BK HUB · Mượn sản phẩm Chào TEST-AUTO Người mượn kiểm thử TEST-AUTO Sản phẩm kiểm thử harness Dove Hạn trả: 00:00 22 thg 12 Đã ký nhận Nhân viên sẽ bàn giao sản phẩm cho bạn. Nhớ trả trước 00:00 22 th; hồ sơ phiếu: có chữ ký",
+   "luc": "15/12 15:54"
+  },
+  "PP-04.3": {
+   "ok": true,
+   "note": "Ô Chọn đơn vị phải tự chọn; chỉ có món cùng sản phẩm (đúng thiết kế, PC-36*); người mượn ký qua link: được",
+   "luc": "15/12 15:54"
+  },
+  "PC-05.5": {
+   "ok": false,
+   "note": "Bàn giao không chữ ký, không ảnh vẫn qua; hồ sơ phiếu KHÔNG ghi gì về việc thiếu chữ ký (G7)",
+   "luc": "15/12 15:56"
   }
  },
  "ghi": [
@@ -448,6 +468,104 @@
    "Nhập file sản phẩm (2 dòng trùng Item ID)",
    "0 sản phẩm TEST-AUTO SP file",
    "Không ghi gì"
+  ],
+  [
+   "15/12 15:51:11",
+   "admin",
+   "Nhập file thương hiệu",
+   "TEST-AUTO Thương hiệu nhập file",
+   "Xoá ngay"
+  ],
+  [
+   "15/12 15:51:21",
+   "admin",
+   "Xoá thương hiệu",
+   "TEST-AUTO Thương hiệu nhập file",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:51:40",
+   "admin",
+   "Nhập file sản phẩm (2 dòng trùng Item ID)",
+   "2 sản phẩm TEST-AUTO SP file",
+   "Xoá ở bước sau"
+  ],
+  [
+   "15/12 15:51:54",
+   "lucky",
+   "Mang ra studio",
+   "Món 00001E → Stu 2",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 15:52:13",
+   "lucky",
+   "Báo thất lạc",
+   "Món 00001E đang ở Stu 2",
+   "Báo đã tìm thấy ở bước sau"
+  ],
+  [
+   "15/12 15:52:55",
+   "lucky",
+   "Báo đã tìm thấy",
+   "Món 00001E",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:53:14",
+   "lucky",
+   "Tạo yêu cầu mượn",
+   "TEST-AUTO Người mượn kiểm thử, món 00001E, hạn trả 22/12/2026",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 15:53:23",
+   "khang",
+   "Mang ra studio",
+   "Món 00001E → Stu 1",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 15:53:32",
+   "khang",
+   "Mang về từ studio",
+   "Món 00001E",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:53:38",
+   "lucky",
+   "Duyệt yêu cầu mượn",
+   "Phiếu của TEST-AUTO Người mượn kiểm thử",
+   "Bàn giao rồi nhận trả ở bước sau"
+  ],
+  [
+   "15/12 15:54:32",
+   "lucky",
+   "Bàn giao kèm ảnh và chữ ký",
+   "Món 00001E cho TEST-AUTO Người mượn kiểm thử",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 15:55:37",
+   "lucky",
+   "Tạo yêu cầu mượn",
+   "TEST-AUTO Người mượn kiểm thử, món 00001D, hạn trả 22/12/2026",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 15:55:44",
+   "lucky",
+   "Duyệt yêu cầu mượn",
+   "Phiếu của TEST-AUTO Người mượn kiểm thử",
+   "Bàn giao rồi nhận trả ở bước sau"
+  ],
+  [
+   "15/12 15:55:56",
+   "lucky",
+   "Bàn giao (không chữ ký)",
+   "1 món TEST-AUTO Sản phẩm kiểm thử harness (TEST-AUTO Sản phẩm kiểm thử harness Dove) cho TEST-AUTO Người mượn kiểm thử",
+   "Nhận trả ở bước sau"
   ]
  ]
 }

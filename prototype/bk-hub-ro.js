@@ -250,11 +250,11 @@ function hopVC(){hop(`<h2>Thông tin phiếu vận chuyển</h2>${f1('Lý do',ch
 /* ---------- xuất Excel ---------- */
 const dongO=e=>(e?.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean);
 // Tồn kho: nhật ký ra / vào. Rổ tách mỗi phân loại một dòng; thẻ riêng lấy từ bảng đang hiện trên màn
-function excelTon(){const rows=nhatKy().flatMap(({r,x,dau})=>x.ct.map(c=>[x.t,x.nv,'Theo rổ',`${r.ten} · ${r.id}`,r.epc,tenSP(r.ten2[c.it].sp),c.it,tenMon(r,c.it),c.tt,(dau||1)*c.q,x.tu,x.den,x.ai]));
+function excelTon(){const rows=nhatKy().flatMap(({r,x,dau})=>x.ct.map(c=>[x.t,x.nv,'Theo rổ',`${r.ten} · ${r.id}`,r.epc,tenSP(r.ten2[c.it].sp),c.it,tenMon(r,c.it),c.tt,c.q,dau*c.q,x.tu,x.den,x.ai]));
  const tb=$$('table',vung()).filter(x=>!x.closest('.rfc')).pop(),ten=tb?$$('thead th',tb).map(chu):[],o=(tr,k)=>tr.cells[ten.findIndex(x=>x.startsWith(k))];
- if(tb)$$('tbody tr:not(.ro-hang):not(.ro-mo)',tb).filter(x=>x.cells.length===ten.length).forEach(tr=>{const sp=dongO(o(tr,'Sản phẩm')),ma=sp.find(x=>/^…?[0-9A-F]{6,}$/i.test(x))||'',[tu,den]=dongO(o(tr,'Từ')).join(' ').split(/\s*→\s*/),d=chu(o(tr,'Thay đổi'));
-  rows.push([dongO(o(tr,'Thời gian'))[0]||'',chu(o(tr,'Nghiệp vụ')),'Từng món','',ma,sp[0]||'','','','',+(d.replace(/[−–]/,'-').match(/-?\d+/)||[0])[0],tu||'',den||'',chu(o(tr,'Người thực hiện'))])});
- xlsxDownload('ton-kho-nhat-ky.xlsx',{sheet:'Nhật ký ra vào kho',title:'Nhật ký ra / vào kho',head:['Thời gian','Nghiệp vụ','Quản lý','Rổ','Mã thẻ','Sản phẩm','Mã món con','Phân loại','Tình trạng','Số lượng','Từ','Đến','Người thực hiện'],rows,widths:[17,16,13,20,28,28,15,14,14,10,18,18,16]});nhan(`Đã tải file Excel, ${rows.length} dòng`)}
+ if(tb)$$('tbody tr:not(.ro-hang):not(.ro-mo)',tb).filter(x=>x.cells.length===ten.length).forEach(tr=>{const sp=dongO(o(tr,'Sản phẩm')),ma=sp.find(x=>/^…?[0-9A-F]{6,}$/i.test(x))||'',[tu,den]=dongO(o(tr,'Từ')).join(' ').split(/\s*→\s*/),d=+(chu(o(tr,'Thay đổi')).replace(/[−–]/,'-').match(/-?\d+/)||[0])[0];
+  rows.push([dongO(o(tr,'Thời gian'))[0]||'',chu(o(tr,'Nghiệp vụ')),'Từng món','',ma,sp[0]||'','','','',Math.abs(d),d,tu||'',den||'',chu(o(tr,'Người thực hiện'))])});
+ xlsxDownload('ton-kho-nhat-ky.xlsx',{sheet:'Nhật ký ra vào kho',title:'Nhật ký ra / vào kho',head:['Thời gian','Nghiệp vụ','Quản lý','Rổ','Mã thẻ','Sản phẩm','Mã món con','Phân loại','Tình trạng','Số lượng','Thay đổi tồn','Từ','Đến','Người thực hiện'],rows,widths:[17,16,13,20,28,28,15,14,14,10,14,18,18,16]});nhan(`Đã tải file Excel, ${rows.length} dòng`)}
 // Chi tiết rổ: tồn từng phân loại theo tình trạng, đợt nhập và nơi đang giữ
 function excelRo(r){const rows=[...r.kho.map(x=>({...x,noi:KHO})),...ngoai(r)].sort((a,b)=>a.it.localeCompare(b.it)).map(x=>[r.id,r.ten,r.epc,tenSP(r.ten2[x.it].sp),x.it,tenMon(r,x.it),x.tt,x.q,x.noi,x.d,x.hsd||'']);
  if(!rows.length)return nhan('Rổ đang trống');xlsxDownload(`ro-${r.id}.xlsx`,{sheet:r.id,title:`Món con trong ${r.ten} · ${r.id}`,head:['Mã rổ','Tên rổ','Mã thẻ','Sản phẩm','Mã món con','Phân loại','Tình trạng','Số lượng','Đang ở','Ngày nhập','Hạn dùng'],rows,widths:[12,16,28,28,15,14,14,10,16,13,13]});nhan(`Đã tải file Excel, ${rows.length} dòng`)}
