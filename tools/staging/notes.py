@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+"""
+Ghi chi tiết ngay trong cột Ghi chú của báo cáo: cách test tay và đúng ra phải thế nào.
+Chỉ thêm cho dòng Không đạt / Cần xem, để báo cáo không quá dài.
+
+run.py tự dùng khi viết báo cáo. Thêm vào báo cáo đã có: python tools/staging/notes.py <file.md> …
+"""
+import pathlib, re, sys
+
+# mã: (cách test tay, đúng ra phải thế nào / cách hiểu)
+NOTES = {
+    'PP-20b': ('(1) Tồn kho: ghi số ở ô Đang trong kho. (2) Vận chuyển → Tạo phiếu, quét món **đang trong kho**, lý do Trả brand, Tài xế riêng, bấm Tạo phiếu. '
+               '(3) Bấm Huỷ phiếu, không bấm Giao cho vận chuyển. (4) Xem lại ô Đang trong kho.',
+               'Phiếu ghi "Đã huỷ", số ở bước 4 bằng bước 1. Nếu món đang ở studio trước khi tạo phiếu thì số tăng 1 do lỗi G12 (xem ST-13).'),
+    'ST-12a': ('(1) Mang món ra Stu 3. (2) Vận chuyển → Tạo phiếu, quét món đó.',
+               'Hệ thống nhắc "món đang ở Stu 3" và hỏi có giao thẳng từ studio không. Hiện không nhắc, còn tự ghi "Đã mang về từ studio → Kho Lucky" dù không ai bấm Mang về (G12, mức Cao).'),
+    'ST-13': ('(1) Mang món ra Stu 3, ghi số ở ô Đang trong kho. (2) Tạo phiếu Trả brand cho món đó. (3) Bấm Huỷ phiếu, không bấm Giao. (4) Xem trạng thái món và ô Đang trong kho.',
+              'Món ở studio là đang **ngoài kho**: huỷ phiếu phải trả món về Stu 3, tồn không đổi. Hiện món thành "Trong kho", tồn dư 1 món không có trên kệ, danh sách Đang ở studio mất món đó (G12, mức Cao).'),
+    'ST-11b': ('Chuyển món Stu 3 → Stu 1 → Stu 2 → về kho, rồi xem Tồn kho › Nhật ký ra / vào kho.',
+               'Cần chốt: có ghi dòng cho lần chuyển giữa các studio không. Hiện chỉ có dòng ra studio và dòng về kho.'),
+    'ST-06': ('Chuyển món Stu 3 → Stu 1 (nút sửa ở trang Xuất studio), rồi xem Lịch sử thẻ của món.',
+              'Có dòng ghi rõ "Stu 3 → Stu 1". Hiện chỉ ghi "Đã đưa lên studio → Stu 1", không biết chuyển từ đâu (G4).'),
+    'ST-06b': ('Chuyển món qua Stu 3 → Stu 1 → Stu 2, xem đơn vị › mục Xuất studio.',
+               'Giữ đủ các chặng. Hiện chỉ còn vị trí cuối, các chặng trước bị ghi đè (G4).'),
+    'ST-09': ('Sửa dòng xuất studio, đặt hạn mang về là hôm qua, xem tab Quá hạn.',
+              'Món hiện ở tab Quá hạn, hoặc form báo không nhận ngày đã qua. Cần thử tay để biết là trường hợp nào.'),
+    'PC-57': ('Mở trang Tồn kho, xem dải "Trong 30 ngày qua".',
+              'Không còn dòng "Trong các lượt xuất: … đã về · … chưa về · … thất lạc" (chốt bỏ 15/12). "Chưa về" ở đó tính cả món đã xuất hẳn nên lệch với ô "Đã xuất, chưa về" (G23).'),
+    'MF-12d': ('(1) Khoản mượn → tạo yêu cầu, quét một thẻ, Gửi yêu cầu. (2) Duyệt. (3) Bàn giao, mở ô "Chọn đơn vị…".',
+               'Danh sách chỉ có thẻ của đúng sản phẩm trong yêu cầu. Có nhiều thẻ cùng sản phẩm là **đúng thiết kế**: yêu cầu theo sản phẩm, bàn giao mới chọn thẻ. Góp ý G3: chọn sẵn thẻ đã quét.'),
+    'PC-56': ('So Tổng quan › ô Thẻ RFID đã gán với số món chưa rời kho, chưa tiêu hủy ở trang Đơn vị.',
+              'Hai số bằng nhau. Không so với dòng "… thẻ đã gán" dưới tiêu đề trang Đơn vị: dòng đó chỉ đếm món có thẻ thật, gồm cả món đã rời kho (G22).'),
+    'LS-01': ('Làm đủ ra studio, về kho, cho mượn, nhận trả, vào phiếu rồi huỷ với cùng một món; xem Lịch sử thẻ của món đó.',
+              'Mỗi bước một dòng, có người và giờ. Nếu lúc bàn giao chọn thẻ khác của cùng sản phẩm thì dòng cho mượn nằm ở thẻ kia, đó là đúng.'),
+    'LS-03': ('Sửa một trường của đơn vị, rồi xem Nhật ký thao tác (Admin).',
+              'Dòng sửa ghi giá trị cũ → mới. Hiện trang này chỉ có tên chức năng và mã; giá trị cũ → mới chỉ xem được ở mục Lịch sử chỉnh sửa của từng đơn vị (G5).'),
+    'CB-09': ('Admin sửa Ngày nhận của món lùi 100 ngày, xem Cần chú ý › Lưu kho lâu.',
+              'Cần nhóm chốt: tính từ Ngày nhận hay từ lần cuối món về kệ. Hiện tính theo lần cuối về kệ (G17).'),
+    'CB-11': ('Admin xem Cấu hình cảnh báo và trang Cần chú ý.', 'Có mốc nhắc riêng cho hàng lưu trên 1 năm (recap 04/12). Hiện chỉ có mốc cam và đỏ.'),
+    'CB-13': ('Admin mở sửa đơn vị có Ngày mở bao bì, bấm "Xoá ngày", Lưu, mở lại.', 'Ngày mở trống. Hiện ngày cũ vẫn còn (G18).'),
+    'PP-06': ('Đăng nhập Khang, mở trang Nhân viên của tôi.', 'PIC phụ không vào được hoặc không có nút Thêm. Hiện vào được và có nút Thêm (G6).'),
+    'PP-18': ('Đăng nhập Khang, tạo yêu cầu mượn, bấm Duyệt ở phiếu đó.', 'Phiếu chuyển sang Đã duyệt (chốt 04/12: ai cũng duyệt được).'),
+}
+NOTES['PP-24b'], NOTES['PP-24a'], NOTES['PC-36*'] = NOTES['PC-57'], NOTES['PC-56'], NOTES['MF-12d']
+MARK = '**Cách test:**'
+
+
+def detail(tc, mark, note):
+    """Ghi chú kèm chi tiết, dùng được trong ô bảng markdown."""
+    if 'Đạt' == mark.split(' ', 1)[-1] or tc not in NOTES or MARK in note:
+        return note
+    how, want = NOTES[tc]
+    return f'{note}<br>{MARK} {how}<br>**Đúng ra:** {want}'
+
+
+def annotate(text, extra=None):
+    """Thêm chi tiết vào báo cáo đã viết. extra: {mã: nguyên nhân riêng của lần chạy đó}."""
+    out = []
+    for l in text.split('\n'):
+        c = l.split(' | ')
+        if l.startswith('| ') and len(c) == 5 and ('Không đạt' in c[3] or 'Cần xem' in c[3]):
+            tc, note = c[0][2:].strip(), c[4].rstrip().removesuffix('|').rstrip()
+            if extra and tc in extra and extra[tc] not in note:
+                note += f'<br>**Vì sao lần này:** {extra[tc]}'
+            c[4] = detail(tc, c[3], note) + ' |'
+            l = ' | '.join(c)
+        out.append(l)
+    return '\n'.join(out)
+
+
+if __name__ == '__main__':
+    for f in map(pathlib.Path, sys.argv[1:]):
+        f.write_text(annotate(f.read_text(encoding='utf-8')), encoding='utf-8')

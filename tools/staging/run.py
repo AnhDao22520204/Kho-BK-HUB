@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
-import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows
+import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows, notes
 
 ACCOUNTS = ['admin', 'phung', 'lucky', 'khang']
 SHOT_DIR = RESULT_DIR / 'anh'
@@ -135,7 +135,7 @@ def report(build, results, log, prev, started, read_only):
         L += [f'## {names[acc]}', '', '| Mã | Loại | Nội dung | Kết quả | Ghi chú |', '|---|---|---|---|---|']
         for r in rows:
             mark = {'Đạt': '✅ Đạt', 'Không đạt': '❌ Không đạt', 'Cần xem': '⚠️ Cần xem'}[r.mark]
-            note = r.note.replace('|', '/') + (f' ([ảnh]({r.shot}))' if r.shot else '')
+            note = notes.detail(r.tc, r.mark, r.note.replace('|', '/') + (f' ([ảnh]({r.shot}))' if r.shot else ''))
             L.append(f'| {r.tc} | {r.kind} | {r.title} | {mark} | {note} |')
         L.append('')
     L += ['## Dữ liệu đã ghi lên staging trong lần chạy này', '']
@@ -144,7 +144,7 @@ def report(build, results, log, prev, started, read_only):
         L += [f'| {t} | {a} | {act} | {tg} | {u} |' for t, a, act, tg, u in log.rows]
     else:
         L.append('Không ghi gì.')
-    L += ['', 'Mọi dữ liệu do harness tạo có tên bắt đầu bằng `TEST-AUTO`. Harness không xoá, tiêu huỷ hay thanh lý gì.', '']
+    L += ['', 'Mọi dữ liệu do harness tạo có tên bắt đầu bằng `TEST-AUTO`. Chỉ bộ RK (chạy khi staging có bản mới) cho rời kho hẳn, và chỉ trên món TEST-AUTO nhập riêng cho bộ đó.', '']
     text = '\n'.join(L)
     (RESULT_DIR / f'{stamp}.md').write_text(text, encoding='utf-8')
     (RESULT_DIR / 'moi-nhat.md').write_text(text, encoding='utf-8')

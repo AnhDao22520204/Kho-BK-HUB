@@ -296,6 +296,7 @@ def shipment_create_cancel(page, log, account='khang', code=None):
     """Tạo phiếu Trả brand (Tài xế riêng), thử giao khi chưa có ảnh, rồi huỷ phiếu. Trả về 3 Result."""
     res = []
     code = code or unit_code(page)
+    in_stock = code in unit_codes(page)               # món ở studio mà vào phiếu rồi huỷ thì tồn +1 (lỗi G12)
     before = counts(page)
     goto(page, '/staff/shipments/new')
     box = page.get_by_placeholder('Quét hoặc gõ EPC…')
@@ -346,7 +347,8 @@ def shipment_create_cancel(page, log, account='khang', code=None):
     after = counts(page)
     ok = 'Đã huỷ' in t3 or 'Đã hủy' in t3
     res.append(Result('PP-20b', account, 'Đúng', 'Huỷ phiếu: phiếu Đã huỷ, đơn vị trở lại kho', ok and after['trong_kho'] == before['trong_kho'],
-                      f"Tồn trong kho trước {before['trong_kho']}, sau khi huỷ {after['trong_kho']}"))
+                      f"Món …{code[-6:]} trước khi tạo phiếu: {'trong kho' if in_stock else 'KHÔNG ở trong kho, nên số tăng 1 do lỗi G12'}; "
+                      f"tồn trong kho trước {before['trong_kho']}, sau khi huỷ {after['trong_kho']}"))
     return res
 
 
