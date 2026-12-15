@@ -157,7 +157,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
 | 1 | Chọn 1 món `TEST` sắp hết hạn → **Tiêu hủy**, ghi lý do | Hỏi xác nhận; món "Đã tiêu hủy"; Tồn kho −1 |
-| 2 | PIC phụ thử tiêu hủy | Bị chặn (chỉ PIC chính quyết) |
+| 2 | PIC phụ thử tiêu hủy | Làm được, không cần duyệt (chốt 15/12/2026) |
 | 3 | Tìm lại món đã tiêu hủy | Vẫn tra cứu được, không dùng lại được |
 | 4 | **Xuất kho** lý do Tặng / tiêu hao, rồi lý do Thanh lý | Món "Đã rời kho" đúng lý do; tồn −1; lịch sử ghi đúng lý do |
 | 5 | Xuất với lý do cần ghi chú mà để trống | Bị chặn |
