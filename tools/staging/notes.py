@@ -15,7 +15,8 @@ NOTES = {
     'ST-12a': ('(1) Mang món ra Stu 3. (2) Vận chuyển → Tạo phiếu, quét món đó.',
                'Hệ thống nhắc "món đang ở Stu 3" và hỏi có giao thẳng từ studio không. Hiện không nhắc, còn tự ghi "Đã mang về từ studio → Kho Lucky" dù không ai bấm Mang về (G12, mức Cao).'),
     'ST-13': ('(1) Mang món ra Stu 3, ghi số ở ô Đang trong kho. (2) Tạo phiếu Trả brand cho món đó. (3) Bấm Huỷ phiếu, không bấm Giao. (4) Xem trạng thái món và ô Đang trong kho.',
-              'Món ở studio là đang **ngoài kho**: huỷ phiếu phải trả món về Stu 3, tồn không đổi. Hiện món thành "Trong kho", tồn dư 1 món không có trên kệ, danh sách Đang ở studio mất món đó (G12, mức Cao).'),
+              'Huỷ phiếu là coi như chưa làm gì. **Ví dụ:** 3 món trên kệ, 1 món ở studio, hệ thống đếm trong kho = **3**. Cho món ở studio vào phiếu rồi huỷ: món đó vẫn ở studio, trong kho vẫn phải là **3**. '
+              'Hệ thống lại coi món đó đã về kho, đếm thành **4**, trong khi trên kệ thật chỉ có 3 món (G12, mức Cao).'),
     'ST-11b': ('Chuyển món Stu 3 → Stu 1 → Stu 2 → về kho, rồi xem Tồn kho › Nhật ký ra / vào kho.',
                'Cần chốt: có ghi dòng cho lần chuyển giữa các studio không. Hiện chỉ có dòng ra studio và dòng về kho.'),
     'ST-06': ('Chuyển món Stu 3 → Stu 1 (nút sửa ở trang Xuất studio), rồi xem Lịch sử thẻ của món.',
