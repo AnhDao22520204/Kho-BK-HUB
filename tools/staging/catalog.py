@@ -123,4 +123,5 @@ def run(p, log):
             for c in codes:
                 if c not in have:
                     out.append(Result(c, 'admin', 'Lỗi chạy', 'Script không chạy hết', None, str(e).splitlines()[0][:180]))
+    p.set_default_timeout(30000)
     return out

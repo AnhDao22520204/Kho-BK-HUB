@@ -38,6 +38,7 @@ def run(page, account):
         except Exception as e:
             ok, note = None, 'Script không chạy hết: ' + str(e).splitlines()[0][:160]
         out.append(Result(tc, account, kind, title, ok, note))
+    page.set_default_timeout(30000)            # trả lại mặc định cho các bộ chạy sau
     return out
 
 

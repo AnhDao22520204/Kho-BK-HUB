@@ -49,7 +49,7 @@ def all_cases():
             m = re.match(rf'^\| ((?:{pre})-\d+[a-z]?) \| (Đúng|Chặn|Biên|Quyền|Số liệu) \| (.*?) \| ', l)
             if m and m.group(1) not in seen:
                 seen.add(m.group(1))
-                out.append((role, m.group(1), m.group(3)))
+                out.append((role, m.group(1), re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', m.group(3))))      # bỏ link, vì báo cáo nằm ở thư mục khác
     return out
 
 
