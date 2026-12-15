@@ -200,7 +200,7 @@ function veRo(r){$('res').innerHTML=`<div class="mcard res"><div class="res-hd">
   <div class="res-sp"><span class="im">${IMG}</span><div><b>${r.ten} · ${r.id}</b><small>RFID chung · 1 thẻ cho cả rổ</small><small>${r.kv}</small></div></div>
   <div class="where"><div><i>Trong rổ có ${RO.mon(r).length} món con</i><b>Còn ${RO.tong(r.kho)} món trong kho</b><small>${RO.tong(RO.ngoai(r))} món đang ở ngoài</small></div></div>
   <div class="rfc" style="padding:0 12px">${RO.bangMon(r,1)}</div>
-  <div class="rfc ro-nut" style="padding:8px 10px 10px">${RO.nut('moxuat|studio|'+r.id,'Xuất studio','p')}${RO.nut('di|/ro/'+r.id,'Chi tiết rổ')}<a class="ro-b" style="text-decoration:none" href="form-gan-the-rfid-mobile.html?kieu=chung">Nhập bổ sung</a></div></div>`}
+  <div class="rfc ro-nut" style="padding:8px 10px 10px">${RO.nut('moxuat|studio|'+r.id,'Xuất studio','p')}${RO.nut('di|/ro/'+r.id,'Chi tiết rổ')}<a class="ro-b" style="text-decoration:none" href="form-gan-the-rfid-mobile.html?kieu=chung&ro=${r.id}">Nhập bổ sung</a></div></div>`}
 function readOne(){const k=T.findIndex((t,i)=>!seen.includes(i));if(k<0){stopRead();fToast('Không còn thẻ mới trong vùng đọc');return false}seen.unshift(k);cur=k;draw();return true}
 function stopRead(){clearInterval(rdT);rdT=null;document.body.classList.remove('reading');$('readBtn').classList.remove('reading');$('readBtn').querySelector('span').textContent='Đọc thẻ'}
 function readTag(){if(rdT){stopRead();return}if($('rMode').value==='1'){readOne();return}$('readBtn').classList.add('reading');document.body.classList.add('reading');$('readBtn').querySelector('span').textContent='Dừng đọc';if(readOne())rdT=setInterval(readOne,1100)}

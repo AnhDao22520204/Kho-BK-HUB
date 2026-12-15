@@ -260,7 +260,6 @@ main{padding:12px 28px 66px}
  <section id="formView">
  <div class="mcard mauto"><div class="ma-t"><b>Tự lưu nháp</b><small id="draftSt">Lưu sau 1,5 giây · thẻ và ảnh gửi khi bấm Lưu</small></div><label class="sw" title="Bật/tắt tự lưu"><input type="checkbox" id="autoSave" checked onchange="draftSt()"><span></span></label></div>
  <div class="rfc ro-kieu" id="kieuThe" role="radiogroup" aria-label="Kiểu thẻ"><button type="button" role="radio" onclick="kieuThe(0)"><b>RFID riêng</b><small>1 món = 1 thẻ</small></button><button type="button" role="radio" onclick="kieuThe(1)"><b>RFID chung</b><small>1 rổ = 1 thẻ</small></button></div>
- <div id="roForm" hidden></div>
  <div class="mtop">
  <div class="mcard mread"><div class="mrow"><label class="msel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg><select id="rMode"><option value="c">Thẻ RFID · Liên tục</option><option value="1">Thẻ RFID · Từng thẻ</option></select><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></label><button type="button" class="mic" title="Nhập mã EPC bằng tay" onclick="typeEpc()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="mic clr" id="clrBtn" title="Bỏ các thẻ đã gắn sản phẩm khỏi danh sách" onclick="clearT()"><b id="clrN"></b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9.5l-5 5M12 9.5l5 5"/></svg></button></div><div class="mrow2"><button type="button" class="btn p" id="readBtn" onclick="readTag()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg><span>Đọc thẻ</span></button><button type="button" class="btn p" onclick="mSend()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Gửi (<span id="mSendN">0</span>)</span></button></div></div>
  <div class="mcard mtags"><header><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><span>Thẻ RFID — đã đọc <span id="mReadN">0</span></span></header><div id="mTagList"></div></div>
@@ -275,6 +274,7 @@ main{padding:12px 28px 66px}
   <button class="btn ghd" onclick="back()"><svg class="ar-i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span id="backT">Chọn lại thẻ</span></button>
  </div>
 
+ <div id="roBao"></div>
  <div class="quick"><span>Sản phẩm đã có trong hệ thống?</span><div class="in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" autocomplete="off" placeholder="Tìm theo tên, Item ID hoặc mã canonical" oninput="suggest(this.value,'sug2')" onfocus="suggest(this.value,'sug2')" onblur="setTimeout(()=>hideS('sug2'),120)"><div class="sug" id="sug2"></div></div></div>
 
  <div class="cols">
@@ -298,10 +298,11 @@ main{padding:12px 28px 66px}
      <div class="kv"><span>Giá gốc</span><b data-k="gg">—</b></div><div class="kv"><span>Giá deal</span><b data-k="gd">—</b></div><div class="kv"><span>Link sản phẩm</span><b data-k="link">—</b></div>
     </div>
     <button type="button" class="rotg" onclick="toggleRo(this)">Xem đủ thông tin <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="f" id="fPl"><label>Phân loại · sản phẩm con<small class="plc" id="plc"></small></label>
+    <div class="f" id="fPl"><label><span id="plNhan">Phân loại · sản phẩm con</span><small class="plc" id="plc"></small></label>
+     <div class="lnk" id="plMotW"><input id="plMot" placeholder="vd: 30ml, màu đỏ" oninput="PL=this.value.trim()?[{n:this.value.trim(),q:1,s:1}]:[]"></div>
      <div class="plh" id="plh"><span>Phân loại</span><span>Số lượng</span><span></span></div>
      <div class="pl" id="plList"></div>
-     <div class="lnk pladd"><input id="plIn" placeholder="2mm, 6mm, 8mm…" onkeydown="if(event.key==='Enter'){event.preventDefault();addPl()}"><input id="plQ" class="q" type="number" min="1" value="1" title="Số lượng" onkeydown="if(event.key==='Enter'){event.preventDefault();addPl()}"><button class="btn gh" type="button" onclick="addPl()">＋ Thêm</button></div></div>
+     <div class="lnk pladd"><input id="plIn" placeholder="2mm, 6mm, 8mm…" onkeydown="if(event.key==='Enter'){event.preventDefault();addPl()}"><input id="plQ" class="q" type="number" min="1" value="1" title="Số lượng" onkeydown="if(event.key==='Enter'){event.preventDefault();addPl()}"><select id="plTt" class="pltt" aria-label="Tình trạng"><option>Nguyên seal</option><option>Đã dùng</option></select><button class="btn gh" type="button" onclick="addPl()">＋ Thêm</button></div></div>
     <div class="f"><label>Ghi chú</label><input id="noteOther" placeholder="Thông tin khác cho người dùng hàng…"></div>
    </div></section>
   </div>
@@ -655,22 +656,32 @@ function back(){location.href=ORIGIN}
 const MOB=matchMedia('(max-width:760px)').matches;
 if(NT)document.body.classList.add('nt');
 function drawM(){const L=document.getElementById('mTagList');if(!L)return;
+ if(document.body.classList.contains('chung'))return drawRo(L);
  L.innerHTML=selT.length?selT.map(i=>`<div class="mtag${isU(i)?' u':''}"><span>${TAGS[i][0]}${isU(i)?`<small>Đã gắn ${TAGS[i][4]}</small>`:''}</span><button type="button" onclick="rmM(${i})" aria-label="Bỏ thẻ">×</button></div>`).join(''):'<div class="mempty">Chưa có thẻ. Bấm Đọc thẻ rồi đưa máy quét lại gần tem.</div>';
  const u=selT.length-newT().length;document.getElementById('mReadN').textContent=selT.length+(u?` · ${u} thẻ đã gắn SP`:'');document.getElementById('mSendN').textContent=NT?1:newT().length;
  document.getElementById('clrN').textContent=u||''}
+// RFID chung: cả rổ 1 thẻ. Quét rổ đã có thì thành nhập bổ sung
+let roM=null;
+function drawRo(L){const r=roM&&RO.roi(roM.epc);
+ L.innerHTML=roM?`<div class="mtag"><span>${roM.epc}<small>${r?`${r.ten} · ${r.id} (đã có)`:'Rổ mới'}</small></span><button type="button" onclick="datRo('')" aria-label="Bỏ thẻ">×</button></div>`
+  :`<div class="mempty">Bấm Đọc thẻ rồi đưa máy quét lại gần thẻ dán ở rổ.</div><div class="roql">${RO.ds().slice(0,2).map(x=>`<button type="button" class="btn" onclick="datRo('${x.epc}')">＋ Giả lập quét ${x.ten} (đã có)</button>`).join('')}</div>`;
+ const n=roM?1:0;document.getElementById('mReadN').textContent=n;document.getElementById('mSendN').textContent=n;document.getElementById('clrN').textContent='';
+ const b=document.getElementById('roBao'),k=document.getElementById('kvuc');b.innerHTML=r?RO.baoRo(r):'';if(r){if(k.tagName==='SELECT'&&![...k.options].some(o=>o.value===r.kv))k.add(new Option(r.kv,r.kv));k.value=r.kv}k.disabled=!!r}
+function datRo(e){roM=e?{epc:e}:null;drawM()}
 function rmM(i){selT=selT.filter(x=>x!==i);drawChips()}
 function clearT(){const u=selT.length-newT().length;if(!u){fToast('Không có thẻ nào đã gắn sản phẩm');return}selT=newT();drawChips();fToast('Đã bỏ '+u+' thẻ đã gắn sản phẩm')}
-function typeEpc(){const v=(prompt('Nhập mã EPC của thẻ')||'').trim().toUpperCase();if(!v)return;
+function typeEpc(){const v=(prompt('Nhập mã EPC của thẻ')||'').trim().toUpperCase();if(!v)return;if(laChung())return datRo(v);
  let k=TAGS.findIndex(t=>t[0]===v);if(k<0){TAGS.push([v,'hôm nay '+new Date().toTimeString().slice(0,5),'Nhập tay','—']);k=TAGS.length-1}
  if(!selT.includes(k))selT.push(k);drawChips()}
 let rdT=null;
 function readOne(){const k=[...RD,...TAGS.keys()].find(i=>TAGS[i]&&!selT.includes(i));if(k===undefined){stopRead();fToast('Không còn thẻ mới trong vùng đọc');return false}selT.push(k);drawChips();return true}
 function stopRead(){clearInterval(rdT);rdT=null;const b=document.getElementById('readBtn');b.classList.remove('reading');b.querySelector('span').textContent='Đọc thẻ'}
-function readTag(){if(rdT){stopRead();return}
+function readTag(){if(laChung())return roM?fToast('Mỗi rổ chỉ 1 thẻ · bấm × để quét rổ khác'):datRo(RO.epcMoi());
+ if(rdT){stopRead();return}
  if(document.getElementById('rMode').value==='1'){readOne();return}
  const b=document.getElementById('readBtn');b.classList.add('reading');b.querySelector('span').textContent='Dừng đọc';
  if(readOne())rdT=setInterval(readOne,900)}
-function mSend(){if(rdT)stopRead();if(!NT&&!newT().length){fToast(selT.length?'Chỉ có thẻ đã gắn SP · bấm ⌫ để bỏ rồi đọc thẻ mới':'Chưa đọc thẻ nào · bấm Đọc thẻ');return}save()}
+function mSend(){if(rdT)stopRead();if(laChung()){if(!roM)return fToast('Chưa quét thẻ của rổ · bấm Đọc thẻ');return save()}if(!NT&&!newT().length){fToast(selT.length?'Chỉ có thẻ đã gắn SP · bấm ⌫ để bỏ rồi đọc thẻ mới':'Chưa đọc thẻ nào · bấm Đọc thẻ');return}save()}
 function mToggleP(){if(MOB)document.querySelector('.phd').closest('.box').classList.toggle('pcol')}
 const rSel=document.getElementById('rMode'),rLab=rSel.closest('.msel');const rUpd=()=>rLab.dataset.v=rSel.options[rSel.selectedIndex].text;rUpd();rSel.addEventListener('change',()=>{if(rdT)stopRead();rUpd()});
 document.addEventListener('click',e=>{if(!e.target.closest('.mmore'))document.querySelector('.mmore')?.classList.remove('open')});
@@ -705,6 +716,9 @@ function save(){
  if(!$('dHsd').value)miss.push('fHsd');
  if(NT&&!(Math.floor(+$('sl').value)>=1))miss.push('fSl');
  if(miss.length){miss.forEach(id=>$(id).classList.add('err'));$(miss[0]).scrollIntoView({behavior:'smooth',block:'center'});fToast('Còn thiếu thông tin bắt buộc');return}
+ if(laChung()){const pl=PL.filter(x=>x.n.trim());if(!pl.length){$('fPl').scrollIntoView({behavior:'smooth',block:'center'});$('plIn').focus();fToast('Còn thiếu phân loại trong rổ');return}
+  const d=v=>/^\d{4}-/.test(v)?v.split('-').reverse().join('/'):v;try{localStorage.removeItem('sfGanDraft')}catch(_){}
+  return RO.nhap({epc:roM.epc,sp:P[picked].name,ma:P[picked].sp,hieu:P[picked].brand||'',kv:$('kvuc').value,ngay:d($('dNhan').value),hsd:d($('dHsd').value),pl})}
  if(NT){const p=P[picked],qty=Math.floor(+$('sl').value);
   // ghi lại để trang Thẻ RFID hiện dòng KHÔNG THẺ (minh hoạ bằng sessionStorage)
   try{const a=JSON.parse(sessionStorage.getItem('sfNoTag')||'[]');
@@ -727,11 +741,13 @@ function save(){
 let PL=[],plSeq=0;
 const plEsc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function drawPl(){
- document.getElementById('plList').innerHTML=PL.map((x,i)=>`<div class="plr"><input value="${plEsc(x.n)}" placeholder="Tên phân loại" oninput="PL[${i}].n=this.value"><input class="q" type="number" min="1" value="${x.q}" title="Số lượng" onchange="setPlQ(${i},this.value)"><button type="button" class="x" title="Bỏ sản phẩm con này" onclick="PL.splice(${i},1);drawPl()">×</button></div>`).join('');
- document.getElementById('plc').textContent=PL.length?'':'Không có thì để trống'}
+ document.getElementById('plList').innerHTML=PL.map((x,i)=>`<div class="plr"><input value="${plEsc(x.n)}" placeholder="Tên phân loại" oninput="PL[${i}].n=this.value;maPl()"><input class="q" type="number" min="1" value="${x.q}" title="Số lượng" onchange="setPlQ(${i},this.value)"><select class="pltt" aria-label="Tình trạng" onchange="PL[${i}].tt=this.value">${['Nguyên seal','Đã dùng'].map(t=>`<option${t===x.tt?' selected':''}>${t}</option>`).join('')}</select><button type="button" class="x" title="Bỏ sản phẩm con này" onclick="PL.splice(${i},1);drawPl()">×</button><small class="plma"></small></div>`).join('');maPl();
+ document.getElementById('plc').textContent=laChung()?(PL.length?`${PL.reduce((a,x)=>a+x.q,0)} món · ${PL.length} sản phẩm con`:'Nhập từng món trong rổ'):PL.length?'':'Không có thì để trống'}
+const laChung=()=>document.body.classList.contains('chung');
+function maPl(){if(laChung())document.querySelectorAll('#plList .plma').forEach((e,i)=>e.textContent=RO.maXem(picked===null?'':P[picked].name,PL[i].n,PL,picked===null?'':P[picked].sp))}
 function setPlQ(i,v){PL[i].q=Math.max(1,Math.floor(+v)||1);drawPl()}
 function addPl(){const el=document.getElementById('plIn'),qe=document.getElementById('plQ'),q0=Math.max(1,Math.floor(+qe.value)||1),a=el.value.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);if(!a.length){el.focus();return}
- a.forEach(n=>{const m=n.match(/^(.+?)\s+[x×*]\s*(\d+)$/i),nm=m?m[1].trim():n,q=m?Math.max(1,+m[2]):q0,o=PL.find(x=>x.n.toLowerCase()===nm.toLowerCase());if(o)o.q+=q;else PL.push({n:nm,q,s:++plSeq})});
+ a.forEach(n=>{const m=n.match(/^(.+?)\s+[x×*]\s*(\d+)$/i),nm=m?m[1].trim():n,q=m?Math.max(1,+m[2]):q0,tt=document.getElementById('plTt').value,o=PL.find(x=>x.n.toLowerCase()===nm.toLowerCase()&&(!laChung()||x.tt===tt));if(o)o.q+=q;else PL.push({n:nm,q,tt,s:++plSeq})});
  el.value='';qe.value=1;drawPl();el.focus()}
 drawPl();
 // segmented
@@ -783,7 +799,7 @@ function suggest(q,id){id=id||'sug';const box=document.getElementById(id);const 
  box.innerHTML=m.map(p=>`<div onmousedown="fill(${P.indexOf(p)})">${p.img?`<img src="${p.img}">`:'<img>'}<span>${p.name}<small>${p.brand} · Item ${p.item} · ${p.tenshop}</small></span></div>`).join('')+(q&&id==='sug'?`<div class="nw" onmousedown="hideS('sug')">＋ Sản phẩm mới: “${q.replace(/</g,'&lt;')}” — tự nhập các trường</div>`:'');
  box.classList.add('show')}
 function hideS(id){(id?[id]:['sug','sug2']).forEach(x=>document.getElementById(x)?.classList.remove('show'))}
-function fill(i){const p=P[i];picked=i;document.querySelector('.quick').classList.remove('err');document.getElementById('saveHint').textContent=`${NT?'Hàng không thẻ':newT().length+' thẻ'} → ${p.sp}`;document.getElementById('q').value='';let n=0;
+function fill(i){const p=P[i];picked=i;document.querySelector('.quick').classList.remove('err');document.getElementById('saveHint').textContent=`${NT?'Hàng không thẻ':document.body.classList.contains('chung')?'1 rổ':newT().length+' thẻ'} → ${p.sp}`;document.getElementById('q').value='';let n=0;
  document.querySelectorAll('[data-k]').forEach(el=>{const v=p[el.dataset.k];
   if(el.tagName==='B'){el.className=v?'':'em';el.innerHTML=roV(el.dataset.k,v);return}
   if(v){el.value=v;el.classList.add('auto');n++}});
@@ -837,16 +853,22 @@ if(MOB){
 <script src="bk-hub-ro.js"></script>
 <style>
 #kieuThe{margin:0}
-#roForm .ro-dinh{margin:0 -10px;padding:8px 10px}
-body.chung #formView>.mtop,body.chung #formView .mtop>*,body.chung #formView>.tag,body.chung #formView>.quick,body.chung #formView>.cols,body.chung #formView>.mauto,body.chung #bar{display:none!important}
+.roql{padding:0 10px 10px;display:grid;gap:6px}.roql:empty{display:none}.roql .btn{width:100%;justify-content:center}
+#roBao:empty{display:none}
+body:not(.chung):not(.nt) #fPl :is(.plh,.pl,.pladd,.plc),body.chung #plMotW,body.nt #plMotW,body:not(.chung) .pltt,body:not(.chung) .plma{display:none!important}
+.pltt{grid-column:1/3;grid-row:2;height:36px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;padding:0 10px;font:inherit;width:100%}.plma{grid-column:1/-1;font-size:12px;color:#6B7280}
 body.nt #kieuThe{display:none}
 </style>
 <script>
 /* RFID chung: 1 rổ = 1 thẻ, dùng chung form với bản web (bk-hub-ro.js) */
 function kieuThe(c){document.body.classList.toggle('chung',!!c);document.querySelectorAll('#kieuThe button').forEach((b,i)=>{b.classList.toggle('on',i===+c);b.setAttribute('aria-checked',i===+c)});
- const f=document.getElementById('roForm');f.hidden=!c;if(c)RO.formRo(f);scrollTo(0,0)}
-document.addEventListener('ro-huy',()=>{RO.moi();kieuThe(0)});
-{const q=new URLSearchParams(location.search);if(q.get('kieu')==='chung'&&q.get('mau'))RO.mau();kieuThe(q.get('kieu')==='chung'?1:0)}
+ document.getElementById('plNhan').textContent=c||document.body.classList.contains('nt')?'Phân loại · sản phẩm con':'Phân loại';
+ if(!c&&!document.body.classList.contains('nt'))PL=PL.slice(0,1);document.getElementById('plMot').value=PL[0]?.n||'';
+ if(!c){roM=null;document.getElementById('roBao').innerHTML='';document.getElementById('kvuc').disabled=false}drawPl();drawM();scrollTo(0,0)}
+RO.SP.forEach(([sp,name,brand])=>{if(!P.some(x=>x.sp===sp))P.push({...P[0],sp,name,brand,item:'',can:'',img:'',gg:'',gd:'',link:'',shop:'',tenshop:'',pic:'',pic2:'',dm2:'',pl:'',loc:''})});
+{const q=new URLSearchParams(location.search),c=q.get('kieu')==='chung',r=c&&q.get('ro')&&RO.roi(q.get('ro'));
+ if(c&&q.get('mau')){roM={epc:RO.epcMoi()};fill(P.findIndex(x=>x.name===RO.MAU.sp[0]));PL=RO.MAU.pl.map(x=>({...x}));const k=document.getElementById('kvuc');if(!k.value)k.value=k.tagName==='SELECT'?k.options[1]?.value:RO.KV[0];const h=document.getElementById('dHsd');h.value='2027-12-31';['input','change'].forEach(t=>h.dispatchEvent(new Event(t,{bubbles:true})))}
+ if(r)roM={epc:r.epc};kieuThe(c?1:0);if(c&&picked!==null)document.getElementById('saveHint').textContent='1 rổ → '+P[picked].sp}
 </script>
 </body>
 </html>
