@@ -213,7 +213,7 @@ $('cnt').textContent='Prototype · '+S.length+' màn hình';
 function drawNav(){
  const k=q.trim().toLowerCase();let last=null;
  const html=G.map(([g,,sec=''])=>{
-  const it=S.filter(s=>s.g===g&&(!k||(s.name+' '+g+' '+sec).toLowerCase().includes(k)));
+  const it=S.filter(s=>s.g===g&&s.sec===sec&&(!k||(s.name+' '+g+' '+sec).toLowerCase().includes(k)));
   if(!it.length)return '';
   // sang section khác (Admin · Quản kho · PIC…) thì chèn tiêu đề section
   let h='';if(sec!==last){h=sec?`<div class="sec">${sec}<span>${S.filter(s=>s.sec===sec).length} màn</span></div>`:last!==null?'<div class="sec gap"></div>':'';last=sec}

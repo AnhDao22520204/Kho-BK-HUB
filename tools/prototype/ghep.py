@@ -13,7 +13,7 @@ THAY = [(r'TEST-AUTO Sản phẩm kiểm thử harness', 'Son dưỡng Dove (hà
         (r'(?<=>)\s*tú\s*(?=<)', 'Người mượn C'), (r'TEST-AUTO Người nhận kiểm thử', 'Kho brand Dove'), (r'TEST-AUTO: kiểm thử luồng cho mượn', 'Quay review'),
         (r'TEST-AUTO: mang ra studio bởi harness test', 'Live tối'), (r'Dữ liệu do harness test tự động tạo\. Không dùng cho hàng thật\.', 'Hàng mẫu'),
         (r'TEST-AUTO Mục đích kiểm thử', 'Tết 2027'), (r'TEST-AUTO: [^<"\n]*', 'Ghi chú mẫu'), (r'TEST-AUTO-VD-', 'VD-'), (r'TEST-AUTO-(\d+)-(\d+)', r'VD\1\2'),
-        (r'TEST-AUTO[ \-:]*', 'Mẫu '), (r'[\w.+-]+@[\w-]+(\.[\w-]+)+', 'ten@congty.vn'), (r'(?<![\d.])(?:\+84|0)\d{2,3}[ .]?\d{3}[ .]?\d{3,4}(?![\d.])', '09xx xxx xxx'),
+        (r'(?i)test-auto(-\d+)?\.(csv|xlsx|png|jpg)', r'mau\1.\2'), (r'(?i)TEST-AUTO[ \-:]*', 'Mẫu '), (r'[\w.+-]+@[\w-]+(\.[\w-]+)+', 'ten@congty.vn'), (r'(?<![\d.])(?:\+84|0)\d{2,3}[ .]?\d{3}[ .]?\d{3,4}(?![\d.])', '09xx xxx xxx'),
         (r'\bKhang\b', 'PIC phụ A'), (r'\bPhung\b|\bPhụng\b', 'Quản kho A'), (r'\bKoc test\b', 'Người mượn D'), (r'Bảo Ngọc', 'Host A'), (r'Khánh Linh', 'Host B'),
         (r'\b[0-9a-f]{1,4}(:[0-9a-f]{0,4}){4,}', '(địa chỉ mạng)'), (r'\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b', '(địa chỉ mạng)'), (r'\bharness\b', 'mẫu')]
 THAY = [(re.compile(a), b) for a, b in THAY]
@@ -112,7 +112,9 @@ if __name__ == '__main__':
     css = (RAW / 'bk.css').read_text(encoding='utf-8').replace('url(/assets/Roboto-latin-vietnamese-FR64-Cxe.woff2)', f'url(data:font/woff2;base64,{font})')
     assert '/assets/' not in css
     (SRC / 'bk-hub.css').write_text(css, encoding='utf-8', newline='\n')
-    (SRC / 'bk-hub.html').write_text((DAY / 'bk-hub.tpl.html').read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
     dang_nhap()
     for ten, acc in VAI.items():
         if (RAW / f'{acc}.json').exists(): vai(ten, acc, db)
+    # số phiên bản để trình duyệt không dùng dữ liệu cũ đã nhớ
+    v = hashlib.md5(b''.join(f.read_bytes() for f in sorted(SRC.glob('bk-hub*')) if f.suffix in ('.js', '.css'))).hexdigest()[:8]
+    (SRC / 'bk-hub.html').write_text((DAY / 'bk-hub.tpl.html').read_text(encoding='utf-8').replace('__V__', v), encoding='utf-8', newline='\n')
