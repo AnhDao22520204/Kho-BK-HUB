@@ -116,11 +116,19 @@ def numbers(page, account):
         d = main_text(page)
         goto(page, '/staff/mine/units')
         u = main_text(page)
-        m = re.search(r'(\d+) thẻ đã gán', u)
-        out.append(_cmp('PC-56' if account == 'lucky' else 'PP-24a', account,
-                        'Tổng quan "Thẻ RFID đã gán" khớp trang Đơn vị "… thẻ đã gán"',
-                        'Tổng quan › ô Thẻ RFID đã gán', num_after(d, 'Thẻ RFID đã gán'),
-                        'Đơn vị của tôi › dòng "… thẻ đã gán" dưới tiêu đề', int(m.group(1)) if m else None))
+        # Ô "Thẻ RFID đã gán" đếm món CHƯA rời kho / tiêu hủy, gồm cả hàng không thẻ; dòng "… thẻ đã gán" ở trang
+        # Đơn vị chỉ đếm món có thẻ thật, gồm cả món đã rời kho. Hai số khác nghĩa, nên đếm từng dòng để so.
+        page.wait_for_timeout(1000)
+        rows = [t for t in page.locator('tbody tr').all_inner_texts() if re.search(r'\b[0-9A-F]{24}\b', t)]
+        live = [t for t in rows if 'Đã rời kho' not in t and 'Đã tiêu hủy' not in t]
+        tagless = sum('MÃ TẠO' in t for t in live)
+        one_page = 'Trang 1/1' in u
+        r = _cmp('PC-56' if account == 'lucky' else 'PP-24a', account,
+                 'Tổng quan "Thẻ RFID đã gán" bằng số món chưa rời kho ở trang Đơn vị',
+                 'Tổng quan › ô Thẻ RFID đã gán', num_after(d, 'Thẻ RFID đã gán'),
+                 'Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy', len(live) if one_page else None)
+        r.note += f' (trong đó {tagless} món không có thẻ RFID)'
+        out.append(r)
         goto(page, '/staff/stock', wait=2500)
         s = main_text(page)
         m2 = re.search(r'(\d+) chưa về', s)

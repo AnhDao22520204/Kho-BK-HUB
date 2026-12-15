@@ -23,7 +23,7 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 | Mức | Nội dung | Kịch bản |
 |---|---|---|
 | Cao | PIC chính và PIC phụ mở `/panel/samples` thấy sản phẩm của cả 3 kho | PC-04, PP-04 |
-| Cao | Số liệu lệch giữa các trang: Tổng quan "Trong kho 6" và Tồn kho "5"; Tổng quan "Đang ở studio 2" nhưng trang Xuất studio trống; dashboard 1 thẻ nhưng trang Đơn vị 2 thẻ | AD-80, AD-81, QK-08, QK-09, PC-56 |
+| Cao | Số liệu lệch giữa các trang: Tổng quan "Trong kho 6" và Tồn kho "5"; Tổng quan "Đang ở studio 2" nhưng trang Xuất studio trống | AD-80, AD-81, QK-08, QK-09 |
 | Cao | Bàn giao cho mượn chọn được đơn vị khác với đơn vị đã quét lúc tạo yêu cầu, không cảnh báo (phát hiện khi chạy tự động 14/12) | PC-36* |
 | Trung bình | Luân chuyển giữa các studio không để lại dấu "từ studio nào"; nhật ký thao tác không ghi giá trị cũ → mới | ST-06, LS-03 |
 | Trung bình | PIC chính mở được `/head`; PIC phụ mở được trang Nhân viên của tôi và có nút Xoá phiếu mượn | PC-06, PP-06, PP-19 |

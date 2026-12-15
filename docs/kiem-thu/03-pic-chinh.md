@@ -163,7 +163,7 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
-| PC-56 | Số liệu | So dashboard "Thẻ RFID đã gán **1**" với Đơn vị của tôi "**2** thẻ đã gán" | Phải giải thích được (ví dụ dashboard chỉ đếm thẻ còn trong kho). Nếu không thì ghi **Không đạt** | |
+| PC-56 | Số liệu | So **Tổng quan › ô Thẻ RFID đã gán** với số dòng chưa rời kho / chưa tiêu hủy ở **Đơn vị của tôi** | Bằng nhau. Không so với dòng "… thẻ đã gán" dưới tiêu đề: dòng đó chỉ đếm món có thẻ thật và tính cả món đã rời kho | 15/12: **Đạt** (5 = 5). Góp ý G22: 4 trong 5 món không có thẻ RFID, tên ô dễ hiểu nhầm |
 | PC-57 | Số liệu | Trang Tồn kho: "Đã xuất, chưa về **0**" nhưng "Trong các lượt xuất: 4 đã về · **1 chưa về**" | Hai số phải thống nhất cách tính (món trả brand đã rời kho hẳn có tính là "chưa về" không) | |
 | PC-58 | Số liệu | Đối soát tồn: Tồn đầu + Nhập mới + Nhập lại − Xuất − Tiêu huỷ = Tồn cuối (ngày 14/12/2026: 0 + 2 + 4 − 5 = 1) | Đúng sau mỗi thao tác ở các phần trên | |
 | PC-59 | Đúng | Cần chú ý → Sắp hết hạn / Lưu kho lâu | Chỉ món của Kho Lucky; món Lotion Kho Mit **không** hiện | |
@@ -194,6 +194,6 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 | PC-04 | PIC chính mở `/panel/samples` thấy sản phẩm cả 3 kho | FR-02, BR-02 |
 | PC-06 | PIC chính mở được `/head` | FR-02 |
 | PC-03 | PIC chính không có Tạo sản phẩm | FR-17, FR-18 |
-| PC-56 | Dashboard 1 thẻ, trang Đơn vị 2 thẻ | FR-41 |
+| PC-56 | Dashboard 1 thẻ, trang Đơn vị 2 thẻ: **không phải lỗi số liệu**, hai số đếm khác nghĩa (xem G22) | FR-41 |
 | PC-57 | "Đã xuất chưa về 0" nhưng "1 chưa về" trong lượt xuất | FR-44 |
 | PC-22 | Còn nhãn Minigame trên đơn vị | BR-31, ISS-20 |

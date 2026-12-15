@@ -95,7 +95,7 @@ Chi tiết từng điểm ở mục "Góp ý" cuối mỗi file UAT. Tổng hợ
 | # | Mức | Nội dung | Kịch bản |
 |---|---|---|---|
 | G1 | Cao | PIC chính, PIC phụ mở `/panel/samples` thấy sản phẩm của Kho Min, Kho Mit | UAT-PC-01, UAT-PP-05 |
-| G2 | Cao | Số liệu lệch: Tổng quan › khung Thẻ theo trạng thái › "Trong kho 8" khác Tổng quan › ô Tồn kho "7 thẻ đang có trong kho" và trang Tồn kho › "Đang trong kho 7" (**đã sửa ở bản 17:15 14/12**); Tổng quan › ô "Thẻ RFID đã gán" khác dòng "… thẻ đã gán" ở Đơn vị của tôi (còn lệch); Tồn kho tự mâu thuẫn "Đã xuất, chưa về 0" và "1 chưa về" | UAT-QK-01 |
+| G2 | Cao | Số liệu lệch: Tổng quan › khung Thẻ theo trạng thái › "Trong kho 8" khác Tổng quan › ô Tồn kho "7 thẻ đang có trong kho" và trang Tồn kho › "Đang trong kho 7" (**đã sửa ở bản 17:15 14/12**); Tồn kho tự mâu thuẫn "Đã xuất, chưa về 0" và "1 chưa về" | UAT-QK-01 |
 | G3 | Góp ý | Yêu cầu mượn theo **sản phẩm**, lúc bàn giao mới chọn thẻ nào của sản phẩm đó: **đúng thiết kế** (ô "Chọn đơn vị" chỉ có thẻ cùng sản phẩm đang trong kho). Góp ý: nếu lúc tạo yêu cầu đã quét một thẻ cụ thể thì nên **chọn sẵn** thẻ đó, vì dễ chọn dòng đầu (14/12: yêu cầu quét …019 / …013, đều giao …012; lịch sử cho mượn vì thế nằm ở …012) | UAT-PC-05 |
 | G4 | Trung bình | Luân chuyển studio không để lại dấu "từ Stu A → Stu B": lịch sử thẻ ghi như một lần đưa lên mới, hồ sơ xuất studio bị ghi đè vị trí, nhật ký ra / vào kho không có dòng | UAT-PC-03 |
 | G12 | Cao | **Trả brand thẳng từ studio**: quét món đang ở studio vào phiếu vận chuyển, hệ thống không nhắc, tự ghi "mang về kho" và "Nhập lại kho +1" dù món vẫn ở studio (tồn kho khống); huỷ phiếu thì món thành "Trong kho" | UAT-PC-03 |
@@ -114,6 +114,7 @@ Chi tiết từng điểm ở mục "Góp ý" cuối mỗi file UAT. Tổng hợ
 | G19 | Thấp | Hộp thoại Từ chối phiếu mượn ghi mã UUID ("5dd192a3-…") thay vì tên sản phẩm / mã phiếu | UAT-QK-02 |
 | G20 | Thấp | Nút "Xuất Excel" ở trang Tồn kho xuất **nhật ký ra / vào kho**, không phải danh sách tồn hiện tại; cần ghi rõ tên nút hoặc thêm bản xuất danh sách tồn | UAT-QK-06, UAT-PC-08 |
 | G21 | Thấp | Thông báo lỗi lẫn tiếng Anh và mã kỹ thuật (ví dụ "SAMPLE_LABEL_NAME_TAKEN") | UAT-AD-04 |
+| G22 | Góp ý | Ô **"Thẻ RFID đã gán"** ở Tổng quan đếm món chưa rời kho, gồm cả hàng không thẻ; dòng "… thẻ đã gán" ở Đơn vị chỉ đếm món có thẻ thật, gồm cả món đã rời kho. Cùng chữ nhưng khác nghĩa (15/12: 5 và 2). Nên đổi tên ô, ví dụ "Món đang quản lý" | UAT-PC-08 |
 | G11 | — | Còn các điểm mở: Minigame vẫn có trong mục đích sử dụng (ISS-20), chưa có lý do "Chuyển kho" (ISS-19), chưa có mốc cảnh báo 1 năm | UAT-AD-04 |
 
 ## 6. Ký nghiệm thu
