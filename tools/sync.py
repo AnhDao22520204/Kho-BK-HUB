@@ -47,7 +47,7 @@ def git_changed(repo):
 
 # ------------------------------------------------------- bước 1: tìm thay đổi
 def proto_files():
-    return sorted(list(SRC.glob('*.html')) + [SRC / 'xlsx-mini.js'])
+    return sorted(list(SRC.glob('*.html')) + list(SRC.glob('bk-hub*.js')) + [SRC / 'bk-hub.css', SRC / 'xlsx-mini.js'])
 
 
 def same_text(a, b):
@@ -239,6 +239,8 @@ def work(a, hook_input):
 
     # Chỉ test trang đã đổi. Nếu file dùng chung (xlsx-mini.js) đổi thì test các trang dùng nó.
     pages = [f for f in proto_changed if f.endswith('.html')]
+    if any(f.startswith('bk-hub') for f in proto_changed) and 'bk-hub.html' not in pages:
+        pages.append('bk-hub.html')
     if 'xlsx-mini.js' in proto_changed:
         pages += [p.name for p in SRC.glob('*.html') if 'xlsx-mini.js' in p.read_text(encoding='utf-8')]
     if pages and 'index.html' not in pages:
