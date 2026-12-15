@@ -245,20 +245,19 @@ def thresholds():
     v0 = view()
     try:
         save((30, 50))
-        LOG.add('admin', 'Cấu hình: đổi mốc lưu kho', 'cam 90 → 30, đỏ 270 → 50', 'Trả về 90 / 270 ngay sau khi xem')
+        LOG.add('admin', 'Cấu hình: đổi mốc lưu kho', 'cam 90 → 30, đỏ 270 → 50 rồi 70', 'Trả về 90 / 270 ngay sau khi xem')
         mid, v1 = read(), view()
+        save((30, 70)); v2 = view()                   # món 61 ngày: đỏ khi mốc đỏ 50, phải thành cam khi mốc đỏ 70
     finally:
         save((90, 270))
         back = read()
         LOG.add('admin', 'Cấu hình: trả lại mốc lưu kho', f'cam {back[1]}, đỏ {back[2]}', '(đây là bước hoàn tác)')
         print('MỐC SAU KHI TRẢ LẠI:', back)
-    print('trước', v0, '\nsau', v1)
-    lo = [d for d, c in v1 if 30 <= d < 50]; hi = [d for d, c in v1 if d >= 50]
-    tones = {c for d, c in v1 if d >= 50} & {c for d, c in v1 if d < 50}
-    ok = mid[1:] == ['30', '50'] and len(v1) > len(v0) and min([d for d, _ in v1] or [0]) >= 30
-    R('AD-04.2', (ok and not tones) if lo and hi else (None if ok else False),
-      f'Hạ mốc còn 30 / 50: Lưu kho lâu từ {len(v0)} lên {len(v1)} món ({len(lo)} món 30–49 ngày, {len(hi)} món từ 50 ngày); ' +
-      ('hai nhóm khác màu' if lo and hi and not tones else 'chưa đủ món ở cả hai nhóm để so màu' if not (lo and hi) else 'hai nhóm CÙNG màu') + f'. Đã trả lại {back[1]} / {back[2]}')
+    red = lambda v: [d for d, c in v if 'crit' in c]; amber = lambda v: [d for d, c in v if 'warn' in c or 'amber' in c or 'orange' in c]
+    n0 = len([1 for d, c in v0 if 'pill' in c])
+    print('30/50', v1, '\n30/70', v2)
+    ok = mid[1:] == ['30', '50'] and len(v1) > n0 and all(d >= 50 for d in red(v1)) and amber(v2) and not [d for d in red(v2) if d < 70]
+    R('AD-04.2', bool(ok), f'Mốc 90 / 270: {n0} món. Hạ 30 / 50: {len(v1)} món, đỏ {red(v1)} ngày, cam {amber(v1)} ngày. Đổi 30 / 70: đỏ {red(v2)}, cam {amber(v2)}. Đã trả lại {back[1]} / {back[2]}')
 
 
 # ------------------------------------------------------------------ PIC
@@ -275,15 +274,18 @@ def lost():
     st._row(l, code).first.locator('button').last.click(); l.wait_for_timeout(900)
     dlg(l).get_by_role('button', name='Báo thất lạc').first.click()
     l.wait_for_timeout(1000)
-    form = one(dlg(l).inner_text()); has_reason = dlg(l).locator('textarea').count() > 0
-    print('HỘP BÁO MẤT:', form)
-    exit_flow._confirm(l)
+    form = one(dlg(l).inner_text()); has_reason = dlg(l).get_by_label('Ghi chú', exact=True).count() > 0
+    box = dlg(l).get_by_label('Ghi chú', exact=True)
+    if box.count():
+        box.first.fill(f'{TAG}: lý do báo mất')
+    dlg(l).get_by_role('button', name='Xác nhận thất lạc').click(); l.wait_for_timeout(2500)
     LOG.add('lucky', 'Báo thất lạc', f'Món {code[-6:]} đang ở Stu 2', 'Báo đã tìm thấy ở bước sau')
     c1 = flows.counts(l); goto(l, '/staff/stock', wait=2000); lost1 = num_after(main_text(l), 'Thất lạc')
     tab = st._row(l, code, tab=re.compile('^Thất lạc'))
+    kept = tab.count() and 'lý do báo mất' in tab.first.inner_text()
     n_tab = tab.count(); edit_btn = tab.first.locator('button:not([role=checkbox])').count() if n_tab else -1
-    R('PC-04.2', bool(n_tab) and lost1 == lost0 + 1 and c1['o_studio'] == c0['o_studio'] - 1 and has_reason,
-      f'Báo bằng {where}; tab Thất lạc: {"có" if n_tab else "KHÔNG có"} món; ô Thất lạc {lost0} → {lost1}; chưa về {c0["o_studio"]} → {c1["o_studio"]}; ' + ('có ô ghi lý do' if has_reason else 'form KHÔNG có ô ghi lý do'))
+    R('PC-04.2', bool(n_tab) and lost1 == lost0 + 1 and c1['o_studio'] == c0['o_studio'] - 1 and bool(kept),
+      f'Báo bằng {where}; tab Thất lạc: {"có" if n_tab else "KHÔNG có"} món; ô Thất lạc {lost0} → {lost1}; chưa về {c0["o_studio"]} → {c1["o_studio"]}; ' + ('lý do gõ ở ô Ghi chú ' + ('có lưu' if kept else 'KHÔNG được lưu') if has_reason else 'form KHÔNG có ô ghi lý do'))
     R('PC-03.7', edit_btn == 0 if n_tab else None, f'Dòng đã báo thất lạc có {edit_btn} nút sửa; dòng đã mang về không có nút sửa (ST-07)' if n_tab else 'Không thấy dòng ở tab Thất lạc')
     goto(f, '/head', wait=2800)
     f.locator('main button', has_text=re.compile('thất lạc', re.I)).last.click(); f.wait_for_timeout(2200)
@@ -650,9 +652,11 @@ def files():
     none_yet = not catalog._has(b2, '/panel/brands', br); b2.close()
     wrote = False
     if b.count() and b.first.is_enabled():
-        b.first.click(); a.wait_for_timeout(1200)
-        if a.locator('[role=alertdialog]').count():
-            exit_flow._confirm(a)
+        print('NÚT NHẬP:', b.first.inner_text())
+        b.first.click(); a.wait_for_timeout(1500)
+        print('SAU KHI BẤM:', toast(a), '|', one(dlg(a).inner_text()) if a.locator('[role=dialog],[role=alertdialog]').count() else one(main_text(a)[-300:]))
+        if a.locator('[role=dialog],[role=alertdialog]').count():
+            dlg(a).get_by_role('button', name=re.compile('^(Nhập|Xác nhận|Tiếp tục)')).last.click()
         a.wait_for_timeout(2000); wrote = goto_has()
         LOG.add('admin', 'Nhập file thương hiệu', br, 'Xoá ngay')
         if wrote:
@@ -664,8 +668,21 @@ def files():
     t = cases.import_check(a, 3, [['brand', 'name', 'shop_name', 'item_id', 'pic'], ['Dove', f'{TAG} SP file 1', 'dove_store', iid, 'LUCKY'], ['Dove', f'{TAG} SP file 2', 'dove_store', iid, '']])
     s = one(t[-700:], 700); print('NHẬP TRÙNG ITEM ID:', s)
     b = a.get_by_role('button', name=re.compile(r'^Nhập \d+ sản phẩm'))
-    locked = not b.count() or b.first.is_disabled()
-    R('AD-05.3', True if locked and re.search('trùng|PIC|item', s, re.I) else None, f'File có 2 dòng trùng Item ID, 1 dòng thiếu PIC. Trang báo: {one(s[-330:], 330)}. Nút Nhập {"bị khoá" if locked else "vẫn sáng (không bấm)"}')
+    if b.count() and b.first.is_enabled():            # xem trước không báo gì: nhập thử 2 sản phẩm TEST-AUTO rồi xoá
+        b.first.click(); a.wait_for_timeout(1500)
+        if a.locator('[role=dialog],[role=alertdialog]').count():
+            print('HỘP NHẬP SP:', one(dlg(a).inner_text()))
+            dlg(a).get_by_role('button', name=re.compile('^(Nhập|Xác nhận|Tiếp tục)')).last.click()
+        a.wait_for_timeout(4000)
+        print('SAU NHẬP SP:', toast(a), '|', one(main_text(a)[-500:], 500))
+        goto(a, '/panel/samples', wait=2500)
+        a.locator('main input').first.fill(f'{TAG} SP file'); a.wait_for_timeout(2500)
+        got = [one(x, 120) for x in a.locator('main tbody tr').all_inner_texts() if f'{TAG} SP file' in x]
+        print('SẢN PHẨM ĐÃ VÀO:', got)
+        LOG.add('admin', 'Nhập file sản phẩm (2 dòng trùng Item ID)', f'{len(got)} sản phẩm {TAG} SP file', 'Xoá ở bước sau' if got else 'Không ghi gì')
+        R('AD-05.3', False if len(got) == 2 else True if not got else None, f'2 dòng trùng Item ID, dòng 2 thiếu PIC: bản xem trước ghi "sẵn sàng để nhập", không cảnh báo; bấm Nhập thì vào {len(got)} sản phẩm')
+    else:
+        R('AD-05.3', True, 'Nút Nhập bị khoá: ' + one(s[-300:], 300))
 
 
 def trace():
