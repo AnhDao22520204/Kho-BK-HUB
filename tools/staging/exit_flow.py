@@ -208,11 +208,10 @@ def run(khang, lucky, admin, log, codes=None):
     return res
 
 
-def run_rest(khang, lucky, admin, log, Y, Z, W):
-    """Phần sau khi món Y đã xuất: trả về kho, tiêu hủy Z (PIC phụ), thanh lý W, kiểm món đã rời kho."""
+def restore(lucky, admin, log, Y):
+    """RK-04: đưa món đã xuất nhầm về lại kho, rồi xuất lại như cũ."""
     res = []
     R = lambda tc, acc, kind, title, ok, note: res.append(Result(tc, acc, kind, title, ok, note))
-    X = None
     # --- Y: hoàn về kho (từ bản 15/12/2026 có mục "Hoàn về kho" trong menu Thao tác của món đã rời kho)
     c0 = counts(lucky)
     if _menu(lucky, Y, 'Hoàn về kho'):
@@ -236,6 +235,15 @@ def run_rest(khang, lucky, admin, log, Y, Z, W):
     else:
         R('RK-04', 'lucky', 'Biên', 'Món đã xuất nhầm: có cách đưa về lại kho và lịch sử ghi rõ (PC-54)', False,
           'Menu Thao tác của món "Đã rời kho" không có mục Hoàn về kho')
+    return res
+
+
+def run_rest(khang, lucky, admin, log, Y, Z, W):
+    """Phần sau khi món Y đã xuất: trả về kho, tiêu hủy Z (PIC phụ), thanh lý W, kiểm món đã rời kho."""
+    res = []
+    R = lambda tc, acc, kind, title, ok, note: res.append(Result(tc, acc, kind, title, ok, note))
+    X = None
+    res += restore(lucky, admin, log, Y)
 
     # --- Z: tiêu hủy bằng PIC phụ
     has = _menu(khang, Z, 'Tiêu hủy')

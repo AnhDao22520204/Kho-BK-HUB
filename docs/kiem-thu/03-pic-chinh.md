@@ -90,7 +90,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 | Mã | Kết quả | Ghi nhận |
 |---|---|---|
 | ST-01 → ST-05, ST-07, ST-08, ST-10 | Đạt | Chuyển studio, đổi hạn, ô lọc đếm đúng từng studio, tồn kho không đổi, Quản kho thấy ngay vị trí mới, lưu lại cùng studio không sinh dòng thừa, dòng đã mang về không còn nút sửa |
-| ST-06 | **Không đạt** (chốt 15/12/2026) | Lịch sử thẻ có đủ Stu 3, Stu 1, Stu 2 và mang về, nhưng mỗi chặng ghi "Đã đưa lên studio → Stu N" như một lần đưa lên mới, không ghi studio cũ |
+| ST-06 | **Không đạt, đã sửa một nửa** (bản 15/12/2026) | Đã ghi "Chuyển studio: Stu 3 → Stu 1". Còn thiếu: lúc mang ra chỉ ghi "→ Stu 3" (không ghi từ kho nào), lúc mang về chỉ ghi "→ Kho Lucky" (không ghi từ studio nào) |
 | ST-06b | Đạt (chốt 15/12/2026) | Lịch sử thẻ giữ đủ Stu 3, Stu 1, Stu 2. Ghi nhận: mục Xuất studio của món chỉ hiện vị trí cuối (Stu 2) |
 | ST-09 | Cần xem | Đặt hạn mang về là hôm qua nhưng món không sang tab Quá hạn; cần thử tay xem form có nhận ngày đã qua không |
 | ST-11 | Đạt | Nhật ký ra / vào kho ghi "Nhập lại kho · Stu 2 → Kho Lucky" |
@@ -134,7 +134,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 | PC-51 | Đúng | Đơn vị → chọn 1 đơn vị `TEST` → **Xuất** lý do Tặng / tiêu hao, ghi chú | Đơn vị "Đã rời kho"; tồn −1 | **Đạt** (14/12, harness RK-01). Nhưng lịch sử thẻ ghi "Đã tặng / tiêu hao **(giao qua vận chuyển)**" dù món xuất thẳng tại kho (RK-01b, G13) |
 | PC-52 | Chặn | Xuất với lý do bắt buộc ghi chú mà không ghi chú | Bị chặn | **Đạt một phần** (RK-02): chỉ "Xuất kho (lý do khác)" bắt buộc ghi chú. Tặng / tiêu hao, Thanh lý, Trả brand xuất được khi để trống ghi chú: cần nhóm chốt |
 | PC-53 | Đúng | **Tiêu huỷ** 1 đơn vị | Tồn −1; Đối soát tồn có cột Tiêu huỷ +1 | **Đạt** (RK-03a/c): bắt buộc lý do; tồn −1; lịch sử thẻ "Đã tiêu hủy", nhật ký ra / vào kho "Tiêu hủy −1". PIC phụ (Khang) cũng tiêu hủy được, đúng như chốt 15/12/2026 (RK-03b) |
-| PC-54 | Biên | **Trả về kho** một đơn vị đã rời kho do làm nhầm | Ghi nhận có hoàn tác được không và nhật ký ghi thế nào | **Không đạt** (RK-04): món "Đã rời kho" không chọn được ở Tra cứu EPC, menu dòng trống, trang đơn vị chỉ có "Sửa thông tin". Xuất nhầm thì không đưa về kho được (G15) |
+| PC-54 | Biên | **Trả về kho** một đơn vị đã rời kho do làm nhầm | Ghi nhận có hoàn tác được không và nhật ký ghi thế nào | **Đạt** (RK-04, bản 15/12/2026): menu Thao tác của món đã rời kho có **Hoàn về kho**, tồn +1, lịch sử ghi người hoàn. Còn thiếu: lý do hoàn chưa hiện (RK-04b, G15) |
 | PC-55 | Đúng | Thao tác hàng loạt trên nhiều đơn vị khác trạng thái | Chỉ xử lý đơn vị hợp lệ, báo đơn vị bị bỏ qua | Chưa test: món đã rời kho không có ô chọn nên không trộn được |
 | PC-55a | Đúng | Xuất kho lý do **Thanh lý** | Món rời kho, tồn −1, lịch sử ghi "Thanh lý" | **Đạt một phần** (RK-06): rời kho, tồn −1, nhưng lịch sử thẻ chỉ ghi "Đã xuất kho (khác)" (RK-06b, G13) |
 | PC-55b | Đúng | **Giao thật** phiếu Trả brand: Bàn giao shipper, chụp ảnh lúc đưa hàng → Xác nhận đã bàn giao → Đang giao → Đã giao | Món "Đã rời kho · Trả brand"; tồn −1; nhật ký "Gửi vận chuyển −1"; lịch sử phiếu ghi từng bước | **Đạt** (RK-05b → e, PX-0014). Bấm Giao khi chưa có **mã vận đơn** thì bị chặn, nhưng chỉ báo sau khi bấm, và phiếu đi "Tài xế riêng" vẫn bị đòi mã vận đơn (RK-05f, G16) |
@@ -157,7 +157,7 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 | CB-10 | Số liệu | Lọc "Không di chuyển 30 ngày" | Chỉ ra món đã nằm kệ ≥ 30 ngày, cột "Đã lưu" đúng | **Đạt** (3 món, đã lưu 60 ngày) |
 | CB-11 | Biên | Mốc nhắc riêng hàng lưu trên 1 năm (recap 04/12) | Có mốc 1 năm | **Cần xem**: chỉ có cam, đỏ; chưa có mốc 1 năm (G11) |
 | CB-12 | Quyền | Khang xem Lưu kho lâu | Chỉ hàng Kho Lucky | **Đạt** |
-| CB-13 | Đúng | Xoá Ngày mở bao bì (nút "Xoá ngày") rồi Lưu | Ngày mở bị xoá | **Không đạt**: ô trống trên form nhưng lệnh lưu không gửi trường ngày mở, ngày cũ vẫn còn. Đã mở bao bì thì không gỡ được (G18) |
+| CB-13 | Đúng | Xoá Ngày mở bao bì (nút "Xoá ngày") rồi Lưu | Ngày mở bị xoá | **Đạt** (bản 15/12/2026): xoá rồi lưu, mở lại thấy ô trống (G18) |
 
 ## 7. Tồn kho, cảnh báo, nhân viên
 

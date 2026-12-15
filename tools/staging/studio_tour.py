@@ -201,8 +201,11 @@ def _tour(res, page, phung, viewer, log, A, B, account):
     want = ['→ Stu 3', '→ Stu 1', '→ Stu 2', 'Đã mang về từ studio']
     have = [w for w in want if any(w in e for e in ev[:8])]
     src_shown = any(re.search(r'Stu \d+\s*→\s*Stu \d+', e) for e in ev[:8])
-    R('ST-06', 'Số liệu', 'Lịch sử thẻ của B có đủ Stu 3 → Stu 1 → Stu 2 → về kho, ghi rõ studio cũ', len(have) == 4 and src_shown,
+    kho_di = any(re.search(r'Kho \w+\s*→\s*Stu 3', e) for e in ev[:8])          # chốt 15/12/2026: ghi cả tên kho
+    kho_ve = any(re.search(r'Stu 2\s*→\s*Kho \w+', e) for e in ev[:8])
+    R('ST-06', 'Số liệu', 'Lịch sử thẻ của B ghi từ đâu → đến đâu ở cả 4 chặng, kể cả tên kho', len(have) == 4 and src_shown and kho_di and kho_ve,
       f'Có {len(have)}/4 chặng; ' + ('ghi rõ studio cũ' if src_shown else 'không ghi studio cũ (mỗi chặng ghi như một lần đưa lên mới)') +
+      ('' if kho_di else '; lúc mang ra không ghi từ kho nào') + ('' if kho_ve else '; lúc mang về không ghi từ studio nào') +
       '; 8 dòng mới nhất: ' + ' | '.join(ev[:8]))
     sec = full[full.find('Xuất studio ('):full.find('Vận chuyển (', full.find('Xuất studio ('))]
     first = ' '.join(sec.split('Đã mang về')[0].split())

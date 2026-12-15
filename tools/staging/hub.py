@@ -46,6 +46,8 @@ def _call(page, method, path, body=None):
         return {s: r.status, d, t: t.slice(0, 200)}; }""", [method, path, body])
     if r['s'] == 401:
         raise HubError('phiên đăng nhập Hub hết hạn, chạy: python tools/staging/login.py hub')
+    if r['s'] == 204:          # PATCH thành công, không có nội dung trả về
+        return None
     if r['s'] >= 300 or r['d'] is None:
         raise HubError(f'{method} {path} lỗi {r["s"]}: {r["t"]}')
     return r['d']

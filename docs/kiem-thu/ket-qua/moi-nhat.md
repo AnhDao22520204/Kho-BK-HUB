@@ -3,14 +3,14 @@
 - Bản build staging: `index-Czo93MEO.js`
 - Chế độ: chỉ xem + có ghi dữ liệu TEST-AUTO
 - Thời gian chạy: 2122 giây
-- Tổng: **186** trường hợp · Đạt **158** · Không đạt **5** · Cần xem **23**
+- Tổng: **187** trường hợp · Đạt **158** · Không đạt **7** · Cần xem **22**
 
 Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC, PP, ST) khớp các file kịch bản trong [docs/kiem-thu](../README.md); mã có dấu `*` là biến thể tự động của trường hợp cùng số.
 
 ## So với lần chạy trước
 
-- Lỗi mới: ST-12d / khang, ST-13 / khang, RK-01b / lucky, RK-06b / lucky
-- Đã được sửa: RK-08 / lucky, ST-06 / admin, CB-13 / admin
+- Lỗi mới: ST-12d / khang, ST-13 / khang, RK-01b / lucky, RK-06b / lucky, RK-04b / lucky
+- Đã được sửa: RK-04 / lucky, RK-08 / lucky, ST-06 / admin, CB-13 / admin
 
 ## Admin
 
@@ -63,7 +63,6 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | CB-12 | Quyền | PIC phụ (Khang) chỉ thấy hàng lưu kho lâu của Kho Lucky | ✅ Đạt | Thấy: chỉ Kho Lucky hoặc không có món |
 | CB-13 | Đúng | Xoá Ngày mở bao bì (nút "Xoá ngày") rồi Lưu: ngày mở bị xoá | ✅ Đạt | Còn lại: – |
 | CB-00 | Đúng | Trả món về giá trị cũ: hết cảnh báo | ✅ Đạt | Đã sạch |
-| RK-04 | Biên | Món đã xuất nhầm: có cách đưa về lại kho ("Trả về kho") và lịch sử ghi rõ (PC-54) | ⚠️ Cần xem | Có lối trả về kho, cần bấm thử<br>**Cách test:** Xuất 1 món TEST ra khỏi kho, rồi tìm cách đưa về: Tra cứu EPC, menu Thao tác, trang chi tiết của món.<br>**Đúng ra:** Có nút Trả về kho cho món đã rời kho, và lịch sử ghi rõ ai trả về, vì sao. **Ví dụ:** bấm nhầm Xuất cho 1 món còn trên kệ: kệ có 5 món, hệ thống đếm 4 và không sửa lại được (G15, mức Cao). |
 | DM-01 | Đúng | Thêm một Mục đích sử dụng mới | ✅ Đạt | Có trong danh sách |
 | DM-03 | Chặn | Thêm trùng tên mục đã có ("Event"): bị chặn, có báo | ✅ Đạt | Đã có nhãn khác trùng tên. (A label named Event already exists)SAMPLE_LABEL_NAME_TAKEN |
 | DM-04 | Đúng | Sửa tên Mục đích sử dụng | ✅ Đạt | Đã đổi tên |
@@ -138,6 +137,8 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | RK-02 | Chặn | Xuất kho: lý do bắt buộc ghi chú thì không xuất được khi thiếu ghi chú (PC-52) | ✅ Đạt | Khoá khi thiếu ghi chú: Xuất kho (lý do khác) |
 | RK-01 | Đúng | Xuất kho lý do Tặng / tiêu hao: món "Đã rời kho", tồn −1 (PC-51) | ✅ Đạt | Trạng thái: Đã rời kho; trong kho 10 → 9; lịch sử: Đã tặng / tiêu hao (giao qua vận chuyển) / Đã thêm đơn vị |
 | RK-01b | Số liệu | Lịch sử thẻ ghi đúng cách xuất (xuất tại kho, không qua vận chuyển) | ❌ Không đạt | Đã tặng / tiêu hao (giao qua vận chuyển) — món xuất thẳng tại kho nhưng lịch sử ghi "giao qua vận chuyển"<br>**Cách test:** Đơn vị, chọn 1 món đang trong kho, bấm Xuất, lý do Tặng / tiêu hao. Mở món đó, xem Lịch sử thẻ.<br>**Đúng ra:** Ghi đúng cách xuất. **Ví dụ:** đưa quà tận tay tại kho thì ghi "Đã tặng / tiêu hao tại kho", không ghi "giao qua vận chuyển" vì không có phiếu vận chuyển nào (G13). |
+| RK-04 | Biên | Món đã xuất nhầm: có cách đưa về lại kho và lịch sử ghi rõ (PC-54) | ✅ Đạt | Món …000022: bấm Hoàn về kho, trạng thái Trong kho, tồn 7 → 8, lịch sử có dòng "Hoàn về kho → Kho Lucky". Chạy riêng lúc 14:15 |
+| RK-04b | Số liệu | Hoàn về kho: xem lại được lý do hoàn ở trang của món | ❌ Không đạt | Form ghi "Lịch sử ghi người hoàn và lý do", nhưng Lịch sử thẻ ở trang món chỉ hiện người hoàn, không hiện lý do. Máy chủ có lưu và có trả về lý do, chỉ là màn hình chưa hiện<br>**Cách test:** Xuất 1 món TEST, bấm Thao tác › Hoàn về kho, ghi lý do, Xác nhận. Mở món đó, xem Lịch sử thẻ.<br>**Đúng ra:** Thấy người hoàn và lý do. **Ví dụ:** "Hoàn về kho, Lucky, lý do: bấm nhầm". |
 | RK-06 | Đúng | Xuất kho lý do Thanh lý: món rời kho, tồn −1 (FR-37) | ✅ Đạt | Trạng thái: Đã rời kho; trong kho 8 → 7; lịch sử: Đã xuất kho (khác) / Đã thêm đơn vị |
 | RK-06b | Số liệu | Lịch sử thẻ ghi rõ "Thanh lý" | ❌ Không đạt | Đã xuất kho (khác) — trạng thái đơn vị ghi "Thanh lý" nhưng lịch sử thẻ chỉ ghi "khác"<br>**Cách test:** Đơn vị, chọn 1 món đang trong kho, bấm Xuất, lý do Thanh lý. Mở món đó, xem Lịch sử thẻ.<br>**Đúng ra:** Lịch sử ghi "Thanh lý", đúng lý do đã chọn. Hiện ghi "Đã xuất kho (khác)" nên sau này không biết món đã bán thanh lý (G13). |
 | MF-04 | Biên | Hai người cùng duyệt một phiếu: người thứ hai không duyệt chồng được, phiếu chỉ ghi một người duyệt | ✅ Đạt | Trang của Lucky tự cập nhật sang "đã duyệt" khi chưa tải lại: không còn nút Duyệt để bấm lần hai; người duyệt: Phung |
@@ -192,7 +193,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | ST-11 | Số liệu | Mang về B: nhật ký ra / vào kho ghi "Nhập lại kho" từ studio cuối (Stu 2) | ✅ Đạt | 13:57 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000001F Nhập lại kho Stu 2 → Kho Lucky +1 6 → 7 Khang |
 | ST-11b | Số liệu | Nhật ký ra / vào kho có dòng cho các lần chuyển studio (Stu 3 → Stu 1 → Stu 2) | ⚠️ Cần xem | Không có dòng nào cho lần chuyển; chỉ có Đi live studio và Nhập lại kho<br>**Cách test:** Chuyển món Stu 3 → Stu 1 → Stu 2 → về kho, rồi xem Tồn kho › Nhật ký ra / vào kho.<br>**Đúng ra:** Cần chốt: có ghi dòng cho lần chuyển giữa các studio không. Hiện chỉ có dòng ra studio và dòng về kho. |
 | ST-07 | Chặn | Dòng đã mang về không còn nút sửa vị trí | ✅ Đạt | 0 nút trên dòng |
-| ST-06 | Số liệu | Lịch sử thẻ của B có đủ Stu 3 → Stu 1 → Stu 2 → về kho, ghi rõ studio cũ | ✅ Đạt | Có 4/4 chặng; ghi rõ studio cũ; 8 dòng mới nhất: Đã mang về từ studio → Kho Lucky / Chuyển studio: Stu 1 → Stu 2 / Chuyển studio: Stu 3 → Stu 1 / Đã đưa lên studio → Stu 3 / Đã mang về từ studio → Kho Lucky / Đã đưa lên studio → Stu 3 / Đã thêm đơn vị |
+| ST-06 | Số liệu | Lịch sử thẻ của B ghi từ đâu → đến đâu ở cả 4 chặng, kể cả tên kho | ❌ Không đạt | Có 4/4 chặng; ghi rõ studio cũ; lúc mang ra không ghi từ kho nào; lúc mang về không ghi từ studio nào; 8 dòng mới nhất: Đã mang về từ studio → Kho Lucky / Chuyển studio: Stu 1 → Stu 2 / Chuyển studio: Stu 3 → Stu 1 / Đã đưa lên studio → Stu 3 / Đã mang về từ studio → Kho Lucky / Đã đưa lên studio → Stu 3 / Đã thêm đơn vị |
 | ST-06b | Số liệu | Xem lại được đủ các studio món đã qua (Stu 3, Stu 1, Stu 2) | ✅ Đạt | Lịch sử thẻ có 4/4 chặng. Ghi nhận: mục Xuất studio chỉ hiện vị trí cuối: Xuất studio (2) Stu 2 |
 | PP-17a | Đúng | Tạo yêu cầu mượn: phiếu hiện trong Khoản mượn, trạng thái Chờ duyệt | ✅ Đạt | Mã đơn vị 53460000000000000000001F; có phiếu của TEST-AUTO Người mượn kiểm thử |
 | PP-18 | Quyền | PIC phụ duyệt được phiếu mượn (chốt 04/12: ai cũng duyệt được) | ✅ Đạt | Trạng thái sau khi duyệt: đã duyệt |
@@ -271,9 +272,9 @@ Sao chép. Nút "Giao cho vận chuyển" không báo trước là thiếu mã v
 | 14:06:55 | khang | Phiếu PX-0035: Giao cho vận chuyển | Món 000023 | KHÔNG hoàn tác được |
 | 14:07:03 | khang | Phiếu PX-0035: Đang giao | Món 000023 | KHÔNG hoàn tác được |
 | 14:07:11 | khang | Phiếu PX-0035: Đã giao | Món 000023 | KHÔNG hoàn tác được |
-| 14:08:04 | lucky | Xuất kho (Tặng / tiêu hao) | Món 000022 | KHÔNG hoàn tác được (thử "Trả về kho" ở RK-04) |
+| 14:08:04 | lucky | Xuất kho (Tặng / tiêu hao) | Món 000022 | Đưa lại được bằng "Hoàn về kho" |
 | 14:08:47 | khang | Tiêu hủy | Món 000021 | KHÔNG hoàn tác được |
-| 14:09:22 | lucky | Xuất kho (Thanh lý) | Món 000020 | KHÔNG hoàn tác được (thử "Trả về kho" ở RK-04) |
+| 14:09:22 | lucky | Xuất kho (Thanh lý) | Món 000020 | Đưa lại được bằng "Hoàn về kho" |
 | 14:09:57 | khang | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000001F), hạn trả 22/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
 | 14:10:10 | phung | Từ chối yêu cầu mượn | Phiếu của TEST-AUTO Người mượn kiểm thử, món 00001F | Phiếu kết thúc, món vẫn trong kho |
 | 14:10:34 | khang | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000001F), hạn trả 22/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
@@ -290,6 +291,10 @@ Sao chép. Nút "Giao cho vận chuyển" không báo trước là thiếu mã v
 | 14:14:01 | admin | Thêm Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử | Xoá ở bước cuối |
 | 14:14:20 | admin | Sửa Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử → TEST-AUTO Mục đích kiểm thử (đã sửa) | Xoá ở bước cuối |
 | 14:14:27 | admin | Xoá Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử (đã sửa) | (đây là bước hoàn tác) |
+| 14:15:35 | lucky | Hoàn về kho | Món 000022 | Xuất lại ngay sau khi kiểm |
+| 14:15:46 | lucky | Xuất kho (Tặng / tiêu hao) | Món 000022 | Trở lại như trước khi thử |
+| 14:16:16 | admin | Sửa đơn vị | Món 00001F: ngày mở 15/11/2026 | Xoá ở bước sau |
+| 14:16:39 | admin | Sửa đơn vị | Món 00001F: ngày mở (xoá) | (đây là bước hoàn tác) |
 
 Mọi dữ liệu do harness tạo có tên bắt đầu bằng `TEST-AUTO`. Chỉ bộ RK (chạy khi staging có bản mới) cho rời kho hẳn, và chỉ trên món TEST-AUTO nhập riêng cho bộ đó.
 
@@ -304,6 +309,8 @@ Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có 
 | ST-13 | [QUNLKHOBK-13](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-13/) | đã có (Todo) |
 | RK-01b | [QUNLKHOBK-26](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-26/) | mới |
 | RK-06b | [QUNLKHOBK-27](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-27/) | mới |
+| ST-06 | [QUNLKHOBK-19](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-19/) | đã có (Todo) |
+| RK-04b | [QUNLKHOBK-28](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-28/) | mới |
 
 ## Chưa test
 
