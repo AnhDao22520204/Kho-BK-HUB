@@ -254,12 +254,12 @@ def nhap_du_lieu(B):
     k.chup('nhap-du-lieu-1', [_tab(k, t) for t in ('1. Người dùng', '2. Vị trí', '3. Thương hiệu', '4. Sản phẩm')] + [k.nut('Tải file mẫu'), p.locator('main input[type=file]').first, k.nut('Kiểm tra file')], cao=420)
     _mo(k, _tab(k, '4. Sản phẩm')); p.set_viewport_size({'width': 1360, 'height': 1250}); p.wait_for_timeout(500)
     print('  ', ' / '.join(x.strip() for x in p.locator('main').last.inner_text().split('\n') if x.strip())[1900:5000])
-    k.chup('nhap-du-lieu-2-san-pham', [], cao=1250)
+    k.chup('nhap-du-lieu-2-san-pham', [], cao=660)
 
 
 def nganh_hang(B):
     k = _ad(B, 'categories'); m = re.compile('^Thao tác cho')
-    k.chup('nganh-hang-1', [k.nut('Thêm ngành'), k.o('Tìm theo tên hoặc mã Shopee…'), k.nut(re.compile('^Mở ')), k.p.locator('main a', has_text='sản phẩm').first, k.nut(m)], cao=560)
+    k.chup('nganh-hang-1', [k.nut('Thêm ngành'), k.o('Tìm theo tên hoặc mã Shopee…'), k.nut(re.compile('^Mở ')), (k.p.locator('main a', has_text='sản phẩm').first, 'phai'), k.nut(m)], cao=560)
     _mo(k, k.nut(re.compile('^Mở Sức khỏe'))); _mo(k, k.nut(m, i=2))
     k.chup('nganh-hang-2-menu', [k.p.get_by_role('menuitem', name=t) for t in ('Thêm danh mục con', 'Sửa', 'Chuyển sang…', 'Lên trên', 'Xuống dưới', 'Ẩn', 'Xóa')], cao=640)
     k.p.keyboard.press('Escape'); k.p.wait_for_timeout(500); _mo(k, k.nut('Thêm ngành')); d = k.hop()
@@ -273,25 +273,25 @@ def _danh_muc(B, duong, ten, nuts, o, them, cao):
 
 
 def don_vi_tinh(B):
-    k = _danh_muc(B, 'samples/measure-units', 'don-vi-tinh', lambda k: [k.nut('Đổi tên'), k.nut('Xoá')], 'Đơn vị tính mới, ví dụ Chai', 'Thêm đơn vị tính', 560)
+    k = _danh_muc(B, 'samples/measure-units', 'don-vi-tinh', lambda k: [k.nut('Đổi tên'), k.nut('Xoá')], 'Đơn vị tính mới, ví dụ Chai', 'Thêm đơn vị tính', 600)
     _mo(k, k.nut('Đổi tên')); k.chup('don-vi-tinh-2-doi-ten', [k.p.locator('main').last.get_by_role('textbox').first, k.nut('Lưu'), k.nut('Huỷ')], cao=300)
 
 
 def muc_dich_su_dung(B):
-    k = _danh_muc(B, 'samples/labels', 'muc-dich-su-dung', lambda k: [k.nut('Sửa'), k.nut('Xóa'), k.nut('Biểu tượng')], 'Nhãn mới, ví dụ Hot deal', re.compile('^Thêm$'), 580)
+    k = _danh_muc(B, 'samples/labels', 'muc-dich-su-dung', lambda k: [k.nut('Sửa'), k.nut('Xóa'), k.nut('Biểu tượng')], 'Nhãn mới, ví dụ Hot deal', re.compile('^Thêm$'), 610)
     _mo(k, k.nut('Xóa')); k.chup('muc-dich-su-dung-2-xoa', [], cat='hop')
 
 
 def tinh_trang_nhap_hang(B):
-    _danh_muc(B, 'samples/conditions', 'tinh-trang-nhap-hang', lambda k: [k.nut('Biểu tượng'), (k.chu('Bắt buộc ghi chú'), 'phai'), k.nut('Đổi tên'), k.nut('Xoá')], 'Tình trạng mới, ví dụ Còn nguyên', 'Thêm tình trạng', 440)
+    _danh_muc(B, 'samples/conditions', 'tinh-trang-nhap-hang', lambda k: [k.nut('Biểu tượng'), k.p.get_by_role('checkbox'), k.nut('Đổi tên'), k.nut('Xoá')], 'Tình trạng mới, ví dụ Còn nguyên', 'Thêm tình trạng', 440)
 
 
 def tinh_trang_su_dung(B):
-    _danh_muc(B, 'samples/usage-statuses', 'tinh-trang-su-dung', lambda k: [k.nut('Biểu tượng'), k.chu('Đã mở bao bì'), k.chu('Bắt buộc ghi chú'), k.nut('Đổi tên'), k.nut('Xoá')], 'Tình trạng mới, ví dụ Chưa dùng', 'Thêm tình trạng', 340)
+    _danh_muc(B, 'samples/usage-statuses', 'tinh-trang-su-dung', lambda k: [k.nut('Biểu tượng'), k.p.get_by_role('checkbox').nth(0), k.p.get_by_role('checkbox').nth(1), k.nut('Đổi tên'), k.nut('Xoá')], 'Tình trạng mới, ví dụ Chưa dùng', 'Thêm tình trạng', 340)
 
 
 def ly_do_xuat_kho(B):
-    k = _danh_muc(B, 'samples/exit-reasons', 'ly-do-xuat-kho', lambda k: [k.chu('Bắt buộc ghi chú'), k.nut('Sửa'), k.nut('Xoá')], 'Lý do mới, ví dụ Hư hỏng', 'Thêm lý do', 400)
+    k = _danh_muc(B, 'samples/exit-reasons', 'ly-do-xuat-kho', lambda k: [k.p.get_by_role('checkbox'), k.nut('Sửa'), k.nut('Xoá')], 'Lý do mới, ví dụ Hư hỏng', 'Thêm lý do', 400)
     _mo(k, k.nut('Sửa')); k.chup('ly-do-xuat-kho-2-sua', [k.nut('Lưu'), k.nut('Huỷ')], cao=400)
 
 
@@ -303,7 +303,7 @@ def danh_sach_dia_chi(B):
     k = _ad(B, 'address-regions'); m = k.p.locator('main').last; x = lambda t: m.locator('tbody tr').first.get_by_text(t, exact=True)
     k.chup('danh-sach-dia-chi-1', [k.nut('Thêm quốc gia'), k.o('Tìm theo mã hoặc tên'), x('Mở'), x('Sửa'), x('Xoá')], cao=400)
     _mo(k, x('Mở'), 1800); k.chup('danh-sach-dia-chi-2-tinh', [k.nut('Thêm tỉnh'), x('Mở')], cao=560)
-    _mo(k, x('Mở'), 1800); k.chup('danh-sach-dia-chi-3-xa', [k.nut('Thêm phường/xã'), m.get_by_text('Việt Nam', exact=True).first], cao=560)
+    _mo(k, x('Mở'), 1800); k.chup('danh-sach-dia-chi-3-xa', [k.nut('Thêm phường/xã'), (m.get_by_text('Việt Nam', exact=True).first, 'phai')], cao=560)
     _mo(k, k.nut('Thêm phường/xã')); print('   hộp', ' / '.join(k.hop().inner_text().split('\n'))); k.chup('danh-sach-dia-chi-4-them', [], cat='hop')
 
 
@@ -322,11 +322,14 @@ def vi_tri_studio(B):
 
 def nhan_su(B):
     k = _ad(B, 'team'); p = k.p; m = p.locator('main').last; menu = lambda t: p.locator('[data-sidebar=menu-sub] a', has_text=t)
-    k.chup('nhan-su-1', [k.nut('Mời thành viên'), menu('Lời mời'), menu('Vai trò'), menu('Quản lý'), m.locator('tbody a').nth(1), m.get_by_role('combobox').or_(m.locator('tbody select')).first, k.nut('Đặt lại mật khẩu'), k.nut('Khóa'), k.nut('Sửa', i=1)], cao=720)
+    k.chup('nhan-su-1', [k.nut('Mời thành viên'), menu('Lời mời'), menu('Vai trò'), menu('Quản lý'), m.locator('tbody a').nth(1), m.get_by_role('combobox').or_(m.locator('tbody select')).first, k.nut('Đặt lại mật khẩu'), k.nut('Khóa'), k.nut('Sửa', i=1)], cao=800)
     _mo(k, k.nut('Mời thành viên')); d = k.hop(); k.chup('nhan-su-2-moi', [k.chu('Email', d), k.chu('Vai trò', d), d.get_by_role('button', name='Tạo liên kết mời')], cat='hop')
     k.mo('/panel/team'); _mo(k, k.nut('Đặt lại mật khẩu')); k.chup('nhan-su-3-mat-khau', [], cat='hop')
     k.mo('/panel/team/invitations'); k.chup('nhan-su-4-loi-moi', [k.nut('Mời thành viên'), k.chu('Trạng thái')], cao=520)
-    k.mo('/panel/team/roles'); k.chup('nhan-su-5-vai-tro', [k.nut('Vai trò mới'), k.nut('Sửa'), k.nut('Khôi phục'), k.chu('Ai được làm gì')], cao=900)
+    k.mo('/panel/team/roles'); k.chup('nhan-su-5-vai-tro', [k.nut('Vai trò mới'), k.chu('Ai được làm gì')], cao=900)
+    m.locator('table').first.evaluate("e=>{let x=e;while(x&&x.scrollWidth<=x.clientWidth)x=x.parentElement;if(x)x.scrollLeft=9999}"); p.wait_for_timeout(500)
+    k.chup('nhan-su-5b-vai-tro', [k.nut('Sửa'), k.nut('Khôi phục')], cao=610)
+    _mo(k, k.nut('Sửa')); k.chup('nhan-su-5c-sua-quyen', [], cat='hop')
     k.mo('/panel/team/managers'); k.chup('nhan-su-6-quan-ly', [k.chu('Nhân viên'), m.get_by_text(re.compile('chưa có quản lý')).first], cao=760)
     k.mo('/panel/team'); _mo(k, m.locator('tbody a', has_text='LUCKY'), 2500); k.chup('nhan-su-7-chi-tiet', [k.nut('Đặt lại mật khẩu'), k.nut('Khóa')], cao=520)
 
