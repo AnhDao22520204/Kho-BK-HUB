@@ -84,6 +84,14 @@ class Lay:
         ks = [k for k in dict.fromkeys(s['keys']) if not CAM.search(k)]
         if u == self.goc:
             ks += [k for k in dict.fromkeys(s['khungkeys']) if not CAM.search(k)]
+        dem, ks2 = {}, []
+        for k in ks:                                      # "Xoá A", "Xoá B"…: mỗi loại thao tác lấy 2 dòng là đủ
+            m = re.match(r'(?:button|switch|checkbox)\|(Đổi|Xoá|Xóa|Kéo|Sửa|Ẩn|Hiện|Thao tác|Di chuyển|Lên|Xuống|Mở|Bật|Tắt|Chọn|Khóa|Khoá|Đặt|Thêm)\b', k)
+            if m:
+                dem[m.group()] = dem.get(m.group(), 0) + 1
+                if dem[m.group()] > 2: continue
+            ks2.append(k)
+        ks = ks2
         links, goc = list(s['links']), gon(s['main'])
         for k in ks[:60]:
             if 'Chọn ngày' in k:                          # lịch chọn ngày giống nhau ở mọi trang: lấy một lần

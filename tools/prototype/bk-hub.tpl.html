@@ -88,7 +88,7 @@ function sangMenu(u){let hon=null,d=-1;const goc=VAI[vai];
 const di=u=>{const h='#/'+vai+u;if(location.hash===h)mo();else location.hash=h};
 
 /* ---------- lớp nổi: menu, danh sách chọn, hộp thoại ---------- */
-function dong(){if(!lop.innerHTML)return;lop.innerHTML='';if(moBoi){moBoi.setAttribute('data-state','closed');moBoi.setAttribute('aria-expanded','false')}moBoi=null;moKey=''}
+function dong(){if(!lop.innerHTML)return;lop.innerHTML='';delete lop.dataset.tu;delete lop.dataset.den;if(moBoi){moBoi.setAttribute('data-state','closed');moBoi.setAttribute('aria-expanded','false')}moBoi=null;moKey=''}
 function moLop(i,kieu,nut,key){
  dong();lop.innerHTML=doc(i);moBoi=nut;moKey=key;
  $$('[data-aria-hidden]',lop).forEach(e=>e.removeAttribute('aria-hidden'));
@@ -117,14 +117,16 @@ function tich(e,on){on??=e.getAttribute('aria-checked')!=='true';e.setAttribute(
 // nút chọn dạng ô (mục đích, tình trạng): đổi kiểu theo một ô đang chọn / chưa chọn cùng trang
 let KC={};
 function layKieu(){const f=on=>$$('button[role=radio],button[role=checkbox]:not([data-slot=checkbox])',vung()).find(e=>(e.getAttribute('aria-checked')==='true')===on&&!e.querySelector('svg'));
- const a=f(true),b=f(false);if(a&&b)KC={1:a.className,0:b.className}}
+ const b=f(false);if(b)KC={0:b.className,1:b.className.split(' ').filter(x=>!['bg-transparent','hover:bg-accent','hover:text-accent-foreground'].includes(x)).join(' ')+' border-foreground bg-foreground text-background hover:bg-foreground/90 hover:text-background'}}
 function oChon(e){layKieu();const r=e.getAttribute('role')==='radio',on=r||e.getAttribute('aria-checked')!=='true';
  if(r)$$('[role=radio]',e.closest('[role=radiogroup]')||e.parentElement).forEach(x=>{x.setAttribute('aria-checked','false');if(KC[0])x.className=KC[0]});
  e.setAttribute('aria-checked',on);if(KC[0])e.className=KC[on?1:0];kiemThe()}
 // đánh dấu dòng trong bảng: bật các nút hàng loạt giống hệ thống
 function oDong(e,key){tich(e);const V=vung(),dau=$$('tbody [data-slot=checkbox]',V),n=()=>dau.filter(x=>x.getAttribute('aria-checked')==='true').length;
  if(e.closest('thead')||!e.closest('tbody')){const on=e.getAttribute('aria-checked')==='true';if(/^checkbox\|Chọn (mọi|tất)/.test(key))dau.forEach(x=>x.disabled||tich(x,on))}
- const a=Object.entries(tr.a).find(([k,x])=>x[0]==='doi'&&k.startsWith('checkbox|Chọn #'))||Object.entries(tr.a).find(([k,x])=>x[0]==='doi'&&k.startsWith('checkbox|Chọn'));
+ const cuoi=dau.filter(x=>x.getAttribute('aria-checked')==='true').pop(),ck=cuoi&&cuoi.getAttribute('data-k'),E=Object.entries(tr.a).filter(([k,x])=>x[0]==='doi'&&k.startsWith('checkbox|Chọn'));
+ const a=E.find(([k])=>k===ck)||E.find(([k])=>k.startsWith('checkbox|Chọn #'))||E[0];
+ $$('*',V).forEach(x=>{if(!x.children.length&&/^Đã chọn \d+/.test(x.textContent.trim()))x.textContent=x.textContent.replace(/\d+/,n())});
  if(!a)return;const t=document.createElement('div');t.innerHTML=doc(n()?a[1][1]:tr.m);
  $$('button',t).forEach(x=>{if(x.closest('table'))return;const k=x.getAttribute('data-k'),y=k&&$$('button',V).find(z=>z.getAttribute('data-k')===k);if(y)y.disabled=x.disabled})}
 
@@ -169,12 +171,18 @@ function menuMobile(on){const m=$('#mm');if(!on){m.innerHTML='';return}
  const nav=$('aside nav',root);if(nav){m.innerHTML='<div class="nen"></div><div class="hop bg-sidebar text-sidebar-foreground"><div class="dau"><span>BK HUB</span><button aria-label="Đóng menu">×</button></div></div>';$('.hop',m).append(nav.cloneNode(true));return}
  if(R.menuMobile!=null){m.innerHTML=doc(R.menuMobile);const a=$('a[data-active=true]',m);a&&a.setAttribute('data-active','false');const t=$$('a[href]',m).find(a=>a.getAttribute('href')===trU);t&&t.setAttribute('data-active','true')}}
 
+const thayChu=(a,b)=>{if(!a||a===b)return;const w=document.createTreeWalker(lop,4);let n;while(n=w.nextNode())if(n.nodeValue.includes(a))n.nodeValue=n.nodeValue.replaceAll(a,b)};
+
 /* ---------- bấm ---------- */
 function tim(k){const A=tr.a;if(A[k])return A[k];
  const p=k.split('|');if(p.length>2){const g=p.slice(0,2).join('|');const t=Object.keys(A).find(x=>x.startsWith(g+'|')&&!x.includes('>'));if(t&&!/^tr\|/.test(k))return A[t]}
+ // cùng loại thao tác ở dòng khác ("Xoá A" → "Xoá B"): dùng hộp thoại của dòng đã lấy, đổi lại tên
+ const d=k.match(/^(button|switch|checkbox)\|(Đổi tên|Đổi|Xoá|Xóa|Sửa|Ẩn|Hiện|Thao tác cho|Khóa|Khoá|Đặt lại|Thêm)\s+(.+?)(~\d+)?$/);
+ if(d){const g=d[1]+'|'+d[2]+' ',t=Object.keys(A).find(x=>x.startsWith(g)&&!x.includes('>'));if(t)return Object.assign([...A[t]],{tu:t.slice(g.length).replace(/~\d+$/,''),den:d[3],goc:t})}
  if(/Chọn ngày/.test(k)&&R.lich!=null)return['noi',R.lich];
  if(k.startsWith('KHUNG|')){const g=R.trang[VAI[vai]];return g&&g.a[k]}}
-function lam(a,nut,key){if(a[0]==='di')di(a[1]);else if(a[0]==='doi')doi(a[1],key);else moLop(a[1],a[0],nut,key)}
+function lam(a,nut,key){if(a.goc){if(a[0]==='doi'){bao('Prototype chỉ mô phỏng thao tác này ở dòng đầu');return}moLop(a[1],a[0],nut,a.goc);thayChu(a.tu,a.den);lop.dataset.tu=a.tu;lop.dataset.den=a.den;return}
+ if(a[0]==='di')di(a[1]);else if(a[0]==='doi')doi(a[1],key);else moLop(a[1],a[0],nut,key)}
 
 document.addEventListener('click',e=>{
  const t=e.target;
@@ -195,6 +203,7 @@ document.addEventListener('click',e=>{
   const s=$('[data-slot=sidebar][data-state]',root);if(s){const g=s.dataset.state==='expanded';s.dataset.state=g?'collapsed':'expanded';s.setAttribute('data-collapsible',g?'offcanvas':'')}return}
  if(laForm()&&vung().contains(c)){
   if(c.matches('[role=radio],[role=checkbox]:not([data-slot=checkbox])')){oChon(c);return}
+  if(/^button\|(Bớt|Thêm) #/.test(k)){const i=$('#untagged-quantity');if(i){i.value=Math.max(1,(+i.value||1)+(/Thêm/.test(k)?1:-1));const z=$('button[data-k^="button|Bớt"]',vung());if(z)z.disabled=+i.value<2}return}
   if(/chọn lại thẻ/i.test(k)){THE=[];veThe();kiemThe();return}
   if(/^button\|(Hủy|Huỷ|Quay lại)/.test(k)){history.length>1?history.back():di(VAI[vai]);return}
   if(c.matches('[role=combobox]')&&tr.a['@ds']&&!c.closest('td')&&$$('[role=combobox]',vung())[0]===c){moLop(tr.a['@ds'][1],'noi',c,'@sp');return}
@@ -218,9 +227,11 @@ function trongLop(e,t){
  if(!c){if(t.matches('[data-slot$=overlay]')||t===lop)dong();return}
  if(c.disabled||c.getAttribute('aria-disabled')==='true')return;
  const k=c.getAttribute('data-k'),x=k&&tr.a[moKey+'>'+k],nut=moBoi,key=moKey,n=chu(c);
- if(x){lam(x,nut,key+'>'+k);return}
+ if(x){const{tu,den}=lop.dataset;lam(x,nut,key+'>'+k);if(tu&&lop.innerHTML)thayChu(tu,den);return}
  if(key==='@sp'&&c.matches('[role=option],[cmdk-item]')){const i=tr.a['@sp'][1];dong();coSP=true;doi(i,'@sp');coSP=true;
-  const b=$('[role=combobox] .truncate',vung());if(b)b.textContent=(c.querySelector('.truncate,span')||c).textContent.trim();kiemThe();return}
+  const la=$$('span',c).filter(x=>!x.children.length&&x.textContent.trim()).map(x=>x.textContent.trim()),V=vung(),cu=chu($('[role=combobox]',V));
+  if(la[0]&&la[0]!==cu){const b=$('[role=combobox] .truncate',V);if(b)b.textContent=la[0];$$('dl dt',V).forEach(d=>{const t=chu(d),o=d.nextElementSibling;if(o)o.textContent=t==='Tên sản phẩm'?la[0]:t==='Thương hiệu'?la[1]||'—':'—'})}
+  kiemThe();return}
  if(c.matches('[role=option],[cmdk-item]')){const s=nut&&($('.truncate',nut)||$('span',nut));if(s)s.textContent=(c.querySelector('.truncate')||c).textContent.trim();dong();return}
  if(c.closest('[role=grid],table')&&/^\d{1,2}$/.test(n)&&nut){ngay(c,nut,+n);return}
  if(c.matches('[role=switch],[role=checkbox]')){tich(c);return}
