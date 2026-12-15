@@ -427,7 +427,7 @@ def history_checks(page, log, code, start, actor='Khang'):
                       ('. Yêu cầu mượn theo sản phẩm; lúc bàn giao đã chọn một thẻ khác của cùng sản phẩm (xem PC-36*), '
                        'nên dòng cho mượn nằm ở thẻ kia' if 'Cho mượn' in missing else '')))
     move = [e for e in ev if 'Stu 3' in e[0] and 'Stu 1' in e[0]]
-    res.append(Result('ST-06', 'admin', 'Số liệu', 'Lịch sử ghi rõ lần luân chuyển "từ Stu 3 → Stu 1"', True if move else None,
+    res.append(Result('ST-06', 'admin', 'Số liệu', 'Lịch sử ghi rõ lần luân chuyển "từ Stu 3 → Stu 1"', bool(move),
                       'Có dòng luân chuyển' if move else
                       'Không có dòng luân chuyển: chỉ ghi "Đã đưa lên studio → Stu 1" như một lần đưa lên mới'))
     # nhật ký thao tác

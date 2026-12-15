@@ -201,7 +201,7 @@ def _tour(res, page, phung, viewer, log, A, B, account):
     want = ['→ Stu 3', '→ Stu 1', '→ Stu 2', 'Đã mang về từ studio']
     have = [w for w in want if any(w in e for e in ev[:8])]
     src_shown = any(re.search(r'Stu \d+\s*→\s*Stu \d+', e) for e in ev[:8])
-    R('ST-06', 'Số liệu', 'Lịch sử thẻ của B có đủ Stu 3 → Stu 1 → Stu 2 → về kho, ghi rõ studio cũ', (len(have) == 4 and src_shown) or (None if len(have) == 4 else False),
+    R('ST-06', 'Số liệu', 'Lịch sử thẻ của B có đủ Stu 3 → Stu 1 → Stu 2 → về kho, ghi rõ studio cũ', len(have) == 4 and src_shown,
       f'Có {len(have)}/4 chặng; ' + ('ghi rõ studio cũ' if src_shown else 'không ghi studio cũ (mỗi chặng ghi như một lần đưa lên mới)') +
       '; 8 dòng mới nhất: ' + ' | '.join(ev[:8]))
     sec = full[full.find('Xuất studio ('):full.find('Vận chuyển (', full.find('Xuất studio ('))]

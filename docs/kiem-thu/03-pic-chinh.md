@@ -90,7 +90,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 | Mã | Kết quả | Ghi nhận |
 |---|---|---|
 | ST-01 → ST-05, ST-07, ST-08, ST-10 | Đạt | Chuyển studio, đổi hạn, ô lọc đếm đúng từng studio, tồn kho không đổi, Quản kho thấy ngay vị trí mới, lưu lại cùng studio không sinh dòng thừa, dòng đã mang về không còn nút sửa |
-| ST-06 | Cần xem | Lịch sử thẻ có đủ Stu 3, Stu 1, Stu 2 và mang về, nhưng mỗi chặng ghi "Đã đưa lên studio → Stu N" như một lần đưa lên mới, không ghi studio cũ |
+| ST-06 | **Không đạt** (chốt 15/12/2026) | Lịch sử thẻ có đủ Stu 3, Stu 1, Stu 2 và mang về, nhưng mỗi chặng ghi "Đã đưa lên studio → Stu N" như một lần đưa lên mới, không ghi studio cũ |
 | ST-06b | Không đạt | Hồ sơ xuất studio chỉ còn vị trí cuối (Stu 2), các chặng Stu 3, Stu 1 bị ghi đè |
 | ST-09 | Cần xem | Đặt hạn mang về là hôm qua nhưng món không sang tab Quá hạn; cần thử tay xem form có nhận ngày đã qua không |
 | ST-11 | Đạt | Nhật ký ra / vào kho ghi "Nhập lại kho · Stu 2 → Kho Lucky" |
