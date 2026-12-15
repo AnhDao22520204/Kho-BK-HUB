@@ -110,7 +110,7 @@
 | 2 | So Tổng quan với trang Đơn vị và Tồn kho | Khớp |
 | 3 | Xuất studio → tab Đang ở studio | Không còn món nào của ca quên mang về |
 
-**Kết quả 14/12/2026 (tự động):** "Đã xuất, chưa về 0" mâu thuẫn "1 chưa về" (G2).
+**Kết quả 14/12/2026 (tự động):** "Đã xuất, chưa về 0" và "1 chưa về" khác nghĩa, không phải lỗi số liệu (góp ý G23).
 
 ---
 

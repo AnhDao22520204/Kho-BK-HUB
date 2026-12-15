@@ -104,8 +104,25 @@ def ledger_rows(page, code):
     return [' '.join(r.split()) for r in rows if code[-8:] in r]
 
 
-def tour(page, phung, log, A, B, account='khang'):
+def tour(page, phung, viewer, log, A, B, account='khang'):
+    """phung: xem chéo vai Quản kho. viewer: Admin, đọc lịch sử thẻ (Quản kho không mở được Tra cứu EPC)."""
     res = []
+    try:
+        _tour(res, page, phung, viewer, log, A, B, account)
+    except Exception as e:
+        msg = str(e).splitlines()[0][:160]
+        res.append(Result('ST', account, 'Lỗi chạy', 'Bộ luân chuyển studio không chạy hết', None, msg))
+    for code in (A, B):                        # chỉ dọn đúng 2 món của bộ này
+        try:
+            if _row(page, code).count():
+                back(page, log, code)
+        except Exception as e:
+            res.append(Result('ST-dọn', account, 'Lỗi chạy', f'Món {code[-6:]} còn ở studio, cần mang về tay', None,
+                              str(e).splitlines()[0][:160]))
+    return res
+
+
+def _tour(res, page, phung, viewer, log, A, B, account):
     R = lambda tc, kind, title, ok, note: res.append(Result(tc, account, kind, title, ok, note))
 
     # ST-01: A và B cùng ra Stu 3
@@ -119,7 +136,7 @@ def tour(page, phung, log, A, B, account='khang'):
       f'{len(rows3)}/2 dòng ở Stu 3; trong kho {start["trong_kho"]} → {c1["trong_kho"]}')
 
     # ST-02 → ST-04: B chuyển sang Stu 1, A ở lại Stu 3
-    hist0 = len(history(phung, B)[0])
+    hist0 = len(history(viewer, B)[0])
     edit(page, log, B, dst='Stu 1')
     rb, ra = _row(page, B).first.inner_text(), _row(page, A).first.inner_text()
     R('ST-02', 'Đúng', 'Chuyển B Stu 3 → Stu 1; A vẫn ở Stu 3', 'Stu 1' in rb and 'Stu 3' in ra,
@@ -148,9 +165,9 @@ def tour(page, phung, log, A, B, account='khang'):
       ' '.join(rb.split())[:110])
 
     # ST-08: lưu lại đúng studio đang đứng
-    h_before = len(history(phung, B)[0])
+    h_before = len(history(viewer, B)[0])
     edit(page, log, B, dst='Stu 2')
-    h_after = len(history(phung, B)[0])
+    h_after = len(history(viewer, B)[0])
     R('ST-08', 'Biên', 'Lưu lại Stu 2 → Stu 2 không sinh dòng lịch sử thừa', h_after == h_before,
       f'Lịch sử thẻ {h_before} → {h_after} dòng')
 
@@ -161,7 +178,7 @@ def tour(page, phung, log, A, B, account='khang'):
     R('ST-09', 'Biên', 'Đặt hạn mang về là hôm qua: B sang tab Quá hạn', True if over else None, 'Có trong tab Quá hạn' if over else 'Không thấy ở tab Quá hạn: form có thể không nhận ngày đã qua, hoặc tab chưa cập nhật. Cần thử tay')
 
     # ST-12: A đang ở Stu 3, đưa thẳng vào phiếu Trả brand (không về kho)
-    res += ship_from_studio(page, phung, log, A, account)
+    res += ship_from_studio(page, viewer, log, A, account)
 
     # ST-11: mang B về từ Stu 2
     back(page, log, B)
@@ -180,7 +197,7 @@ def tour(page, phung, log, A, B, account='khang'):
       f'{n_btn} nút trên dòng' if n_btn >= 0 else 'Không thấy dòng ở tab Đã mang về')
 
     # ST-06: lịch sử thẻ của B
-    ev, full = history(phung, B)
+    ev, full = history(viewer, B)
     want = ['→ Stu 3', '→ Stu 1', '→ Stu 2', 'Đã mang về từ studio']
     have = [w for w in want if any(w in e for e in ev[:8])]
     src_shown = any(re.search(r'Stu \d+\s*→\s*Stu \d+', e) for e in ev[:8])
@@ -194,7 +211,7 @@ def tour(page, phung, log, A, B, account='khang'):
     return res
 
 
-def ship_from_studio(page, phung, log, A, account='khang'):
+def ship_from_studio(page, viewer, log, A, account='khang'):
     """ST-12: hàng đang ở studio đưa thẳng vào phiếu Trả brand. Tạo phiếu, xem trạng thái, rồi huỷ."""
     res = []
     R = lambda tc, kind, title, ok, note: res.append(Result(tc, account, kind, title, ok, note))
@@ -234,7 +251,7 @@ def ship_from_studio(page, phung, log, A, account='khang'):
     R('ST-12c', 'Số liệu', 'Sau khi vào phiếu: món rời danh sách "Đang ở studio" và không bị đếm 2 lần',
       not still, f'Còn ở "Đang ở studio": {"có" if still else "không"}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}, '
                  f'đã xuất chưa về {c0["o_studio"]} → {c1["o_studio"]}')
-    ev, _ = history(phung, A)
+    ev, _ = history(viewer, A)
     R('ST-12d', 'Số liệu', 'Lịch sử thẻ ghi món đi thẳng từ studio vào phiếu vận chuyển', any('phiếu vận chuyển' in e for e in ev[:2]),
       ' | '.join(ev[:3]))
     # huỷ phiếu

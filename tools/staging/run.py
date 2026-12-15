@@ -93,13 +93,14 @@ def write_flows(page, log, results, fresh):
     except Exception as e:
         results.append(Result('PP-16a', a, 'Lỗi chạy', 'studio_out không chạy hết', None, str(e).splitlines()[0][:200]))
     if out is not None:
-        safe(results, flows.studio_back, page, log, out, tc='PP-16b', account=a, page=page)
+        safe(results, flows.studio_back, page, log, out, a, code, tc='PP-16b', account=a, page=page)
     # ST-01 → ST-12: 2 món đi qua cả 3 studio, trả brand thẳng từ studio; Quản kho xem chéo
     codes = flows.unit_codes(page)
-    if len(codes) >= 2 and (AUTH / 'phung.json').exists():
+    if len(codes) >= 2 and (AUTH / 'phung.json').exists() and (AUTH / 'admin.json').exists():
         pctx = page.context.browser.new_context(storage_state=str(AUTH / 'phung.json'), viewport={'width': 1440, 'height': 1100})
-        safe(results, studio_tour.tour, page, pctx.new_page(), log, codes[1], codes[0], tc='ST', account=a, page=page)
-        pctx.close()
+        actx = page.context.browser.new_context(storage_state=str(AUTH / 'admin.json'), viewport={'width': 1440, 'height': 1100})
+        safe(results, studio_tour.tour, page, pctx.new_page(), actx.new_page(), log, codes[1], codes[0], tc='ST', account=a, page=page)
+        pctx.close(); actx.close()
     safe(results, flows.loan_create, page, log, a, code, tc='PP-17a', account=a, page=page)
     safe(results, flows.loan_approve, page, log, tc='PP-18', account=a, page=page)
     safe(results, flows.loan_handover, page, log, a, code, tc='PP-17b', account=a, page=page)
@@ -164,7 +165,7 @@ def main():
         print(f'Staging chưa có bản mới ({build}), harness và kịch bản không đổi. Không chạy.')
         return 0
     lock = AUTH.parent / 'staging.lock'
-    if lock.exists() and time.time() - lock.stat().st_mtime < 1200:
+    if lock.exists() and time.time() - lock.stat().st_mtime < 3600:
         print('Đang có một lượt test staging khác chạy. Bỏ qua.')
         return 0
     lock.write_text(str(os.getpid()))

@@ -142,24 +142,24 @@ def studio_out(page, log, account='khang', code=None):
     page.get_by_role('button', name=re.compile(r'^Mang ra 1 đơn vị')).click()
     _confirm_missing(page)
     page.wait_for_timeout(2500)
-    log.add(account, 'Mang ra studio', f'1 món {PRODUCT} → Stu 3', 'Mang về ngay ở bước sau')
+    log.add(account, 'Mang ra studio', f'Món {code[-6:] if code else PRODUCT} → Stu 3', 'Mang về ngay ở bước sau')
     after = counts(page)
     ok = after['trong_kho'] == before['trong_kho'] - 1 and after['o_studio'] == before['o_studio'] + 1
     return Result('PP-16a', account, 'Đúng', 'Mang 1 món ra studio: tồn trong kho −1, "Đã xuất, chưa về" +1', ok,
                   f"Trong kho {before['trong_kho']} → {after['trong_kho']}; Đã xuất chưa về {before['o_studio']} → {after['o_studio']}"), before
 
 
-def studio_back(page, log, before_out, account='khang'):
+def studio_back(page, log, before_out, account='khang', code=None):
     """Mang món TEST-AUTO đang ở studio về kho; so với số liệu trước khi mang ra."""
-    goto(page, '/staff/mine/studio-checkouts')
-    row = page.locator('tr').filter(has_text=PRODUCT).first
+    goto(page, '/staff/mine/studio-checkouts', wait=2500)
+    row = page.locator('tbody tr').filter(has_text=code or PRODUCT).first     # có code thì chỉ lấy đúng món đó
     row.locator('input[type=checkbox], button[role=checkbox]').first.click()
     page.wait_for_timeout(500)
     page.get_by_role('button', name=re.compile(r'Mang về 1 đơn vị')).click()
     page.wait_for_timeout(800)
     page.locator('[role=dialog]').last.get_by_role('button', name='Mang về', exact=True).click()
     page.wait_for_timeout(2500)
-    log.add(account, 'Mang về từ studio', f'1 món {PRODUCT}', '(đây là bước hoàn tác)')
+    log.add(account, 'Mang về từ studio', f'Món {code[-6:] if code else PRODUCT}', '(đây là bước hoàn tác)')
     after = counts(page)
     ok = after['trong_kho'] == before_out['trong_kho'] and after['o_studio'] == before_out['o_studio']
     return Result('PP-16b', account, 'Đúng', 'Mang về: tồn kho và "Đã xuất, chưa về" trở lại như trước khi mang ra', ok,

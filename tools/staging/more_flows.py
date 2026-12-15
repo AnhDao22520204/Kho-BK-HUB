@@ -182,7 +182,7 @@ def lucky_cycle(lucky, log, code):
     res = []
     r, before = flows.studio_out(lucky, log, account='lucky', code=code)
     res.append(Result('MF-10', 'lucky', r.kind, 'PIC chính mang ra studio: ' + r.title, r.ok, r.note))
-    r = flows.studio_back(lucky, log, before, account='lucky')
+    r = flows.studio_back(lucky, log, before, account='lucky', code=code)
     res.append(Result('MF-11', 'lucky', r.kind, 'PIC chính mang về: ' + r.title, r.ok, r.note))
     r, _ = flows.loan_create(lucky, log, 'lucky', code)
     res.append(Result('MF-12a', 'lucky', r.kind, 'PIC chính tạo yêu cầu mượn', r.ok, r.note))
