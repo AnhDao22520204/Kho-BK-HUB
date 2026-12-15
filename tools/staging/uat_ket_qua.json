@@ -161,24 +161,39 @@
    "luc": "15/12 15:53"
   },
   "PC-05.1": {
-   "ok": false,
-   "note": "Phiếu Chờ duyệt. Chưa duyệt: mang món ra studio thì VẪN mang ra được (món chưa được giữ chỗ). Sau khi duyệt: trạng thái \"Trong kho\", mang ra thì bị chặn, không cho mang ra, báo: 1 đơn vị sẽ mang ra TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000001E HSD 31 thg 12, 2027 PAO — Nhãn: Event Ghi chú: Dữ liệu do harness test tự động tạo. Không dùng cho hàng thật. Hạn mang ",
-   "luc": "15/12 15:53"
+   "ok": null,
+   "note": "Hệ thống chỉ giữ chỗ món sau khi duyệt; tài liệu UAT ghi giữ từ lúc gửi yêu cầu. Cần chốt. Phiếu Chờ duyệt. Chưa duyệt: mang món ra studio thì VẪN mang ra được (món chưa được giữ chỗ). Sau khi duyệt: trạng thái \"Trong kho\", mang ra thì bị chặn, không cho mang ra, báo: 1 đơn vị sẽ mang ra TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000001F HSD 31 thg 12, 2027 PAO 15 ngày Nhãn: Event Ghi chú: Dữ liệu do harness test tự động tạo. Không dùng cho hàng thật. Hạn",
+   "luc": "15/12 15:59"
   },
   "PC-05.4": {
    "ok": true,
-   "note": "Trong kho 6 → 5; trang ký: BK HUB · Mượn sản phẩm Chào TEST-AUTO Người mượn kiểm thử TEST-AUTO Sản phẩm kiểm thử harness Dove Hạn trả: 00:00 22 thg 12 Đã ký nhận Nhân viên sẽ bàn giao sản phẩm cho bạn. Nhớ trả trước 00:00 22 th; hồ sơ phiếu: có chữ ký",
-   "luc": "15/12 15:54"
+   "note": "Trong kho 7 → 6; trang ký: BK HUB · Mượn sản phẩm Chào TEST-AUTO Người mượn kiểm thử TEST-AUTO Sản phẩm kiểm thử harness Dove Hạn trả: 00:00 22 thg 12 Đã ký nhận Nhân viên sẽ bàn giao sản phẩm cho bạn. Nhớ trả trước 00:00 22 th; hồ sơ phiếu: có chữ ký",
+   "luc": "15/12 16:00"
   },
   "PP-04.3": {
    "ok": true,
    "note": "Ô Chọn đơn vị phải tự chọn; chỉ có món cùng sản phẩm (đúng thiết kế, PC-36*); người mượn ký qua link: được",
-   "luc": "15/12 15:54"
+   "luc": "15/12 16:00"
   },
   "PC-05.5": {
+   "ok": true,
+   "note": "Bàn giao không chữ ký, không ảnh vẫn qua (không bắt buộc); danh sách phiếu ghi rõ \"Bàn giao không chữ ký (LUCKY)\"",
+   "luc": "15/12 16:02"
+  },
+  "PC-05.6": {
    "ok": false,
-   "note": "Bàn giao không chữ ký, không ảnh vẫn qua; hồ sơ phiếu KHÔNG ghi gì về việc thiếu chữ ký (G7)",
-   "luc": "15/12 15:56"
+   "note": "thêm ảnh lúc trả; phiếu Đã trả; trong kho 6 → 7",
+   "luc": "15/12 16:01"
+  },
+  "PC-06.4": {
+   "ok": true,
+   "note": "Món đang mượn: bị chặn (Đơn vị không ở trên kệ); món ở phiếu khác: bị chặn (Đơn vị không ở trên kệ)",
+   "luc": "15/12 16:01"
+  },
+  "PP-03.4": {
+   "ok": true,
+   "note": "Món đang mượn: không cho mang ra, báo: 1 đơn vị sẽ mang ra TEST-AUTO Sản phẩm kiểm thử harness Đang cho mượn 53460000000000000000001F HSD 31 thg 12, 2027 PAO 15 ngày Nhãn: Event Ghi chú: Dữ liệu do harness test tự động tạo. Không dùng cho . Món ở phiếu vận chuyển: không cho mang ra, báo: 1 đơn vị sẽ mang ra TEST-AUTO Sản phẩm kiểm thử harness Chờ xuất kho 53460000000000000000001F HSD 31 thg 12, 2027 PAO 15 ngày Nhãn: Event Ghi chú: Dữ liệu do harness test tự động tạo. Không dùng cho h",
+   "luc": "15/12 16:01"
   }
  },
  "ghi": [
@@ -566,6 +581,111 @@
    "Bàn giao (không chữ ký)",
    "1 món TEST-AUTO Sản phẩm kiểm thử harness (TEST-AUTO Sản phẩm kiểm thử harness Dove) cho TEST-AUTO Người mượn kiểm thử",
    "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 15:57:12",
+   "khang",
+   "Ghi nhận trả",
+   "TEST-AUTO Người mượn kiểm thử trả 1 món",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:57:26",
+   "khang",
+   "Ghi nhận trả",
+   "TEST-AUTO Người mượn kiểm thử trả 1 món",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:57:46",
+   "khang",
+   "Mang về từ studio",
+   "Món 00001F",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:58:28",
+   "lucky",
+   "Tạo yêu cầu mượn",
+   "TEST-AUTO Người mượn kiểm thử, món 00001F, hạn trả 22/12/2026",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 15:58:37",
+   "khang",
+   "Mang ra studio",
+   "Món 00001F → Stu 1",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 15:58:46",
+   "khang",
+   "Mang về từ studio",
+   "Món 00001F",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:58:53",
+   "lucky",
+   "Duyệt yêu cầu mượn",
+   "Phiếu của TEST-AUTO Người mượn kiểm thử",
+   "Bàn giao rồi nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:00:04",
+   "lucky",
+   "Bàn giao kèm ảnh và chữ ký",
+   "Món 00001F cho TEST-AUTO Người mượn kiểm thử",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:00:59",
+   "lucky",
+   "Ghi nhận trả",
+   "TEST-AUTO Người mượn kiểm thử trả 1 món (thêm ảnh lúc trả)",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:01:29",
+   "khang",
+   "Tạo phiếu vận chuyển",
+   "PX-0038 Trả brand, món 00001F",
+   "sẽ huỷ ngay"
+  ],
+  [
+   "15/12 16:01:49",
+   "khang",
+   "Huỷ phiếu vận chuyển",
+   "PX-0038",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:02:01",
+   "lucky",
+   "Tạo yêu cầu mượn",
+   "TEST-AUTO Người mượn kiểm thử, món 00001F, hạn trả 22/12/2026",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:02:07",
+   "lucky",
+   "Duyệt yêu cầu mượn",
+   "Phiếu của TEST-AUTO Người mượn kiểm thử",
+   "Bàn giao rồi nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:02:19",
+   "lucky",
+   "Bàn giao (không chữ ký)",
+   "1 món TEST-AUTO Sản phẩm kiểm thử harness (TEST-AUTO Sản phẩm kiểm thử harness Dove) cho TEST-AUTO Người mượn kiểm thử",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:02:32",
+   "lucky",
+   "Ghi nhận trả",
+   "TEST-AUTO Người mượn kiểm thử trả 1 món",
+   "(đây là bước hoàn tác)"
   ]
  ]
 }

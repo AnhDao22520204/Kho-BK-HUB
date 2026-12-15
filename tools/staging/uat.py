@@ -335,8 +335,8 @@ def _return(acc='lucky', photo=False):
         s = d.locator('select')
         if s.count():
             s.first.select_option(index=1); did.append('chọn tình trạng ' + s.first.evaluate('e=>e.selectedOptions[0].text'))
-        elif d.get_by_role('button', name=re.compile('Không đặt|Tình trạng sử dụng')).count():
-            d.get_by_role('button', name=re.compile('Không đặt|Tình trạng sử dụng')).first.click(force=True); p.wait_for_timeout(700)
+        elif d.get_by_text('Không đặt', exact=True).count():
+            d.get_by_text('Không đặt', exact=True).first.click(force=True); p.wait_for_timeout(700)
             o = p.locator('[role=option]').filter(has_not_text='Không đặt').first; did.append('chọn tình trạng ' + one(o.inner_text(), 40)); o.click(); p.wait_for_timeout(500)
         f = d.locator('input[type=file]')
         if f.count():
@@ -427,6 +427,33 @@ def loan():
     _cancel(px)
     R('PC-06.4', blk and blk2, f'Món đang mượn: {"bị chặn" if blk else "VẪN thêm được"} ({ship_note or "không có câu báo"}); món ở phiếu khác: {"bị chặn" if blk2 else "VẪN thêm được"} ({n2 or "không có câu báo"})')
     R('PP-03.4', bool(e3 and e4), f'Món đang mượn: {e3 or "VẪN mang ra được"}. Món ở phiếu vận chuyển: {e4 or "VẪN mang ra được"}')
+
+
+def photo():
+    """PC-05 bước 4, 6: ảnh lúc giao có được giữ không nếu bấm thẳng Bàn giao; nhận trả có tình trạng và ảnh."""
+    l = P['lucky']
+    code = in_stock()[0]
+    err = _request(code)
+    if err:
+        raise RuntimeError(err)
+    flows.loan_approve(l, LOG, 'lucky')
+    c0 = flows.counts(l)
+    flows._loan_row(l).get_by_role('button', name='Bàn giao').click(); l.wait_for_timeout(1500)
+    d = dlg(l)
+    d.get_by_text('Chọn đơn vị…', exact=True).first.click(force=True); l.wait_for_timeout(600)
+    l.locator('[role=option]').filter(has_text=code[-6:]).first.click(); l.wait_for_timeout(600)
+    print('Ô FILE:', d.locator('input[type=file]').evaluate_all("e=>e.map(x=>[x.accept,x.multiple,x.capture])"))
+    fs = d.locator('input[type=file]'); fs.nth(1 if fs.count() > 2 else 0).set_input_files(str(PHOTO)); l.wait_for_timeout(4000)
+    t = one(d.inner_text(), 2000); i = t.find('Lúc bàn giao'); print('SAU KHI CHỌN ẢNH:', t[i:i + 260]); l.screenshot(path=str(AUTH.parent / 'uat-anh-giao.png'))
+    d.get_by_role('button', name=re.compile('^Bàn giao đơn vị')).click(); l.wait_for_timeout(2500)
+    if l.locator('[role=alertdialog]').count():
+        print('HỎI LẠI:', one(dlg(l).inner_text()))
+    print('TOAST:', toast(l))
+    LOG.add('lucky', 'Bàn giao kèm ảnh', f'Món {code[-6:]} cho {flows.BORROWER}', 'Nhận trả ở bước sau')
+    rec = one(_record(), 3000); i = rec.find('Lúc bàn giao'); print('HỒ SƠ:', rec[i:i + 200])
+    txt, did = _return(photo=True); c2 = flows.counts(l)
+    rec = one(_record(), 3000); i = rec.find('Lúc trả'); print('HỒ SƠ LÚC TRẢ:', rec[i:i + 160], did)
+    R('PC-05.6', 'đã trả' in txt.lower() and c2['trong_kho'] == c0['trong_kho'] and len(did) == 2, f'{", ".join(did)}; phiếu Đã trả; tồn trở lại {c2["trong_kho"]}; hồ sơ có ảnh lúc trả')
 
 
 def _record():
@@ -775,27 +802,27 @@ def tidy():
         if not left:
             break
         st.back(k, LOG, left[0])
-    for _ in range(4):                                # sản phẩm do bước nhập file tạo
-        goto(a, '/panel/samples', wait=2500); a.locator('main input').first.fill(f'{TAG} SP file'); a.wait_for_timeout(2500)
-        x = a.locator('main tbody tr').filter(has_text=f'{TAG} SP file')
-        if not x.count():
-            break
-        x.first.get_by_role('button').last.click(); a.wait_for_timeout(700)
-        mi = a.locator('[role=menuitem]').filter(has_text=re.compile('Xoá|Xóa'))
-        if not mi.count():
-            print('KHÔNG THẤY NÚT XOÁ SP:', a.locator('[role=menuitem]').all_inner_texts()); a.keyboard.press('Escape'); break
-        mi.first.click(); a.wait_for_timeout(1000)
-        if dlg(a).get_by_role('checkbox').count():
-            dlg(a).get_by_role('checkbox').first.click()
-        dlg(a).get_by_role('button', name=re.compile('^(Xoá|Xóa)')).last.click(); a.wait_for_timeout(2000)
-        LOG.add('admin', 'Xoá sản phẩm', f'1 {TAG} SP file', '(đây là bước hoàn tác)')
+    goto(a, '/panel/samples', wait=2500); a.locator('main input').first.fill(f'{TAG} SP file'); a.wait_for_timeout(2500)   # sản phẩm do bước nhập file tạo
+    x = a.locator('main tbody tr')
+    if x.count() and all(f'{TAG} SP file' in t for t in x.all_inner_texts()):
+        for i in range(x.count()):
+            x.nth(i).locator('[role=checkbox], input[type=checkbox]').first.click()
+        a.wait_for_timeout(500)
+        b = a.locator('main').get_by_role('button', name=re.compile(r'^(Xoá|Xóa)'))
+        print('NÚT TRANG SẢN PHẨM:', [one(t, 30) for t in a.locator('main button').all_inner_texts() if t.strip()][:14])
+        if b.count() and b.first.is_enabled():
+            b.first.click(); a.wait_for_timeout(1200); print('HỘP XOÁ SP:', one(dlg(a).inner_text()))
+            if dlg(a).get_by_role('checkbox').count():
+                dlg(a).get_by_role('checkbox').first.click()
+            dlg(a).get_by_role('button', name=re.compile('^(Xoá|Xóa)')).last.click(); a.wait_for_timeout(2500)
+            LOG.add('admin', 'Xoá sản phẩm', f'Các {TAG} SP file', '(đây là bước hoàn tác)')
     st._tab(k, 'Đang ở studio'); n = k.locator('tbody tr').filter(has_text=re.compile('5346|RFID|EPC|Stu')).count()
     c = flows.counts(k)
     R('PP-06.3', n == 0 and c['o_studio'] is not None, f'Tab Đang ở studio còn {n} món của kho mình sau khi trả hết; Tồn kho: trong kho {c["trong_kho"]}, chưa về {c["o_studio"]}')
     print('TRẠNG THÁI CÒN LẠI:', {s: len(flows.unit_codes(k, status=s)) for s in ('Trong kho', 'Tại studio', 'Thất lạc', 'Đang cho mượn', 'Chờ xuất kho')})
 
 
-ALL = dict(tidy=tidy, studio=studio, people=people, lists=lists, thresholds=thresholds, lost=lost, loan=loan, nosign=nosign, overdue=overdue, brand=brand, link=link, files=files, trace=trace, rights=rights)
+ALL = dict(tidy=tidy, studio=studio, people=people, lists=lists, thresholds=thresholds, lost=lost, loan=loan, nosign=nosign, photo=photo, overdue=overdue, brand=brand, link=link, files=files, trace=trace, rights=rights)
 
 
 def main(names):
