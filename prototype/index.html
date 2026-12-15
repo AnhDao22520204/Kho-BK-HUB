@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SampleFlow – Prototype</title>
+<title>BK HUB – Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -81,8 +81,8 @@ body.mview .win{max-width:400px}body.mview .url{display:none}
 <aside>
  <div class="head">
   <div class="brand"><div class="logo"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9zm5-4.5A1.5 1.5 0 1 0 8 10.5 1.5 1.5 0 0 0 8 7.5z"/></svg></div>
-   <div><b>SampleFlow</b><small id="cnt">Prototype</small></div></div>
-  <div class="desc">Bản HTML tương tác của hệ thống quản lý kho mẫu BeyondK (thẻ RFID). Bấm vào tên màn hình bên dưới để xem, các nút trong màn hình vẫn bấm được.</div>
+   <div><b>BK HUB</b><small id="cnt">Prototype</small></div></div>
+  <div class="desc">Prototype giống hệ thống BK HUB (bản 15/12/2026), chia theo vai. Bấm tên màn hình bên dưới để xem; menu, tab, hộp thoại trong màn vẫn bấm được. Tên người và số liệu là mẫu.</div>
   <div class="ctl">
    <div class="seg" id="theme"><button data-t="light">☀ Sáng</button><button data-t="dark">☾ Tối</button></div>
    <button class="reset" id="reset" title="Xoá dữ liệu đã thao tác (thẻ đã gán, phiếu xuất…), quay về dữ liệu mẫu">↺ Đặt lại dữ liệu</button>
@@ -110,8 +110,8 @@ body.mview .win{max-width:400px}body.mview .url{display:none}
 <script>
 // Danh sách màn hình: [id, tên, ghi chú, [[trạng thái, url], …]]
 const EPC_NEW='E2003412000000000000A901';
-// [tên nhóm, [màn…], section theo vai trò (bỏ trống = không thuộc section nào)]
-const G=[
+// Các màn vẽ tay trước 15/12/2026, nay ở mục "Bản thiết kế cũ"
+const GCU=[
  ['Đăng nhập',[
   ['login','Đăng nhập','Chọn kho sau khi đăng nhập: quản kho chỉ thấy hàng của kho mình.',[['Mặc định','dang-nhap.html']]]]],
  ['Thiết lập',[
@@ -159,6 +159,51 @@ const G=[
  ['Tài liệu',[
   ['demo','Danh sách demo','Các trường hợp cần demo theo 5 flow.',[['Mặc định','demo-cac-truong-hop.html']]]]]
 ];
+// Màn lấy theo hệ thống BK HUB thật (bk-hub.html). [tên nhóm, [màn…], section theo vai trò]
+const H=(v,d)=>'bk-hub.html#/'+v+d, MA='/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', EP='/534600000000000000000019';
+// các màn Quản kho và PIC có giống nhau; chỉ khác đường dẫn và quyền
+const CHUNG=(k,v,g,mi,ten)=>[
+ ['Tổng quan',[
+  [k+'tq','Tổng quan','Thẻ số, biểu đồ tồn kho theo Ngày / Tuần / Tháng / Quý / Năm, mục đích sử dụng, sản phẩm theo shop, Cần chú ý (5 tab), hoạt động gần đây. Bấm tab để đổi, bấm chuông xem thông báo.',[['Máy tính',H(v,g)],['Điện thoại',H(v,g),'m']]],
+  [k+'ton','Tồn kho','Số đang trong kho, đã xuất chưa về, thất lạc; biến động, đối soát và nhật ký ra / vào kho.',[['Máy tính',H(v,g+'/stock')],['Điện thoại',H(v,g+'/stock'),'m']]],
+  [k+'tra','Tra cứu','Tìm nhanh theo mã EPC.',[['Máy tính',H(v,g+'/search')],['Điện thoại',H(v,g+'/search'),'m']]]],ten],
+ ['Kho hàng',[
+  [k+'sp','Sản phẩm','',[['Danh sách',H(v,g+mi+'/samples')],['Chi tiết sản phẩm',H(v,g+'/samples'+MA)],...(v==='quan-kho'?[['Tạo sản phẩm',H(v,g+'/samples/new')]]:[]),['Điện thoại',H(v,g+mi+'/samples'),'m']]],
+  [k+'dv','Đơn vị','Mỗi dòng là một món. Bấm nút ba chấm ở cuối dòng để mở menu thao tác theo trạng thái của món; đánh dấu ô đầu dòng để dùng thao tác hàng loạt.',[['Danh sách',H(v,g+mi+'/units')],['Chi tiết đơn vị',H(v,g+'/samples'+MA+'/units'+EP)],['Điện thoại',H(v,g+mi+'/units'),'m']]],
+  [k+'gan','Gắn thẻ (form)','Form giống hệ thống. Riêng ô Phân loại dùng thiết kế sản phẩm con: gõ 2mm, 6mm, 8mm rồi bấm Thêm thì ra 3 dòng, mỗi dòng có số lượng riêng; gõ "6mm x3" thì số lượng là 3. Hệ thống hiện tại ở ô này chỉ có một ô chữ. Nút "Giả lập quét 1 thẻ" chỉ có ở prototype, thay cho máy quét.',[['Vừa quét 1 thẻ',H(v,g+'/waiting/new?the=1')],['Nhiều thẻ',H(v,g+'/waiting/new?the=3')],['Chưa quét thẻ',H(v,g+'/waiting/new')],['Điện thoại',H(v,g+'/waiting/new?the=1'),'m']]],
+  [k+'nt','Nhập hàng không thẻ','Hàng không gắn thẻ RFID: nhập theo số lượng. Ô Phân loại giống form Gắn thẻ.',[['Máy tính',H(v,g+'/waiting/untagged')],['Điện thoại',H(v,g+'/waiting/untagged'),'m']]],
+  [k+'xs','Xuất studio','',[['Danh sách',H(v,g+mi+'/studio-checkouts')],['Mang ra studio',H(v,g+'/studio-checkouts/new')],['Điện thoại',H(v,g+mi+'/studio-checkouts'),'m']]],
+  [k+'km','Khoản mượn','',[['Danh sách',H(v,g+mi+'/loans')],['Yêu cầu mượn mới',H(v,g+'/loans/new')],['Chi tiết phiếu',H(v,g+'/loans'+MA)],['Điện thoại',H(v,g+mi+'/loans'),'m']]],
+  [k+'vc','Vận chuyển','',[['Danh sách',H(v,g+mi+'/shipments')],['Tạo phiếu',H(v,g+'/shipments/new')],['Chi tiết phiếu',H(v,g+'/shipments'+MA)],['Điện thoại',H(v,g+mi+'/shipments'),'m']]],
+  ...(v==='pic-chinh'?[[k+'nv','Nhân viên','PIC chính thêm hoặc gỡ PIC phụ của mình. Chỉ PIC chính có mục này.',[['Danh sách',H(v,g+'/mine/staff')]]]]:[]),
+  [k+'nm','Người mượn','',[['Danh sách',H(v,g+'/borrowers')],['Hồ sơ người mượn',H(v,g+'/borrowers'+MA)]]],
+  [k+'sh','Shop','',[['Danh sách',H(v,g+mi+'/shops')]]],
+  [k+'th','Thương hiệu','',[['Danh sách',H(v,g+'/brands')]]],
+  [k+'tk','Tài khoản của tôi','Mở từ tên ở góc trên bên phải.',[['Hồ sơ',H(v,g+'/profile')],['Cài đặt',H(v,g+'/settings')]]]],ten]];
+const A=(id,ten,d,them=[],ghi='')=>['a'+id,ten,ghi,[['Danh sách',H('admin','/panel'+d)],...them]];
+const G=[
+ ['Đăng nhập',[
+  ['login','Đăng nhập','Giống trang đăng nhập của hệ thống. Prototype không nhận mật khẩu: chọn vai rồi bấm Đăng nhập để vào xem.',[['Máy tính','dang-nhap.html'],['Điện thoại','dang-nhap.html','m']]]]],
+ ['Tổng quan',[
+  ['atq','Tổng quan','Admin xem được cả 3 kho: bấm Toàn kho / LUCKY / MIN / MIT để đổi.',[['Máy tính',H('admin','/panel')],['Điện thoại',H('admin','/panel'),'m']]]],'Admin'],
+ ['Thiết lập',[
+  A('nd','Nhập dữ liệu','/import'),A('sh','Shop','/shops',[['Chuyển shop',H('admin','/panel/shops/transfer')]]),A('th','Thương hiệu','/brands'),A('ng','Ngành hàng','/categories'),
+  A('dvt','Đơn vị tính','/samples/measure-units'),A('md','Mục đích sử dụng','/samples/labels'),A('tn','Tình trạng nhập hàng','/samples/conditions'),A('ts','Tình trạng sử dụng','/samples/usage-statuses'),
+  A('ld','Lý do xuất kho','/samples/exit-reasons'),A('vv','Đơn vị vận chuyển','/carriers'),A('dc','Danh sách địa chỉ','/address-regions'),A('vk','Vị trí kho','/locations'),A('vs','Vị trí studio','/studios'),
+  A('ns','Nhân sự','/team',[['Lời mời',H('admin','/panel/team/invites')],['Vai trò',H('admin','/panel/team/roles')],['Quản lý',H('admin','/panel/team/managers')]]),A('nk','Nhật ký thao tác','/audit'),A('ch','Cấu hình','/config')],'Admin'],
+ ['Kho hàng',[
+  A('sp','Sản phẩm','/samples',[['Chi tiết sản phẩm',H('admin','/panel/samples'+MA)]]),A('ton','Tồn kho','/stock'),A('dv','Đơn vị','/tags')],'Admin'],
+ ['Vận hành',[
+  A('yc','Yêu cầu mượn','/requests/new'),A('xs','Xuất studio','/studio-checkouts'),A('km','Khoản mượn','/loans'),A('vc','Vận chuyển','/shipments'),A('nm','Người mượn','/borrowers'),A('pl','Phiên live','/live-sessions')],'Admin'],
+ ['Thẻ RFID',[
+  A('te','Tìm theo EPC','/tags/search'),A('rf','Thẻ RFID','/tags/waiting'),A('lq','Lượt quét máy cầm tay','/scans')],'Admin'],
+ ...CHUNG('q','quan-kho','/head','','Quản kho'),
+ ...CHUNG('c','pic-chinh','/staff','/mine','PIC chính'),
+ ...CHUNG('p','pic-phu','/staff','/mine','PIC phụ và nhân viên'),
+ ...GCU.filter(g=>/^App máy quét/.test(g[0])).map(g=>[g[0],g[1],'Điện thoại · máy quét']),
+ ...GCU.filter(g=>g[0]==='Tài liệu'),
+ ...GCU.filter(g=>!/^(App máy quét|Tài liệu|Đăng nhập)/.test(g[0])).map(g=>[g[0],g[1].map(x=>['cu-'+x[0],...x.slice(1)]),'Bản thiết kế cũ (để đối chiếu)'])
+];
 const S=G.flatMap(([g,items,sec])=>items.map(x=>({g,sec:sec||'',id:x[0],name:x[1],note:x[2],st:x[3]})));
 const $=id=>document.getElementById(id);
 const fr=$('fr');
@@ -185,9 +230,12 @@ function drawTop(){
 // đọc #/id/trạng-thái
 function parse(){
  const m=location.hash.match(/^#\/([\w-]+)(?:\/(\d+))?/);
+ const C={gan:'pgan',nt:'pnt',tq:'qtq',ton:'qton',bc:'qton',sp:'qsp',rfid:'qdv',brand:'qth',px:'qxs',pxn:'qxs',vc:'qvc',vcn:'qvc',vcd:'qvc',tql:'ptq',dv:'pdv',ad:'atq'};if(m&&C[m[1]])m[1]=C[m[1]];
  const s=m&&S.find(x=>x.id===m[1]);
- return s?[s,Math.min(+(m[2]||0),s.st.length-1)]:[S.find(x=>x.id==='tq'),0];
+ return s?[s,Math.min(+(m[2]||0),s.st.length-1)]:[S.find(x=>x.id==='atq'),0];
 }
+// địa chỉ hiện trên khung: màn theo hệ thống thì ghi như hệ thống
+const diaChi=u=>{const m=u.match(/^bk-hub\.html#\/[\w-]+(\/[^?]*)/);return m?'BK HUB'+m[1].replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g,'…'):u};
 let lastSrc='';
 // ép trình duyệt lấy lại file từ máy chủ (bỏ qua bộ nhớ đệm); mở bằng file:// thì bỏ qua
 const fresh=u=>fetch(u.split('#')[0],{cache:'reload'}).then(()=>{},()=>{});
@@ -197,12 +245,12 @@ function go(force){
  [cur,si]=parse();
  const src=cur.st[si][1];
  drawNav();drawTop();fit();
- $('url').textContent='sampleflow.beyondk.vn/'+src;
+ $('url').textContent=diaChi(src);
  $('open').href=src;
  if(force||src!==lastSrc){lastSrc=src;$('load').classList.remove('off');
   // đổi hash trong cùng trang (vd. admin.html#kho → #users) thì không cần tải lại cả trang
   try{const w=fr.contentWindow,[p,h]=src.split('#');
-   if(!force&&w&&/^(admin|xuat-studio|van-chuyen)\.html/.test(p)&&w.location.pathname.endsWith('/'+p.split('?')[0])&&w.location.search===(p.includes('?')?'?'+p.split('?')[1]:'')&&h!==undefined){w.location.hash=h;$('load').classList.add('off');return}
+   if(!force&&w&&/^(bk-hub|admin|xuat-studio|van-chuyen)\.html/.test(p)&&w.location.pathname.endsWith('/'+p.split('?')[0])&&w.location.search===(p.includes('?')?'?'+p.split('?')[1]:'')&&h!==undefined){w.location.hash=h;$('load').classList.add('off');return}
   }catch(e){}
   // tải bản mới nhất của màn này trước khi mở, để không dính bản cũ trong bộ nhớ đệm của trình duyệt (GitHub Pages cho giữ 10 phút)
   fresh(src).then(()=>{if(lastSrc===src)fr.src=src})}
@@ -214,16 +262,18 @@ function setRoute(id,i){const h='#/'+id+(i?'/'+i:'');if(location.hash!==h)locati
 function syncFromFrame(){
  let w;try{w=fr.contentWindow;w.location.href}catch(e){return}
  const rel=w.location.pathname.split('/').pop()+w.location.search+w.location.hash;
- const norm=u=>u.replace(/#$/,'');
+ const norm=u=>u.replace(/#$/,'').replace(/(#[^?]*)\?.*$/,'$1').replace(/\/[0-9a-f]{8}-[0-9a-f-]{27}/g,'/:id').replace(/\/(?:[0-9A-F]{24}|\d{6,})/g,'/:id');
+ if(norm(cur.st[si][1])===norm(rel)){lastSrc=rel;$('url').textContent=diaChi(rel);$('open').href=rel;return}
  let hit=null;
- S.forEach(s=>s.st.forEach((x,i)=>{if(!hit&&norm(x[1])===norm(rel))hit=[s,i]}));
+ S.forEach(s=>s.st.forEach((x,i)=>{if(!hit&&norm(x[1])===norm(rel)&&(x[2]==='m')===(cur.st[si][2]==='m'))hit=[s,i]}));
  // cùng loại màn hình nhưng khác mã (vd. #px=PX-0312-02, #sp7) → mục có cùng tiền tố hash
  const key=u=>{const[p,h]=u.split('#');return h?p+'#'+h.replace(/[=\d].*$/,''):null};
+ if(rel.startsWith('bk-hub')){if(!hit){lastSrc=rel;$('url').textContent=diaChi(rel);$('open').href=rel;return}}
  if(!hit&&key(rel))S.forEach(s=>s.st.forEach((x,i)=>{if(!hit&&key(x[1])===key(rel))hit=[s,i]}));
  if(!hit){const page=w.location.pathname.split('/').pop()+w.location.search;
   S.forEach(s=>s.st.forEach((x,i)=>{if(!hit&&x[1].split('#')[0]===page)hit=[s,i]}))}
  lastSrc=rel;
- $('url').textContent='sampleflow.beyondk.vn/'+rel;$('open').href=rel;
+ $('url').textContent=diaChi(rel);$('open').href=rel;
  if(hit&&(hit[0]!==cur||hit[1]!==si)){cur=hit[0];si=hit[1];
   history.replaceState(null,'','#/'+cur.id+(si?'/'+si:''));drawNav();drawTop()}
 }
