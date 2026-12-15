@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
-import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows, notes, hub
+import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows, notes, hub, cases, catalog, coverage
 
 ACCOUNTS = ['admin', 'phung', 'lucky', 'khang']
 SHOT_DIR = RESULT_DIR / 'anh'
@@ -146,6 +146,7 @@ def report(build, results, log, prev, started, read_only, extra=()):
         L.append('Không ghi gì.')
     L += ['', 'Mọi dữ liệu do harness tạo có tên bắt đầu bằng `TEST-AUTO`. Chỉ bộ RK (chạy khi staging có bản mới) cho rời kho hẳn, và chỉ trên món TEST-AUTO nhập riêng cho bộ đó.', '']
     L += extra
+    L += coverage.section({r.tc for r in results if r.kind != 'Lỗi chạy'})
     text = '\n'.join(L)
     (RESULT_DIR / f'{stamp}.md').write_text(text, encoding='utf-8')
     (RESULT_DIR / 'moi-nhat.md').write_text(text, encoding='utf-8')
@@ -192,7 +193,7 @@ def go(build, wh, fresh, state, started, read_only, no_push):
                 expired.append(acc)
                 ctx.close()
                 continue
-            for tool in checks.TOOLS:
+            for tool in checks.TOOLS + [cases.run]:
                 print(f'  {acc}: {tool.__name__}')
                 safe(results, tool, page, acc, tc=tool.__name__, account=acc, page=page)
             if acc == 'admin' and not read_only:
@@ -202,6 +203,9 @@ def go(build, wh, fresh, state, started, read_only, no_push):
                             print(f'  admin: {fn.__name__} đã tạo')
                     except Exception as e:
                         results.append(Result('Chuẩn bị', acc, 'Lỗi chạy', fn.__name__, None, str(e).splitlines()[0][:200]))
+            if acc == 'admin' and not read_only:
+                print('  admin: danh mục TEST-AUTO')
+                safe(results, catalog.run, page, log, tc='DM2', account='admin', page=page)
             if acc == 'khang' and not read_only:
                 print('  khang: các luồng ghi dữ liệu')
                 write_start = time.localtime()
