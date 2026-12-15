@@ -251,7 +251,8 @@ def ship_from_studio(page, viewer, log, A, account='khang'):
       not still, f'Còn ở "Đang ở studio": {"có" if still else "không"}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}, '
                  f'đã xuất chưa về {c0["o_studio"]} → {c1["o_studio"]}')
     ev, _ = history(viewer, A)
-    R('ST-12d', 'Số liệu', 'Lịch sử thẻ ghi món đi thẳng từ studio vào phiếu vận chuyển', any('phiếu vận chuyển' in e for e in ev[:2]),
+    R('ST-12d', 'Số liệu', 'Đưa món ở studio vào phiếu: Lịch sử thẻ không tự ghi "Đã mang về từ studio"', 
+      any('phiếu vận chuyển' in e for e in ev[:2]) and not any('mang về từ studio' in e for e in ev[:2]),
       ' | '.join(ev[:3]))
     # huỷ phiếu
     goto(page, url.split('.xyz')[-1], wait=2000)

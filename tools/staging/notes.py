@@ -35,6 +35,8 @@ NOTES = {
                'Phiếu ghi "Đã huỷ", số ở bước 4 bằng bước 1. Nếu món đang ở studio trước khi tạo phiếu thì số tăng 1 do lỗi G12 (xem ST-13).'),
     'ST-12a': ('(1) Mang món ra Stu 3. (2) Vận chuyển → Tạo phiếu, quét món đó.',
                'Thêm vào phiếu được. Không cần nhắc món đang ở studio (chốt 15/12/2026).'),
+    'ST-12d': ('(1) Mang món ra Stu 3. (2) Tạo phiếu Trả brand, quét món đó. (3) Mở món đó, xem Lịch sử thẻ.',
+               'Chỉ ghi việc có thật: "Đưa vào phiếu vận chuyển: Stu 3 → phiếu PX-…". Không tự thêm dòng "Đã mang về từ studio → Kho Lucky" vì không ai mang món về (G12, mức Cao).'),
     'ST-13': ('(1) Mang món ra Stu 3, ghi số ở ô Đang trong kho. (2) Tạo phiếu Trả brand cho món đó. (3) Bấm Huỷ phiếu, không bấm Giao. (4) Xem trạng thái món và ô Đang trong kho.',
               'Huỷ phiếu là coi như chưa làm gì. **Ví dụ:** 3 món trên kệ, 1 món ở studio, hệ thống đếm trong kho = **3**. Cho món ở studio vào phiếu rồi huỷ: món đó vẫn ở studio, trong kho vẫn phải là **3**. '
               'Hệ thống lại coi món đó đã về kho, đếm thành **4**, trong khi trên kệ thật chỉ có 3 món (G12, mức Cao).'),
