@@ -95,7 +95,7 @@
 | 6 | Tiêu hủy, thanh lý một món | Bị chặn |
 | 7 | Mở `/panel/scans` | Cần chốt: PIC phụ có được xem lượt quét không |
 
-**Kết quả 14/12/2026 (tự động):** Bước 1, 2 đạt. Bước 3 không đạt (18 dòng kho khác, G1). Bước 4 không đạt (có nút Thêm, G6). Bước 6 **không đạt**: Khang tiêu hủy được 1 món TEST-AUTO (RK-03b, G14). Bước 7: vào được.
+**Kết quả 14/12/2026 (tự động):** Bước 1, 2 đạt. Bước 3 không đạt (18 dòng kho khác, G1). Bước 4 đạt (chốt 15/12/2026: menu không có mục Nhân viên là đủ). Bước 6 **không đạt**: Khang tiêu hủy được 1 món TEST-AUTO (RK-03b, G14). Bước 7: vào được.
 
 ---
 

@@ -32,11 +32,12 @@ def access(page, account):
         ok = not leaked
         out.append(Result(tc, account, 'Quyền', title, ok,
                           'Bị chặn đúng ở: ' + ', '.join(paths) if ok else 'Vẫn vào được: ' + ', '.join(leaked)))
-    if account == 'khang':                     # trang "Nhân viên của tôi" không có trong menu PIC phụ
-        final = goto(page, '/staff/mine/staff', wait=1200)
-        has_add = final == '/staff/mine/staff' and page.get_by_role('button', name='Thêm').count() > 0
-        out.append(Result('PP-06', account, 'Quyền', 'PIC phụ gõ thẳng link trang Nhân viên của tôi thì phải bị chặn (menu không có tab này là đúng)',
-                          not has_add, 'Menu: không có tab Nhân viên (đúng). Gõ thẳng link: vẫn vào được và có nút Thêm' if has_add else 'Gõ thẳng link: bị chặn hoặc không có nút Thêm'))
+    if account == 'khang':                     # chốt 15/12/2026: menu không có mục Nhân viên là đạt; gõ thẳng link chỉ ghi nhận
+        goto(page, '/staff', wait=1500)
+        menu = page.locator('a[href="/staff/mine/staff"]').count()
+        opens = goto(page, '/staff/mine/staff', wait=1200) == '/staff/mine/staff'
+        out.append(Result('PP-06', account, 'Quyền', 'Menu của PIC phụ không có mục Nhân viên', not menu,
+                          ('Menu có mục Nhân viên' if menu else 'Menu không có mục Nhân viên') + ('. Ghi nhận: gõ thẳng link thì trang vẫn mở' if opens else '')))
     return out
 
 

@@ -29,7 +29,7 @@ Các nghiệp vụ nhập / xuất giống PIC chính đã viết chi tiết ở
 | PP-03 | Quyền | Mở `/panel/config`, `/panel/team`, `/panel/import` | Bị chặn. Ngày 14/12/2026: bị chuyển về `/panel/samples` | |
 | PP-04 | Quyền | Mở `/panel/samples` | **Ngày 14/12/2026 vào được và thấy 20 sản phẩm của cả 3 kho.** Phải bị chặn hoặc chỉ thấy Kho Lucky. Ghi **Không đạt** nếu vẫn vậy (cùng lỗi với PC-04) | |
 | PP-05 | Quyền | Mở `/panel/stock` | Ngày 14/12/2026 vào được, số liệu chỉ Kho Lucky (đúng phạm vi). Ghi nhận PIC phụ có nên vào giao diện `/panel` không | |
-| PP-06 | Quyền | Menu không có tab Nhân viên (đúng). Gõ thẳng link `/staff/mine/staff` vào thanh địa chỉ | Bị đưa về Tổng quan. Ngày 15/12/2026 vẫn mở được, có nút **Thêm**: **Không đạt**, mức nhẹ vì phải biết link mới vào được | |
+| PP-06 | Quyền | Đăng nhập PIC phụ, xem menu | Menu không có mục Nhân viên. Chốt 15/12/2026: **Đạt** (gõ thẳng link `/staff/mine/staff` thì trang vẫn mở, chỉ ghi nhận) | |
 | PP-07 | Quyền | Mở `/staff/samples/new` | Bị chặn như PIC chính | |
 | PP-08 | Quyền | Dán link sản phẩm / tra EPC đơn vị của Kho Mit | Xem được để biết hàng ở đâu, nhưng mọi nút thao tác đều khoá | |
 | PP-09 | Quyền | Đăng nhập Lucky gỡ Khang khỏi "Nhân viên của tôi", rồi quay lại tài khoản Khang | Khang không còn thấy hàng của shop Lucky. Thêm lại ngay sau khi test | |
@@ -72,5 +72,4 @@ Các nghiệp vụ nhập / xuất giống PIC chính đã viết chi tiết ở
 | Mã TC | Nội dung | Liên quan |
 |---|---|---|
 | PP-04 | PIC phụ mở `/panel/samples` thấy sản phẩm cả 3 kho | FR-02, BR-02 |
-| PP-06 | PIC phụ gõ thẳng link thì mở được trang Nhân viên của tôi, có nút Thêm (menu không có tab này) | FR-04 |
 | PP-19 | PIC phụ có nút Xoá phiếu mượn | FR-30 |

@@ -60,8 +60,7 @@ NOTES = {
               'Cần nhóm chốt: tính từ Ngày nhận hay từ lần cuối món về kệ. Hiện tính theo lần cuối về kệ (G17).'),
     'CB-11': ('Admin xem Cấu hình cảnh báo và trang Cần chú ý.', 'Có mốc nhắc riêng cho hàng lưu trên 1 năm (recap 04/12). Hiện chỉ có mốc cam và đỏ.'),
     'CB-13': ('Admin mở sửa đơn vị có Ngày mở bao bì, bấm "Xoá ngày", Lưu, mở lại.', 'Ngày mở trống. **Ví dụ:** lỡ điền ngày mở 15/11 cho hộp chưa mở, bấm xoá rồi Lưu, mở lại vẫn thấy 15/11 (G18).'),
-    'PP-06': ('(1) Đăng nhập Khang: menu không có tab Nhân viên, phần này **đúng**. (2) Dán link `sampleflow.trysyncore.xyz/staff/mine/staff` vào thanh địa chỉ, Enter.',
-              'Bị đưa về Tổng quan, giống khi Khang mở `/head`. Hiện trang vẫn mở, bấm Thêm còn hiện danh sách người để chọn. Chưa bấm xác nhận nên chưa biết hệ thống có cho thêm thật không. Lỗi nhẹ: dùng bình thường không gặp, chỉ gặp khi biết link (G6).'),
+    'PP-06': ('Đăng nhập Khang, xem menu bên trái.', 'Menu không có mục Nhân viên.'),
     'PP-18': ('Đăng nhập Khang, tạo yêu cầu mượn, bấm Duyệt ở phiếu đó.', 'Phiếu chuyển sang Đã duyệt (chốt 04/12: ai cũng duyệt được).'),
 }
 NOTES['PP-24b'], NOTES['PP-24a'], NOTES['PC-36*'] = NOTES['PC-57'], NOTES['PC-56'], NOTES['MF-12d']
