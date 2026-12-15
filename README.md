@@ -24,7 +24,7 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
 | 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
 | 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
-| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 rổ = 1 thẻ): hết hạn sớm xuất trước, rổ hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33 |
+| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33 |
 
 ## Cách đọc bộ tài liệu
 
@@ -96,7 +96,7 @@ Harness thứ hai test tự động hệ thống staging BK HUB (`tools/staging/
 
 ## Tóm tắt nhanh
 
-Kho BK là kho **hàng mẫu (sample)** do các brand gửi để phục vụ livestream, sự kiện, minigame và cho KOL mượn. Mỗi món hàng thật được dán **một tem RFID riêng** (sản phẩm lớn hoặc rổ hàng nhỏ dùng **một thẻ chung**, các món con bên trong có mã con do hệ thống tự sinh) để hệ thống biết chính xác món đó đang ở đâu, ai đang giữ, đang được dùng cho việc gì và còn hạn sử dụng bao lâu.
+Kho BK là kho **hàng mẫu (sample)** do các brand gửi để phục vụ livestream, sự kiện, minigame và cho KOL mượn. Mỗi món hàng thật được dán **một tem RFID riêng** (sản phẩm lớn hoặc nhóm hàng nhỏ dùng **một thẻ chung**, các món con bên trong có mã con do hệ thống tự sinh) để hệ thống biết chính xác món đó đang ở đâu, ai đang giữ, đang được dùng cho việc gì và còn hạn sử dụng bao lâu.
 
 - Có **3 kho**: LUCKY và MIN ở Lầu 6, MIT ở Lầu G. Hàng từ brand về tầng Trệt trước. Có **3 phòng live** là ST2, ST3, ST5.
 - **Phân quyền theo Shop ID**: mỗi shop thuộc một kho; người của kho nào chỉ thấy dữ liệu của kho đó.

@@ -1,8 +1,8 @@
-/* RFID chung: 1 rổ = 1 thẻ, trong rổ có nhiều món quản lý theo số lượng.
+/* RFID chung: 1 nhóm = 1 thẻ, trong nhóm có nhiều món quản lý theo số lượng.
    Phần này hệ thống CHƯA CÓ, là thiết kế đề xuất. Dùng chung cho bk-hub.html và 2 màn điện thoại.
    Dữ liệu nằm ở localStorage "sfRo" (nút Đặt lại dữ liệu ở mục lục sẽ xoá). */
 (()=>{
-const KHOA='sfRo2',TT=['Nguyên seal','Đã dùng'];
+const KHOA='sfRo3',TT=['Nguyên seal','Đã dùng'];
 const SP=[['SP-0301','Son dưỡng Dove (hàng mẫu)','Dove'],['SP-0302','Mi giả tự nhiên (hàng mẫu)','Mây Atelier'],['SP-0303','Bút chì kẻ mày (hàng mẫu)','Clio'],['SP-0304','Dây buộc tóc (hàng mẫu)','An Nhiên Home']];
 const KV=['Tòa chính · Tầng G · Kho Lucky','Tòa chính · Tầng G · Kho Min','Tòa chính · Tầng G · Kho Mit'];
 const STU=['Stu 1','Stu 2','Stu 3'];
@@ -28,7 +28,7 @@ const nhan=m=>{if(WEB)bao(m);else if(window.fToast)fToast(t(m))};
 /* ---------- dữ liệu ---------- */
 let S;
 const luu=()=>{try{localStorage.setItem(KHOA,JSON.stringify(S))}catch(e){}};
-const them=(ds,p)=>{if(p.q<1)return;const c=ds.find(x=>['it','d','hsd','tt','noi'].every(k=>(x[k]||'')===(p[k]||'')));c?c.q+=p.q:ds.push({...p})};
+const them=(ds,p)=>{if(p.q<1)return;const c=ds.find(x=>['it','d','hsd','tt','noi','gc'].every(k=>(x[k]||'')===(p[k]||'')));c?c.q+=p.q:ds.push({...p})};
 // lấy q món khớp điều kiện, đợt hết hạn sớm nhất ra trước; trả về các phần đã lấy
 const lay=(ds,dk,q)=>{const ra=[];for(const x of ds.filter(dk).sort((a,b)=>thuTu(a)-thuTu(b))){if(q<1)break;const n=Math.min(q,x.q);x.q-=n;q-=n;ra.push({...x,q:n})}for(let i=ds.length;i--;)if(ds[i].q<1)ds.splice(i,1);return ra};
 const tong=(ds,dk=()=>1)=>ds.filter(dk).reduce((a,x)=>a+x.q,0);
@@ -38,31 +38,31 @@ const phieuCua=r=>S.px.filter(p=>p.ro===r.id);
 const ngoai=(r,it)=>phieuCua(r).flatMap(p=>p.con).filter(x=>!it||x.it===it);
 const mon=r=>{const m={};[...r.kho,...ngoai(r)].forEach(x=>m[x.it]=1);Object.keys(r.ten2).forEach(k=>m[k]=1);return Object.keys(m).sort()};
 const gomNoi=ds=>{const o={};ds.forEach(x=>o[x.noi]=(o[x.noi]||0)+x.q);return Object.entries(o).map(([k,v])=>`${k}: ${v}`).join(' · ')};
-const ghi=(o,v,x)=>o.ls.unshift({t:gio(),m:Date.now(),ai:toi(),v,...(x?{...x,ct:x.ct.map(({it,tt,q})=>({it,tt,q})),sau:tong(o.kho)}:{})});
+const ghi=(o,v,x)=>o.ls.unshift({t:gio(),m:Date.now(),ai:toi(),v,...(x?{...x,ct:x.ct.map(({it,tt,q,gc})=>({it,tt,q,gc})),sau:tong(o.kho)}:{})});
 const KHO='Kho Lucky',NGOAI='Ngoài kho';
 // tất cả dòng có chi tiết món, mới nhất trước; dau: + vào kho, − ra kho, 0 không đổi tồn
 const nhatKy=()=>S.ro.flatMap(r=>r.ls.filter(x=>x.ct).map(x=>({r,x,n:tong(x.ct),dau:x.den===KHO?1:x.tu===KHO?-1:0}))).sort((a,b)=>b.x.m-a.x.m);
 const tenMon=(r,it)=>r.ten2[it].n,tenSP=c=>(dsSP().find(x=>x[0]===c)||['','',''])[1],hieu=c=>(dsSP().find(x=>x[0]===c)||['','',''])[2];
 
 function moiRo(f){const r={id:'RFID-'+String(S.ro.length+1).padStart(3,'0'),epc:f.epc,ten:f.ten,kv:f.kv,kho:[],ten2:{},ls:[],mat:0,huy:0,vao:0,ra:0,ve:0};S.ro.push(r);return r}
-function nhapRo(r,f){let n=0;const ct=[];f.sp.forEach(s=>s.pl.forEach(x=>{const it=ma(s.sp,x.n);r.ten2[it]={n:x.n,sp:s.sp};them(r.kho,{it,d:f.ngay,hsd:x.hsd,tt:x.tt,q:x.q});ct.push({it,tt:x.tt,q:x.q});n+=x.q}));r.vao+=n;
- ghi(r,`Nhập kho ${n} món (đợt ${f.ngay}): `+f.sp.flatMap(s=>s.pl.map(x=>`${x.q} ${x.n} ${x.tt.toLowerCase()}`)).join(', '),{nv:'Nhập mới',tu:NGOAI,den:KHO,ct});return n}
+function nhapRo(r,f){let n=0;const ct=[];f.sp.forEach(s=>s.pl.forEach(x=>{const it=ma(s.sp,x.n);r.ten2[it]={n:x.n,sp:s.sp};them(r.kho,{it,d:f.ngay,hsd:x.hsd,tt:x.tt,q:x.q,gc:x.gc||''});ct.push({it,tt:x.tt,q:x.q,gc:x.gc||''});n+=x.q}));r.vao+=n;
+ ghi(r,`Nhập kho ${n} món (đợt ${f.ngay}): `+f.sp.flatMap(s=>s.pl.map(x=>`${x.q} ${x.n} ${x.tt.toLowerCase()}${x.gc?` (${x.gc})`:''}`)).join(', '),{nv:'Nhập mới',tu:NGOAI,den:KHO,ct});return n}
 function taoPhieu(l,r,dong,o){const p={id:LOAI[l][1]+'-'+(401+S.px.length),l,ro:r.id,noi:o.noi,han:o.han||'',gc:o.gc||'',t:gio(),ai:toi(),yc:dong,con:[],xuat:{},tra:{},ls:[],cho:l==='muon'};
  S.px.unshift(p);ghi(p,l==='muon'?`Tạo yêu cầu mượn cho ${o.noi}`:`Tạo phiếu, nơi nhận ${o.noi}`);if(!p.cho)giao(p);return p}
 function giao(p){const r=roi(p.ro);p.cho=false;const ten=[];p.yc.forEach(y=>{lay(r.kho,x=>x.it===y.it&&x.tt===y.tt,y.q).forEach(x=>{them(p.con,{...x,noi:p.noi});p.xuat[y.it]=(p.xuat[y.it]||0)+x.q});ten.push(`${y.q} ${tenMon(r,y.it)} ${y.tt.toLowerCase()}`)});
- const n=tong(p.yc);r.ra+=n;ghi(r,`${LOAI[p.l][0]} ${p.id}: ${ten.join(', ')} → ${p.noi}`,{nv:LOAI[p.l][0],tu:KHO,den:p.noi,ct:p.yc});ghi(p,`Đã giao ${n} món, thẻ RFID vẫn ở rổ`)}
-function chuyen(p,it,tu,tt,q,den,tt2,gc){const r=roi(p.ro);lay(p.con,x=>x.it===it&&x.noi===tu&&x.tt===tt,q).forEach(x=>them(p.con,{...x,noi:den,tt:tt2}));
+ const n=tong(p.yc);r.ra+=n;ghi(r,`${LOAI[p.l][0]} ${p.id}: ${ten.join(', ')} → ${p.noi}`,{nv:LOAI[p.l][0],tu:KHO,den:p.noi,ct:p.yc});ghi(p,`Đã giao ${n} món, thẻ RFID vẫn ở nhóm`)}
+function chuyen(p,it,tu,tt,q,den,tt2,gc){const r=roi(p.ro);lay(p.con,x=>x.it===it&&x.noi===tu&&x.tt===tt,q).forEach(x=>them(p.con,{...x,noi:den,tt:tt2,gc:gc||x.gc||''}));
  const v=`Chuyển ${q} ${tenMon(r,it)} từ ${tu} sang ${den}`+(tt2!==tt?`, đổi sang ${tt2.toLowerCase()}`:'')+(gc?` · ${gc}`:'');ghi(p,v);ghi(r,`${p.id}: ${v}`,{nv:'Chuyển studio',tu,den,ct:[{it,tt:tt2,q}]})}
 function nhanVe(p,ds,gc){const r=roi(p.ro),ct=[],tuDau=new Set();let n=0;const ten=[];ds.forEach(({it,noi,a,b})=>{
-  const vao=(l,tt)=>l.forEach(x=>{const{noi:_,...y}=x;them(r.kho,{...y,tt});p.tra[it]=(p.tra[it]||0)+x.q;n+=x.q});
+  const vao=(l,tt)=>l.forEach(x=>{const{noi:_,...y}=x;them(r.kho,{...y,tt,gc:tt===TT[1]&&gc?gc:y.gc||''});p.tra[it]=(p.tra[it]||0)+x.q;n+=x.q});
   // hàng đã dùng lấy từ phần đã dùng trước, còn thiếu thì lấy từ phần nguyên seal (vừa bị mở ở ngoài)
   vao(lay(p.con,x=>x.it===it&&x.noi===noi&&x.tt===TT[0],a),TT[0]);
   const c=Math.min(b,tong(p.con,x=>x.it===it&&x.noi===noi&&x.tt===TT[1]));vao(lay(p.con,x=>x.it===it&&x.noi===noi&&x.tt===TT[1],c),TT[1]);vao(lay(p.con,x=>x.it===it&&x.noi===noi,b-c),TT[1]);
   if(a)ten.push(`${a} ${tenMon(r,it)} nguyên seal`);if(b)ten.push(`${b} ${tenMon(r,it)} đã dùng`);tuDau.add(noi);if(a)ct.push({it,tt:TT[0],q:a});if(b)ct.push({it,tt:TT[1],q:b})});
  r.ve+=n;const v=`Nhập lại kho ${n} món: ${ten.join(', ')}`+(gc?` · ${gc}`:'');ghi(p,v);ghi(r,`${p.id}: ${v}`,{nv:'Nhập lại kho',tu:[...tuDau].join(', '),den:KHO,ct});return n}
 
-/* cảnh dựng sẵn theo ví dụ rổ son: nhap → xuat → chuyen → tra */
-function canh(c){S={ma:{},ro:[],px:[]};const f={epc:'E2003412000000000000B001',ten:'Rổ son',kv:KV[0],ngay:homnay(),sp:[{sp:'SP-0301',pl:[['Son hồng',5],['Son đỏ',3],['Son cam',2]].map(([n,q])=>({n,q,tt:TT[0],hsd:'31/12/2027'}))}]};
+/* cảnh dựng sẵn theo ví dụ nhóm son: nhap → xuat → chuyen → tra */
+function canh(c){S={ma:{},ro:[],px:[]};const f={epc:'E2003412000000000000B001',ten:'Nhóm son',kv:KV[0],ngay:homnay(),sp:[{sp:'SP-0301',pl:[['Son hồng',5],['Son đỏ',3],['Son cam',2]].map(([n,q])=>({n,q,tt:TT[0],hsd:'31/12/2027'}))}]};
  const r=moiRo(f);nhapRo(r,f);const b=['nhap','xuat','chuyen','tra'].indexOf(c);
  if(b>0){const p=taoPhieu('studio',r,[{it:'SP-0301-02',tt:TT[0],q:2}],{noi:'Stu 2',gc:'Phục vụ Live'});
   if(b>1)chuyen(p,'SP-0301-02','Stu 2',TT[0],1,'Stu 3',TT[0],'');
@@ -82,26 +82,26 @@ const dem=(k,max,v=0)=>{Q[k]=Math.min(Q[k]??v,max);return`<span class="ro-st"><b
 const SONG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
 const RO_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 10a1.5 1.5 0 0 1-1.5 1.2h-11A1.5 1.5 0 0 1 5 19zM8 9l3-5.5M16 9l-3-5.5M9 13v3.5M15 13v3.5"/></svg>';
 const vun=(a,b)=>`<div class="ro-vun"><button type="button" data-ro="di|${a[0]}" aria-label="Quay lại">‹</button><a data-ro="di|${a[0]}">${a[1]}</a><em>›</em><b>${t(b)}</b></div>`;
-const bangCt=(r,x,gon)=>gon?x.ct.map(c=>`${t(tenMon(r,c.it))} · ${c.tt} × ${c.q}`).join('<br>'):`<table class="ro-t ro-ct"><thead><tr><th>Mã món con</th><th>Phân loại</th><th>Tình trạng</th><th class="n">Số lượng</th></tr></thead><tbody>${x.ct.map(c=>`<tr><td>${c.it}</td><td><b>${t(tenMon(r,c.it))}</b></td><td>${c.tt}</td><td class="n">${c.q}</td></tr>`).join('')}</tbody></table>`;
+const bangCt=(r,x,gon)=>gon?x.ct.map(c=>`${t(tenMon(r,c.it))} · ${c.tt} × ${c.q}${c.gc?` (${t(c.gc)})`:''}`).join('<br>'):`<table class="ro-t ro-ct"><thead><tr><th>Mã món con</th><th>Phân loại</th><th>Tình trạng</th><th class="n">Số lượng</th></tr></thead><tbody>${x.ct.map(c=>`<tr><td>${c.it}</td><td><b>${t(tenMon(r,c.it))}</b></td><td>${c.tt}${c.gc?`<small>${t(c.gc)}</small>`:''}</td><td class="n">${c.q}</td></tr>`).join('')}</tbody></table>`;
 const lichSu=ls=>`<ol class="ro-ls">${ls.map(x=>`<li>${t(x.v)}<small>${x.t} · ${t(x.ai)}</small></li>`).join('')}</ol>`;
 
-// bảng món con của một rổ: dùng ở chi tiết rổ, tra cứu, dòng mở rộng của Đơn vị, màn điện thoại
+// bảng món con của một nhóm: dùng ở chi tiết nhóm, tra cứu, dòng mở rộng của Đơn vị, màn điện thoại
 function bangMon(r,gon){const ds=mon(r);return`<div class="ro-cuon"><table class="ro-t"><thead><tr><th>Món con</th>${gon?'':'<th>Hạn gần nhất</th>'}<th class="n">Nguyên seal</th><th class="n">Đã dùng</th><th class="n">Trong kho</th><th>Đang ở ngoài</th></tr></thead><tbody>${ds.map(it=>{const k=r.kho.filter(x=>x.it===it),n=ngoai(r,it),h=[...k].sort((a,b)=>thuTu(a)-thuTu(b))[0];
- return`<tr><td data-l="Món con"><b>${t(tenMon(r,it))}</b><small>${it}</small></td>${gon?'':`<td data-l="Hạn gần nhất">${h&&h.hsd||'–'}</td>`}<td class="n" data-l="Nguyên seal">${tong(k,x=>x.tt===TT[0])}</td><td class="n" data-l="Đã dùng">${tong(k,x=>x.tt===TT[1])}</td><td class="n" data-l="Trong kho"><b>${tong(k)}</b></td><td data-l="Đang ở ngoài">${n.length?huy(gomNoi(n),'v'):'–'}</td></tr>`}).join('')}</tbody>
+ return`<tr><td data-l="Món con"><b>${t(tenMon(r,it))}</b><small>${it}</small>${k.filter(x=>x.gc).map(x=>`<small class="ro-gcm">${x.q} ${x.tt.toLowerCase()}: ${t(x.gc)}</small>`).join('')}</td>${gon?'':`<td data-l="Hạn gần nhất">${h&&h.hsd||'–'}</td>`}<td class="n" data-l="Nguyên seal">${tong(k,x=>x.tt===TT[0])}</td><td class="n" data-l="Đã dùng">${tong(k,x=>x.tt===TT[1])}</td><td class="n" data-l="Trong kho"><b>${tong(k)}</b></td><td data-l="Đang ở ngoài">${n.length?huy(gomNoi(n),'v'):'–'}</td></tr>`}).join('')}</tbody>
  <tfoot><tr><td>Cộng ${ds.length} món con</td>${gon?'':'<td></td>'}<td class="n">${tong(r.kho,x=>x.tt===TT[0])}</td><td class="n">${tong(r.kho,x=>x.tt===TT[1])}</td><td class="n"><b>${tong(r.kho)}</b></td><td>${tong(ngoai(r))} món</td></tr></tfoot></table></div>`}
-const trangThai=r=>tong(r.kho)?huy('Trong kho','x'):ngoai(r).length?huy('Đang ở ngoài hết','v'):huy('Rổ trống','');
+const trangThai=r=>tong(r.kho)?huy('Trong kho','x'):ngoai(r).length?huy('Đang ở ngoài hết','v'):huy('Nhóm trống','');
 
-/* ---------- trang chi tiết rổ ---------- */
+/* ---------- trang chi tiết nhóm ---------- */
 let tab='mon';
 function trangRo(r){const V=vung(),n=ngoai(r),hienPx=phieuCua(r);
  const dot=[...r.kho,...n].reduce((o,x)=>{const k=x.d+'|'+x.it;(o[k]??={d:x.d,it:x.it,hsd:x.hsd,k:0,n:0})[x.noi?'n':'k']+=x.q;return o},{});
  const than={mon:()=>bangMon(r),
   dot:()=>`<div class="ro-cuon"><table class="ro-t"><thead><tr><th>Ngày nhập</th><th>Món con</th><th>Hạn dùng</th><th class="n">Trong kho</th><th class="n">Ở ngoài</th></tr></thead><tbody>${Object.values(dot).map(x=>`<tr><td data-l="Ngày nhập">${x.d}</td><td data-l="Món con"><b>${t(tenMon(r,x.it))}</b><small>${x.it}</small></td><td data-l="Hạn dùng">${x.hsd||'–'}</td><td class="n" data-l="Trong kho">${x.k}</td><td class="n" data-l="Ở ngoài">${x.n}</td></tr>`).join('')}</tbody></table></div><p class="ro-g">Khi xuất, hệ thống lấy đợt hết hạn sớm nhất trước. Hàng trả về giữ nguyên ngày nhập gốc.</p>`,
-  px:()=>hienPx.length?`<div class="ro-cuon"><table class="ro-t"><thead><tr><th>Phiếu</th><th>Nơi nhận</th><th class="n">Đã xuất</th><th class="n">Chưa trả</th><th></th></tr></thead><tbody>${hienPx.map(p=>`<tr data-ro="di|/ro/phieu/${p.id}" class="ro-bam"><td data-l="Phiếu"><b>${p.id}</b><small>${LOAI[p.l][0]}</small></td><td data-l="Nơi nhận">${t(p.con.length?gomNoi(p.con):p.noi)}</td><td class="n" data-l="Đã xuất">${Object.values(p.xuat).reduce((a,b)=>a+b,0)}</td><td class="n" data-l="Chưa trả">${tong(p.con)}</td><td>${ttPhieu(p)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="ro-g">Chưa có phiếu nào lấy hàng từ rổ này.</p>',
+  px:()=>hienPx.length?`<div class="ro-cuon"><table class="ro-t"><thead><tr><th>Phiếu</th><th>Nơi nhận</th><th class="n">Đã xuất</th><th class="n">Chưa trả</th><th></th></tr></thead><tbody>${hienPx.map(p=>`<tr data-ro="di|/ro/phieu/${p.id}" class="ro-bam"><td data-l="Phiếu"><b>${p.id}</b><small>${LOAI[p.l][0]}</small></td><td data-l="Nơi nhận">${t(p.con.length?gomNoi(p.con):p.noi)}</td><td class="n" data-l="Đã xuất">${Object.values(p.xuat).reduce((a,b)=>a+b,0)}</td><td class="n" data-l="Chưa trả">${tong(p.con)}</td><td>${ttPhieu(p)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="ro-g">Chưa có phiếu nào lấy hàng từ nhóm này.</p>',
   ls:()=>lichSu(r.ls)};
  V.innerHTML=`<div class="rfc">${vun([dsDonVi(),'Đơn vị'],r.ten+' · '+r.id)}
- <section class="ro-toi"><span class="ro-ic">${RO_SVG}</span><div class="ro-dan"><small>RFID chung · 1 thẻ cho cả rổ</small><h1>${t(r.ten)} · ${r.id}</h1><p>${r.epc}</p><p>${t(r.kv)}</p></div>${trangThai(r)}</section>
- <section class="ro-so"><div><span>Trong kho</span><b>${tong(r.kho)}</b><small>món</small></div><div><span>Đang ở ngoài</span><b>${tong(n)}</b><small>${t(gomNoi(n))||'không có'}</small></div><div><span>Món con</span><b>${mon(r).length}</b><small>phân loại</small></div><div><span>Thẻ RFID</span><b>1</b><small>dán ở rổ</small></div></section>
+ <section class="ro-toi"><span class="ro-ic">${RO_SVG}</span><div class="ro-dan"><small>RFID chung · 1 thẻ cho cả nhóm</small><h1>${t(r.ten)} · ${r.id}</h1><p>${r.epc}</p><p>${t(r.kv)}</p></div>${trangThai(r)}</section>
+ <section class="ro-so"><div><span>Trong kho</span><b>${tong(r.kho)}</b><small>món</small></div><div><span>Đang ở ngoài</span><b>${tong(n)}</b><small>${t(gomNoi(n))||'không có'}</small></div><div><span>Món con</span><b>${mon(r).length}</b><small>phân loại</small></div><div><span>Thẻ RFID</span><b>1</b><small>của nhóm</small></div></section>
  <div class="ro-nut">${nut('moxuat|studio|'+r.id,'Xuất studio','p')}${nut('moxuat|muon|'+r.id,'Cho mượn')}${nut('moxuat|vc|'+r.id,'Vận chuyển')}${nut('nhapthem|'+r.id,'＋ Nhập bổ sung')}${nut('excel|'+r.id,'Xuất Excel')}<i></i>${nut('giam|mat|'+r.id,'Báo thất lạc')}${nut('giam|huy|'+r.id,'Tiêu hủy','d')}</div>
  <section class="ro-the"><div class="ro-tab">${[['mon','Món con'],['dot','Đợt nhập'],['px','Phiếu xuất ('+hienPx.length+')'],['ls','Lịch sử']].map(([k,v])=>`<button type="button" data-ro="tab|${k}" class="${k===tab?'on':''}">${v}</button>`).join('')}</div>${than[tab]()}</section></div>`;
  document.title=r.id+' – Prototype'}
@@ -121,42 +121,42 @@ function trangPhieu(p){const V=vung(),r=roi(p.ro),its=Object.keys(p.xuat),tx=Obj
  ${trave&&p.con.length?`<section class="ro-the"><header class="ro-dau"><div><h2>Nhập lại kho</h2><p>Đếm hàng nhận về, ghi theo từng tình trạng. Trả thiếu cũng được, phần còn lại vẫn nằm ở phiếu.</p></div></header>
  <div class="ro-cuon"><table class="ro-t"><thead><tr><th>Món con</th><th>Đang ở</th><th class="n">Chưa trả</th><th>Về nguyên seal</th><th>Về đã dùng</th></tr></thead><tbody>${H.map((h,i)=>`<tr><td data-l="Món con"><b>${t(tenMon(r,h.it))}</b><small>${h.it}</small></td><td data-l="Đang ở">${t(h.noi)}</td><td class="n" data-l="Chưa trả">${h.q}</td><td data-l="Về nguyên seal">${dem('a'+i,h.a)}</td><td data-l="Về đã dùng">${dem('b'+i,h.q)}</td></tr>`).join('')}</tbody></table></div>
  ${f1('Ghi chú',o1('gc',Q.gc||'','vd: 1 thỏi đã mở để quay'))}
- <div class="ro-quet ${quetDung?'ok':''}">${SONG}<span>${quetDung?`Đúng rổ <b>${t(r.ten)} · ${r.id}</b>`:'Quét thẻ của rổ để chắc là trả đúng rổ'}</span>${quetDung?'':nut('quettra','Giả lập quét rổ')}</div>
+ <div class="ro-quet ${quetDung?'ok':''}">${SONG}<span>${quetDung?`Đúng nhóm <b>${t(r.ten)} · ${r.id}</b>`:'Quét thẻ của nhóm để chắc là trả đúng nhóm'}</span>${quetDung?'':nut('quettra','Giả lập quét thẻ nhóm')}</div>
  <div class="ro-cuoi"><span id="roTom"></span>${nut('trave|','Hủy')}${nut('nhanve|'+p.id,'Xác nhận nhập lại kho','p','id="roOk"')}</div></section>`:''}
  <section class="ro-the"><header class="ro-dau"><h2>Lịch sử</h2></header>${lichSu(p.ls)}</section></div>`;
  trangPhieu.H=H;document.title=p.id+' – Prototype';
  sauDem=k=>{if(!trave)return;if(k){const i=k.slice(1),h=H[i];if(h&&(Q['a'+i]||0)+(Q['b'+i]||0)>h.q){const kia=(k[0]==='a'?'b':'a')+i;Q[kia]=h.q-Q[k];const e=$(`[data-rq="${kia}"]`);if(e)e.value=Q[kia]}}
-  const n=tongVe(),b=$('#roOk'),th=[n?'':'số lượng',quetDung?'':'quét rổ'].filter(Boolean);$('#roTom').textContent=th.length?'Còn thiếu: '+th.join(', '):`Nhập lại ${n} món`;b.disabled=th.length>0};
+  const n=tongVe(),b=$('#roOk'),th=[n?'':'số lượng',quetDung?'':'quét thẻ nhóm'].filter(Boolean);$('#roTom').textContent=th.length?'Còn thiếu: '+th.join(', '):`Nhập lại ${n} món`;b.disabled=th.length>0};
  if(trave&&p.con.length)sauDem()}
 
-/* ---------- nhập rổ: dùng chung form Gắn thẻ của RFID riêng, chỉ khối Phân loại khác ---------- */
-let cu='';                            // mã rổ đã có, khi quét lại để nhập bổ sung
+/* ---------- nhập nhóm: dùng chung form Gắn thẻ của RFID riêng, chỉ khối Phân loại khác ---------- */
+let cu='';                            // mã nhóm đã có, khi quét lại để nhập bổ sung
 const epcMoi=()=>'E2003412000000000000B'+String(S.ro.length+1).padStart(3,'0');
 const MAU={sp:['Mi giả tự nhiên (hàng mẫu)','Mây Atelier'],pl:[['2mm',10],['6mm',6],['8mm',4]].map(([n,q])=>({n,q,tt:TT[0]}))};
 const kieu=()=>WEB&&!/\/new$/.test(trU)?'khongthe':sau.chung?'chung':'rieng';
 const quet=id=>{cu=id&&roi(id)?roi(id).id:'';THE=[cu?roi(cu).epc:epcMoi()]};
 const dat=q=>{cu='';sau.chung=q.get('kieu')==='chung';if(!sau.chung)return;THE=[];if(q.get('ro')&&roi(q.get('ro')))quet(q.get('ro'));else if(q.get('mau')){quet('');PL=MAU.pl.map(x=>({...x}))}};
-const tieuDe=()=>!THE.length?'Quét thẻ dán ở rổ':cu?`Nhập bổ sung vào ${roi(cu).ten} · ${cu}`:'Đang gán thông tin cho 1 rổ mới';
-const baoRo=r=>`<div class="rfc"><section class="ro-bao"><p><b>Rổ này đã có trong hệ thống: nhập bổ sung.</b> Giữ nguyên thẻ và mã món con, chỉ ghi thêm một đợt nhập mới. Hiện còn ${tong(r.kho)} món trong kho.</p>${bangMon(r,1)}</section></div>`;
+const tieuDe=()=>!THE.length?'Quét thẻ của nhóm':cu?`Nhập bổ sung vào ${roi(cu).ten} · ${cu}`:'Đang gán thông tin cho 1 nhóm mới';
+const baoRo=r=>`<div class="rfc"><section class="ro-bao"><p><b>Nhóm này đã có trong hệ thống: nhập bổ sung.</b> Giữ nguyên thẻ và mã món con, chỉ ghi thêm một đợt nhập mới. Hiện còn ${tong(r.kho)} món trong kho.</p>${bangMon(r,1)}</section></div>`;
 function banner(){const V=vung();$('#roBao',V)?.remove();if(!THE.length)cu='';if(kieu()!=='chung')cu='';const kv=oKhuVuc();if(kv)kv.disabled=!!cu;
  if(!cu)return;const r=roi(cu),d=document.createElement('div');d.id='roBao';d.innerHTML=baoRo(r);$('[data-epc-list]',V).closest('form>div').after(d);
  if(kv){if(![...kv.options].some(o=>o.text===r.kv))kv.add(new Option(r.kv,r.kv));kv.selectedIndex=[...kv.options].findIndex(o=>o.text===r.kv)}}
 // mã xem trước: đã có thì dùng lại, chưa có thì số kế tiếp
 function maXem(ten,n,pl,ma){if(!ten)return'Chọn sản phẩm để có mã';if(!n.trim())return'';const s=dsSP().find(x=>x[1]===ten),sp=s?s[0]:ma||'SP-'+String(301+dsSP().length).padStart(4,'0'),d=S.ma[sp]||[],k=d.findIndex(x=>bo(x)===bo(n));if(k>=0)return`${sp}-${so(k+1)} · mã đã có`;
  const moi=[];pl.forEach(x=>{if(!d.some(y=>bo(y)===bo(x.n))&&!moi.includes(bo(x.n)))moi.push(bo(x.n))});return`${sp}-${so(d.length+moi.indexOf(bo(n))+1)} · mã mới`}
-// f: {epc, sp (tên), hieu, kv, ngay, hsd, pl:[{n,q,tt}]}
+// f: {epc, sp (tên), hieu, kv, ngay, hsd, pl:[{n,q,tt,gc}]}
 function nhap(f){let s=dsSP().find(x=>x[1]===f.sp);if(!s){s=[f.ma||'SP-'+String(301+dsSP().length).padStart(4,'0'),f.sp,f.hieu||''];(S.sp??=[]).push(s)}
- const co=roi(f.epc),ten=f.sp.replace(/\s*\(.*?\)\s*$/,'').split(' ').slice(0,5).join(' '),r=co||moiRo({epc:f.epc,ten:'Rổ '+ten.charAt(0).toLowerCase()+ten.slice(1),kv:f.kv});
- const n=nhapRo(r,{ngay:f.ngay||homnay(),sp:[{sp:s[0],pl:f.pl.map(x=>({n:x.n.trim(),q:x.q,tt:x.tt||TT[0],hsd:f.hsd}))}]});cu='';tab='mon';xong('/ro/'+r.id,`Đã nhập ${n} món vào ${r.ten}${co?' (nhập bổ sung)':''}. Vẫn chỉ 1 thẻ RFID.`)}
+ const co=roi(f.epc),ten=f.sp.replace(/\s*\(.*?\)\s*$/,'').split(' ').slice(0,5).join(' '),r=co||moiRo({epc:f.epc,ten:'Nhóm '+ten.charAt(0).toLowerCase()+ten.slice(1),kv:f.kv});
+ const n=nhapRo(r,{ngay:f.ngay||homnay(),sp:[{sp:s[0],pl:f.pl.map(x=>({n:x.n.trim(),q:x.q,tt:x.tt||TT[0],gc:(x.gc||'').trim(),hsd:f.hsd}))}]});cu='';tab='mon';xong('/ro/'+r.id,`Đã nhập ${n} món vào ${r.ten}${co?' (nhập bổ sung)':''}. Vẫn chỉ 1 thẻ RFID.`)}
 
-/* ---------- chọn món trong rổ, gắn vào các trang xuất có sẵn của hệ thống ---------- */
+/* ---------- chọn món trong nhóm, gắn vào các trang xuất có sẵn của hệ thống ---------- */
 let P=null;                          // {l, ro}
 const dongChon=()=>{const r=P&&P.ro&&roi(P.ro);if(!r)return[];return mon(r).flatMap(it=>TT.map(tt=>({it,tt,q:Q[it+'|'+tt]||0}))).filter(x=>x.q)};
 function chonMon(){const e=$('#roChon');if(!e)return;const r=P.ro&&roi(P.ro);
- if(!r){e.innerHTML=`<div class="rfc ro-trong">${SONG}<p><b>Quét thẻ riêng hoặc quét rổ</b></p><p class="ro-g">Quét rổ thì hiện danh sách món bên trong để chọn số lượng.</p><div class="ro-nut g">${S.ro.slice(0,3).map(x=>nut('quetchon|'+x.id,`＋ Giả lập quét ${t(x.ten)}`)).join('')}</div><div class="ro-tim">${o1('timmon','','Không nhớ món ở rổ nào? Gõ tên món','autocomplete="off"')}<div id="roTim"></div></div></div>`;return}
+ if(!r){e.innerHTML=`<div class="rfc ro-trong">${SONG}<p><b>Quét thẻ riêng hoặc quét thẻ nhóm</b></p><p class="ro-g">Quét thẻ nhóm thì hiện danh sách món bên trong để chọn số lượng.</p><div class="ro-nut g">${S.ro.slice(0,3).map(x=>nut('quetchon|'+x.id,`＋ Giả lập quét ${t(x.ten)}`)).join('')}</div><div class="ro-tim">${o1('timmon','','Không nhớ món ở nhóm nào? Gõ tên món','autocomplete="off"')}<div id="roTim"></div></div></div>`;return}
  const d=mon(r).flatMap(it=>TT.map(tt=>({it,tt,c:tong(r.kho,x=>x.it===it&&x.tt===tt)}))).filter(x=>x.c);
- e.innerHTML=`<div class="rfc ro-kh"><header class="ro-dau"><div><h2>${t(r.ten)} · ${r.id}</h2><p>${r.epc} · còn ${tong(r.kho)} món</p></div><button type="button" class="ro-x" data-ro="bochon" title="Bỏ rổ này">×</button></header>
- <div class="ro-cuon"><table class="ro-t"><thead><tr><th>Món con</th><th>Tình trạng</th><th class="n">Còn</th><th>Lấy ra</th></tr></thead><tbody>${d.map(x=>`<tr><td data-l="Món con"><b>${t(tenMon(r,x.it))}</b><small>${x.it}</small></td><td data-l="Tình trạng">${x.tt}</td><td class="n" data-l="Còn">${x.c}</td><td data-l="Lấy ra">${dem(x.it+'|'+x.tt,x.c)}</td></tr>`).join('')||'<tr><td colspan="4">Rổ này đang trống.</td></tr>'}</tbody></table></div><p class="ro-g">Thẻ RFID ở lại rổ. Món lấy ra không mang theo tem.</p></div>`;sauDem=tomXuat;tomXuat()}
+ e.innerHTML=`<div class="rfc ro-kh"><header class="ro-dau"><div><h2>${t(r.ten)} · ${r.id}</h2><p>${r.epc} · còn ${tong(r.kho)} món</p></div><button type="button" class="ro-x" data-ro="bochon" title="Bỏ nhóm này">×</button></header>
+ <div class="ro-cuon"><table class="ro-t"><thead><tr><th>Món con</th><th>Tình trạng</th><th class="n">Còn</th><th>Lấy ra</th></tr></thead><tbody>${d.map(x=>`<tr><td data-l="Món con"><b>${t(tenMon(r,x.it))}</b><small>${x.it}</small></td><td data-l="Tình trạng">${x.tt}</td><td class="n" data-l="Còn">${x.c}</td><td data-l="Lấy ra">${dem(x.it+'|'+x.tt,x.c)}</td></tr>`).join('')||'<tr><td colspan="4">Nhóm này đang trống.</td></tr>'}</tbody></table></div><p class="ro-g">Thẻ RFID ở lại nhóm. Món lấy ra không mang theo tem.</p></div>`;sauDem=tomXuat;tomXuat()}
 const nutGui=()=>$$('button',vung()).filter(b=>!b.closest('.rfc')).find(b=>b.dataset.ro==='gui'||/^(Mang ra \d|Gửi yêu cầu|Tạo phiếu vận chuyển|Xuất \d)/.test(chu(b)));
 function noiNhan(){const V=vung();if(P.l==='vc')return'?';if(P.l==='xk'){const s=$('select',V);return s&&s.selectedIndex>0?s.options[s.selectedIndex].text:''}
  const c=$$('[role=combobox]',V).filter(x=>!x.closest('.rfc'))[0],x=chu(c);return/^(Chọn|Tìm|Gõ)/.test(x)?'':STU.find(y=>P.l==='studio'&&x.startsWith(y))||x}
@@ -165,7 +165,7 @@ function tomXuat(){if(!P||!$('#roChon'))return;const r=P.ro&&roi(P.ro),b=nutGui(
  if(!r){if(b.dataset.ro){delete b.dataset.ro;b.lastChild.textContent=b.dataset.goc;b.disabled=P.l!=='vc'}return}
  const n=tong(dongChon()),noi=noiNhan(),th=[];if(!noi)th.push({studio:'vị trí studio',muon:'người mượn',xk:'lý do'}[P.l]);if(!n)th.push('số lượng món');
  b.dataset.ro='gui';b.disabled=th.length>0;const ten={studio:`Mang ra ${n} món`,muon:`Gửi yêu cầu ${n} món`,vc:`Tạo phiếu ${n} món`,xk:`Xuất ${n} món`}[P.l];if(chu(b)!==ten)b.textContent=ten;if(gc)gc.textContent=th.length?'Còn thiếu: '+th.join(', '):'Sẵn sàng';
- $$('h3,[data-slot=card-title],p',vung()).filter(x=>!x.closest('.rfc')).forEach(x=>{const c=chu(x);if(/^\d+ đơn vị sẽ mang ra|^\d+ món sẽ mang ra/.test(c))x.textContent=`${n} món sẽ mang ra`;else if(/^Đơn vị cần xuất|^Món cần xuất/.test(c))x.textContent=`Món cần xuất (${n})`;else if(/^Đã quét \(/.test(c))x.textContent='Đã quét (1 rổ)';else if(/^\d+ sản phẩm · \d+ (đơn vị|món)/.test(c))x.textContent=`1 sản phẩm · ${n} món (tối đa 200)`;else if(/^\d+ (đơn vị|món) · \d+ sản phẩm$/.test(c))x.textContent=`${n} món · 1 sản phẩm`})}
+ $$('h3,[data-slot=card-title],p',vung()).filter(x=>!x.closest('.rfc')).forEach(x=>{const c=chu(x);if(/^\d+ đơn vị sẽ mang ra|^\d+ món sẽ mang ra/.test(c))x.textContent=`${n} món sẽ mang ra`;else if(/^Đơn vị cần xuất|^Món cần xuất/.test(c))x.textContent=`Món cần xuất (${n})`;else if(/^Đã quét \(/.test(c))x.textContent='Đã quét (1 nhóm)';else if(/^\d+ sản phẩm · \d+ (đơn vị|món)/.test(c))x.textContent=`1 sản phẩm · ${n} món (tối đa 200)`;else if(/^\d+ (đơn vị|món) · \d+ sản phẩm$/.test(c))x.textContent=`${n} món · 1 sản phẩm`})}
 
 /* ---------- chèn vào trang có sẵn ---------- */
 const cho=(html,mocCuoi,truoc)=>{const d=document.createElement('div');d.className='ro-chen';d.innerHTML=html;mocCuoi.parentElement.insertBefore(d,truoc?mocCuoi:mocCuoi.nextSibling);return d};
@@ -177,16 +177,28 @@ function hang(tb,o,mo_){const th=[...tb.tHead.rows[0].cells],b=tb.tBodies[0],m=[
 const oTen=(a,b)=>`<div class="rfc ro-ot"><span class="ro-ic">${RO_SVG}</span><span><b>${t(a)}</b><small>${b}</small></span></div>`;
 const cong=(e,n)=>{if(e)e.textContent=+e.textContent.replace(/\D/g,'')+n};
 
+// đổi sang / từ Không RFID là trang khác nên chụp lại những gì đã nhập rồi điền lại
+let GIU=null;
+const oCoNhan=()=>$$('main [data-slot=field]',root).filter(f=>!f.closest('#pl')).map(f=>[chu($('label',f)).replace(/\s*\*$/,''),$('input:not([type=file]),textarea,select',f)]).filter(([n,e])=>n&&e&&!/^(Số lượng|Sản phẩm)$/.test(n));
+const oTich=()=>$$('[role=checkbox]:not([data-slot=checkbox]),[role=radio]',vung()).filter(e=>!e.closest('.rfc'));
+const chup=()=>({sp:coSP?[ddSP('Tên sản phẩm'),ddSP('Thương hiệu')]:null,pl:PL,o:oCoNhan().map(([n,e])=>[n,e.tagName==='SELECT'?e.options[e.selectedIndex]?.text||'':e.value]),tich:oTich().filter(e=>e.getAttribute('aria-checked')==='true').map(chu)});
+function traLai(){const g=GIU;GIU=null;if(g.sp&&tr.a['@sp']){coSP=true;doi(tr.a['@sp'][1],'@sp');ghiSP(g.sp)}
+ PL=g.pl.map(x=>({...x,tt:x.tt||TT[0]}));khungPL();
+ const m=Object.fromEntries(g.o);oCoNhan().forEach(([n,e])=>{const v=m[n];if(!v)return;if(e.tagName!=='SELECT'){e.value=v;return}let i=[...e.options].findIndex(o=>o.text===v);if(i<0&&/^Khu vực/.test(n)){e.add(new Option(v,v));i=e.options.length-1}if(i>=0)e.selectedIndex=i});
+ oTich().filter(e=>(e.getAttribute('aria-checked')==='true')!==g.tich.includes(chu(e))).forEach(oChon);kiemThe()}
+
 function sau(u,q){
  if(!WEB)return;const V=vung();if(q){P=null;if(q.get('canh'))canh(q.get('canh'))}
  const coRo=q&&q.get('ro');
- if(/\/(waiting|tags)\/new$/.test(u)){const f=$('form',V);if(!f)return;
-  const c=sau.chung,d=cho(`<div class="rfc ro-kieu" role="radiogroup" aria-label="Kiểu thẻ"><button type="button" role="radio" aria-checked="${!c}" data-ro="kieu|" class="${c?'':'on'}"><b>RFID riêng</b><small>1 món = 1 thẻ · túi, quần áo, đồ giá trị cao</small></button><button type="button" role="radio" aria-checked="${c}" data-ro="kieu|1" class="${c?'on':''}"><b>RFID chung</b><small>1 rổ = 1 thẻ · son, mi giả, đồ nhỏ số lượng nhiều</small></button></div>`,f,true);
+ if(/\/(waiting|tags)\/(new|untagged)$/.test(u)){const f=$('form',V);if(!f)return;
+  // 1 form dùng chung, 3 nút chọn cách gán thẻ; phần khác nhau chỉ là thẻ, Phân loại và Tình trạng
+  const k=kieu(),c=k==='chung',d=cho(`<div class="rfc ro-kieu" role="radiogroup" aria-label="Cách gán thẻ">${[['rieng','','RFID riêng','1 món = 1 thẻ','túi, quần áo, đồ giá trị cao'],['chung','1','RFID chung','1 nhóm = 1 thẻ','rổ, hộp, túi zip đựng son, mi giả'],['khongthe','khong','Không RFID','nhập tay, không thẻ','hàng event, hàng trả brand']].map(([m,a,ten,g,vd])=>`<button type="button" role="radio" aria-checked="${k===m}" data-ro="kieu|${a}" class="${k===m?'on':''}"><b>${ten}</b><small>${g}<i> · ${vd}</i></small></button>`).join('')}</div>`,f,true);
+  if(q&&GIU)traLai();
   d.style.marginBottom='0';if(q&&c&&q.get('mau')&&tr.a['@sp']){coSP=true;doi(tr.a['@sp'][1],'@sp');ghiSP(MAU.sp);const kv=oKhuVuc();if(kv)kv.selectedIndex=1;const h=$$('[data-slot=field]',vung()).find(x=>/^Hạn sử dụng/.test(chu($('label',x))));if(h)$('input',h).value='31/12/2027';kiemThe()}return}
  if(/\/search$/.test(u)){const o=$$('input,textarea',V).filter(i=>/^EPC/.test(i.ariaLabel||'')),the_=$$('main>div',root).filter(x=>/EPC/.test(chu(x)))[1];
   sau.tra=coRo||(q?'':sau.tra);const r=sau.tra&&roi(sau.tra);
   if(the_){if(r)setTimeout(()=>o.forEach(i=>{i.value=r.epc;i.setAttribute('value',r.epc)}),0);
-   const d=cho(r?`<div class="rfc"><section class="ro-the"><header class="ro-dau"><div class="ro-ot"><span class="ro-ic">${RO_SVG}</span><span><b>${t(r.ten)} · ${r.id}</b><small>RFID chung · ${t(r.kv)}</small></span></div>${trangThai(r)}</header><p class="ro-g">Thẻ này là của một rổ. Bên trong có ${mon(r).length} món con:</p>${bangMon(r)}<div class="ro-nut">${nut('di|/ro/'+r.id,'Xem chi tiết rổ','p')}${nut('moxuat|studio|'+r.id,'Xuất studio')}${nut('nhapthem|'+r.id,'Nhập bổ sung')}</div></section></div>`
+   const d=cho(r?`<div class="rfc"><section class="ro-the"><header class="ro-dau"><div class="ro-ot"><span class="ro-ic">${RO_SVG}</span><span><b>${t(r.ten)} · ${r.id}</b><small>RFID chung · ${t(r.kv)}</small></span></div>${trangThai(r)}</header><p class="ro-g">Thẻ này là của một nhóm. Bên trong có ${mon(r).length} món con:</p>${bangMon(r)}<div class="ro-nut">${nut('di|/ro/'+r.id,'Xem chi tiết nhóm','p')}${nut('moxuat|studio|'+r.id,'Xuất studio')}${nut('nhapthem|'+r.id,'Nhập bổ sung')}</div></section></div>`
     :`<div class="rfc ro-nut">${S.ro.slice(0,3).map(x=>nut('tra|'+x.id,`＋ Giả lập quét ${t(x.ten)} · ${x.id}`)).join('')}</div>`,the_);d.style.marginTop='16px';
    if(r){let s=d.nextElementSibling;while(s){s.style.display='none';s=s.nextElementSibling}}}return}
  const l=/\/studio-checkouts\/new$/.test(u)?'studio':/\/(loans|requests)\/new$/.test(u)?'muon':/\/shipments\/new$/.test(u)?'vc':/\/quick-export$/.test(u)?'xk':'';
@@ -196,14 +208,14 @@ function sau(u,q){
   const d=cho('<div id="roChon"></div>',e);e.style.display='none';chonMon();setTimeout(tomXuat,0);return}
  if(/\/(units|tags)$/.test(u)){const tb=$('table',V);if(!tb)return;
   S.ro.forEach(r=>hang(tb,{'Sản phẩm':oTen(r.ten+' · '+r.id,r.epc+' · '+mon(r).length+' món con, bấm để xem'),'Trạng thái':`<span class="rfc">${trangThai(r)}</span>`,'Kho':'Kho Lucky','PIC chính':'LUCKY','Phân loại':mon(r).map(i=>t(tenMon(r,i))).join(', '),'Thương hiệu':[...new Set(mon(r).map(i=>hieu(r.ten2[i].sp)))].join(', '),'Đơn vị':`<b>${tong(r.kho)} món</b>`,'Ghi chú tình trạng':`${tong(r.kho,x=>x.tt===TT[0])} nguyên seal, ${tong(r.kho,x=>x.tt===TT[1])} đã dùng`,'Người gán':t(r.ls.at(-1).ai),'Thao tác':'<span class="rfc ro-mui">›</span>'},'moro|'+r.id));
-  const h=$('h1',V)?.parentElement,c=h&&$$('p,span',h).find(x=>/thẻ đã gán|\d+ thẻ/.test(chu(x)));if(c&&!/trong rổ/.test(c.textContent))c.textContent+=` · ${S.ro.reduce((a,r)=>a+tong(r.kho),0)} món trong ${S.ro.length} rổ`;return}
- if(/\/audit$/.test(u)){const tb=$('table',V);if(tb)nhatKy().forEach(({r,x,n},i)=>hang(tb,{'Thời gian':`<b style="font-weight:400">${x.t}</b><br><small>${x.den===KHO?'vào kho':x.tu===KHO?'ra kho':'tồn không đổi'}</small>`,'Người':`<b style="font-weight:500">${t(x.ai)}</b>`,'Nội dung':`<div class="rfc"><b style="font-weight:500">Rổ RFID chung · ${x.nv}</b><small>${t(r.ten)} · ${r.id}</small></div>`,'Yêu cầu':`<div class="rfc"><details class="ro-dt"${i?'':' open'}><summary>${n} món: ${t(x.tu)} → ${t(x.den)}</summary>${bangCt(r,x)}</details></div>`}));return}
+  const h=$('h1',V)?.parentElement,c=h&&$$('p,span',h).find(x=>/thẻ đã gán|\d+ thẻ/.test(chu(x)));if(c&&!/trong nhóm/.test(c.textContent))c.textContent+=` · ${S.ro.reduce((a,r)=>a+tong(r.kho),0)} món trong ${S.ro.length} nhóm`;return}
+ if(/\/audit$/.test(u)){const tb=$('table',V);if(tb)nhatKy().forEach(({r,x,n},i)=>hang(tb,{'Thời gian':`<b style="font-weight:400">${x.t}</b><br><small>${x.den===KHO?'vào kho':x.tu===KHO?'ra kho':'tồn không đổi'}</small>`,'Người':`<b style="font-weight:500">${t(x.ai)}</b>`,'Nội dung':`<div class="rfc"><b style="font-weight:500">Nhóm RFID chung · ${x.nv}</b><small>${t(r.ten)} · ${r.id}</small></div>`,'Yêu cầu':`<div class="rfc"><details class="ro-dt"${i?'':' open'}><summary>${n} món: ${t(x.tu)} → ${t(x.den)}</summary>${bangCt(r,x)}</details></div>`}));return}
  const dl=Object.keys(LOAI).find(k=>new RegExp('/'+LOAI[k][2]+'$').test(u));
  if(dl){const tb=$('table',V);if(tb)S.px.filter(p=>p.l===dl).forEach(p=>{const r=roi(p.ro),n=tong(p.con),mc=`${tong(p.yc)} món từ ${t(r.ten)}`,tt=`<span class="rfc">${ttPhieu(p)}</span>`;
    hang(tb,{'Sản phẩm':oTen(p.id+' · '+p.yc.map(y=>y.q+' '+tenMon(r,y.it)).join(', '),'Từ '+t(r.ten)+' · '+r.id+' · chưa trả '+n),'Mã':`<b>${p.id}</b>`,'Đơn vị':dl==='studio'?tt+` ${n} món`:mc,'Vị trí':t(gomNoi(p.con)||p.noi),'Trạng thái':tt,'Người mượn':t(p.noi),'Người nhận':t(p.noi),'Lý do':t(p.gc||'–'),'Ra từ':p.t,'Tạo lúc':p.t,'Hạn':t(p.han||'–'),'Ghi chú':t(p.gc||'–'),'Người duyệt':p.cho?'–':t(p.ai),'Thao tác':'<span class="rfc ro-mui">›</span>'},'di|/ro/phieu/'+p.id)});return}
  if(/\/samples\/[^/]+$/.test(u)){const ten=$$('h1,h2',V).map(chu),s=dsSP().find(x=>ten.includes(x[1])),sc=la(/^Danh sách thẻ EPC/)?.closest('section');if(!s||!sc)return;
   const co=S.ro.flatMap(r=>mon(r).filter(i=>r.ten2[i].sp===s[0]).map(it=>({r,it})));if(!co.length)return;const tg=co.reduce((a,x)=>a+tong(x.r.kho,y=>y.it===x.it),0);
-  cho(`<div class="rfc"><section class="ro-the"><header class="ro-dau"><div><h2>Tồn theo phân loại (RFID chung)</h2><p>${co.length} phân loại, nằm trong ${new Set(co.map(x=>x.r.id)).size} rổ</p></div><span>Tồn kho: <b>${tg}</b></span></header><div class="ro-cuon"><table class="ro-t"><thead><tr><th>Phân loại</th><th>Rổ</th><th class="n">Nguyên seal</th><th class="n">Đã dùng</th><th class="n">Trong kho</th><th>Đang ở ngoài</th></tr></thead><tbody>${co.map(({r,it})=>{const k=r.kho.filter(x=>x.it===it),n=ngoai(r,it);return`<tr class="ro-bam" data-ro="di|/ro/${r.id}"><td data-l="Phân loại"><b>${t(tenMon(r,it))}</b><small>${it}</small></td><td data-l="Rổ">${t(r.ten)} · ${r.id}</td><td class="n" data-l="Nguyên seal">${tong(k,x=>x.tt===TT[0])}</td><td class="n" data-l="Đã dùng">${tong(k,x=>x.tt===TT[1])}</td><td class="n" data-l="Trong kho"><b>${tong(k)}</b></td><td data-l="Đang ở ngoài">${n.length?huy(gomNoi(n),'v'):'–'}</td></tr>`}).join('')}</tbody></table></div></section></div>`,sc,true);return}
+  cho(`<div class="rfc"><section class="ro-the"><header class="ro-dau"><div><h2>Tồn theo phân loại (RFID chung)</h2><p>${co.length} phân loại, nằm trong ${new Set(co.map(x=>x.r.id)).size} nhóm</p></div><span>Tồn kho: <b>${tg}</b></span></header><div class="ro-cuon"><table class="ro-t"><thead><tr><th>Phân loại</th><th>Nhóm</th><th class="n">Nguyên seal</th><th class="n">Đã dùng</th><th class="n">Trong kho</th><th>Đang ở ngoài</th></tr></thead><tbody>${co.map(({r,it})=>{const k=r.kho.filter(x=>x.it===it),n=ngoai(r,it);return`<tr class="ro-bam" data-ro="di|/ro/${r.id}"><td data-l="Phân loại"><b>${t(tenMon(r,it))}</b><small>${it}</small></td><td data-l="Nhóm">${t(r.ten)} · ${r.id}</td><td class="n" data-l="Nguyên seal">${tong(k,x=>x.tt===TT[0])}</td><td class="n" data-l="Đã dùng">${tong(k,x=>x.tt===TT[1])}</td><td class="n" data-l="Trong kho"><b>${tong(k)}</b></td><td data-l="Đang ở ngoài">${n.length?huy(gomNoi(n),'v'):'–'}</td></tr>`}).join('')}</tbody></table></div></section></div>`,sc,true);return}
  const k=S.ro.reduce((a,r)=>a+tong(r.kho),0),n=S.ro.reduce((a,r)=>a+tong(ngoai(r)),0),mat=S.ro.reduce((a,r)=>a+r.mat,0),cg=x=>S.ro.reduce((a,r)=>a+r[x],0);
  if(/\/stock$/.test(u)){const the=x=>{const e=la(x);return e&&$('b',e.parentElement)};
   const a=the(/^Đang trong kho$/);if(!a)return;const cu=+chu(a);cong(a,k);cong(the(/^Đã xuất, chưa về$/),n);cong(the(/^Thất lạc$/),mat);cong(the(/^Tổng đang theo dõi$/),k+n+mat);
@@ -212,17 +224,17 @@ function sau(u,q){
   if(ds)[[/^Nhập mới/,'vao'],[/^Nhập lại kho/,'ve'],[/^Xuất kho/,'ra'],[/^Tiêu hủy/,'huy']].forEach(([re,x])=>so2(ds,re,cg(x))),so2(ds,/^Tồn cuối kỳ/,k);
   let ng=la(/^Trong 30 ngày qua/);while(ng&&!/Tiêu hủy/.test(chu(ng)))ng=ng.parentElement;if(ng)[[/^Nhập mới/,'vao'],[/^Nhập lại kho/,'ve'],[/^Xuất kho/,'ra'],[/^Tiêu hủy/,'huy']].forEach(([re,x])=>so2(ng,re,cg(x)));
   const os=la(/^\d+ ở studio ·/);if(os){const d=l=>S.px.filter(p=>p.l===l).reduce((a,p)=>a+tong(p.con),0),m=[d('studio'),d('muon'),d('vc')];let i=0;os.textContent=os.textContent.replace(/\d+/g,x=>+x+m[i++])}
-  const l4=a.closest('button')?.parentElement;if(l4)cho(`<div class="rfc"><section class="ro-the"><header class="ro-dau"><div><h2>Đếm theo món, không đếm theo thẻ</h2><p>${cu} món có thẻ riêng hoặc không thẻ + ${k} món trong ${S.ro.length} rổ = <b>${cu+k} món</b></p></div></header><div class="ro-cuon"><table class="ro-t"><thead><tr><th>Rổ RFID chung</th><th class="n">Món con</th><th class="n">Trong kho</th><th class="n">Ở ngoài</th><th class="n">Thẻ RFID</th></tr></thead><tbody>${S.ro.map(r=>`<tr class="ro-bam" data-ro="di|/ro/${r.id}"><td data-l="Rổ"><b>${t(r.ten)}</b><small>${r.id}</small></td><td class="n" data-l="Món con">${mon(r).length}</td><td class="n" data-l="Trong kho"><b>${tong(r.kho)}</b></td><td class="n" data-l="Ở ngoài">${tong(ngoai(r))}</td><td class="n" data-l="Thẻ RFID">1</td></tr>`).join('')}</tbody></table></div></section></div>`,l4).style.marginTop='16px';
+  const l4=a.closest('button')?.parentElement;if(l4)cho(`<div class="rfc"><section class="ro-the"><header class="ro-dau"><div><h2>Đếm theo món, không đếm theo thẻ</h2><p>${cu} món có thẻ riêng hoặc không thẻ + ${k} món trong ${S.ro.length} nhóm = <b>${cu+k} món</b></p></div></header><div class="ro-cuon"><table class="ro-t"><thead><tr><th>Nhóm RFID chung</th><th class="n">Món con</th><th class="n">Trong kho</th><th class="n">Ở ngoài</th><th class="n">Thẻ RFID</th></tr></thead><tbody>${S.ro.map(r=>`<tr class="ro-bam" data-ro="di|/ro/${r.id}"><td data-l="Nhóm"><b>${t(r.ten)}</b><small>${r.id}</small></td><td class="n" data-l="Món con">${mon(r).length}</td><td class="n" data-l="Trong kho"><b>${tong(r.kho)}</b></td><td class="n" data-l="Ở ngoài">${tong(ngoai(r))}</td><td class="n" data-l="Thẻ RFID">1</td></tr>`).join('')}</tbody></table></div></section></div>`,l4).style.marginTop='16px';
   const tb=$$('table',V).filter(x=>!x.closest('.rfc')).pop();if(tb)nhatKy().filter(y=>y.dau).slice(0,6).forEach(({r,x,n,dau})=>hang(tb,{'Thời gian':`<b>${x.t}</b><br><small>Kho Lucky</small>`,'Sản phẩm':oTen(r.ten+' · '+r.id,bangCt(r,x,1)),'Nghiệp vụ':x.nv,'Từ':t(x.tu+' → '+x.den),'Thay đổi':`<b style="color:${dau>0?'#15803d':'#c4291c'}">${dau>0?'+':'−'}${n}</b>`,'Tồn trước':`${x.sau-dau*n} → <b>${x.sau}</b>`,'Người thực hiện':t(x.ai)},'di|/ro/'+r.id));return}
  if(u===VAI[vai]){const e=$$('*',V).find(x=>/^thẻ ?đang có trong kho|^đang có trong kho/.test(chu(x))&&x.children.length<3)||la(/đang có trong kho/);let h=e;while(h&&!/^\d+/.test(chu(h)))h=h.parentElement;if(!h)return;
   const c=$$('*',h).find(x=>!x.children.length&&/^\d+$/.test(chu(x)));if(!c)return;const cu=+chu(c);c.textContent=cu+k;$$('*',h).forEach(x=>{if(!x.children.length&&chu(x)==='thẻ')x.textContent='món'});
   const g=la(/^Thẻ RFID đã gán$/);if(g)cong($('b',g.parentElement)||g.nextElementSibling,S.ro.length);
-  cho(`<div class="rfc"><button type="button" class="ro-dong" data-ro="di|/stock">${cu} món thẻ riêng + ${k} món trong ${S.ro.length} rổ${n?` · ${n} món của rổ đang ở ngoài`:''} ›</button></div>`,h.closest('.flex')||h)}
+  cho(`<div class="rfc"><button type="button" class="ro-dong" data-ro="di|/stock">${cu} món thẻ riêng + ${k} món trong ${S.ro.length} nhóm${n?` · ${n} món của nhóm đang ở ngoài`:''} ›</button></div>`,h.closest('.flex')||h)}
 }
 
 function trang(u,q){if(q&&q.get('canh'))canh(q.get('canh'));
  const m=u.match(/\/ro\/(phieu\/)?([\w-]+)$/);const x=m&&(m[1]?S.px.find(p=>p.id===m[2]):roi(m[2]));trave=!!(q&&q.get('trave'));quetDung=false;Q={};tab=q&&q.get('tab')||'mon';sauDem=()=>{};
- if(!x){vung().innerHTML=`<div class="rfc"><section class="ro-the"><h2>Không tìm thấy ${t(m?m[2]:'rổ')}</h2><p class="ro-g">Dữ liệu mẫu có thể đã được đặt lại.</p><div class="ro-nut">${nut('di|'+dsDonVi(),'Về danh sách đơn vị','p')}</div></section></div>`;return}
+ if(!x){vung().innerHTML=`<div class="rfc"><section class="ro-the"><h2>Không tìm thấy ${t(m?m[2]:'nhóm')}</h2><p class="ro-g">Dữ liệu mẫu có thể đã được đặt lại.</p><div class="ro-nut">${nut('di|'+dsDonVi(),'Về danh sách đơn vị','p')}</div></section></div>`;return}
  m[1]?trangPhieu(x):trangRo(x);sau.hien=x;if(q&&q.get('chuyen'))setTimeout(()=>A.mochuyen(x.id),0)}
 const menu=u=>{const m=u.match(/\/ro\/phieu\/([\w-]+)/),p=m&&S.px.find(x=>x.id===m[1]);return goc()+'/'+(p?LOAI[p.l][2]:'units')+'/x'};
 
@@ -235,52 +247,52 @@ function hopChuyen(p){const r=roi(p.ro),ds=[];p.con.forEach(x=>{const k=[x.it,x.
  hop(`<h2>Chuyển sang studio khác</h2><p class="ro-g">Tồn kho không đổi, chỉ đổi nơi đang giữ hàng.</p>${f1('Món cần chuyển',chon('D.mon',ds.map(x=>[x.k,`${tenMon(r,x.it)} · ${x.tt} · ${x.noi} (${x.q})`]),D.mon))}
  <div class="ro-hai">${f1('Số lượng',dem('ch',c.q,1))}${f1('Chuyển đến',chon('D.den',STU.filter(s=>s!==c.noi),D.den))}</div>${f1('Tình trạng hiện tại',chon('D.tt2',c.tt===TT[1]?[TT[1]]:TT,D.tt2))}${f1('Ghi chú',o1('D.gc',D.gc||''))}
  <div class="ro-cuoi">${nut('dong','Hủy')}${nut('okchuyen|'+p.id,'Chuyển','p')}</div>`)}
-function hopGiam(k,r){const ds=[];r.kho.forEach(x=>{const m=x.it+'|'+x.tt,c=ds.find(y=>y.k===m);c?c.q+=x.q:ds.push({k:m,it:x.it,tt:x.tt,q:x.q})});if(!ds.length)return nhan('Rổ đang trống');
+function hopGiam(k,r){const ds=[];r.kho.forEach(x=>{const m=x.it+'|'+x.tt,c=ds.find(y=>y.k===m);c?c.q+=x.q:ds.push({k:m,it:x.it,tt:x.tt,q:x.q})});if(!ds.length)return nhan('Nhóm đang trống');
  D.mon=ds.some(x=>x.k===D.mon)?D.mon:ds[0].k;const c=ds.find(x=>x.k===D.mon);Q.gi=Math.max(1,Math.min(Q.gi||1,c.q));
- hop(`<h2>${k==='mat'?'Báo thất lạc':'Tiêu hủy'} món trong ${t(r.ten)}</h2><p class="ro-g">Chỉ trừ số món bạn nhập. Rổ và thẻ RFID vẫn giữ nguyên.</p>${f1('Món',chon('D.mon',ds.map(x=>[x.k,`${tenMon(r,x.it)} · ${x.tt} (còn ${x.q})`]),D.mon))}${f1('Số lượng',dem('gi',c.q,1))}${f1('Lý do',o1('D.gc',D.gc||'',k==='mat'?'vd: kiểm kho thiếu':'vd: hết hạn'),1)}
+ hop(`<h2>${k==='mat'?'Báo thất lạc':'Tiêu hủy'} món trong ${t(r.ten)}</h2><p class="ro-g">Chỉ trừ số món bạn nhập. Nhóm và thẻ RFID vẫn giữ nguyên.</p>${f1('Món',chon('D.mon',ds.map(x=>[x.k,`${tenMon(r,x.it)} · ${x.tt} (còn ${x.q})`]),D.mon))}${f1('Số lượng',dem('gi',c.q,1))}${f1('Lý do',o1('D.gc',D.gc||'',k==='mat'?'vd: kiểm kho thiếu':'vd: hết hạn'),1)}
  <div class="ro-cuoi">${nut('dong','Hủy')}${nut('okgiam|'+k+'|'+r.id,k==='mat'?'Báo thất lạc':'Tiêu hủy','d')}</div>`)}
 function hopVC(){hop(`<h2>Thông tin phiếu vận chuyển</h2>${f1('Lý do',chon('D.ld',['Trả brand','Tặng / tiêu hao','Cho mượn'],D.ld||'Trả brand'))}${f1('Người nhận',o1('D.nn',D.nn||'','vd: Kho brand Dove'),1)}<div class="ro-cuoi">${nut('dong','Hủy')}${nut('okvc',`Tạo phiếu ${tong(dongChon())} món`,'p')}</div>`)}
 
 /* ---------- xuất Excel ---------- */
 const dongO=e=>(e?.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean);
-// Tồn kho: nhật ký ra / vào. Rổ tách mỗi phân loại một dòng; thẻ riêng lấy từ bảng đang hiện trên màn
-function excelTon(){const rows=nhatKy().flatMap(({r,x,dau})=>x.ct.map(c=>[x.t,x.nv,'Theo rổ',`${r.ten} · ${r.id}`,r.epc,tenSP(r.ten2[c.it].sp),c.it,tenMon(r,c.it),c.tt,c.q,dau*c.q,x.tu,x.den,x.ai]));
+// Tồn kho: nhật ký ra / vào. Nhóm tách mỗi phân loại một dòng; thẻ riêng lấy từ bảng đang hiện trên màn
+function excelTon(){const rows=nhatKy().flatMap(({r,x,dau})=>x.ct.map(c=>[x.t,x.nv,'Theo nhóm',`${r.ten} · ${r.id}`,r.epc,tenSP(r.ten2[c.it].sp),c.it,tenMon(r,c.it),c.tt,c.gc||'',c.q,dau*c.q,x.tu,x.den,x.ai]));
  const tb=$$('table',vung()).filter(x=>!x.closest('.rfc')).pop(),ten=tb?$$('thead th',tb).map(chu):[],o=(tr,k)=>tr.cells[ten.findIndex(x=>x.startsWith(k))];
  if(tb)$$('tbody tr:not(.ro-hang):not(.ro-mo)',tb).filter(x=>x.cells.length===ten.length).forEach(tr=>{const sp=dongO(o(tr,'Sản phẩm')),ma=sp.find(x=>/^…?[0-9A-F]{6,}$/i.test(x))||'',[tu,den]=dongO(o(tr,'Từ')).join(' ').split(/\s*→\s*/),d=+(chu(o(tr,'Thay đổi')).replace(/[−–]/,'-').match(/-?\d+/)||[0])[0];
-  rows.push([dongO(o(tr,'Thời gian'))[0]||'',chu(o(tr,'Nghiệp vụ')),'Từng món','',ma,sp[0]||'','','','',Math.abs(d),d,tu||'',den||'',chu(o(tr,'Người thực hiện'))])});
- xlsxDownload('ton-kho-nhat-ky.xlsx',{sheet:'Nhật ký ra vào kho',title:'Nhật ký ra / vào kho',head:['Thời gian','Nghiệp vụ','Quản lý','Rổ','Mã thẻ','Sản phẩm','Mã món con','Phân loại','Tình trạng','Số lượng','Thay đổi tồn','Từ','Đến','Người thực hiện'],rows,widths:[17,16,13,20,28,28,15,14,14,10,14,18,18,16]});nhan(`Đã tải file Excel, ${rows.length} dòng`)}
-// Chi tiết rổ: tồn từng phân loại theo tình trạng, đợt nhập và nơi đang giữ
-function excelRo(r){const rows=[...r.kho.map(x=>({...x,noi:KHO})),...ngoai(r)].sort((a,b)=>a.it.localeCompare(b.it)).map(x=>[r.id,r.ten,r.epc,tenSP(r.ten2[x.it].sp),x.it,tenMon(r,x.it),x.tt,x.q,x.noi,x.d,x.hsd||'']);
- if(!rows.length)return nhan('Rổ đang trống');xlsxDownload(`ro-${r.id}.xlsx`,{sheet:r.id,title:`Món con trong ${r.ten} · ${r.id}`,head:['Mã rổ','Tên rổ','Mã thẻ','Sản phẩm','Mã món con','Phân loại','Tình trạng','Số lượng','Đang ở','Ngày nhập','Hạn dùng'],rows,widths:[12,16,28,28,15,14,14,10,16,13,13]});nhan(`Đã tải file Excel, ${rows.length} dòng`)}
+  rows.push([dongO(o(tr,'Thời gian'))[0]||'',chu(o(tr,'Nghiệp vụ')),'Từng món','',ma,sp[0]||'','','','','',Math.abs(d),d,tu||'',den||'',chu(o(tr,'Người thực hiện'))])});
+ xlsxDownload('ton-kho-nhat-ky.xlsx',{sheet:'Nhật ký ra vào kho',title:'Nhật ký ra / vào kho',head:['Thời gian','Nghiệp vụ','Quản lý','Nhóm','Mã thẻ','Sản phẩm','Mã món con','Phân loại','Tình trạng','Ghi chú tình trạng','Số lượng','Thay đổi tồn','Từ','Đến','Người thực hiện'],rows,widths:[17,16,13,20,28,28,15,14,14,24,10,14,18,18,16]});nhan(`Đã tải file Excel, ${rows.length} dòng`)}
+// Chi tiết nhóm: tồn từng phân loại theo tình trạng, đợt nhập và nơi đang giữ
+function excelRo(r){const rows=[...r.kho.map(x=>({...x,noi:KHO})),...ngoai(r)].sort((a,b)=>a.it.localeCompare(b.it)).map(x=>[r.id,r.ten,r.epc,tenSP(r.ten2[x.it].sp),x.it,tenMon(r,x.it),x.tt,x.gc||'',x.q,x.noi,x.d,x.hsd||'']);
+ if(!rows.length)return nhan('Nhóm đang trống');xlsxDownload(`nhom-${r.id}.xlsx`,{sheet:r.id,title:`Món con trong ${r.ten} · ${r.id}`,head:['Mã nhóm','Tên nhóm','Mã thẻ','Sản phẩm','Mã món con','Phân loại','Tình trạng','Ghi chú tình trạng','Số lượng','Đang ở','Ngày nhập','Hạn dùng'],rows,widths:[12,16,28,28,15,14,14,24,10,16,13,13]});nhan(`Đã tải file Excel, ${rows.length} dòng`)}
 
 /* ---------- thao tác ---------- */
 const xong=(u,m)=>{luu();di2(u);setTimeout(()=>nhan(m),250)};
 const A={
  excel:id=>excelRo(roi(id)),di:u=>di2(u),dong:()=>dongHop(),tab:k=>{tab=k;trangRo(sau.hien)},
  buoc:(...a)=>{const d=+a.pop(),k=a.join('|');datSo(k,(Q[k]||0)+d)},
- kieu:c=>{sau.chung=!!c;THE=[];cu='';$$('.ro-chen',vung()).forEach(e=>e.remove());PL=PL.map(x=>({...x,tt:x.tt||TT[0]}));khungPL();sau(trU,null);veThe();kiemThe()},
+ kieu:c=>{const k=c==='khong',dang=/untagged$/.test(trU);if(k&&dang)return;if(k!==dang){GIU=chup();return di(trU.replace(/(new|untagged)$/,k?'untagged':'new')+(c==='1'?'?kieu=chung':''))}sau.chung=!!c;THE=[];cu='';$$('.ro-chen',vung()).forEach(e=>e.remove());PL=PL.map(x=>({...x,tt:x.tt||TT[0]}));khungPL();sau(trU,null);veThe();kiemThe()},
  nhapthem:id=>di2((WEB&&vai==='admin'?'/tags':'/waiting')+'/new?kieu=chung&ro='+id),
  moxuat:(l,id)=>di2(tao(l)+'?ro='+id),
  tra:id=>{sau.tra=id;$$('.ro-chen',vung()).forEach(e=>e.remove());sau(trU,null)},
  quetchon:id=>{P.ro=id;Q={};chonMon()},bochon:()=>{P.ro='';Q={};chonMon();tomXuat()},
  gui:()=>{const r=roi(P.ro),d=dongChon();if(!d.length)return;if(P.l==='vc'){D={};return hopVC()}const noi=noiNhan(),V=vung(),i=$$('input',V).filter(x=>!x.closest('.rfc'));
-  if(P.l==='xk'){let n=0;const ten=d.map(y=>{n+=y.q;lay(r.kho,x=>x.it===y.it&&x.tt===y.tt,y.q);return`${y.q} ${tenMon(r,y.it)} ${y.tt.toLowerCase()}`});r.ra+=n;ghi(r,`Xuất hẳn (${noi}): ${ten.join(', ')} → Ngoài kho`,{nv:'Xuất kho',tu:KHO,den:NGOAI,ct:d});return xong('/ro/'+r.id,`Đã xuất ${n} món, rổ còn ${tong(r.kho)} món`)}
-  const h=i.find(x=>x.placeholder==='dd/mm/yyyy'),p=taoPhieu(P.l,r,d,{noi,han:h?h.value:'',gc:(i.at(-1)&&i.at(-1)!==h?i.at(-1).value:'')});xong('/ro/phieu/'+p.id,P.l==='muon'?`Đã gửi yêu cầu mượn ${tong(d)} món`:`Đã mang ra ${tong(d)} món, rổ còn ${tong(r.kho)} món`)},
+  if(P.l==='xk'){let n=0;const ten=d.map(y=>{n+=y.q;lay(r.kho,x=>x.it===y.it&&x.tt===y.tt,y.q);return`${y.q} ${tenMon(r,y.it)} ${y.tt.toLowerCase()}`});r.ra+=n;ghi(r,`Xuất hẳn (${noi}): ${ten.join(', ')} → Ngoài kho`,{nv:'Xuất kho',tu:KHO,den:NGOAI,ct:d});return xong('/ro/'+r.id,`Đã xuất ${n} món, nhóm còn ${tong(r.kho)} món`)}
+  const h=i.find(x=>x.placeholder==='dd/mm/yyyy'),p=taoPhieu(P.l,r,d,{noi,han:h?h.value:'',gc:(i.at(-1)&&i.at(-1)!==h?i.at(-1).value:'')});xong('/ro/phieu/'+p.id,P.l==='muon'?`Đã gửi yêu cầu mượn ${tong(d)} món`:`Đã mang ra ${tong(d)} món, nhóm còn ${tong(r.kho)} món`)},
  okvc:()=>{if(!(D.nn||'').trim())return nhan('Còn thiếu: người nhận');const r=roi(P.ro),d=dongChon(),p=taoPhieu('vc',r,d,{noi:D.nn.trim(),gc:D.ld||'Trả brand'});dongHop();xong('/ro/phieu/'+p.id,`Đã tạo phiếu ${p.id}, ${tong(d)} món`)},
- duyet:id=>{const p=S.px.find(x=>x.id===id),r=roi(p.ro),th=p.yc.find(y=>tong(r.kho,x=>x.it===y.it&&x.tt===y.tt)<y.q);if(th)return nhan(`Không đủ ${tenMon(r,th.it)} trong rổ`);giao(p);luu();trangPhieu(p);nhan(`Đã bàn giao, rổ còn ${tong(r.kho)} món`)},
+ duyet:id=>{const p=S.px.find(x=>x.id===id),r=roi(p.ro),th=p.yc.find(y=>tong(r.kho,x=>x.it===y.it&&x.tt===y.tt)<y.q);if(th)return nhan(`Không đủ ${tenMon(r,th.it)} trong nhóm`);giao(p);luu();trangPhieu(p);nhan(`Đã bàn giao, nhóm còn ${tong(r.kho)} món`)},
  mochuyen:id=>{D={};Q={};hopChuyen(S.px.find(x=>x.id===id))},
  okchuyen:id=>{const p=S.px.find(x=>x.id===id),[it,noi,tt]=D.mon.split('|'),q=Q.ch;chuyen(p,it,noi,tt,q,D.den,D.tt2,D.gc||'');luu();dongHop();trangPhieu(p);nhan(`Đã chuyển ${q} món sang ${D.den}. Tồn kho không đổi.`)},
  trave:v=>{trave=!!v;quetDung=false;Q={};trangPhieu(sau.hien)},quettra:()=>{quetDung=true;trangPhieu(sau.hien)},
- nhanve:id=>{const p=S.px.find(x=>x.id===id),ds=trangPhieu.H.map((h,i)=>({it:h.it,noi:h.noi,a:Q['a'+i]||0,b:Q['b'+i]||0})).filter(x=>x.a+x.b),n=nhanVe(p,ds,Q.gc||'');trave=false;Q={};luu();trangPhieu(p);const r=roi(p.ro);nhan(`Đã nhập lại ${n} món, rổ còn ${tong(r.kho)} món`)},
+ nhanve:id=>{const p=S.px.find(x=>x.id===id),ds=trangPhieu.H.map((h,i)=>({it:h.it,noi:h.noi,a:Q['a'+i]||0,b:Q['b'+i]||0})).filter(x=>x.a+x.b),n=nhanVe(p,ds,Q.gc||'');trave=false;Q={};luu();trangPhieu(p);const r=roi(p.ro);nhan(`Đã nhập lại ${n} món, nhóm còn ${tong(r.kho)} món`)},
  giam:(k,id)=>{D={};Q={};hopGiam(k,roi(id));D.k=k;D.r=id},
- okgiam:(k,id)=>{const r=roi(id),[it,tt]=D.mon.split('|'),q=Q.gi;if(!(D.gc||'').trim())return nhan('Còn thiếu: lý do');lay(r.kho,x=>x.it===it&&x.tt===tt,q);r[k]+=q;ghi(r,`${k==='mat'?'Báo thất lạc':'Tiêu hủy'} ${q} món: ${tenMon(r,it)} ${tt.toLowerCase()} · ${D.gc}`,{nv:k==='mat'?'Thất lạc':'Tiêu hủy',tu:KHO,den:NGOAI,ct:[{it,tt,q}]});luu();dongHop();trangRo(r);nhan(`Đã ghi nhận, rổ còn ${tong(r.kho)} món`)},
- moro:(id,el)=>{const r=roi(id),c=el.nextElementSibling;if(c&&c.matches('.ro-mo'))return c.remove();const tr=document.createElement('tr');tr.className='ro-mo';tr.innerHTML=`<td colspan="${el.cells.length}"><div class="rfc ro-molong">${bangMon(r)}<div class="ro-nut">${nut('di|/ro/'+r.id,'Xem chi tiết rổ','p')}${nut('moxuat|studio|'+r.id,'Xuất studio')}${nut('moxuat|muon|'+r.id,'Cho mượn')}${nut('nhapthem|'+r.id,'Nhập bổ sung')}</div></div></td>`;el.after(tr);
+ okgiam:(k,id)=>{const r=roi(id),[it,tt]=D.mon.split('|'),q=Q.gi;if(!(D.gc||'').trim())return nhan('Còn thiếu: lý do');lay(r.kho,x=>x.it===it&&x.tt===tt,q);r[k]+=q;ghi(r,`${k==='mat'?'Báo thất lạc':'Tiêu hủy'} ${q} món: ${tenMon(r,it)} ${tt.toLowerCase()} · ${D.gc}`,{nv:k==='mat'?'Thất lạc':'Tiêu hủy',tu:KHO,den:NGOAI,ct:[{it,tt,q}]});luu();dongHop();trangRo(r);nhan(`Đã ghi nhận, nhóm còn ${tong(r.kho)} món`)},
+ moro:(id,el)=>{const r=roi(id),c=el.nextElementSibling;if(c&&c.matches('.ro-mo'))return c.remove();const tr=document.createElement('tr');tr.className='ro-mo';tr.innerHTML=`<td colspan="${el.cells.length}"><div class="rfc ro-molong">${bangMon(r)}<div class="ro-nut">${nut('di|/ro/'+r.id,'Xem chi tiết nhóm','p')}${nut('moxuat|studio|'+r.id,'Xuất studio')}${nut('moxuat|muon|'+r.id,'Cho mượn')}${nut('nhapthem|'+r.id,'Nhập bổ sung')}</div></div></td>`;el.after(tr);
   const w=el.closest('.overflow-x-auto');if(w)$('.ro-molong',tr).style.width=Math.min(w.clientWidth-24,980)+'px'}
 };
 function datSo(k,v){const e=$(`[data-rq="${CSS.escape(k)}"]`);if(!e)return;const m=+e.max,i=k==='ch'||k==='gi'?1:0;Q[k]=Math.max(i,Math.min(m,Math.floor(v)||0));e.value=Q[k];sauDem(k)}
 function gan(k,v){if(k==='gc'&&trave){Q.gc=v;return}
  if(k.startsWith('D.')){D[k.slice(2)]=v;if(k==='D.mon'){delete D.tt2;const p=$('[data-ro^="okchuyen"]');p?hopChuyen(S.px.find(x=>x.id===p.dataset.ro.split('|')[1])):hopGiam(D.k,roi(D.r))}return}
- if(k==='timmon'){const q=bo(v.trim()),e=$('#roTim');e.innerHTML=q?S.ro.flatMap(r=>mon(r).filter(i=>bo(tenMon(r,i)+' '+i+' '+tenSP(r.ten2[i].sp)).includes(q)).map(i=>`<button type="button" data-ro="quetchon|${r.id}"><b>${t(tenMon(r,i))}</b> · ở ${t(r.ten)} ${r.id} · còn ${tong(r.kho,x=>x.it===i)}</button>`)).join('')||'<p class="ro-g">Không có rổ nào chứa món này</p>':'';return}
+ if(k==='timmon'){const q=bo(v.trim()),e=$('#roTim');e.innerHTML=q?S.ro.flatMap(r=>mon(r).filter(i=>bo(tenMon(r,i)+' '+i+' '+tenSP(r.ten2[i].sp)).includes(q)).map(i=>`<button type="button" data-ro="quetchon|${r.id}"><b>${t(tenMon(r,i))}</b> · ở ${t(r.ten)} ${r.id} · còn ${tong(r.kho,x=>x.it===i)}</button>`)).join('')||'<p class="ro-g">Không có nhóm nào chứa món này</p>':'';return}
 }
 
 /* chặn ở pha đầu để phần bấm, gõ chung của prototype không xử lý trùng */
@@ -288,7 +300,7 @@ const nutExcel=e=>{const b=WEB&&/\/stock$/.test(trU)&&e.target.closest('button')
 document.addEventListener('click',e=>{const c=e.target.closest('[data-ro]');if(nutExcel(e)){e.preventDefault();e.stopPropagation();return excelTon()}
  if(c){if(c.tagName==='TR'&&e.target.closest('button,a,[data-slot=checkbox]')&&e.target.closest('button,a,[data-slot=checkbox]')!==c&&!e.target.closest('.ro-mui'))return;
   e.preventDefault();e.stopPropagation();if(c.disabled)return;if(WEB&&lop.innerHTML)dong();const[k,...a]=c.dataset.ro.split('|');A[k]?.(...a,...(k==='moro'?[c]:[]));return}
- if(e.target.closest('.rfc'))e.stopPropagation();else if(P)setTimeout(tomXuat,60)},true);
+ if(!WEB)return;if(e.target.closest('.rfc'))e.stopPropagation();else if(P)setTimeout(tomXuat,60)},true);
 document.addEventListener('input',e=>{const i=e.target;if(!i.closest('.rfc'))return;e.stopPropagation();if(i.dataset.ri&&i.tagName!=='SELECT')gan(i.dataset.ri,i.value)},true);
 document.addEventListener('change',e=>{const i=e.target;if(!i.closest('.rfc')){if(P)setTimeout(tomXuat,0);return}e.stopPropagation();if(i.dataset.rq)datSo(i.dataset.rq,+i.value);else if(i.dataset.ri)gan(i.dataset.ri,i.value)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')dongHop();if(e.key==='Enter'){const i=e.target;if(WEB&&i.tagName==='INPUT'&&!i.closest('.rfc')){const r=roi(i.value.trim().toUpperCase());if(r&&P&&$('#roChon')){e.preventDefault();e.stopPropagation();i.value='';A.quetchon(r.id)}else if(r&&/\/search$/.test(trU)){e.preventDefault();e.stopPropagation();A.tra(r.id)}}}},true);
@@ -317,7 +329,7 @@ main>.rfc{display:grid;gap:16px}.rfc *{box-sizing:border-box}.rfc svg{display:bl
 .ro-f{display:grid;gap:6px;font-size:14px}.ro-f>span:first-child{font-weight:500}.ro-f i{color:#c4291c;font-style:normal}
 .ro-st{display:inline-flex;justify-self:start;border:1px solid #cdd2d7;border-radius:10px;overflow:hidden;background:#fff}.ro-st button{width:34px;height:34px;border:0;background:#f5f4f0;font-size:18px;line-height:1;cursor:pointer}.ro-st input{width:48px;border:0;text-align:center;font:500 14px Roboto,sans-serif;appearance:textfield;-moz-appearance:textfield;background:#fff}.ro-st input::-webkit-inner-spin-button{display:none}
 .ro-x{width:34px;height:34px;border:0;background:none;color:var(--mu);font-size:20px;line-height:1;cursor:pointer;flex:none}.ro-x:hover{color:#15181b}
-.ro-kieu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.ro-kieu button{text-align:left;padding:12px 16px;border:1px solid var(--li);border-radius:12px;background:#fff;cursor:pointer;font:400 14px Roboto,sans-serif}.ro-kieu b{font-weight:600}.ro-kieu button.on{border-color:#15181b;box-shadow:inset 0 0 0 1px #15181b;background:#fffbea}
+.ro-kieu i{font-style:normal}.ro-kieu{display:grid;max-width:72rem;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.ro-kieu button{text-align:left;padding:12px 16px;border:1px solid var(--li);border-radius:12px;background:#fff;cursor:pointer;font:400 14px Roboto,sans-serif}.ro-kieu b{font-weight:600}.ro-kieu button.on{border-color:#15181b;box-shadow:inset 0 0 0 1px #15181b;background:#fffbea}
 .ro-bao{background:#fdf6e0;border-radius:12px;padding:14px 18px;display:grid;gap:10px}.ro-bao .ro-cuon{background:#fff;border-radius:10px}
 .ro-cuoi{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}.ro-cuoi>span{color:var(--mu);font-size:13px}
 .ro-quet{display:flex;align-items:center;gap:12px;border:1px dashed #b9bec4;border-radius:12px;padding:10px 14px;flex-wrap:wrap}.ro-quet span{flex:1;min-width:160px}.ro-quet svg{width:22px;height:22px}.ro-quet.ok{border:1px solid #a7d7b6;background:#f0faf3;color:#14532d}
@@ -329,8 +341,8 @@ main>.rfc{display:grid;gap:16px}.rfc *{box-sizing:border-box}.rfc svg{display:bl
 .ro-dong{border:0;background:none;padding:4px 0;color:var(--mu);font:400 13px Roboto,sans-serif;cursor:pointer;text-align:left}.ro-dong:hover{color:#15181b}
 .ro-nen{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:150}.ro-hop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:151;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:#fff;border-radius:14px;padding:20px;display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.25)}.ro-hai{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:767px){.ro-so{grid-template-columns:1fr 1fr;gap:10px}.ro-the{padding:14px}.ro-nut:not(.g)>.ro-b{flex:1 1 40%}.ro-nut>i{display:none}
- .ro-kieu button{padding:10px 12px}
- .ro-t thead{display:none}.ro-t,.ro-t tbody,.ro-t tfoot{display:block}.ro-t tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px 0;border-bottom:1px solid #efece6}.ro-t td{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0;border:0;text-align:right}.ro-t td:first-child{grid-column:1/-1;display:block;text-align:left}.ro-t td[data-l]:not(:first-child):before{content:attr(data-l);color:var(--mu);font-size:12.5px;text-align:left}.ro-t td[data-l^="Hạn"],.ro-t td[data-l="Tình trạng"],.ro-t td[data-l="Đang ở"],.ro-t td[data-l="Rổ"],.ro-t td:has(.ro-st),.ro-t td:has(.ro-h){grid-column:1/-1}.ro-t tfoot tr{border:0;padding:8px}.ro-t tfoot td:not(:first-child){display:none}
+ .ro-kieu{gap:6px}.ro-kieu button{padding:9px 10px}.ro-kieu i{display:none}.ro-kieu b{font-size:13px}.ro-kieu small{font-size:11px}
+ .ro-t thead{display:none}.ro-t,.ro-t tbody,.ro-t tfoot{display:block}.ro-t tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px 0;border-bottom:1px solid #efece6}.ro-t td{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0;border:0;text-align:right}.ro-t td:first-child{grid-column:1/-1;display:block;text-align:left}.ro-t td[data-l]:not(:first-child):before{content:attr(data-l);color:var(--mu);font-size:12.5px;text-align:left}.ro-t td[data-l^="Hạn"],.ro-t td[data-l="Tình trạng"],.ro-t td[data-l="Đang ở"],.ro-t td[data-l="Nhóm"],.ro-t td:has(.ro-st),.ro-t td:has(.ro-h){grid-column:1/-1}.ro-t tfoot tr{border:0;padding:8px}.ro-t tfoot td:not(:first-child){display:none}
  .ro-cuoi>span{width:100%}.ro-cuoi .ro-b{flex:1}.ro-toi{padding:14px}.ro-gl .ro-b{white-space:normal;text-align:left}}
 `;document.head.append(st);
 window.RO={sau,trang,menu,bangMon,roi,canh,nut,trangThai,ds:()=>S.ro,tong,ngoai,mon,dong:dongHop,tenMon,KV,TT,SP,MAU,kieu,dat,quet,tieuDe,banner,baoRo,maXem,nhap,epcMoi,cu:()=>cu};

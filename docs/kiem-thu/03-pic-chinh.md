@@ -63,7 +63,7 @@
 | PC-28 | Biên | Mang về **1 trong 2** đơn vị | Đơn vị còn lại vẫn ở studio; số "chưa về" đúng 1 | |
 | PC-29 | Biên | Để quá hạn mang về | Đơn vị sang tab **Quá hạn**; Quản kho thấy ở Cần chú ý | |
 | PC-30 | Đúng | **Báo thất lạc** 1 đơn vị ở studio, sau đó **Báo đã tìm thấy** | Thất lạc: trừ khỏi tồn, hiện ở tab Thất lạc; tìm thấy: về lại đúng trạng thái | |
-| PC-31 | Biên | Thẻ chung có món con (son gom rổ): mang về, ghi tình trạng từng món (BR-29) | Ghi nhận hệ thống đã hỗ trợ chưa | |
+| PC-31 | Biên | Thẻ chung có món con (son gom nhóm): mang về, ghi tình trạng từng món (BR-29) | Ghi nhận hệ thống đã hỗ trợ chưa | |
 
 ### 3b. Luân chuyển giữa các studio
 

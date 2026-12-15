@@ -243,14 +243,15 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Ô chọn sản phẩm cho tìm theo tên, Item ID, Shop ID; chỉ liệt kê sản phẩm thuộc kho của người dùng (Quản kho thấy cả 3 kho).
 - Sau khi chọn sản phẩm, hệ thống tự điền thông tin của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC) và không cho sửa ở bước này.
 - Có thể quét mã vạch để hệ thống tự tìm sản phẩm; nếu sản phẩm chưa có mã vạch, mã vạch vừa quét được lưu cho sản phẩm.
-- **Sản phẩm lớn dùng một thẻ chung** (ví dụ một hộp bút chì là một thẻ RFID). Các sản phẩm con bên trong không dán thẻ; mỗi phân loại con có **mã con do hệ thống tự sinh** khi lưu. Hàng nhỏ như son có thể gom cả rổ, dán một thẻ cho cả rổ; các món bên trong quản lý theo số lượng của từng mã con, ví dụ `SP-0301-01`. (BR-29, BR-33)
+- **Sản phẩm lớn dùng một thẻ chung** (ví dụ một hộp bút chì là một thẻ RFID). Các sản phẩm con bên trong không dán thẻ; mỗi phân loại con có **mã con do hệ thống tự sinh** khi lưu. Hàng nhỏ như son có thể gom thành một nhóm (rổ, túi zip hoặc hộp), dán một thẻ cho cả nhóm; các món bên trong quản lý theo số lượng của từng mã con, ví dụ `SP-0301-01`. (BR-29, BR-33)
 
 ### FR-19 · Nhập thông tin riêng của từng món hàng (Must)
 **Người dùng:** PIC phụ, PIC chính, Quản kho · **Màn hình:** SCR-S03 · **Quy tắc:** BR-14, BR-15
 
 **Tiêu chí chấp nhận:**
 - Form có: phân loại (size / màu), hạn sử dụng (bắt buộc), ngày và **giờ** nhận (bắt buộc, mặc định lúc gán thẻ), mã vận đơn nhận (không bắt buộc), ngày mở bao bì và PAO (khi đã mở), tình trạng khi nhận (mặc định Còn nguyên), ghi chú tình trạng (bắt buộc với tình trạng được đánh dấu), mục đích sử dụng (danh sách theo BR-32).
-- Form của **thẻ chung (1 rổ = 1 thẻ)** giống hệt form thẻ riêng, chỉ khác mục Phân loại: thẻ riêng nhập **một** phân loại; thẻ chung nhập **nhiều** sản phẩm con, mỗi dòng có tên phân loại, số lượng và tình trạng (Nguyên seal / Đã dùng), ít nhất một dòng. Vì đã chọn tình trạng ở từng dòng nên form thẻ chung không có mục "Tình trạng nhận". Quét thẻ của rổ đã có thì thành nhập bổ sung, khu vực lấy theo rổ. (BR-33)
+- **Một form dùng chung cho 3 cách gán thẻ**, chọn bằng 3 nút ở đầu form: *RFID riêng* (1 món = 1 thẻ), *RFID chung* (1 nhóm = 1 thẻ; nhóm là rổ, túi zip hoặc hộp), *Không RFID* (nhập tay, hàng event, hàng trả brand; logic giữ như hiện tại). Đổi nút không làm mất thông tin sản phẩm, nhận hàng, hạn dùng đã nhập.
+- Form của **thẻ chung (1 nhóm = 1 thẻ)** giống hệt form thẻ riêng, chỉ khác mục Phân loại: thẻ riêng nhập **một** phân loại; thẻ chung nhập **nhiều** sản phẩm con, mỗi dòng có tên phân loại, số lượng, tình trạng (Nguyên seal / Đã dùng) và **ghi chú tình trạng** (bắt buộc khi chọn Đã dùng), ít nhất một dòng. Ghi chú tình trạng hiện ở chi tiết nhóm, nhật ký thao tác và file Excel. Vì đã chọn tình trạng ở từng dòng nên form thẻ chung không có mục "Tình trạng nhận". Quét thẻ của nhóm đã có thì thành nhập bổ sung, khu vực lấy theo nhóm. (BR-33)
 - Hạn sử dụng gõ tay theo dạng ngày / tháng / năm phải được nhận ngay, không cần nhấn Enter hay chọn lịch.
 - Khi bấm "Thêm đơn vị" mà còn ô không bắt buộc bị trống, hệ thống nhắc danh sách ô trống và cho chọn "Quay lại điền" hoặc "Vẫn lưu".
 - Mọi cách tạo món hàng (kể cả "thêm đơn vị với tem mới" ở trang sản phẩm) đều phải qua đủ các ô bắt buộc trên.
