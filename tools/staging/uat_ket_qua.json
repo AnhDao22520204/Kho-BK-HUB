@@ -37,8 +37,8 @@
   },
   "PC-04.1": {
    "ok": true,
-   "note": "Món …00001F ở Stu 2",
-   "luc": "15/12 15:42"
+   "note": "Món …00001E ở Stu 2",
+   "luc": "15/12 15:47"
   },
   "PC-03.9": {
    "ok": false,
@@ -52,28 +52,28 @@
   },
   "PC-04.2": {
    "ok": false,
-   "note": "Báo bằng nút Báo thất lạc trong hộp sửa của dòng (Xuất studio); tab Thất lạc: KHÔNG có món; ô Thất lạc 0 → 0; chưa về 2 → 2; form KHÔNG có ô ghi lý do",
-   "luc": "15/12 15:43"
+   "note": "Báo bằng nút Báo thất lạc trong hộp sửa của dòng (Xuất studio); tab Thất lạc: có món; ô Thất lạc 0 → 1; chưa về 3 → 2; lý do gõ ở ô Ghi chú KHÔNG được lưu",
+   "luc": "15/12 15:48"
   },
   "PC-03.7": {
-   "ok": null,
-   "note": "Không thấy dòng ở tab Thất lạc",
-   "luc": "15/12 15:43"
+   "ok": true,
+   "note": "Dòng đã báo thất lạc có 0 nút sửa; dòng đã mang về không có nút sửa (ST-07)",
+   "luc": "15/12 15:48"
   },
   "PC-04.3": {
    "ok": false,
-   "note": "Cần chú ý của Quản kho: không thấy món. Không ghi vị trí cuối Stu 2. Không ghi người báo. Lịch sử thẻ: Đã đưa lên studio → Stu 2 | Đã mang về từ studio → Kho Lucky",
-   "luc": "15/12 15:43"
+   "note": "Cần chú ý của Quản kho: TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000001E Kho Lucky LUCKY Thất lạc Event 15 thg 12, 2026 0 ngày. Không ghi vị trí cuối Stu 2. Lịch sử thẻ: Đã báo thất lạc → Stu 2 | Đã đưa lên studio → Stu 2",
+   "luc": "15/12 15:48"
   },
   "AD-04.1": {
    "ok": null,
    "note": "Cận date 90, cam 90, đỏ 270 ngày: đúng recap 04/12. Chưa có mốc nhắc riêng 1 năm, cần chốt có làm không",
-   "luc": "15/12 15:44"
+   "luc": "15/12 15:48"
   },
   "AD-04.2": {
-   "ok": null,
-   "note": "Hạ mốc còn 30 / 50: Lưu kho lâu từ 1 lên 3 món (0 món 30–49 ngày, 3 món từ 50 ngày); chưa đủ món ở cả hai nhóm để so màu. Đã trả lại 90 / 270",
-   "luc": "15/12 15:44"
+   "ok": true,
+   "note": "Mốc 90 / 270: 0 món. Hạ 30 / 50: 3 món, đỏ [61, 61, 61] ngày, cam [] ngày. Đổi 30 / 70: đỏ [], cam [61, 61, 61]. Đã trả lại 90 / 270",
+   "luc": "15/12 15:49"
   },
   "AD-06.1": {
    "ok": null,
@@ -148,12 +148,17 @@
   "AD-05.1": {
    "ok": false,
    "note": "Đúng thứ tự 4 file; kiểm tra file xong hiện bản xem trước, chưa ghi (đúng); bấm Nhập mới ghi (không thấy ghi). Trang: thêm mới. Cho phép dòng không có Tên shop: lấy Username làm tên Cập nhật cả các thương hiệu đã có (PIC); nếu không thì chỉ thêm thương hiệu mới 1 mới, 0 cập nhật, 0 không đổi Dòng Thương hiệu Thay đổi 2 TEST-AUTO Thương ",
-   "luc": "15/12 15:46"
+   "luc": "15/12 15:50"
   },
   "AD-05.3": {
-   "ok": null,
-   "note": "File có 2 dòng trùng Item ID, 1 dòng thiếu PIC. Trang báo: ng để nhập. Cột được nhập brand → Thương hiệu · name → Tên sản phẩm · shop_name → Tên shop · item_id → Shopee item ID · pic → PIC shop Dòng Ảnh Sản phẩm Shop Brand Danh mục Ghi chú 2 TEST-AUTO SP file 1 dove_store PIC: LUCKY PIC phụ: – Dove – 3 TEST-AUTO SP file 2 dove_store PIC: – PIC phụ: – Dove – Đổi thiết lập Nhập 2 sản phẩm. Nút Nhập vẫn sáng (không bấm)",
-   "luc": "15/12 15:46"
+   "ok": true,
+   "note": "2 dòng trùng Item ID, dòng 2 thiếu PIC: bản xem trước ghi \"sẵn sàng để nhập\", không cảnh báo; bấm Nhập thì vào 0 sản phẩm",
+   "luc": "15/12 15:50"
+  },
+  "PC-04.4": {
+   "ok": true,
+   "note": "Tìm thấy xong món ở trạng thái \"Trong kho\"; lịch sử: Đã tìm thấy → Kho Lucky | Đã báo thất lạc → Stu 2. Cần chốt: về kho hay về lại studio",
+   "luc": "15/12 15:48"
   }
  },
  "ghi": [
@@ -394,6 +399,55 @@
    "Nhập file thương hiệu",
    "TEST-AUTO Thương hiệu nhập file",
    "Xoá ngay"
+  ],
+  [
+   "15/12 15:47:41",
+   "lucky",
+   "Mang ra studio",
+   "Món 00001E → Stu 2",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 15:48:01",
+   "lucky",
+   "Báo thất lạc",
+   "Món 00001E đang ở Stu 2",
+   "Báo đã tìm thấy ở bước sau"
+  ],
+  [
+   "15/12 15:48:46",
+   "lucky",
+   "Báo đã tìm thấy",
+   "Món 00001E",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:49:11",
+   "admin",
+   "Cấu hình: đổi mốc lưu kho",
+   "cam 90 → 30, đỏ 270 → 50 rồi 70",
+   "Trả về 90 / 270 ngay sau khi xem"
+  ],
+  [
+   "15/12 15:49:45",
+   "admin",
+   "Cấu hình: trả lại mốc lưu kho",
+   "cam 90, đỏ 270",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:50:06",
+   "admin",
+   "Nhập file thương hiệu",
+   "TEST-AUTO Thương hiệu nhập file",
+   "Xoá ngay"
+  ],
+  [
+   "15/12 15:50:30",
+   "admin",
+   "Nhập file sản phẩm (2 dòng trùng Item ID)",
+   "0 sản phẩm TEST-AUTO SP file",
+   "Không ghi gì"
   ]
  ]
 }

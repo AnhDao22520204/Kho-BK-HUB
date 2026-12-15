@@ -300,6 +300,7 @@ def lost():
     exit_flow._confirm(l)
     LOG.add('lucky', 'Báo đã tìm thấy', f'Món {code[-6:]}', '(đây là bước hoàn tác)')
     s2, ev2 = exit_flow.unit_state(a, code)
+    pg = main_text(a); print('LÝ DO Ở TRANG MÓN:', 'lý do báo mất' in pg, one(pg[pg.find('Xuất studio ('):], 400))
     R('PC-04.4', True if s2 == 'Trong kho' else None, f'Tìm thấy xong món ở trạng thái "{s2}"; lịch sử: {" | ".join(ev2[:2])}. Cần chốt: về kho hay về lại studio')
     if s2 != 'Trong kho' and st._row(l, code).count():
         st.back(l, LOG, code, account='lucky')
@@ -639,12 +640,22 @@ def link():
 
 def files():
     """AD-05 bước 1, 3."""
-    import cases
+    import csv, tempfile
     a = P['admin']
+    tmp = Path(tempfile.mkdtemp())                     # giữ file tới khi nhập xong: trình duyệt đọc lại file lúc bấm Nhập
+
+    def check(tab, data):
+        goto(a, '/panel/import'); a.locator('main [role=tab]').nth(tab).click(); a.wait_for_timeout(700)
+        f = tmp / f'test-auto-{tab}.csv'
+        with f.open('w', encoding='utf-8-sig', newline='') as h:
+            csv.writer(h).writerows(data)
+        a.locator('input[type=file]').first.set_input_files(str(f)); a.wait_for_timeout(700)
+        a.get_by_role('button', name=re.compile('^Kiểm tra (file|tệp)')).click(); a.wait_for_timeout(3000)
+        return main_text(a)
     goto(a, '/panel/import'); t = main_text(a)
     order = [t.find(x) for x in ('1. Người dùng', '2. Vị trí', '3. Thương hiệu', '4. Sản phẩm')]
     br = f'{TAG} Thương hiệu nhập file'
-    t = cases.import_check(a, 2, [['name'], [br]])
+    t = check(2, [['name'], [br]])
     b = a.get_by_role('button', name=re.compile(r'^Nhập \d+'))
     pv = one(t[-260:]); before = br in t and b.count() > 0
     goto_has = lambda: bool(catalog._has(a, '/panel/brands', br))
@@ -662,11 +673,9 @@ def files():
         if wrote:
             gone = catalog._delete(a, '/panel/brands', br); LOG.add('admin', 'Xoá thương hiệu', br, '(đây là bước hoàn tác)' if gone else 'CHƯA xoá được')
     R('AD-05.1', order == sorted(order) and -1 not in order and before and none_yet and wrote, f'Đúng thứ tự 4 file; kiểm tra file xong hiện bản xem trước, chưa ghi ({"đúng" if none_yet else "SAI, đã ghi"}); bấm Nhập mới ghi ({"được" if wrote else "không thấy ghi"}). Trang: {pv}')
-    goto(a, '/panel/import'); a.locator('main button', has_text='4. Sản phẩm').first.click(); a.wait_for_timeout(800)
-    print('CỘT FILE SẢN PHẨM:', one(main_text(a)[-900:], 900))
     iid = '99900000077'
-    t = cases.import_check(a, 3, [['brand', 'name', 'shop_name', 'item_id', 'pic'], ['Dove', f'{TAG} SP file 1', 'dove_store', iid, 'LUCKY'], ['Dove', f'{TAG} SP file 2', 'dove_store', iid, '']])
-    s = one(t[-700:], 700); print('NHẬP TRÙNG ITEM ID:', s)
+    t = check(3, [['brand', 'name', 'shop_name', 'item_id', 'pic'], ['Dove', f'{TAG} SP file 1', 'dove_store', iid, 'LUCKY'], ['Dove', f'{TAG} SP file 2', 'dove_store', iid, '']])
+    s = one(t[-700:], 700)
     b = a.get_by_role('button', name=re.compile(r'^Nhập \d+ sản phẩm'))
     if b.count() and b.first.is_enabled():            # xem trước không báo gì: nhập thử 2 sản phẩm TEST-AUTO rồi xoá
         b.first.click(); a.wait_for_timeout(1500)
