@@ -20,6 +20,7 @@ Nó là một **người test tự động**. Mỗi lần chạy, nó:
 3. Dùng tài khoản Khang chạy các **luồng có ghi dữ liệu**: nhập hàng không thẻ, mang ra studio, **chuyển studio**, mang về, cho mượn trọn vòng, tạo rồi huỷ phiếu vận chuyển. Mọi dữ liệu tên bắt đầu bằng `TEST-AUTO`, và luồng nào cũng tự hoàn tác.
 4. Dùng tài khoản Admin **kiểm lịch sử**: lịch sử thẻ của món vừa làm có đủ bước không, nhật ký thao tác có dòng không, sửa một trường thì "Lịch sử chỉnh sửa" có ghi cũ → mới không.
 5. Viết báo cáo vào `docs/kiem-thu/ket-qua/`, so với lần trước (lỗi nào mới, lỗi nào đã được sửa), rồi đẩy lên GitHub.
+6. **Log lỗi lên Syncore Hub** (từ 15/12/2026): mỗi trường hợp **Không đạt** thành một việc trong project "Quản lí kho BK", trạng thái Todo, giao cho Anh Dao. Tên việc bắt đầu bằng `[Test <mã>]`; đã có việc cùng mã thì không tạo trùng. "Cần xem" không log. Harness chỉ tạo việc mới, không sửa, không đóng việc nào. Cần đăng nhập một lần bằng `python tools/staging/login.py hub`; hết phiên thì báo cáo ghi "Chưa log được".
 
 ## 2. Sơ đồ
 
@@ -32,6 +33,7 @@ flowchart TD
     R --> W[Khang: các luồng có ghi dữ liệu TEST-AUTO<br/>nhập · studio · chuyển studio · mượn · vận chuyển]
     W --> H[Admin: kiểm lịch sử<br/>lịch sử thẻ · nhật ký thao tác · lịch sử chỉnh sửa]
     H --> B[Viết báo cáo<br/>docs/kiem-thu/ket-qua/]
+    B --> U[Log lỗi Không đạt lên Syncore Hub<br/>giao cho Anh Dao, không tạo trùng]
     B --> G[Đẩy lên GitHub<br/>bằng tools/sync.py]
 ```
 

@@ -3,6 +3,7 @@
 Lưu phiên đăng nhập staging BK HUB cho một tài khoản test.
 
   python tools/staging/login.py khang      (admin | phung | lucky | khang)
+  python tools/staging/login.py hub        Syncore Hub, để harness tự log lỗi thành việc
 
 Script mở một cửa sổ Edge ở trang đăng nhập. NGƯỜI DÙNG tự gõ email và mật khẩu.
 Khi đã vào được hệ thống, script lưu phiên (cookie) vào máy rồi tự đóng.
@@ -14,19 +15,22 @@ from playwright.sync_api import sync_playwright
 
 BASE = 'https://sampleflow.trysyncore.xyz'
 AUTH = Path('D:/Downloads/DLH/Kho BK/.claude/staging-auth')
-ACCOUNTS = ('admin', 'phung', 'lucky', 'khang')
+ACCOUNTS = ('admin', 'phung', 'lucky', 'khang', 'hub')
+HUB = 'https://hub.trysyncore.xyz'
 
 
 def main(name):
     sys.stdout.reconfigure(encoding='utf-8')
     if name not in ACCOUNTS:
         sys.exit(f'Tài khoản phải là một trong: {", ".join(ACCOUNTS)}')
+    base, inside = (HUB, ('/syncore-team',)) if name == 'hub' else (BASE, ('/panel', '/head', '/staff'))
     AUTH.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(channel='msedge', headless=False)
         ctx = b.new_context(viewport={'width': 1280, 'height': 860})
         page = ctx.new_page()
-        page.goto(f'{BASE}/login')
+        page.goto(f'{base}/?next_path=/syncore-team/' if name == 'hub' else f'{base}/login')
+        page.wait_for_timeout(2500)
         page.evaluate("""n => { const d=document.createElement('div');
             d.textContent='Đăng nhập tài khoản: '+n+' (cửa sổ tự đóng khi xong)';
             d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#111;color:#fff;font:600 15px sans-serif;padding:10px;text-align:center';
@@ -34,8 +38,8 @@ def main(name):
         end = time.time() + 600
         print(f'Đang chờ đăng nhập {name}...', flush=True)
         while time.time() < end:
-            urls = [pg.url.replace(BASE, '') for pg in ctx.pages]
-            hit = [u for u in urls if u.startswith(('/panel', '/head', '/staff'))]
+            urls = [pg.url.replace(base, '') for pg in ctx.pages]
+            hit = [u for u in urls if u.startswith(inside)]
             if hit:
                 page.wait_for_timeout(2000)
                 ctx.storage_state(path=str(AUTH / f'{name}.json'))

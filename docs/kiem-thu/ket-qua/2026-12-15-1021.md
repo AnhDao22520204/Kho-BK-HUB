@@ -174,3 +174,16 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | 10:21:41 | admin | Xoá Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử (đã sửa) | (đây là bước hoàn tác) |
 
 Mọi dữ liệu do harness tạo có tên bắt đầu bằng `TEST-AUTO`. Harness không xoá, tiêu huỷ hay thanh lý gì.
+
+## Việc đã log lên Syncore Hub
+
+Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có việc cùng mã thì không tạo trùng.
+
+| Mã test | Việc | Tình trạng |
+|---|---|---|
+| LS-03 | [QUNLKHOBK-14](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-14/) | mới |
+| CB-13 | [QUNLKHOBK-15](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-15/) | mới |
+| PP-06 | [QUNLKHOBK-16](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-16/) | mới |
+| ST-12a | [QUNLKHOBK-17](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-17/) | mới |
+| ST-13 | [QUNLKHOBK-13](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-13/) | đã có (Todo) |
+| ST-06b | [QUNLKHOBK-18](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-18/) | mới |

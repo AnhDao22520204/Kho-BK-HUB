@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
-import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows, notes
+import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows, notes, hub
 
 ACCOUNTS = ['admin', 'phung', 'lucky', 'khang']
 SHOT_DIR = RESULT_DIR / 'anh'
@@ -109,7 +109,7 @@ def write_flows(page, log, results, fresh):
     return code
 
 
-def report(build, results, log, prev, started, read_only):
+def report(build, results, log, prev, started, read_only, extra=()):
     RESULT_DIR.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime('%Y-%m-%d-%H%M')
     cnt = {m: sum(1 for r in results if r.mark == m) for m in ('Đạt', 'Không đạt', 'Cần xem')}
@@ -145,6 +145,7 @@ def report(build, results, log, prev, started, read_only):
     else:
         L.append('Không ghi gì.')
     L += ['', 'Mọi dữ liệu do harness tạo có tên bắt đầu bằng `TEST-AUTO`. Chỉ bộ RK (chạy khi staging có bản mới) cho rời kho hẳn, và chỉ trên món TEST-AUTO nhập riêng cho bộ đó.', '']
+    L += extra
     text = '\n'.join(L)
     (RESULT_DIR / f'{stamp}.md').write_text(text, encoding='utf-8')
     (RESULT_DIR / 'moi-nhat.md').write_text(text, encoding='utf-8')
@@ -238,7 +239,12 @@ def go(build, wh, fresh, state, started, read_only, no_push):
     for acc in expired:
         results.append(Result('Đăng nhập', acc, 'Lỗi chạy', 'Phiên đăng nhập hết hạn hoặc chưa có', None,
                               f'Chạy: python tools/staging/login.py {acc}'))
-    cur, cnt, stamp = report(build, results, log, state.get('results', {}), started, read_only)
+    fails = [dict(tc=r.tc, account=r.account, title=r.title, note=r.note) for r in results if r.ok is False]
+    try:                                                   # log lỗi lên Hub; hỏng thì vẫn viết báo cáo
+        extra = hub.section(hub.log(fails, build))
+    except Exception as e:
+        extra = hub.section(error=str(e).splitlines()[0][:200])
+    cur, cnt, stamp = report(build, results, log, state.get('results', {}), started, read_only, extra)
     save_state({'build': build, 'watch': wh, 'results': cur, 'last_run': stamp})
     print(f'Đạt {cnt["Đạt"]} · Không đạt {cnt["Không đạt"]} · Cần xem {cnt["Cần xem"]}. '
           f'Báo cáo: docs/kiem-thu/ket-qua/{stamp}.md. Ghi {len(log.rows)} thao tác lên staging.')
