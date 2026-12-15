@@ -10,8 +10,8 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 | Mục | Nội dung |
 |---|---|
 | Tên tài liệu | Đặc tả hệ thống Kho BK (SampleFlow) |
-| Phiên bản | 1.2 |
-| Ngày cập nhật | 14/12/2026 |
+| Phiên bản | 1.4 |
+| Ngày cập nhật | 15/12/2026 |
 | Người soạn | BA dự án Kho BK |
 | Người duyệt | (chờ điền) |
 | Trạng thái | Bản nháp chờ duyệt |
@@ -24,6 +24,7 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
 | 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
 | 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
+| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 rổ = 1 thẻ): hết hạn sớm xuất trước, rổ hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33 |
 
 ## Cách đọc bộ tài liệu
 
@@ -51,7 +52,7 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 |---|---|---|
 | 1 | [Giới thiệu và phạm vi](docs/chi-tiet/01-gioi-thieu-va-pham-vi.md) | Mục đích, quy ước mã, phạm vi, các bên liên quan, giả định, ràng buộc, thuật ngữ |
 | 2 | [Yêu cầu chức năng](docs/chi-tiet/02-yeu-cau-chuc-nang.md) | FR-01 → FR-45, mức ưu tiên, tiêu chí nghiệm thu |
-| 3 | [Quy tắc nghiệp vụ](docs/chi-tiet/03-quy-tac-nghiep-vu.md) | BR-01 → BR-32 |
+| 3 | [Quy tắc nghiệp vụ](docs/chi-tiet/03-quy-tac-nghiep-vu.md) | BR-01 → BR-33 |
 | 4 | [Ca sử dụng](docs/chi-tiet/04-ca-su-dung.md) | UC-01 → UC-10, luồng chính, luồng thay thế, luồng ngoại lệ, sơ đồ |
 | 5 | [Mô hình dữ liệu](docs/chi-tiet/05-mo-hinh-du-lieu.md) | Sơ đồ quan hệ, nhóm bảng, từ điển dữ liệu 33 bảng |
 | 6 | [Đặc tả màn hình](docs/chi-tiet/06-man-hinh.md) | Màn hình trang ADMIN, SampleFlow, link mượn; trường và kiểm tra dữ liệu |

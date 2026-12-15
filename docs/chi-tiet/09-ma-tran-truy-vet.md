@@ -10,8 +10,8 @@ Ma trận giúp kiểm tra: mỗi ca sử dụng được hiện thực bằng y
 |---|---|---|---|---|
 | UC-01 Thiết lập ban đầu | FR-04, FR-05, FR-06, FR-07, FR-08, FR-09 | BR-03, BR-04, BR-05, BR-06, BR-07 | SCR-A02, SCR-A03, SCR-A04 | ISS-14 |
 | UC-02 Nhập file shop + PIC + deal list | FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16 | BR-08, BR-09, BR-10, BR-11, BR-27, BR-28 | SCR-A05, SCR-A06, SCR-A07, SCR-A08 | ISS-01, ISS-02, ISS-05 |
-| UC-03 Nhận hàng và nhập kho | FR-17, FR-18, FR-19, FR-20, FR-21 | BR-13, BR-14, BR-15, BR-16, BR-29, BR-32 | SCR-S02, SCR-S03, SCR-S06 | ISS-03, ISS-04, ISS-20 |
-| UC-04 Xuất đi Live Mega, xử lý sau live | FR-22, FR-23, FR-24, FR-25, FR-34 | BR-20, BR-22, BR-23, BR-26, BR-29, BR-30 | SCR-S07, SCR-S08, SCR-S10, SCR-S14 | ISS-06, ISS-07, ISS-08, ISS-09 |
+| UC-03 Nhận hàng và nhập kho | FR-17, FR-18, FR-19, FR-20, FR-21 | BR-13, BR-14, BR-15, BR-16, BR-29, BR-32, BR-33 | SCR-S02, SCR-S03, SCR-S06 | ISS-03, ISS-04, ISS-20 |
+| UC-04 Xuất đi Live Mega, xử lý sau live | FR-22, FR-23, FR-24, FR-25, FR-34 | BR-20, BR-22, BR-23, BR-26, BR-29, BR-30, BR-33 | SCR-S07, SCR-S08, SCR-S10, SCR-S14 | ISS-06, ISS-07, ISS-08, ISS-09 |
 | UC-05 Xuất đi Live Daily, chuyển studio | FR-22, FR-23, FR-24, FR-25, FR-26 | BR-20, BR-22 | SCR-S07, SCR-S08 | ISS-07, ISS-08 |
 | UC-06 Xuất cho Event / Minigame | FR-27, FR-34 | BR-20, BR-23, BR-25, BR-31 | SCR-S07, SCR-S10, SCR-S14 | ISS-10 (đã chốt), ISS-18 |
 | UC-07 Cho KOL mượn hàng | FR-28, FR-29, FR-30, FR-31, FR-32, FR-33 | BR-18, BR-19, BR-23, BR-24 | SCR-S09, SCR-S11, SCR-K01, SCR-K02 | ISS-11, ISS-12 |
