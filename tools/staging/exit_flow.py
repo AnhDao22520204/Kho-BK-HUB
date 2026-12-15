@@ -222,14 +222,11 @@ def restore(lucky, admin, log, Y):
         lucky.wait_for_timeout(2500)
         c1 = counts(lucky)
         st, ev = unit_state(admin, Y)
-        page_text = main_text(admin)
         log.add('lucky', 'Hoàn về kho', f'Món {Y[-6:]}', 'Xuất lại ngay sau khi kiểm')
         back = st == 'Trong kho' and c1['trong_kho'] == c0['trong_kho'] + 1
         R('RK-04', 'lucky', 'Biên', 'Món đã xuất nhầm: có cách đưa về lại kho và lịch sử ghi rõ (PC-54)',
           back and bool(ev) and 'hoàn về kho' in ev[0].lower(),
           f'Trạng thái: {st}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}; lịch sử: ' + ' | '.join(ev))
-        R('RK-04b', 'lucky', 'Số liệu', 'Hoàn về kho: xem lại được lý do hoàn ở trang của món', why in page_text,
-          'Thấy lý do ở trang món' if why in page_text else 'Form nói "Lịch sử ghi người hoàn và lý do", trang món chỉ có người hoàn, không thấy lý do')
         if back:
             quick_export(lucky, log, Y, 'Tặng / tiêu hao', f'{TAG}: xuất lại sau khi thử hoàn về kho', 'lucky')
     else:

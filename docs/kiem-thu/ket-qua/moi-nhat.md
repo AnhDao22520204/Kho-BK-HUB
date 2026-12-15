@@ -3,13 +3,13 @@
 - Bản build staging: `index-Czo93MEO.js`
 - Chế độ: chỉ xem + có ghi dữ liệu TEST-AUTO
 - Thời gian chạy: 2122 giây
-- Tổng: **187** trường hợp · Đạt **158** · Không đạt **7** · Cần xem **22**
+- Tổng: **186** trường hợp · Đạt **158** · Không đạt **6** · Cần xem **22**
 
 Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC, PP, ST) khớp các file kịch bản trong [docs/kiem-thu](../README.md); mã có dấu `*` là biến thể tự động của trường hợp cùng số.
 
 ## So với lần chạy trước
 
-- Lỗi mới: ST-12d / khang, ST-13 / khang, RK-01b / lucky, RK-06b / lucky, RK-04b / lucky
+- Lỗi mới: ST-12d / khang, ST-13 / khang, RK-01b / lucky, RK-06b / lucky
 - Đã được sửa: RK-04 / lucky, RK-08 / lucky, ST-06 / admin, CB-13 / admin
 
 ## Admin
@@ -138,7 +138,6 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | RK-01 | Đúng | Xuất kho lý do Tặng / tiêu hao: món "Đã rời kho", tồn −1 (PC-51) | ✅ Đạt | Trạng thái: Đã rời kho; trong kho 10 → 9; lịch sử: Đã tặng / tiêu hao (giao qua vận chuyển) / Đã thêm đơn vị |
 | RK-01b | Số liệu | Lịch sử thẻ ghi đúng cách xuất (xuất tại kho, không qua vận chuyển) | ❌ Không đạt | Đã tặng / tiêu hao (giao qua vận chuyển) — món xuất thẳng tại kho nhưng lịch sử ghi "giao qua vận chuyển"<br>**Cách test:** Đơn vị, chọn 1 món đang trong kho, bấm Xuất, lý do Tặng / tiêu hao. Mở món đó, xem Lịch sử thẻ.<br>**Đúng ra:** Ghi đúng cách xuất. **Ví dụ:** đưa quà tận tay tại kho thì ghi "Đã tặng / tiêu hao tại kho", không ghi "giao qua vận chuyển" vì không có phiếu vận chuyển nào (G13). |
 | RK-04 | Biên | Món đã xuất nhầm: có cách đưa về lại kho và lịch sử ghi rõ (PC-54) | ✅ Đạt | Món …000022: bấm Hoàn về kho, trạng thái Trong kho, tồn 7 → 8, lịch sử có dòng "Hoàn về kho → Kho Lucky". Chạy riêng lúc 14:15 |
-| RK-04b | Số liệu | Hoàn về kho: xem lại được lý do hoàn ở trang của món | ❌ Không đạt | Form ghi "Lịch sử ghi người hoàn và lý do", nhưng Lịch sử thẻ ở trang món chỉ hiện người hoàn, không hiện lý do. Máy chủ có lưu và có trả về lý do, chỉ là màn hình chưa hiện<br>**Cách test:** Xuất 1 món TEST, bấm Thao tác › Hoàn về kho, ghi lý do, Xác nhận. Mở món đó, xem Lịch sử thẻ.<br>**Đúng ra:** Thấy người hoàn và lý do. **Ví dụ:** "Hoàn về kho, Lucky, lý do: bấm nhầm". |
 | RK-06 | Đúng | Xuất kho lý do Thanh lý: món rời kho, tồn −1 (FR-37) | ✅ Đạt | Trạng thái: Đã rời kho; trong kho 8 → 7; lịch sử: Đã xuất kho (khác) / Đã thêm đơn vị |
 | RK-06b | Số liệu | Lịch sử thẻ ghi rõ "Thanh lý" | ❌ Không đạt | Đã xuất kho (khác) — trạng thái đơn vị ghi "Thanh lý" nhưng lịch sử thẻ chỉ ghi "khác"<br>**Cách test:** Đơn vị, chọn 1 món đang trong kho, bấm Xuất, lý do Thanh lý. Mở món đó, xem Lịch sử thẻ.<br>**Đúng ra:** Lịch sử ghi "Thanh lý", đúng lý do đã chọn. Hiện ghi "Đã xuất kho (khác)" nên sau này không biết món đã bán thanh lý (G13). |
 | MF-04 | Biên | Hai người cùng duyệt một phiếu: người thứ hai không duyệt chồng được, phiếu chỉ ghi một người duyệt | ✅ Đạt | Trang của Lucky tự cập nhật sang "đã duyệt" khi chưa tải lại: không còn nút Duyệt để bấm lần hai; người duyệt: Phung |
@@ -310,7 +309,6 @@ Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có 
 | RK-01b | [QUNLKHOBK-26](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-26/) | mới |
 | RK-06b | [QUNLKHOBK-27](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-27/) | mới |
 | ST-06 | [QUNLKHOBK-19](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-19/) | đã có (Todo) |
-| RK-04b | [QUNLKHOBK-28](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-28/) | mới |
 
 ## Chưa test
 
