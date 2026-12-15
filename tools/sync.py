@@ -76,7 +76,7 @@ def test_links(page, text):
         if not (SRC / ref).exists():
             errs.append(f'{page}: nhắc tới trang không tồn tại "{ref}"')
     for js in re.findall(r'<script[^>]+src="([^":]+)"', text):
-        if not (SRC / js).exists():
+        if not (SRC / js.split('?')[0]).exists():
             errs.append(f'{page}: thiếu file script "{js}"')
     return errs
 

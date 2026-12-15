@@ -72,6 +72,16 @@ def ensure_product(page, log):
 
 # --------------------------------------------------------------- số liệu dùng để so trước / sau
 def counts(page, role='staff'):
+    """Đọc số; trang chưa tải kịp thì đọc lại, tối đa 3 lần."""
+    for _ in range(3):
+        c = _counts(page, role)
+        if None not in c.values():
+            break
+        page.wait_for_timeout(4000)
+    return c
+
+
+def _counts(page, role='staff'):
     """Đếm nhanh: hàng không thẻ, thẻ đã gán (trang Đơn vị) và tồn trong kho (trang Tồn kho)."""
     c = {}
     if role == 'staff':

@@ -1,0 +1,399 @@
+{
+ "buoc": {
+  "PP-06.3": {
+   "ok": true,
+   "note": "Tab Đang ở studio còn 0 món của kho mình sau khi trả hết; Tồn kho: trong kho 7, chưa về 1",
+   "luc": "15/12 15:39"
+  },
+  "AD-02.1": {
+   "ok": true,
+   "note": "Phung: Quản kho; LUCKY: PIC chính; Khang: PIC phụ",
+   "luc": "15/12 15:32"
+  },
+  "AD-01.1": {
+   "ok": true,
+   "note": "Có Kho Lucky (tầng G), Kho Min, Kho Mit (kho tầng 6), đúng người phụ trách",
+   "luc": "15/12 15:33"
+  },
+  "AD-01.2": {
+   "ok": true,
+   "note": "Có Stu 1, Stu 2, Stu 3, mỗi studio ghi số món đang ở đó",
+   "luc": "15/12 15:33"
+  },
+  "AD-03.1": {
+   "ok": null,
+   "note": "Thiếu: Chuyển kho (ở exit-reasons). Chuyển kho là điểm chờ chốt (ISS-19)",
+   "luc": "15/12 15:34"
+  },
+  "AD-03.2": {
+   "ok": true,
+   "note": "Thử bằng mục \"TEST-AUTO Tình trạng\" bật Bắt buộc ghi chú: thiếu ghi chú thì không lưu được, báo: «TEST-AUTO Tình trạng» cần ghi chú",
+   "luc": "15/12 15:35"
+  },
+  "PC-02.5": {
+   "ok": true,
+   "note": "Như UAT-AD-03 bước 2: tình trạng bật Bắt buộc ghi chú mà để trống thì không lưu",
+   "luc": "15/12 15:35"
+  },
+  "PC-04.1": {
+   "ok": true,
+   "note": "Món …00001F ở Stu 2",
+   "luc": "15/12 15:42"
+  },
+  "PC-03.9": {
+   "ok": false,
+   "note": "hạn 14/12: KHÔNG ở tab Quá hạn (TEST-AUTO Sản phẩm kiểm thử harness Dove 53460000000000000000001D Stu 2 15:37 15 thg 12 Khang Không hạn —; báo: Đã lưu. Sao chép); hạn 15/12: KHÔNG ở tab Quá hạn (TEST-AUTO Sản phẩm kiểm thử harness Dove 53460000000000000000001D Stu 2 15:37 15 thg 12 Khang Không hạn —; báo: Đã lưu. Sao chép). Cần chú ý của Quản kho: TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000001D Kho Lucky LUCKY Tại studio Event 15 thg 12, 2026 0 ngày",
+   "luc": "15/12 15:38"
+  },
+  "QK-02.4": {
+   "ok": false,
+   "note": "Quản kho mở tab Quá hạn: không thấy món",
+   "luc": "15/12 15:38"
+  },
+  "PC-04.2": {
+   "ok": false,
+   "note": "Báo bằng nút Báo thất lạc trong hộp sửa của dòng (Xuất studio); tab Thất lạc: KHÔNG có món; ô Thất lạc 0 → 0; chưa về 2 → 2; form KHÔNG có ô ghi lý do",
+   "luc": "15/12 15:43"
+  },
+  "PC-03.7": {
+   "ok": null,
+   "note": "Không thấy dòng ở tab Thất lạc",
+   "luc": "15/12 15:43"
+  },
+  "PC-04.3": {
+   "ok": false,
+   "note": "Cần chú ý của Quản kho: không thấy món. Không ghi vị trí cuối Stu 2. Không ghi người báo. Lịch sử thẻ: Đã đưa lên studio → Stu 2 | Đã mang về từ studio → Kho Lucky",
+   "luc": "15/12 15:43"
+  },
+  "AD-04.1": {
+   "ok": null,
+   "note": "Cận date 90, cam 90, đỏ 270 ngày: đúng recap 04/12. Chưa có mốc nhắc riêng 1 năm, cần chốt có làm không",
+   "luc": "15/12 15:44"
+  },
+  "AD-04.2": {
+   "ok": null,
+   "note": "Hạ mốc còn 30 / 50: Lưu kho lâu từ 1 lên 3 món (0 món 30–49 ngày, 3 món từ 50 ngày); chưa đủ món ở cả hai nhóm để so màu. Đã trả lại 90 / 270",
+   "luc": "15/12 15:44"
+  },
+  "AD-06.1": {
+   "ok": null,
+   "note": "Trang mở được, có 50 lượt quét cũ, mới nhất: 15:49 20 thg 10 56 ngày trước Admin CHAINWAY C5 3 giây Liên tục 3 0 khớp · 3 không xác địn. Chưa có lượt quét của buổi nghiệm thu vì bước đó cần máy cầm tay",
+   "luc": "15/12 15:44"
+  },
+  "AD-06.2": {
+   "ok": null,
+   "note": "Trang Phiên live mở được; Thẻ RFID ghi: không có thẻ nào đang chờ. Cần máy quét gửi thẻ thật mới thử được",
+   "luc": "15/12 15:44"
+  },
+  "QK-05.1": {
+   "ok": true,
+   "note": "Tra món …000012: trạng thái \"Trong kho\", có nơi cất",
+   "luc": "15/12 15:45"
+  },
+  "QK-05.2": {
+   "ok": true,
+   "note": "Lịch sử thẻ mới nhất: Đã mang về từ studio → Kho Lucky Khang 15:31 15 thg 12 Đã đưa lên studio → Stu 3 LUCKY 14:59 15 thg 12 Người mượn đã trả → Kho Lucky Khang 14:52 15 thg 12 Đã cho mượn → TEST-AUTO Người mượn kiểm thử K",
+   "luc": "15/12 15:45"
+  },
+  "QK-06.3": {
+   "ok": null,
+   "note": "Đọc được từng dòng, nhưng món đi lại nhiều thì phải lật trang (Trang 1/5) và không có ô lọc (G10)",
+   "luc": "15/12 15:45"
+  },
+  "QK-05.3": {
+   "ok": true,
+   "note": "Lọc theo mã ra 25 dòng, đều của món này; mới nhất: 15:31 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …00000012 Nhập lại kho Stu 3 → Kho Lucky +1 10 → 11 Khang",
+   "luc": "15/12 15:45"
+  },
+  "QK-05.4": {
+   "ok": false,
+   "note": "Quản kho mở /panel/audit thì bị đưa về Tổng quan; menu cũng không có mục này, nên không đối chiếu được theo người",
+   "luc": "15/12 15:45"
+  },
+  "QK-07.2": {
+   "ok": false,
+   "note": "Bị đưa về Tổng quan, không xem được nhật ký thao tác",
+   "luc": "15/12 15:45"
+  },
+  "QK-05.5": {
+   "ok": true,
+   "note": "Trang món có các mục Khoản mượn, Xuất studio, Vận chuyển; ảnh và chữ ký của phiếu mượn xem ở UAT-PC-05 bước 4",
+   "luc": "15/12 15:45"
+  },
+  "PC-01.3": {
+   "ok": null,
+   "note": "Vẫn xem được trang sản phẩm Kho Mit, không có nút sửa, xoá. Tài liệu UAT ghi phải bị chặn; cần chốt chỉ xem có được không",
+   "luc": "15/12 15:45"
+  },
+  "PC-09.2": {
+   "ok": false,
+   "note": "Menu của Khang ở trang Nhân viên chỉ có: Gỡ; ô PIC của shop (Admin) cho chọn: Chưa có, LUCKY lucky@sampleflow.local, MIN min@sampleflow.local, MIT mit@sampleflow.local, Thủ kho Demo manager@sampleflow.local. PIC chính không có chỗ nào gán hoặc bỏ shop cho PIC phụ",
+   "luc": "15/12 15:45"
+  },
+  "PP-05.5": {
+   "ok": false,
+   "note": "Chọn 2 phiếu thì nút Xoá SÁNG, PIC phụ bấm được (không bấm thử). Tài liệu ghi PIC phụ không có nút Xoá (PP-19)",
+   "luc": "15/12 15:45"
+  },
+  "PP-05.7": {
+   "ok": true,
+   "note": "Bị đưa về trang của mình, không xem được lượt quét",
+   "luc": "15/12 15:45"
+  },
+  "PP-06.1": {
+   "ok": true,
+   "note": "Gõ \"Khang\" vào ô tìm: 25 dòng trang đầu, đều do Khang làm; mới nhất: 15:42 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000001F Nhập lại kho Stu 2 → Kho Lucky +1 6 → 7 Khang",
+   "luc": "15/12 15:45"
+  },
+  "AD-05.1": {
+   "ok": false,
+   "note": "Đúng thứ tự 4 file; kiểm tra file xong hiện bản xem trước, chưa ghi (đúng); bấm Nhập mới ghi (không thấy ghi). Trang: thêm mới. Cho phép dòng không có Tên shop: lấy Username làm tên Cập nhật cả các thương hiệu đã có (PIC); nếu không thì chỉ thêm thương hiệu mới 1 mới, 0 cập nhật, 0 không đổi Dòng Thương hiệu Thay đổi 2 TEST-AUTO Thương ",
+   "luc": "15/12 15:46"
+  },
+  "AD-05.3": {
+   "ok": null,
+   "note": "File có 2 dòng trùng Item ID, 1 dòng thiếu PIC. Trang báo: ng để nhập. Cột được nhập brand → Thương hiệu · name → Tên sản phẩm · shop_name → Tên shop · item_id → Shopee item ID · pic → PIC shop Dòng Ảnh Sản phẩm Shop Brand Danh mục Ghi chú 2 TEST-AUTO SP file 1 dove_store PIC: LUCKY PIC phụ: – Dove – 3 TEST-AUTO SP file 2 dove_store PIC: – PIC phụ: – Dove – Đổi thiết lập Nhập 2 sản phẩm. Nút Nhập vẫn sáng (không bấm)",
+   "luc": "15/12 15:46"
+  }
+ },
+ "ghi": [
+  [
+   "15/12 15:31:23",
+   "khang",
+   "Báo đã tìm thấy",
+   "Món 00001D",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:31:36",
+   "khang",
+   "Mang về từ studio",
+   "Món 00001F",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:31:50",
+   "khang",
+   "Mang về từ studio",
+   "Món 000012",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:32:41",
+   "admin",
+   "Thêm vị trí studio",
+   "TEST-AUTO Stu 9",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 15:32:47",
+   "admin",
+   "Đổi tên vị trí studio",
+   "TEST-AUTO Stu 9 → TEST-AUTO Stu 9 (đã sửa)",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 15:33:43",
+   "admin",
+   "Thêm vị trí studio",
+   "TEST-AUTO Stu 9",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 15:33:50",
+   "admin",
+   "Đổi tên vị trí studio",
+   "TEST-AUTO Stu 9 → TEST-AUTO Stu 9 (đã sửa)",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 15:34:03",
+   "khang",
+   "Mang ra studio",
+   "Món 00001F → TEST-AUTO Stu 9 (đã sửa)",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 15:34:45",
+   "admin",
+   "Thêm Tình trạng nhập hàng (bắt buộc ghi chú)",
+   "TEST-AUTO Tình trạng",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 15:35:17",
+   "admin",
+   "Xoá Tình trạng nhập hàng",
+   "TEST-AUTO Tình trạng",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:35:23",
+   "admin",
+   "Thêm Mục đích sử dụng",
+   "TEST-AUTO Mục đích đang dùng",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 15:35:40",
+   "admin",
+   "Sửa đơn vị",
+   "Món 00001E: Mục đích sử dụng → TEST-AUTO Mục đích đang dùng",
+   "Trả về Event ở bước sau"
+  ],
+  [
+   "15/12 15:35:46",
+   "admin",
+   "Đổi tên Mục đích sử dụng đang có món dùng",
+   "TEST-AUTO Mục đích đang dùng → TEST-AUTO Mục đích đổi tên",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 15:36:07",
+   "admin",
+   "Sửa đơn vị",
+   "Món 00001E: Mục đích sử dụng → Event",
+   "Trả về Event ở bước sau"
+  ],
+  [
+   "15/12 15:36:39",
+   "lucky",
+   "Mang ra studio",
+   "Món 00001E → Stu 2",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 15:36:58",
+   "lucky",
+   "Báo thất lạc",
+   "Món 00001E đang ở Stu 2",
+   "Báo đã tìm thấy ở bước sau"
+  ],
+  [
+   "15/12 15:37:39",
+   "khang",
+   "Mang ra studio",
+   "Món 00001D → Stu 2",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 15:37:47",
+   "khang",
+   "Sửa dòng xuất studio",
+   "Món 00001D: hạn mang về → 14/12/2026",
+   "Mang về kho ở bước sau"
+  ],
+  [
+   "15/12 15:38:04",
+   "khang",
+   "Sửa dòng xuất studio",
+   "Món 00001D: hạn mang về → 15/12/2026",
+   "Mang về kho ở bước sau"
+  ],
+  [
+   "15/12 15:38:44",
+   "khang",
+   "Mang về từ studio",
+   "Món 00001D",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:39:24",
+   "khang",
+   "Báo đã tìm thấy",
+   "Món 00001E",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:39:37",
+   "khang",
+   "Mang về từ studio",
+   "Món 00001F",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:40:19",
+   "admin",
+   "Xoá vị trí studio",
+   "TEST-AUTO Stu 9 (đã sửa)",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:40:29",
+   "admin",
+   "Xoá vị trí studio",
+   "TEST-AUTO Stu 9",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:40:39",
+   "admin",
+   "Xoá Mục đích sử dụng",
+   "TEST-AUTO Mục đích đổi tên",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:41:03",
+   "admin",
+   "Sửa đơn vị",
+   "Món 00001E: bật hoặc tắt nhãn Event",
+   "Bỏ nhãn ở bước sau"
+  ],
+  [
+   "15/12 15:41:15",
+   "khang",
+   "Mang ra studio",
+   "Món 00001F → Stu 2",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 15:42:03",
+   "khang",
+   "Mang về từ studio",
+   "Món 00001F",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:42:03",
+   "khang",
+   "Sửa hạn mang về 3 lần",
+   "00001F",
+   "Đã mang về"
+  ],
+  [
+   "15/12 15:42:52",
+   "lucky",
+   "Mang ra studio",
+   "Món 00001F → Stu 2",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 15:43:11",
+   "lucky",
+   "Báo thất lạc",
+   "Món 00001F đang ở Stu 2",
+   "Báo đã tìm thấy ở bước sau"
+  ],
+  [
+   "15/12 15:44:21",
+   "admin",
+   "Cấu hình: đổi mốc lưu kho",
+   "cam 90 → 30, đỏ 270 → 50",
+   "Trả về 90 / 270 ngay sau khi xem"
+  ],
+  [
+   "15/12 15:44:43",
+   "admin",
+   "Cấu hình: trả lại mốc lưu kho",
+   "cam 90, đỏ 270",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 15:46:13",
+   "admin",
+   "Nhập file thương hiệu",
+   "TEST-AUTO Thương hiệu nhập file",
+   "Xoá ngay"
+  ]
+ ]
+}

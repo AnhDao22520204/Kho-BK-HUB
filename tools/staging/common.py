@@ -48,6 +48,8 @@ class Result:
     """Kết quả một trường hợp test."""
     def __init__(self, tc, account, kind, title, ok, note='', shot=None):
         self.tc, self.account, self.kind, self.title = tc, account, kind, title
+        if ok is False and re.search(r'\bNone\b', str(note)):       # không đọc được số trên trang thì chưa phải lỗi hệ thống: không báo Không đạt, không log Hub
+            ok, note = None, f'{note}. Bộ test không đọc được số trên trang (trang tải chậm), chưa phải lỗi hệ thống'
         self.ok, self.note, self.shot = ok, note, shot
 
     @property

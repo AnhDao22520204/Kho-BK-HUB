@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BK HUB – Prototype</title>
-<link rel="stylesheet" href="bk-hub.css?v=cd8dc981">
+<link rel="stylesheet" href="bk-hub.css?v=6e13c9b8">
 <style>
 /* phần riêng của prototype; giao diện nằm ở bk-hub.css (lấy từ hệ thống) */
 #cho{position:fixed;inset:0;display:grid;place-items:center;font:14px Roboto,sans-serif;color:#6B7280;background:#F5F3EE}
@@ -39,7 +39,7 @@ const root=$('#root'),lop=$('#lop');
 const DL={};                 // dữ liệu đã giải nén theo vai
 let R=null,vai='',tr=null,trU='',khungDang='',moBoi=null,moKey='',doiDang=null,luot=0;
 
-function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=cd8dc981';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
+function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=6e13c9b8';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
 async function nap(v){
  if(DL[v])return DL[v];
  if(!(window.BK&&BK[v]))await napFile(v);
@@ -62,15 +62,16 @@ async function mo(){
  let u=(m&&VAI[m[1]]&&m[2])||VAI[v];const q=new URLSearchParams((m&&m[3])||'');
  try{const r=await nap(v);if(n!==luot)return;R=r}catch(e){$('#cho').hidden=false;$('#cho').textContent=e.message;return}
  if(vai!==v){vai=v;khungDang=''}
- dong();menuMobile(false);
- const that=R.trang[u]?u:R.mau[mau(u)];
+ dong();menuMobile(false);RO.dong();
+ const laRo=/\/ro\/[\w/-]+$/.test(u);      // trang riêng của RFID chung (bk-hub-ro.js)
+ const that=laRo?VAI[v]:R.trang[u]?u:R.mau[mau(u)];
  if(!that){bao('Màn này chưa có trong prototype');if(tr)return history.replaceState(null,'','#/'+v+trU);u=VAI[v]}
- trU=u;tr=R.trang[that||u];doiDang=null;
+ trU=u;tr=laRo?{...R.trang[VAI[v]],a:{}}:R.trang[that||u];doiDang=null;
  const k=u.includes('/shops')&&R.khung.shop!=null?'shop':u.includes('/team')&&R.khung.team!=null?'team':'chung';
  if(khungDang!==k||!vung()){root.innerHTML=doc(R.khung[k]??Object.values(R.khung)[0]);khungDang=k}
- const V=vung();V.className=tr.c||V.className;ve(doc(tr.m));sangMenu(u);
- document.title=(tr.t||'BK HUB')+' – Prototype';$('#cho').hidden=true;scrollTo(0,0);V.scrollTop=0;
- formThe(q);
+ const V=vung();V.className=tr.c||V.className;laRo?RO.trang(u,q):ve(doc(tr.m));sangMenu(laRo?RO.menu(u):u);
+ if(!laRo)document.title=(tr.t||'BK HUB')+' – Prototype';$('#cho').hidden=true;scrollTo(0,0);V.scrollTop=0;
+ if(!laRo){formThe(q);RO.sau(u,q)}
 }
 function ve(h){const V=vung();V.innerHTML=h;
  $$('svg.recharts-surface',V).forEach(s=>{const w=s.getAttribute('width'),c=s.getAttribute('height');if(w&&!s.getAttribute('viewBox'))s.setAttribute('viewBox',`0 0 ${w} ${c}`)});
@@ -108,7 +109,7 @@ function dat(){const w=$('[data-radix-popper-content-wrapper]',lop);if(!w||!moBo
 function doi(i,key){const V=vung(),cu=$$('input,textarea,select',V).map(e=>e.value),y=scrollY;
  ve(doc(i));doiDang=key;
  const moi=$$('input,textarea,select',V);if(moi.length===cu.length)moi.forEach((e,j)=>{if(e.type!=='checkbox'&&cu[j])e.value=cu[j]});
- scrollTo(0,y);formThe(null)}
+ scrollTo(0,y);formThe(null);RO.sau(trU,null)}
 const TICH='<span data-state="checked" data-slot="checkbox-indicator" class="grid place-content-center text-current transition-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="size-3.5"><path d="m5 12 5 5L20 7"/></svg></span>';
 function tich(e,on){on??=e.getAttribute('aria-checked')!=='true';e.setAttribute('aria-checked',on);e.setAttribute('data-state',on?'checked':'unchecked');
  if(e.matches('[role=switch]'))e.firstElementChild?.setAttribute('data-state',on?'checked':'unchecked');
@@ -263,7 +264,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){dong();menuMobile(f
  if(e.key==='Enter'&&e.target.closest&&e.target.closest('#pl')){e.preventDefault();if(e.target.matches('#plTen,#plSl'))themPL()}});
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.visibility='hidden'},true);
 addEventListener('resize',()=>{if(lop.innerHTML)dat()});
-addEventListener('hashchange',mo);mo();
+addEventListener('hashchange',mo);
 </script>
+<script src="bk-hub-ro.js?v=6e13c9b8"></script>
+<script>mo()</script>
 </body>
 </html>

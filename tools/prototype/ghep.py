@@ -3,7 +3,7 @@
 
 Che tên người, email, số điện thoại, địa chỉ mạng, mã nội bộ. Còn sót thì dừng, không ghi file.
 """
-import base64, gzip, hashlib, json, pathlib, re, sys
+import base64, gzip, hashlib, json, pathlib, re, sys, shutil
 sys.stdout.reconfigure(encoding='utf-8')
 DAY = pathlib.Path(__file__).resolve().parent
 SRC = DAY.parents[2] / 'Kho BK'
@@ -119,6 +119,7 @@ if __name__ == '__main__':
     css = (RAW / 'bk.css').read_text(encoding='utf-8').replace('url(/assets/Roboto-latin-vietnamese-FR64-Cxe.woff2)', f'url(data:font/woff2;base64,{font})')
     assert '/assets/' not in css
     (SRC / 'bk-hub.css').write_text(css, encoding='utf-8', newline='\n')
+    shutil.copyfile(DAY / 'bk-hub-ro.js', SRC / 'bk-hub-ro.js')
     dang_nhap()
     for ten, acc in VAI.items():
         if (RAW / f'{acc}.json').exists(): vai(ten, acc, db)

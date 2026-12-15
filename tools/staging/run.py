@@ -149,6 +149,12 @@ def report(build, results, log, prev, started, read_only, extra=()):
     L += coverage.section({r.tc for r in results if r.kind != 'Lỗi chạy'})
     text = '\n'.join(L)
     (RESULT_DIR / f'{stamp}.md').write_text(text, encoding='utf-8')
+    try:                                                   # bảng UAT đọc cả báo cáo vừa ghi ở trên, nên chèn sau
+        import uat_bang
+        text = uat_bang.put(text)
+        (RESULT_DIR / f'{stamp}.md').write_text(text, encoding='utf-8')
+    except Exception as e:
+        print('Chưa ghép được bảng UAT:', str(e)[:200])
     (RESULT_DIR / 'moi-nhat.md').write_text(text, encoding='utf-8')
     return cur, cnt, stamp
 
