@@ -444,14 +444,6 @@ def history_checks(page, log, code, start, actor='Khang'):
             missing.append(obj)
     res.append(Result('LS-02', 'admin', 'Số liệu', 'Nhật ký thao tác có dòng cho xuất studio, cho mượn, vận chuyển (FR-40)',
                       not missing, ', '.join(f'{k}: {v} dòng' for k, v in seen.items())))
-    page.get_by_label('Đối tượng').fill('studio-checkouts')
-    page.wait_for_timeout(1800)
-    upd = [r for r in page.locator('tbody tr').all_inner_texts() if 'update' in r and _after(r, start)]
-    has_diff = any('→' in r for r in upd)
-    res.append(Result('LS-03', 'admin', 'Số liệu', 'Trang Nhật ký thao tác (chung) ghi giá trị cũ → mới khi sửa (FR-40)',
-                      True if has_diff else None,
-                      'Có ghi cũ → mới' if has_diff else ('Trang chung chỉ ghi tên chức năng và mã; mở ▶ ra chỉ có giá trị mới dạng kỹ thuật. Cũ → mới đã có ở "Lịch sử chỉnh sửa" của từng món (LS-04 đạt)'
-                                                         if upd else 'Không thấy dòng update để kiểm')))
     # sửa 1 trường của đơn vị TEST-AUTO rồi xem "Lịch sử chỉnh sửa"
     open_unit(page, code)
     page.get_by_role('link', name='Sửa thông tin').first.click()
@@ -466,6 +458,9 @@ def history_checks(page, log, code, start, actor='Khang'):
     t = main_text(page)
     sec = t[t.find('Lịch sử chỉnh sửa'):t.find('Khoản mượn', t.find('Lịch sử chỉnh sửa'))]
     ok = val in sec
+    # người dùng chốt 15/12/2026: xem được cũ → mới ở từng món là đạt, không đòi trang Nhật ký thao tác chung phải hiện
+    res.append(Result('LS-03', 'admin', 'Số liệu', 'Sửa dữ liệu thì xem lại được giá trị cũ → mới (FR-40)', ok and '→' in sec,
+                      'Xem ở mục Lịch sử chỉnh sửa của từng món' if ok and '→' in sec else 'Lịch sử chỉnh sửa không ghi cũ → mới'))
     res.append(Result('LS-04', 'admin', 'Số liệu', 'Sửa thông tin đơn vị: "Lịch sử chỉnh sửa" ghi trường, giá trị cũ → mới, người sửa (FR-40)',
                       ok, ' '.join(sec.split())[:160] if sec else 'Không thấy mục Lịch sử chỉnh sửa'))
     return res

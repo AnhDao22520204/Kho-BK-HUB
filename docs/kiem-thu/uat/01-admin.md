@@ -121,13 +121,13 @@ Sau khi PIC chính, PIC phụ làm xong UAT của họ, Admin kiểm toàn bộ 
 - Bước 1: đạt cho các món làm đúng luồng. Yêu cầu mượn theo sản phẩm, lúc bàn giao mới chọn thẻ cụ thể, nên lịch sử cho mượn nằm ở thẻ được chọn lúc bàn giao (có thể khác thẻ đã quét lúc tạo yêu cầu, G3).
 - Bước 2: đạt ("– → TEST-AUTO-1412-1527 · Admin").
 - Bước 3: đạt (có dòng cho cả 3 đối tượng).
-- Bước 4: **không đạt** (G5): dòng chỉ có `studio-checkouts · update` và lệnh `PATCH /api/v1/studio-checkouts/…`, không có cũ → mới.
+- Bước 4: **đạt** (chốt 15/12/2026: xem cũ → mới ở Lịch sử chỉnh sửa của từng món là đủ). Ghi nhận thêm (G5), trang Nhật ký thao tác chung: dòng chỉ có `studio-checkouts · update` và lệnh `PATCH /api/v1/studio-checkouts/…`, không có cũ → mới.
 - Bước 6: **không đạt** (G4).
 
 ---
 
 ## Góp ý cải thiện từ vai Admin
 
-1. Nhật ký thao tác cần **cũ → mới** cho mọi lệnh sửa, nhất là Cấu hình (FR-40) (G5).
+1. (Nên có, không bắt buộc) Trang Nhật ký thao tác chung hiện luôn **cũ → mới**. Từng món đã có ở Lịch sử chỉnh sửa, chốt 15/12/2026 là đạt (G5).
 2. Bỏ các lượt **tra cứu** (`samples · lookup`) khỏi nhật ký thao tác, hoặc tách sang bộ lọc riêng.
 3. Kiểm phân quyền ở **máy chủ**, không chỉ ở menu (G1, G6).
