@@ -159,7 +159,7 @@ Hàng cho event và minigame chủ yếu là **gift box** và **quà minigame** 
 4. **Quản kho báo PIC chính** của kho tương ứng.
 5. PIC chính xem sản phẩm có **cần trả brand** không:
    - **Cần trả brand:** PIC chính **liên hệ brand** để quyết định trả lại hay thanh lý.
-   - **Không cần trả brand:** PIC chính **tự quyết định** thanh lý.
+   - **Không cần trả brand:** PIC chính hoặc PIC phụ **tự quyết định** thanh lý (chốt 15/12/2026).
 6. Thực hiện:
    - **Trả brand:** theo quy trình 5.8, bắt buộc mã vận đơn.
    - **Thanh lý:** ghi nhận lý do "Thanh lý", món hàng rời kho.

@@ -52,6 +52,6 @@ Một món hàng đi qua các bước chính sau:
 3. **PIC phụ nhận hàng**, dán tem RFID lên từng món, quét tem, chọn đúng sản phẩm trong danh sách và nhập các thông tin còn thiếu như phân loại (size, màu), hạn sử dụng, tình trạng. Món hàng được đưa lên kho của mình (Lầu 6 hoặc Lầu G).
 4. **Hàng được xuất ra** để dùng cho một mục đích: Live Mega, Live Daily, Event / Minigame, hoặc cho KOL mượn. Việc xuất kho cần PIC chính duyệt; riêng phiếu mượn thì tài khoản nào cũng duyệt được. Khi hàng rời kho, nhân viên quét tem để hệ thống ghi lại.
 5. **Sau khi dùng**, hàng được quét nhận lại (ghi rõ đã dùng hay chưa dùng) và đưa về kho hoặc để lại ở studio, hoặc được **gửi trả brand**.
-6. **Khi gần hết hạn hoặc lưu quá lâu**, hệ thống cảnh báo để PIC chính quyết định **trả brand** hoặc **thanh lý**.
+6. **Khi gần hết hạn hoặc lưu quá lâu**, hệ thống cảnh báo để xử lý: PIC chính quyết định **trả brand**, PIC chính hoặc PIC phụ **thanh lý**.
 
 Mỗi bước trên đều được ghi vào lịch sử của món hàng, gồm thời gian, người thực hiện và vị trí.

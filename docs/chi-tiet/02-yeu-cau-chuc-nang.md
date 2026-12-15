@@ -44,7 +44,7 @@ Mỗi yêu cầu gồm: mô tả, người dùng, mức ưu tiên, màn hình v�
 | FR-34 | Phiếu vận chuyển (trả brand, event, gửi người mượn, chuyển kho) | PIC phụ, Quản kho | Must |
 | FR-35 | Kiểm tra cận date và lưu kho quá hạn mỗi ngày | Hệ thống | Must |
 | FR-36 | Thông báo và popup cảnh báo theo phạm vi kho | Hệ thống | Must |
-| FR-37 | Xử lý hàng cảnh báo: trả brand hoặc thanh lý | PIC chính | Must |
+| FR-37 | Xử lý hàng cảnh báo: trả brand hoặc thanh lý | PIC chính; PIC phụ (thanh lý, tiêu hủy) | Must |
 | FR-38 | Tra cứu hàng | Mọi người dùng nội bộ | Must |
 | FR-39 | Lịch sử (hành trình) của từng món hàng | Mọi người dùng nội bộ | Must |
 | FR-40 | Nhật ký chỉnh sửa dữ liệu (cũ → mới) | Super Admin, Quản kho | Must |

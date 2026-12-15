@@ -28,7 +28,7 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 ## 7.4. Về quyền và cấu hình
 
 13. **Phạm vi sửa sản phẩm của PIC phụ:** PIC phụ được sửa những trường nào của sản phẩm.
-14. **Quy tắc lưu kho (đã chốt 04/12):** cảnh báo từ 3 tháng (cần xử lý, cam), 9 tháng (cần thanh lý, đỏ), 1 năm (tiếp tục nhắc). PIC chính vẫn là người quyết định.
+14. **Quy tắc lưu kho (đã chốt 04/12):** cảnh báo từ 3 tháng (cần xử lý, cam), 9 tháng (cần thanh lý, đỏ), 1 năm (tiếp tục nhắc). PIC chính quyết định trả brand; thanh lý thì PIC phụ cũng làm được (chốt 15/12/2026).
 15. **Ngưỡng cận date:** ghi chú gốc có chỗ viết "quá 90 ngày", có chỗ viết "còn 90 ngày trở xuống". Báo cáo này dùng cách hiểu **còn 90 ngày trở xuống thì cảnh báo**; cần xác nhận lại.
 16. **Tần suất kiểm kê** và cách xử lý hàng thất lạc.
 

@@ -95,7 +95,7 @@ Một món hàng đi qua các bước chính sau:
 3. **PIC phụ nhận hàng**, dán tem RFID lên từng món, quét tem, chọn đúng sản phẩm trong danh sách và nhập các thông tin còn thiếu như phân loại (size, màu), hạn sử dụng, tình trạng. Món hàng được đưa lên kho của mình (Lầu 6 hoặc Lầu G).
 4. **Hàng được xuất ra** để dùng cho một mục đích: Live Mega, Live Daily, Event / Minigame, hoặc cho KOL mượn. Việc xuất kho cần PIC chính duyệt; riêng phiếu mượn thì tài khoản nào cũng duyệt được. Khi hàng rời kho, nhân viên quét tem để hệ thống ghi lại.
 5. **Sau khi dùng**, hàng được quét nhận lại (ghi rõ đã dùng hay chưa dùng) và đưa về kho hoặc để lại ở studio, hoặc được **gửi trả brand**.
-6. **Khi gần hết hạn hoặc lưu quá lâu**, hệ thống cảnh báo để PIC chính quyết định **trả brand** hoặc **thanh lý**.
+6. **Khi gần hết hạn hoặc lưu quá lâu**, hệ thống cảnh báo để xử lý: PIC chính quyết định **trả brand**, PIC chính hoặc PIC phụ **thanh lý**.
 
 Mỗi bước trên đều được ghi vào lịch sử của món hàng, gồm thời gian, người thực hiện và vị trí.
 
@@ -490,7 +490,7 @@ Hàng cho event và minigame chủ yếu là **gift box** và **quà minigame** 
 4. **Quản kho báo PIC chính** của kho tương ứng.
 5. PIC chính xem sản phẩm có **cần trả brand** không:
    - **Cần trả brand:** PIC chính **liên hệ brand** để quyết định trả lại hay thanh lý.
-   - **Không cần trả brand:** PIC chính **tự quyết định** thanh lý.
+   - **Không cần trả brand:** PIC chính hoặc PIC phụ **tự quyết định** thanh lý (chốt 15/12/2026).
 6. Thực hiện:
    - **Trả brand:** theo quy trình 5.8, bắt buộc mã vận đơn.
    - **Thanh lý:** ghi nhận lý do "Thanh lý", món hàng rời kho.
@@ -620,7 +620,7 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 ## 7.4. Về quyền và cấu hình
 
 13. **Phạm vi sửa sản phẩm của PIC phụ:** PIC phụ được sửa những trường nào của sản phẩm.
-14. **Quy tắc lưu kho (đã chốt 04/12):** cảnh báo từ 3 tháng (cần xử lý, cam), 9 tháng (cần thanh lý, đỏ), 1 năm (tiếp tục nhắc). PIC chính vẫn là người quyết định.
+14. **Quy tắc lưu kho (đã chốt 04/12):** cảnh báo từ 3 tháng (cần xử lý, cam), 9 tháng (cần thanh lý, đỏ), 1 năm (tiếp tục nhắc). PIC chính quyết định trả brand; thanh lý thì PIC phụ cũng làm được (chốt 15/12/2026).
 15. **Ngưỡng cận date:** ghi chú gốc có chỗ viết "quá 90 ngày", có chỗ viết "còn 90 ngày trở xuống". Báo cáo này dùng cách hiểu **còn 90 ngày trở xuống thì cảnh báo**; cần xác nhận lại.
 16. **Tần suất kiểm kê** và cách xử lý hàng thất lạc.
 

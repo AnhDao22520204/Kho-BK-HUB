@@ -231,7 +231,7 @@ Mỗi yêu cầu gồm: mô tả, người dùng, mức ưu tiên, màn hình v�
 | FR-34 | Phiếu vận chuyển (trả brand, event, gửi người mượn, chuyển kho) | PIC phụ, Quản kho | Must |
 | FR-35 | Kiểm tra cận date và lưu kho quá hạn mỗi ngày | Hệ thống | Must |
 | FR-36 | Thông báo và popup cảnh báo theo phạm vi kho | Hệ thống | Must |
-| FR-37 | Xử lý hàng cảnh báo: trả brand hoặc thanh lý | PIC chính | Must |
+| FR-37 | Xử lý hàng cảnh báo: trả brand hoặc thanh lý | PIC chính; PIC phụ (thanh lý, tiêu hủy) | Must |
 | FR-38 | Tra cứu hàng | Mọi người dùng nội bộ | Must |
 | FR-39 | Lịch sử (hành trình) của từng món hàng | Mọi người dùng nội bộ | Must |
 | FR-40 | Nhật ký chỉnh sửa dữ liệu (cũ → mới) | Super Admin, Quản kho | Must |
@@ -1858,7 +1858,7 @@ Các điểm chưa có câu trả lời cuối cùng. Mỗi điểm cần một 
 | ISS-11 | Người mượn và người ngoài kho có cần tài khoản không | UC-07, FR-28, roles | Chỉ dùng link riêng, không tài khoản | | | Mở | |
 | ISS-12 | Hạn mượn mặc định; xử lý trả trễ, mất, hỏng | BR-18, BR-19, FR-32, FR-33 | Hạn mặc định theo cấu hình; mất / hỏng ghi biên bản và báo PIC chính | | | Mở | |
 | ISS-13 | PIC phụ được sửa những trường nào của sản phẩm | FR-15, quyền | Chỉ trường mô tả và ảnh; không sửa giá, Shop ID, Item ID | | | Mở | |
-| ISS-14 | Số tháng lưu kho tối đa và người quyết định cuối | BR-17, FR-09, UC-09 | 3 tháng, PIC chính quyết | | 04/12/2026 | Đã chốt | Cảnh báo 3 tháng (cam), 9 tháng (đỏ, cần thanh lý), 1 năm (nhắc lại); PIC chính quyết (BR-17) |
+| ISS-14 | Số tháng lưu kho tối đa và người quyết định cuối | BR-17, FR-09, UC-09 | 3 tháng, PIC chính quyết | | 04/12/2026 | Đã chốt | Cảnh báo 3 tháng (cam), 9 tháng (đỏ, cần thanh lý), 1 năm (nhắc lại); PIC chính quyết (BR-17). Bổ sung 15/12/2026: PIC phụ cũng tự thanh lý, tiêu hủy được |
 | ISS-15 | Ngưỡng cận date: "quá 90 ngày" hay "còn ≤ 90 ngày" | BR-17, NOTI-01 | Còn ≤ 90 ngày thì cảnh báo | | | Mở | |
 | ISS-16 | Tần suất kiểm kê và xử lý hàng thất lạc | FR-43, UC-10 | Kiểm kê theo tháng; hàng thất lạc ghi lý do rời kho | | | Mở | |
 | ISS-18 | Bộ trạng thái phiếu vận chuyển: tài liệu (Chờ duyệt → Đã duyệt → Đã đóng gói → Đã gửi → …) khác hệ thống thử nghiệm (Đang chuẩn bị → Đã gửi → Đang giao → Đã giao; Thất bại, Hoàn về, Đã huỷ, Thất lạc; không có bước duyệt) | FR-34, SCR-S10, SCR-S14 | Theo hệ thống thử nghiệm; nếu cần duyệt thì thêm bước trước Đang chuẩn bị | | | Mở | |

@@ -70,7 +70,7 @@
 |---|---|---|
 | 1 | Cần chú ý → Sắp hết hạn | Đúng các món trong mốc cận date |
 | 2 | Lưu kho lâu: màu cam (3 tháng), đỏ (9 tháng), nhắc 1 năm | Đúng mốc |
-| 3 | Giao PIC chính quyết trả brand / thanh lý | Theo FR-37 |
+| 3 | Giao PIC chính quyết trả brand; PIC chính hoặc PIC phụ thanh lý | Theo FR-37 |
 | 4 | Thông báo 8 giờ sáng | Nhận một lần mỗi món, không lặp mỗi ngày (G thấp: hiện lặp) |
 | 5 | Món đã mở bao bì có thời hạn sau mở (PAO) | Cảnh báo theo ngày mở + PAO, kể cả khi HSD còn xa |
 
