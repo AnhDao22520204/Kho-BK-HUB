@@ -90,6 +90,10 @@ def counts(page, role='staff'):
 def import_untagged(page, log, account='khang'):
     """Nhập 1 món TEST-AUTO không gắn thẻ. Trả về Result."""
     before = counts(page)
+    if before['trong_kho'] is None or before['khong_the'] is None:    # trang chưa tải kịp: đọc lại một lần
+        page.wait_for_timeout(3000)
+        before = counts(page)
+    doc_duoc = before['trong_kho'] is not None and before['khong_the'] is not None
     goto(page, '/staff/waiting/untagged')
     page.get_by_text('Chọn từ danh sách', exact=True).first.click()
     page.wait_for_timeout(700)
@@ -113,7 +117,7 @@ def import_untagged(page, log, account='khang'):
     ok = after['khong_the'] == (before['khong_the'] or 0) + 1 and after['trong_kho'] == (before['trong_kho'] or 0) + 1
     note = (f"Hàng không thẻ {before['khong_the']} → {after['khong_the']}; "
             f"Tồn trong kho {before['trong_kho']} → {after['trong_kho']}")
-    return Result('PP-10*', account, 'Đúng', 'Nhập 1 món không thẻ: Đơn vị và Tồn kho cùng tăng 1', ok, note)
+    return Result('PP-10*', account, 'Đúng', 'Nhập 1 món không thẻ: Đơn vị và Tồn kho cùng tăng 1', ok if doc_duoc else None, note)
 
 
 # --------------------------------------------------------------- xuất studio (PIC phụ)

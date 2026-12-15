@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Dựng PDF từ bài hướng dẫn: python tools/huong-dan/pdf.py docs/huong-dan/xuat-studio.md"""
-import pathlib, sys
+import pathlib, re, sys
 import markdown
 from playwright.sync_api import sync_playwright
 
@@ -11,7 +11,8 @@ p:has(+table),p:has(+p>img),ol:has(+p>img){break-after:avoid}ol{break-inside:avo
 
 for arg in sys.argv[1:]:
     src = pathlib.Path(arg).resolve()
-    body = markdown.markdown(src.read_text(encoding='utf-8'), extensions=['tables', 'sane_lists'])
+    body = markdown.markdown(re.sub(r'\[([^\]]+)\]\([\w-]+\.md\)', r'\1', src.read_text(encoding='utf-8')),   # link sang bài khác không dùng được trong PDF
+                              extensions=['tables', 'sane_lists'])
     tmp = src.with_suffix('.tmp.html')                       # để cạnh file md cho đúng đường dẫn ảnh
     tmp.write_text(f'<!doctype html><html lang="vi"><meta charset="utf-8"><style>{CSS}</style>{body}</html>', encoding='utf-8')
     try:
