@@ -4,7 +4,7 @@ Bộ RK-01 → RK-09: các luồng làm món rời kho VĨNH VIỄN (người d�
 
 Mỗi lần chạy nhập 4 món TEST-AUTO mới (không thẻ), rồi:
   X: phiếu vận chuyển Trả brand, thêm ảnh đóng gói, Giao → Đang giao → Đã giao   (PC-43)
-  Y: Xuất kho lý do Tặng / tiêu hao, rồi thử "Trả về kho"                          (PC-51, PC-54)
+  Y: Xuất kho lý do Tặng / tiêu hao, rồi "Hoàn về kho"                             (PC-51, PC-54)
   Z: Tiêu hủy bằng tài khoản PIC phụ (thiết kế: chỉ PIC chính được quyết)           (PC-53, BR)
   W: Xuất kho lý do Thanh lý                                                         (FR-37)
 Không hoàn tác được: chỉ chạy khi staging có bản build mới, hoặc gọi run.py --exit.
@@ -58,7 +58,7 @@ def quick_export(page, log, code, reason, note, account):
         if ok:
             d.last.get_by_role('button', name=ok, exact=True).click()
     page.wait_for_timeout(2500)
-    log.add(account, f'Xuất kho ({reason})', f'Món {code[-6:]}', 'KHÔNG hoàn tác được (thử "Trả về kho" ở RK-04)')
+    log.add(account, f'Xuất kho ({reason})', f'Món {code[-6:]}', 'Đưa lại được bằng "Hoàn về kho"')
     return True
 
 
@@ -213,22 +213,29 @@ def run_rest(khang, lucky, admin, log, Y, Z, W):
     res = []
     R = lambda tc, acc, kind, title, ok, note: res.append(Result(tc, acc, kind, title, ok, note))
     X = None
-    # trả về kho (trang Tra cứu EPC có nút "Trả về kho")
-    # Trả về kho: thử ở trang Tra cứu EPC (Admin) — chọn dòng, menu Thao tác của dòng
-    goto(admin, '/panel/tags/search', wait=2000)
-    box = admin.locator('main textarea, main input').first
-    box.fill(Y); box.press('Enter'); admin.wait_for_timeout(2500)
-    row = admin.locator('tbody tr').filter(has_text=Y).first
-    pick = row.locator('[role=checkbox], input[type=checkbox]').count()
-    row.get_by_role('button').last.click(); admin.wait_for_timeout(700)
-    menu = admin.locator('[role=menuitem]').all_inner_texts()
-    admin.keyboard.press('Escape')
-    usable = pick or any('Trả về kho' in m for m in menu)
-    R('RK-04', 'admin', 'Biên', 'Món đã xuất nhầm: có cách đưa về lại kho ("Trả về kho") và lịch sử ghi rõ (PC-54)',
-      None if usable else False,
-      'Có lối trả về kho, cần bấm thử' if usable else
-      'Món "Đã rời kho" không có ô chọn ở Tra cứu EPC, menu Thao tác của dòng trống, trang đơn vị chỉ có "Sửa thông tin": '
-      'xuất nhầm thì không đưa về kho được. Nút "Trả về kho" ở thanh thao tác hàng loạt không dùng được cho món đã rời kho')
+    # --- Y: hoàn về kho (từ bản 15/12/2026 có mục "Hoàn về kho" trong menu Thao tác của món đã rời kho)
+    c0 = counts(lucky)
+    if _menu(lucky, Y, 'Hoàn về kho'):
+        d = lucky.locator('[role=dialog],[role=alertdialog]').last
+        why = f'{TAG}: xuất nhầm (kiểm thử hoàn về kho)'
+        d.locator('textarea').first.fill(why)
+        d.get_by_role('button', name='Xác nhận').click()
+        lucky.wait_for_timeout(2500)
+        c1 = counts(lucky)
+        st, ev = unit_state(admin, Y)
+        page_text = main_text(admin)
+        log.add('lucky', 'Hoàn về kho', f'Món {Y[-6:]}', 'Xuất lại ngay sau khi kiểm')
+        back = st == 'Trong kho' and c1['trong_kho'] == c0['trong_kho'] + 1
+        R('RK-04', 'lucky', 'Biên', 'Món đã xuất nhầm: có cách đưa về lại kho và lịch sử ghi rõ (PC-54)',
+          back and bool(ev) and 'hoàn về kho' in ev[0].lower(),
+          f'Trạng thái: {st}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}; lịch sử: ' + ' | '.join(ev))
+        R('RK-04b', 'lucky', 'Số liệu', 'Hoàn về kho: xem lại được lý do hoàn ở trang của món', why in page_text,
+          'Thấy lý do ở trang món' if why in page_text else 'Form nói "Lịch sử ghi người hoàn và lý do", trang món chỉ có người hoàn, không thấy lý do')
+        if back:
+            quick_export(lucky, log, Y, 'Tặng / tiêu hao', f'{TAG}: xuất lại sau khi thử hoàn về kho', 'lucky')
+    else:
+        R('RK-04', 'lucky', 'Biên', 'Món đã xuất nhầm: có cách đưa về lại kho và lịch sử ghi rõ (PC-54)', False,
+          'Menu Thao tác của món "Đã rời kho" không có mục Hoàn về kho')
 
     # --- Z: tiêu hủy bằng PIC phụ
     has = _menu(khang, Z, 'Tiêu hủy')
