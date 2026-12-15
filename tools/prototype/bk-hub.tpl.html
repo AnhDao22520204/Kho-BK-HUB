@@ -191,7 +191,7 @@ document.addEventListener('click',e=>{
  if(t.closest('#mm')){const a=t.closest('a[href]');if(a&&a.getAttribute('href').startsWith('/')){e.preventDefault();menuMobile(false);di(a.getAttribute('href'));return}
   if(t.closest('.nen,.dau button')||!t.closest('[role=dialog],.hop')||/đóng|close/i.test(t.closest('button')?.getAttribute('aria-label')||chu(t.closest('button'))))menuMobile(false);return}
  const a=t.closest('a[href]');
- if(a){const h=a.getAttribute('href');if(h.startsWith('/')){e.preventDefault();dong();di(h);return}if(h.startsWith('http')&&!h.includes('…')){a.target='_blank';a.rel='noopener';return}e.preventDefault();return}
+ if(a){const h=a.getAttribute('href');if(h.startsWith('blob:'))return;if(h.startsWith('/')){e.preventDefault();dong();di(h);return}if(h.startsWith('http')&&!h.includes('…')){a.target='_blank';a.rel='noopener';return}e.preventDefault();return}
  if(t.closest('#plThem')){themPL();return}
  const bt=t.closest('[data-bothe]');if(bt){THE.splice(+bt.dataset.bothe,1);veThe();kiemThe();return}
  if(t.closest('[data-quet]')){THE.push('E2003412000000000000A9'+String(THE.length+1).padStart(2,'0'));veThe();kiemThe();return}
@@ -266,6 +266,7 @@ document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style
 addEventListener('resize',()=>{if(lop.innerHTML)dat()});
 addEventListener('hashchange',mo);
 </script>
+<script src="xlsx-mini.js"></script>
 <script src="bk-hub-ro.js?v=__V__"></script>
 <script>mo()</script>
 </body>
