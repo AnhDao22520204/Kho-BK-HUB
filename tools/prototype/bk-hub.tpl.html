@@ -155,6 +155,8 @@ const oKhuVuc=()=>$$('select',vung()).find(s=>/khu vực/i.test(s.options[0]?.te
 function khungPL(){const f=$('#pl'),{o,nhan,nut}=MAU_PL,k=RO.kieu();
  const oNhap=(id,ph,so)=>{const g=o.cloneNode(true),i=$('input',g);i.id=id;i.placeholder=ph;i.setAttribute('value',so||'');if(so){i.type='number';i.min=1;g.classList.add('pl-so')}return g.outerHTML};
  f.classList.toggle('pl-chung',k==='chung');
+ // RFID chung chọn tình trạng ở từng dòng nên bỏ mục Tình trạng nhận, đánh lại số mục Hạn dùng
+ $$('[data-slot=card-title]',vung()).forEach(h=>{const c=chu(h),so=$('.size-6',h);if(/Tình trạng nhận/.test(c))h.closest('[data-slot=card]').style.display=k==='chung'?'none':'';else if(so&&/^\d?\s*Hạn dùng/.test(c))so.textContent=k==='chung'?2:3});
  if(k==='rieng'){PL=PL.slice(0,1);f.innerHTML=`<label class="${nhan}" for="plMot">Phân loại</label>${oNhap('plMot','vd: 30ml, màu đỏ')}`;const i=$('#plMot');i.value=PL[0]?.n||'';i.oninput=()=>{PL=i.value.trim()?[{n:i.value.trim(),q:1}]:[]};return}
  const c=k==='chung';
  f.innerHTML=`<div class="flex items-center justify-between gap-2"><label class="${nhan}" for="plTen">Phân loại · sản phẩm con${c?' <span class="text-destructive">*</span>':''}</label><span class="text-small text-muted-foreground" id="plGhi"></span></div>
