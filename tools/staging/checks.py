@@ -131,18 +131,11 @@ def numbers(page, account):
         out.append(r)
         goto(page, '/staff/stock', wait=2500)
         s = main_text(page)
-        m2 = re.search(r'(\d+) chưa về', s)
-        # "Trong các lượt xuất: … chưa về" tính cả món xuất hẳn (trả brand, tặng, thanh lý), vốn không bao giờ về.
-        # Tiêu hủy là nghiệp vụ riêng nên không nằm trong đó. Trang này chỉ tính 30 ngày gần nhất.
-        gone = sum('Đã rời kho' in t for t in rows)
-        outside = num_after(s, 'Đã xuất, chưa về')
-        r = _cmp('PC-57' if account == 'lucky' else 'PP-24b', account,
-                 'Tồn kho: số lượt xuất "chưa về" = món đang ở ngoài + món đã rời kho hẳn',
-                 'Tồn kho › ô Đã xuất, chưa về + Đơn vị › số dòng Đã rời kho',
-                 outside + gone if outside is not None and one_page else None,
-                 'Tồn kho › dòng "Trong các lượt xuất: … chưa về"', int(m2.group(1)) if m2 else None)
-        r.note += f' ({outside} đang ở ngoài + {gone} đã rời kho)'
-        out.append(r)
+        # 15/12/2026: chốt bỏ dòng "Trong các lượt xuất: … đã về · … chưa về · … thất lạc" khỏi trang Tồn kho
+        gone = 'Trong các lượt xuất' not in s
+        out.append(Result('PC-57' if account == 'lucky' else 'PP-24b', account, 'Đúng',
+                          'Tồn kho: đã bỏ dòng "Trong các lượt xuất: … đã về · … chưa về · … thất lạc"', gone or None,
+                          'Không còn dòng này' if gone else 'Dòng này vẫn còn trên staging, chờ bản có gỡ'))
         ok, note = reconcile(s)
         out.append(Result('PC-58' if account == 'lucky' else 'PP-24c', account, 'Số liệu', 'Đối soát tồn cộng trừ ra đúng Tồn cuối', ok, note))
     return out

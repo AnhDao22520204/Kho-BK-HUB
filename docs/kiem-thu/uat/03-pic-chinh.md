@@ -181,7 +181,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | 3 | Nhật ký ra / vào kho, lọc từng nghiệp vụ | Mỗi việc trong ngày có đúng 1 dòng |
 | 4 | Cần chú ý: Sắp hết hạn, Lưu kho lâu | Đúng mốc Admin cấu hình (90 / 270 ngày) |
 
-**Kết quả 14/12/2026 (tự động):** Bước 2 đạt. Bước 1: "Đã xuất, chưa về 0" và "1 chưa về" không mâu thuẫn, 1 món kia đã trả brand hẳn; hai chỗ dùng cùng chữ nhưng khác nghĩa (góp ý G23).
+**Kết quả 14/12/2026 (tự động):** Bước 2 đạt. Bước 1: "Đã xuất, chưa về 0" và "1 chưa về" không mâu thuẫn, 1 món kia đã trả brand hẳn. Dòng "… chưa về" đã chốt bỏ 15/12 (G23).
 
 ---
 

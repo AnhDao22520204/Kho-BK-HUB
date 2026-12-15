@@ -115,7 +115,7 @@ Chi tiết từng điểm ở mục "Góp ý" cuối mỗi file UAT. Tổng hợ
 | G20 | Thấp | Nút "Xuất Excel" ở trang Tồn kho xuất **nhật ký ra / vào kho**, không phải danh sách tồn hiện tại; cần ghi rõ tên nút hoặc thêm bản xuất danh sách tồn | UAT-QK-06, UAT-PC-08 |
 | G21 | Thấp | Thông báo lỗi lẫn tiếng Anh và mã kỹ thuật (ví dụ "SAMPLE_LABEL_NAME_TAKEN") | UAT-AD-04 |
 | G22 | Góp ý | Ô **"Thẻ RFID đã gán"** ở Tổng quan đếm món chưa rời kho, gồm cả hàng không thẻ; dòng "… thẻ đã gán" ở Đơn vị chỉ đếm món có thẻ thật, gồm cả món đã rời kho. Cùng chữ nhưng khác nghĩa (15/12: 5 và 2). Nên đổi tên ô, ví dụ "Món đang quản lý" | UAT-PC-08 |
-| G23 | Góp ý | Trang Tồn kho: dòng "Trong các lượt xuất: … **chưa về**" tính cả món đã xuất hẳn (trả brand, tặng, thanh lý), vốn không bao giờ về; ô "Đã xuất, chưa về" chỉ tính món đang ở ngoài (15/12: 8 và 1). Nên tách "… đã rời kho" riêng | UAT-PC-08 |
+| G23 | Chốt bỏ | Trang Tồn kho: bỏ dòng "Trong các lượt xuất: … đã về · … chưa về · … thất lạc" (chốt 15/12/2026). "Chưa về" ở dòng này tính cả món đã xuất hẳn nên lệch với ô "Đã xuất, chưa về". PC-57 / PP-24b kiểm dòng này đã gỡ trên staging chưa | UAT-PC-08 |
 | G11 | — | Còn các điểm mở: Minigame vẫn có trong mục đích sử dụng (ISS-20), chưa có lý do "Chuyển kho" (ISS-19), chưa có mốc cảnh báo 1 năm | UAT-AD-04 |
 
 ## 6. Ký nghiệm thu

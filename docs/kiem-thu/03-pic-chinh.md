@@ -164,7 +164,7 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
 | PC-56 | Số liệu | So **Tổng quan › ô Thẻ RFID đã gán** với số dòng chưa rời kho / chưa tiêu hủy ở **Đơn vị của tôi** | Bằng nhau. Không so với dòng "… thẻ đã gán" dưới tiêu đề: dòng đó chỉ đếm món có thẻ thật và tính cả món đã rời kho | 15/12: **Đạt** (5 = 5). Góp ý G22: 4 trong 5 món không có thẻ RFID, tên ô dễ hiểu nhầm |
-| PC-57 | Số liệu | Trang Tồn kho: so dòng **"Trong các lượt xuất: … chưa về"** với ô **"Đã xuất, chưa về"** cộng số món Đã rời kho ở trang Đơn vị | Bằng nhau. Dòng "… chưa về" tính cả món đã xuất hẳn (trả brand, tặng, thanh lý), còn ô "Đã xuất, chưa về" chỉ tính món đang ở ngoài | 15/12: **Đạt** (1 đang ở ngoài + 7 đã rời kho = 8). Góp ý G23: món xuất hẳn không nên ghi là "chưa về" |
+| PC-57 | Đúng | Mở trang Tồn kho, xem dải "Trong 30 ngày qua" | **Không còn** dòng "Trong các lượt xuất: … đã về · … chưa về · … thất lạc" (chốt bỏ 15/12/2026, vì "chưa về" ở đó tính cả món đã xuất hẳn, dễ hiểu nhầm) | |
 | PC-58 | Số liệu | Đối soát tồn: Tồn đầu + Nhập mới + Nhập lại − Xuất − Tiêu huỷ = Tồn cuối (ngày 14/12/2026: 0 + 2 + 4 − 5 = 1) | Đúng sau mỗi thao tác ở các phần trên | |
 | PC-59 | Đúng | Cần chú ý → Sắp hết hạn / Lưu kho lâu | Chỉ món của Kho Lucky; món Lotion Kho Mit **không** hiện | |
 | PC-60 | Đúng | Thông báo (21 mới) | Chỉ có thông báo liên quan Kho Lucky; bấm vào mở đúng trang | |
@@ -195,5 +195,5 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 | PC-06 | PIC chính mở được `/head` | FR-02 |
 | PC-03 | PIC chính không có Tạo sản phẩm | FR-17, FR-18 |
 | PC-56 | Dashboard 1 thẻ, trang Đơn vị 2 thẻ: **không phải lỗi số liệu**, hai số đếm khác nghĩa (xem G22) | FR-41 |
-| PC-57 | "Đã xuất chưa về 0" nhưng "1 chưa về" trong lượt xuất: **không phải lỗi số liệu**, 1 món kia đã trả brand hẳn (xem G23) | FR-44 |
+| PC-57 | "Đã xuất chưa về 0" nhưng "1 chưa về" trong lượt xuất: **đã chốt bỏ dòng này** (15/12/2026, G23) | FR-44 |
 | PC-22 | Còn nhãn Minigame trên đơn vị | BR-31, ISS-20 |

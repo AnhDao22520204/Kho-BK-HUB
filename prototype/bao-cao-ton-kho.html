@@ -292,7 +292,7 @@ button.kpi{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;wi
 .bx-ms{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:16px;padding:12px 16px}
 .bx-ms .sline{margin:0}
 .bx-ml{font-size:12.5px;padding-right:14px;border-right:1px solid var(--line)}
-.bx-ret{margin-left:auto!important}.bx-ret span{padding-left:11px!important}
+
 .pm{color:var(--good)!important}.mm{color:var(--crit)!important}
 .bx-g{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px;margin-top:16px}
 .card .hd .ttl small{display:block;color:var(--mut);font-size:12px;margin-top:2px;font-weight:400}
@@ -630,8 +630,6 @@ function render(){
   if(x.k==='n'){x.f='Nhận hàng';x.to=K}else if(x.k==='r'){const pv=t.ev.slice(0,x.j).reverse().find(y=>'sb'.includes(y[1]));x.f=pv?(pv[2]||place(t,pv[1])):'Ngoài kho';x.to=K}
   else if(x.k==='h'){x.f=K;x.to='Tiêu hủy'}else if(x.k==='l'){x.f=x.p;x.to='Thất lạc · cần xác minh'}else{x.f=K;x.to=x.p||place(t,x.k)}
   x.by=x.k==='s'&&t.by&&x.j===t.ev.length-1?t.by:PK[t.kho]});
- // lượt xuất trong khoảng: đã về / chưa về / thất lạc
- const TR=EVS.filter(x=>x.k==='s'||x.k==='b').map(x=>{const t=x.t,rb=t.ev.slice(x.j+1).find(y=>y[1]==='r');return{...x,rb:rb&&rb[0],st:rb?'v':t.st==='Thất lạc'?'l':'c'}});
  // món đang ở ngoài kho tính đến cuối khoảng (xuất trong khoảng này hoặc từ trước)
  const OUT=TK.map(t=>{let j=-1;t.ev.forEach(([d],i)=>{if(d<R.e)j=i});return j>=0&&'sb'.includes(t.ev[j][1])?{t,d:t.ev[j][0],k:t.ev[j][1],p:t.ev[j][2]||place(t,t.ev[j][1]),st:t.st==='Thất lạc'&&(!t.lostAt||t.lostAt<R.e||toEnd)?'l':'c'}:null}).filter(Boolean);
  const late=x=>{const t=x.t;if(!toEnd||t.st==='Trong kho')return 0;const due=x.k==='b'?t.due:t.end;return due&&due<NOW?Math.max(1,Math.floor((NOW-due)/DAY)):0};
@@ -646,9 +644,8 @@ function render(){
   ['lost','Thất lạc',A.lo,'Cần tìm hoặc xác minh','lo'],
   ['all','Tổng đang theo dõi',A.so,'Trong kho + ngoài kho + thất lạc','led']]
   .map(([ic,l,v,s,go])=>`<button type="button" class="card kpi" data-go="${go}"><div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</svg></div><span>${l}</span><b>${v}</b><small>${s}</small></button>`).join('');
- const cnt=k=>TR.filter(x=>x.st===k).length;
  const chip=(c,l,v)=>`<span><i class="dot" style="background:${c}"></i>${l} <b>${v}</b></span>`;
- $('ms').innerHTML=`<b class="bx-ml">${e(R.l)}</b><div class="sline">${chip('#F5C842','Xuất kho',A.s+A.b)}${chip('#B4AFA5','Nhập lại kho',A.r)}${chip('#303030','Nhập mới',A.n)}${A.h?chip('#C0392B','Tiêu hủy',A.h):''}</div><div class="sline bx-ret"><span>Trong các lượt xuất: <b class="pm">${cnt('v')} đã về</b> · <b>${cnt('c')} chưa về</b> · <b class="mm">${cnt('l')} thất lạc</b></span></div>`;
+ $('ms').innerHTML=`<b class="bx-ml">${e(R.l)}</b><div class="sline">${chip('#F5C842','Xuất kho',A.s+A.b)}${chip('#B4AFA5','Nhập lại kho',A.r)}${chip('#303030','Nhập mới',A.n)}${A.h?chip('#C0392B','Tiêu hủy',A.h):''}</div>`;
 
  // biểu đồ: đường bậc thang số thẻ trong kho + cột lượt nhập / xuất của từng kỳ (ngày / tuần / tháng / quý / năm)
  const nb=R.B.length,B=R.B.map(([s,e2,lb,tt])=>({s,e:e2,lb,tt,n:0,r:0,x:0,h:0}));
