@@ -16,6 +16,7 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 **Thêm:**
 - [UAT · nghiệm thu người dùng](uat/README.md): kịch bản nghiệp vụ trọn vẹn cho 4 tài khoản, có bản đồ **lịch sử lưu ở đâu, hiển thị ở đâu** và bảng ký nghiệm thu.
 - [Kết quả test tự động mới nhất](ket-qua/moi-nhat.md): do harness `tools/staging/run.py` chạy trên staging ([cách hoạt động](../harness/staging.md)).
+- [Chi tiết kết quả: lỗi thật và phần chấm nhầm](chi-tiet-ket-qua.md): cách test, bằng chứng và kết quả đúng của từng lỗi cần giải thích.
 - Luân chuyển giữa các studio: mục [3b trong kịch bản PIC chính](03-pic-chinh.md#3b-luân-chuyển-giữa-các-studio) (ST-01 → ST-11).
 
 ## Lỗi nặng nhất tìm được khi khảo sát (14/12/2026)
@@ -24,7 +25,7 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 |---|---|---|
 | Cao | PIC chính và PIC phụ mở `/panel/samples` thấy sản phẩm của cả 3 kho | PC-04, PP-04 |
 | Cao | Số liệu lệch giữa các trang: Tổng quan "Trong kho 6" và Tồn kho "5"; Tổng quan "Đang ở studio 2" nhưng trang Xuất studio trống | AD-80, AD-81, QK-08, QK-09 |
-| Cao | Bàn giao cho mượn chọn được đơn vị khác với đơn vị đã quét lúc tạo yêu cầu, không cảnh báo (phát hiện khi chạy tự động 14/12) | PC-36* |
+| Cao | Đưa món đang ở studio vào phiếu vận chuyển: hệ thống tự ghi đã về kho; huỷ phiếu thì món thành "Trong kho" dù vẫn ở studio ([chi tiết](chi-tiet-ket-qua.md)) | ST-12, ST-13 |
 | Trung bình | Luân chuyển giữa các studio không để lại dấu "từ studio nào"; nhật ký thao tác không ghi giá trị cũ → mới | ST-06, LS-03 |
 | Trung bình | PIC chính mở được `/head`; PIC phụ mở được trang Nhân viên của tôi và có nút Xoá phiếu mượn | PC-06, PP-06, PP-19 |
 | Trung bình | Chưa có mốc cảnh báo 1 năm; còn Minigame trong mục đích sử dụng; chưa có lý do Chuyển kho; chưa đặt xe được | AD-29, AD-53, AD-59, AD-39 |
