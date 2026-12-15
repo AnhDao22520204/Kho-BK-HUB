@@ -422,11 +422,11 @@ Hàng brand gửi tới nhưng không có trong deal list.
 **Người dùng:** PIC chính (quyết định), PIC phụ / Quản kho (thực hiện) · **Quy tắc:** BR-12, BR-25
 
 **Tiêu chí chấp nhận:**
-- Với mỗi món cảnh báo, PIC chính chọn **Trả brand** hoặc **Thanh lý**.
+- Với mỗi món cảnh báo, chọn **Trả brand** (PIC chính quyết định) hoặc **Thanh lý** (PIC chính hoặc PIC phụ).
 - Món "cần trả brand" phải ghi nhận đã liên hệ brand trước khi chọn thanh lý.
 - Trả brand đi theo phiếu gửi hàng (FR-34); thanh lý ghi lý do "Thanh lý".
 - Có danh sách hàng trả về brand để theo dõi.
-- **Tiêu hủy:** PIC chính và PIC phụ đều tự tiêu hủy được món thuộc kho mình, không cần duyệt; bắt buộc ghi lý do, lịch sử ghi rõ người làm (chốt 15/12/2026).
+- **Tiêu hủy và thanh lý:** PIC chính và PIC phụ đều tự làm được với món thuộc kho mình, không cần duyệt; lịch sử ghi rõ người làm. Tiêu hủy bắt buộc ghi lý do (chốt 15/12/2026).
 
 ## 2.11. Tra cứu, lịch sử, nhật ký
 

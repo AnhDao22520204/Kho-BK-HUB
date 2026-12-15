@@ -609,11 +609,11 @@ Hàng brand gửi tới nhưng không có trong deal list.
 **Người dùng:** PIC chính (quyết định), PIC phụ / Quản kho (thực hiện) · **Quy tắc:** BR-12, BR-25
 
 **Tiêu chí chấp nhận:**
-- Với mỗi món cảnh báo, PIC chính chọn **Trả brand** hoặc **Thanh lý**.
+- Với mỗi món cảnh báo, chọn **Trả brand** (PIC chính quyết định) hoặc **Thanh lý** (PIC chính hoặc PIC phụ).
 - Món "cần trả brand" phải ghi nhận đã liên hệ brand trước khi chọn thanh lý.
 - Trả brand đi theo phiếu gửi hàng (FR-34); thanh lý ghi lý do "Thanh lý".
 - Có danh sách hàng trả về brand để theo dõi.
-- **Tiêu hủy:** PIC chính và PIC phụ đều tự tiêu hủy được món thuộc kho mình, không cần duyệt; bắt buộc ghi lý do, lịch sử ghi rõ người làm (chốt 15/12/2026).
+- **Tiêu hủy và thanh lý:** PIC chính và PIC phụ đều tự làm được với món thuộc kho mình, không cần duyệt; lịch sử ghi rõ người làm. Tiêu hủy bắt buộc ghi lý do (chốt 15/12/2026).
 
 ## 2.11. Tra cứu, lịch sử, nhật ký
 
@@ -705,7 +705,7 @@ Quy tắc nghiệp vụ là những điều **luôn phải đúng**, áp dụng 
 | **BR-09** | Khi nhập file, dòng có cùng **Shop ID + Item ID** với dữ liệu đã có nhưng khác thông tin thì **ghi đè bằng dữ liệu file mới**; giá trị cũ ghi vào nhật ký. Mọi file gốc đều được lưu. *(Khoá chống trùng còn chờ chốt, xem ISS-01b.)* | FR-12 | Chốt với BA (24/11); note câu hỏi "giữ cả 2, ưu tiên cái mới" |
 | **BR-10** | Khi file nhập có thay đổi kho hoặc PIC của shop, hệ thống tự cập nhật theo file. Super Admin vẫn được sửa tay sau khi nhập. | FR-12, FR-14 | Chốt với BA (24/11) |
 | **BR-11** | PIC chính và PIC phụ của sản phẩm **lấy theo shop** (tra theo Shop ID), không nhập riêng cho từng sản phẩm. | FR-14, FR-15 | kho BK.docx |
-| **BR-12** | Mỗi sản phẩm có cờ **"Cần trả brand"** (Có / Không). Cờ này quyết định cách xử lý khi hàng cận date hoặc lưu quá hạn: Có thì PIC chính phải liên hệ brand; Không thì PIC chính tự quyết thanh lý. | FR-15, FR-37 | note câu hỏi |
+| **BR-12** | Mỗi sản phẩm có cờ **"Cần trả brand"** (Có / Không). Cờ này quyết định cách xử lý khi hàng cận date hoặc lưu quá hạn: Có thì PIC chính phải liên hệ brand; Không thì PIC chính hoặc PIC phụ tự quyết thanh lý (chốt 15/12/2026). | FR-15, FR-37 | note câu hỏi |
 | **BR-13** | **Một món hàng gắn đúng một mã EPC**, một EPC chỉ thuộc một món hàng (ngoại lệ: sản phẩm lớn hoặc rổ hàng nhỏ dùng thẻ chung, xem BR-29). Một món hàng chỉ được **nhập kho một lần**; việc gắn EPC và tăng tồn phải cùng thành công hoặc cùng không thực hiện. | FR-17, FR-18, FR-24 | Ảnh luồng nhập kho, kho BK.docx |
 | **BR-14** | Khi gán thẻ, thông tin của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC) được **tự điền**; người nhận chỉ nhập thông tin riêng của món hàng. | FR-18, FR-19 | kho BK.docx |
 | **BR-15** | Hạn sử dụng và ngày **giờ** nhận là **bắt buộc** khi nhập món hàng (lưu cả giờ nhập, chốt 04/12). Hạn sau mở = ngày mở bao bì + PAO, do hệ thống tự tính. Mã vận đơn nhận không bắt buộc. | FR-19 | kho BK.docx, note câu hỏi |
