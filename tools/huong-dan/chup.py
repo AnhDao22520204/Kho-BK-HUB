@@ -33,6 +33,9 @@ class May:
     def __init__(self, browser, acc, h=900):
         self.p = browser.new_context(storage_state=str(AUTH / f'{acc}.json'), viewport={'width': 1360, 'height': h}).new_page()
         self.p.set_default_timeout(9000)
+        if '--ghi' not in sys.argv:                      # chỉ xem: có nút chạy ngay không hỏi lại (Khôi phục vai trò, Không đăng ký thẻ) nên chặn mọi lệnh ghi
+            self.p.context.route('**/api/**', lambda r: r.continue_() if r.request.method in ('GET', 'HEAD', 'OPTIONS') or r.request.url.endswith('/samples/lookup')
+                                 else (print('ĐÃ CHẶN', r.request.method, r.request.url[-70:], flush=True), r.abort()))
 
     def mo(self, path, wait=2500):
         goto(self.p, path, wait=wait)
