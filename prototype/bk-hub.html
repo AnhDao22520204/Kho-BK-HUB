@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BK HUB – Prototype</title>
-<link rel="stylesheet" href="bk-hub.css?v=5b71f802">
+<link rel="stylesheet" href="bk-hub.css?v=c70bc1c3">
 <style>
 /* phần riêng của prototype; giao diện nằm ở bk-hub.css (lấy từ hệ thống) */
 #cho{position:fixed;inset:0;display:grid;place-items:center;font:14px Roboto,sans-serif;color:#6B7280;background:#F5F3EE}
@@ -39,7 +39,7 @@ const root=$('#root'),lop=$('#lop');
 const DL={};                 // dữ liệu đã giải nén theo vai
 let R=null,vai='',tr=null,trU='',khungDang='',moBoi=null,moKey='',doiDang=null,luot=0;
 
-function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=5b71f802';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
+function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=c70bc1c3';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
 async function nap(v){
  if(DL[v])return DL[v];
  if(!(window.BK&&BK[v]))await napFile(v);
@@ -133,7 +133,7 @@ function oDong(e,key){tich(e);const V=vung(),dau=$$('tbody [data-slot=checkbox]'
 /* ---------- form Gắn thẻ / Nhập hàng không thẻ ---------- */
 let PL=[],THE=[],coSP=false;
 const thoat=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const laForm=()=>/\/waiting\/(new|untagged)$/.test(trU);
+const laForm=()=>/\/(waiting|tags)\/(new|untagged)$/.test(trU);
 function formThe(q){
  if(!laForm())return;
  if(q){PL=[];coSP=false;const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'))}

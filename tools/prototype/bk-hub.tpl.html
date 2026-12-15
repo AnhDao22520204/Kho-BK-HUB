@@ -133,7 +133,7 @@ function oDong(e,key){tich(e);const V=vung(),dau=$$('tbody [data-slot=checkbox]'
 /* ---------- form Gắn thẻ / Nhập hàng không thẻ ---------- */
 let PL=[],THE=[],coSP=false;
 const thoat=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const laForm=()=>/\/waiting\/(new|untagged)$/.test(trU);
+const laForm=()=>/\/(waiting|tags)\/(new|untagged)$/.test(trU);
 function formThe(q){
  if(!laForm())return;
  if(q){PL=[];coSP=false;const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'))}

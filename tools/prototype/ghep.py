@@ -29,6 +29,7 @@ def che(h):
     h = re.sub(r'(src|srcset)="(?:https://sampleflow[^"]*|/api/[^"]*|blob:[^"]*)"', rf'\1="{ANH_TRONG}"', h)
     h = re.sub(r'https://sampleflow\.trysyncore\.xyz[^"<\s]*', 'https://…', h)
     h = UUID.sub(ma, h)
+    h = re.sub(r'(?<=/team/)[A-Za-z0-9]{32}|(?<=[">])[A-Za-z0-9]{32}(?=["<])', ma, h)      # mã tài khoản
     h = re.sub(r'Tự lưu đã dừng:[^<]*', '', h)
     def thay(t):
         for a, b in THAY: t = a.sub(b, t)
@@ -73,7 +74,7 @@ def vai(ten, acc, db):
                 i = K.luu(a['h']); A[k] = [a['t'], i]
                 if 'Chọn ngày' in k and '>' not in k: R['lich'] = i
         u2 = che(u)
-        for n, sp, ds in (('/waiting/new', 'gan_sp', 'gan_ds'), ('/waiting/untagged', 'nt_sp', 'gan_ds')):
+        for n, sp, ds in (('/waiting/new', 'gan_sp', 'gan_ds'), ('/tags/new', 'gan_sp', 'gan_ds'), ('/waiting/untagged', 'nt_sp', 'gan_ds'), ('/tags/untagged', 'nt_sp', 'gan_ds')):
             if u.endswith(n) and sp in db: A['@sp'], A['@ds'] = ['doi', K.luu(db[sp], g)], ['noi', K.luu(db[ds])]
         R['trang'][u2] = {'m': g, 'a': A, 't': re.sub(r'^\(\S+\) ', '', t['title']), 'c': t['mcls']}
     R['T'], R['D'] = K.t, K.d
