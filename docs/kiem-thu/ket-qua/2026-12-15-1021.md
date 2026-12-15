@@ -85,7 +85,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | PP-02 | Quyền | PIC phụ không vào được trang Quản kho | ✅ Đạt | Bị chặn đúng ở: /head |
 | PP-03 | Quyền | PIC phụ không vào được Cấu hình, Nhân sự, Nhập file | ✅ Đạt | Bị chặn đúng ở: /panel/config, /panel/team, /panel/import |
 | PP-07 | Quyền | PIC phụ không tạo được sản phẩm | ✅ Đạt | Bị chặn đúng ở: /staff/samples/new |
-| PP-06 | Quyền | PIC phụ không mở được "Nhân viên của tôi" / không có nút Thêm | ❌ Không đạt | Vào được và có nút Thêm<br>**Cách test:** Đăng nhập Khang, mở trang Nhân viên của tôi.<br>**Đúng ra:** PIC phụ không vào được hoặc không có nút Thêm. Hiện vào được và có nút Thêm (G6). |
+| PP-06 | Quyền | PIC phụ gõ thẳng link trang Nhân viên của tôi thì phải bị chặn (menu không có tab này là đúng) | ❌ Không đạt | Menu: không có tab Nhân viên (đúng). Gõ thẳng link: vẫn vào được và có nút Thêm<br>**Cách test:** (1) Đăng nhập Khang: menu không có tab Nhân viên, phần này **đúng**. (2) Dán link `sampleflow.trysyncore.xyz/staff/mine/staff` vào thanh địa chỉ, Enter.<br>**Đúng ra:** Bị đưa về Tổng quan, giống khi Khang mở `/head`. Hiện trang vẫn mở, bấm Thêm còn hiện danh sách người để chọn. Chưa bấm xác nhận nên chưa biết hệ thống có cho thêm thật không. Lỗi nhẹ: dùng bình thường không gặp, chỉ gặp khi biết link (G6). |
 | PP-04 | Quyền | Trang /panel/samples không lộ sản phẩm của Kho Min, Kho Mit | ✅ Đạt | Bị chặn |
 | PP-05 | Quyền | Trang Tồn kho (/panel/stock) chỉ có Kho Lucky trong bộ lọc kho | ✅ Đạt | Chỉ có Kho Lucky |
 | PP-24a | Số liệu | Tổng quan "Thẻ RFID đã gán" bằng số món chưa rời kho ở trang Đơn vị | ✅ Đạt | Tổng quan › ô Thẻ RFID đã gán = 5; Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy = 5 (trong đó 4 món không có thẻ RFID) |

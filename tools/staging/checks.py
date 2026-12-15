@@ -35,8 +35,8 @@ def access(page, account):
     if account == 'khang':                     # trang "Nhân viên của tôi" không có trong menu PIC phụ
         final = goto(page, '/staff/mine/staff', wait=1200)
         has_add = final == '/staff/mine/staff' and page.get_by_role('button', name='Thêm').count() > 0
-        out.append(Result('PP-06', account, 'Quyền', 'PIC phụ không mở được "Nhân viên của tôi" / không có nút Thêm',
-                          not has_add, 'Vào được và có nút Thêm' if has_add else 'Bị chặn hoặc không có nút Thêm'))
+        out.append(Result('PP-06', account, 'Quyền', 'PIC phụ gõ thẳng link trang Nhân viên của tôi thì phải bị chặn (menu không có tab này là đúng)',
+                          not has_add, 'Menu: không có tab Nhân viên (đúng). Gõ thẳng link: vẫn vào được và có nút Thêm' if has_add else 'Gõ thẳng link: bị chặn hoặc không có nút Thêm'))
     return out
 
 

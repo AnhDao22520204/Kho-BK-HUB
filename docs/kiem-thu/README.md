@@ -26,7 +26,7 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 | Cao | Số liệu lệch giữa các trang: Tổng quan "Trong kho 6" và Tồn kho "5"; Tổng quan "Đang ở studio 2" nhưng trang Xuất studio trống | AD-80, AD-81, QK-08, QK-09 |
 | Cao | Đưa món đang ở studio vào phiếu vận chuyển: hệ thống tự ghi đã về kho; huỷ phiếu thì món thành "Trong kho" dù vẫn ở studio | ST-12, ST-13 |
 | Trung bình | Luân chuyển giữa các studio không để lại dấu "từ studio nào"; nhật ký thao tác không ghi giá trị cũ → mới | ST-06, LS-03 |
-| Trung bình | PIC chính mở được `/head`; PIC phụ mở được trang Nhân viên của tôi và có nút Xoá phiếu mượn | PC-06, PP-06, PP-19 |
+| Trung bình | PIC chính mở được `/head`; PIC phụ gõ thẳng link thì mở được trang Nhân viên của tôi (menu không có) và có nút Xoá phiếu mượn | PC-06, PP-06, PP-19 |
 | Trung bình | Chưa có mốc cảnh báo 1 năm; còn Minigame trong mục đích sử dụng; chưa có lý do Chuyển kho; chưa đặt xe được | AD-29, AD-53, AD-59, AD-39 |
 | Thấp | Phiếu mượn quá hạn trả vẫn chờ duyệt; phiếu vận chuyển để 13 ngày không cảnh báo; thông báo cận date lặp mỗi ngày | QK-26, QK-22, QK-47 |
 
