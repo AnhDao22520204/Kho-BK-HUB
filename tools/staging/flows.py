@@ -261,7 +261,7 @@ def loan_handover(page, log, account='khang', code=None):
         foreign = [n for n in names if not re.search(r'5346\d{6,}|…0{3,}\d+', n)]
         res.append(Result('PC-36*', account, 'Đúng', 'Bàn giao: ô "Chọn đơn vị" chỉ có thẻ của đúng sản phẩm trong yêu cầu', not foreign,
                           f'{len(names)} thẻ để chọn' + (f'; có thẻ lạ: {foreign[:2]}' if foreign else ', đều của sản phẩm TEST-AUTO') +
-                          f'; đã chọn {chosen_txt[:30]} (thẻ quét lúc yêu cầu …{code[-6:]}). Góp ý G3: nên chọn sẵn thẻ đã quét'))
+                          f'; đã chọn thẻ …{(re.findall(r"[0-9A-F]{6}(?![0-9A-F])", chosen_txt) or ["?"])[-1]} (thẻ quét lúc yêu cầu …{code[-6:]}). Góp ý G3: nên chọn sẵn thẻ đã quét'))
     return res
 
 
