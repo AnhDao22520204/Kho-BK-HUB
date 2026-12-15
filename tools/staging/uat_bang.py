@@ -105,7 +105,7 @@ def section():
     cnt = lambda rs: {k: sum(r[4] == k for r in rs) for k in MARK}
     c = cnt(rows)
     L = ['## Kết quả UAT', '',
-         f'Test đủ **{len(rows)}** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **{c["dat"]}** · Không đạt **{c["loi"]}** · Cần xem **{c["xem"]}** · Chưa làm **{c["chua"]}**.', '',
+         f'Đã rà hết **{len(rows)}** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **{c["dat"]}** · Không đạt **{c["loi"]}** · Cần xem **{c["xem"]}** · Chưa làm **{c["chua"]}**.', '',
          'Đây là phần máy chạy thử trước. Người nghiệm thu của từng vai vẫn phải tự làm và ký. "Cần xem" là chỗ cần nhóm chốt hoặc cần người xem bằng mắt. "Chưa làm" có ghi lý do.', '',
          '| Vai | Số bước | Đạt | Không đạt | Cần xem | Chưa làm |', '|---|---|---|---|---|---|']
     for k, (vai, _) in VAI.items():

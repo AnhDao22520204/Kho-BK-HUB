@@ -9,7 +9,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 
 ## Kết quả UAT
 
-Test đủ **133** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **91** · Không đạt **14** · Cần xem **17** · Chưa làm **11**.
+Đã rà hết **133** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **91** · Không đạt **14** · Cần xem **17** · Chưa làm **11**.
 
 Đây là phần máy chạy thử trước. Người nghiệm thu của từng vai vẫn phải tự làm và ký. "Cần xem" là chỗ cần nhóm chốt hoặc cần người xem bằng mắt. "Chưa làm" có ghi lý do.
 
