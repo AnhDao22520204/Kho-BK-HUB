@@ -257,7 +257,273 @@ def thresholds():
       ('hai nhóm khác màu' if lo and hi and not tones else 'chưa đủ món ở cả hai nhóm để so màu' if not (lo and hi) else 'hai nhóm CÙNG màu') + f'. Đã trả lại {back[1]} / {back[2]}')
 
 
-ALL = dict(studio=studio, people=people, lists=lists, thresholds=thresholds)
+# ------------------------------------------------------------------ PIC
+def lost():
+    """PC-04 bước 1 → 4, PC-03 bước 7: báo thất lạc khi món đang ở Stu 2."""
+    l, f, a = P['lucky'], P['phung'], P['admin']
+    code = in_stock()[0]
+    err = to_studio('lucky', code, 'Stu 2')
+    R('PC-04.1', not err, err or f'Món …{code[-6:]} ở Stu 2')
+    if err:
+        return
+    c0 = flows.counts(l); goto(l, '/staff/stock', wait=2000); lost0 = num_after(main_text(l), 'Thất lạc')
+    st._row(l, code).first.locator('input[type=checkbox], button[role=checkbox]').first.click(); l.wait_for_timeout(500)
+    b = l.locator('main').get_by_role('button', name=re.compile('thất lạc', re.I))
+    where = 'nút Báo thất lạc ở trang Xuất studio'
+    if b.count() and b.last.is_enabled():
+        b.last.click()
+    else:
+        where = 'menu Thao tác ở trang Đơn vị'
+        exit_flow._menu(l, code, 'Báo thất lạc')
+    l.wait_for_timeout(1000)
+    form = one(dlg(l).inner_text()); has_reason = dlg(l).locator('textarea').count() > 0
+    exit_flow._confirm(l)
+    LOG.add('lucky', 'Báo thất lạc', f'Món {code[-6:]} đang ở Stu 2', 'Báo đã tìm thấy ở bước sau')
+    c1 = flows.counts(l); goto(l, '/staff/stock', wait=2000); lost1 = num_after(main_text(l), 'Thất lạc')
+    tab = st._row(l, code, tab='Thất lạc')
+    n_tab = tab.count(); edit_btn = tab.first.locator('button:not([role=checkbox])').count() if n_tab else -1
+    R('PC-04.2', bool(n_tab) and lost1 == lost0 + 1 and c1['o_studio'] == c0['o_studio'] - 1 and has_reason,
+      f'Báo bằng {where}; tab Thất lạc: {"có" if n_tab else "KHÔNG có"} món; ô Thất lạc {lost0} → {lost1}; chưa về {c0["o_studio"]} → {c1["o_studio"]}; ' + ('có ô ghi lý do' if has_reason else 'form KHÔNG có ô ghi lý do'))
+    R('PC-03.7', edit_btn == 0 if n_tab else None, f'Dòng đã báo thất lạc có {edit_btn} nút sửa; dòng đã mang về không có nút sửa (ST-07)' if n_tab else 'Không thấy dòng ở tab Thất lạc')
+    goto(f, '/head', wait=2800)
+    f.locator('main button', has_text=re.compile('thất lạc', re.I)).last.click(); f.wait_for_timeout(2200)
+    r = f.locator('tbody tr').filter(has_text=code[-6:]); t = one(r.first.inner_text(), 300) if r.count() else ''
+    stt, ev = exit_flow.unit_state(a, code); page = main_text(a)
+    R('PC-04.3', (bool(t) and 'Stu 2' in t and 'lucky' in t.lower()) if t else False,
+      f'Cần chú ý của Quản kho: {t or "không thấy món"}' + ('' if 'Stu 2' in t else '. Không ghi vị trí cuối Stu 2') + ('' if 'lucky' in t.lower() else '. Không ghi người báo') + f'. Lịch sử thẻ: {" | ".join(ev[:2])}')
+    goto(l, '/staff/mine/units', wait=2500)
+    if not exit_flow._menu(l, code, 'tìm thấy'):
+        l.locator('tr').filter(has_text=code).first.locator('[role=checkbox], input[type=checkbox]').first.click(); l.wait_for_timeout(400)
+        l.get_by_role('button', name=re.compile('Báo đã tìm thấy')).first.click(); l.wait_for_timeout(1000)
+    exit_flow._confirm(l)
+    LOG.add('lucky', 'Báo đã tìm thấy', f'Món {code[-6:]}', '(đây là bước hoàn tác)')
+    s2, ev2 = exit_flow.unit_state(a, code)
+    R('PC-04.4', True if s2 == 'Trong kho' else None, f'Tìm thấy xong món ở trạng thái "{s2}"; lịch sử: {" | ".join(ev2[:2])}. Cần chốt: về kho hay về lại studio')
+    if s2 != 'Trong kho' and st._row(l, code).count():
+        st.back(l, LOG, code, account='lucky')
+
+
+def _request(code, due=None, acc='lucky'):
+    p = P[acc]
+    goto(p, '/staff/loans/new')
+    flows._pick(p, p.get_by_text('Tìm theo tên hoặc số điện thoại…', exact=True).first, flows.BORROWER)
+    p.get_by_label('Mục đích').fill(f'{TAG}: kiểm thử UAT')
+    p.get_by_label('Hạn trả').fill((due or TODAY + datetime.timedelta(days=7)).strftime('%d/%m/%Y')); p.keyboard.press('Escape')
+    box = p.get_by_label('Quét hoặc gõ thẻ'); box.fill(code); box.press('Enter'); p.wait_for_timeout(1500)
+    b = p.get_by_role('button', name=re.compile(r'^Gửi yêu cầu 1 đơn vị'))
+    if not b.count() or b.is_disabled():
+        return 'form không cho gửi: ' + (next((x for x in main_text(p).split('\n') if 'Còn thiếu' in x or 'hạn trả' in x.lower() and 'phải' in x), '') or one(main_text(p)[-200:]))
+    b.click(); flows._confirm_missing(p); p.wait_for_timeout(2500)
+    if '/new' in p.url:
+        return 'không gửi được, báo: ' + toast(p)
+    LOG.add(acc, 'Tạo yêu cầu mượn', f'{flows.BORROWER}, món {code[-6:]}, hạn trả {(due or TODAY + datetime.timedelta(days=7)):%d/%m/%Y}', 'Nhận trả ở bước sau')
+    return ''
+
+
+def _return(acc='lucky', photo=False):
+    p = P[acc]
+    row = flows._loan_row(p)
+    row.locator('input[type=checkbox], button[role=checkbox]').first.click(); p.wait_for_timeout(400)
+    p.get_by_role('button', name=re.compile('Ghi nhận trả')).first.click(); p.wait_for_timeout(1200)
+    d, did = dlg(p), []
+    if photo:
+        s = d.locator('select')
+        if s.count():
+            s.first.select_option(index=1); did.append('chọn tình trạng ' + s.first.evaluate('e=>e.selectedOptions[0].text'))
+        elif d.get_by_text('Còn nguyên', exact=True).count():
+            d.get_by_text('Còn nguyên', exact=True).first.click(); did.append('chọn tình trạng Còn nguyên')
+        f = d.locator('input[type=file]')
+        if f.count():
+            f.first.set_input_files(str(PHOTO)); p.wait_for_timeout(3500); did.append('thêm ảnh lúc trả')
+    d.get_by_role('button', name=re.compile('^Ghi nhận trả')).last.click(); p.wait_for_timeout(2500)
+    LOG.add(acc, 'Ghi nhận trả', f'{flows.BORROWER} trả 1 món' + (' (' + ', '.join(did) + ')' if did else ''), '(đây là bước hoàn tác)')
+    return flows._loan_row(p).inner_text(), did
+
+
+def loan():
+    """PC-05 bước 1, 4 → 6; PC-06 bước 4; PP-03 bước 4; PP-04 bước 3."""
+    l, k, a = P['lucky'], P['khang'], P['admin']
+    code = in_stock()[0]
+    err = _request(code)
+    if err:
+        return R('PC-05.1', False, err)
+    e1 = to_studio('khang', code, 'Stu 1')
+    if not e1:
+        st.back(k, LOG, code)
+    r = flows.loan_approve(l, LOG, 'lucky')
+    s1, _ = exit_flow.unit_state(a, code)
+    e2 = to_studio('khang', code, 'Stu 1')
+    if not e2:
+        st.back(k, LOG, code)
+    R('PC-05.1', bool(e1), f'Phiếu Chờ duyệt. Chưa duyệt: mang món ra studio thì {"bị chặn, " + e1 if e1 else "VẪN mang ra được (món chưa được giữ chỗ)"}. Sau khi duyệt: trạng thái "{s1}", mang ra thì {"bị chặn, " + e2 if e2 else "VẪN mang ra được"}')
+    # bàn giao có ảnh và chữ ký của người mượn (ký trên trang mở từ link, không cần đăng nhập)
+    c0 = flows.counts(l)
+    flows._loan_row(l).get_by_role('button', name='Bàn giao').click(); l.wait_for_timeout(1500)
+    d = dlg(l); text = one(d.inner_text(), 600)
+    print('HỘP BÀN GIAO:', re.sub(r'https?://\S+', '<link>', text))
+    pre = not d.get_by_text('Chọn đơn vị…', exact=True).count()
+    if not pre:
+        d.get_by_text('Chọn đơn vị…', exact=True).first.click(force=True); l.wait_for_timeout(600)
+        o = l.locator('[role=option]'); o.filter(has_text=code[-6:]).first.click(); l.wait_for_timeout(600)
+    ph = d.locator('input[type=file]')
+    if ph.count():
+        ph.first.set_input_files(str(PHOTO)); l.wait_for_timeout(3500)
+    html = d.evaluate("e=>[...e.querySelectorAll('input,a')].map(x=>x.value||x.href||'').concat([e.innerText]).join(' ')")
+    m = re.search(re.escape(BASE) + r'/\S+', html)
+    signed = ''
+    if m:
+        c = l.context.browser.new_context(viewport={'width': 390, 'height': 800}, has_touch=True)
+        g = c.new_page(); g.goto(m.group(0), wait_until='domcontentloaded'); g.wait_for_timeout(3500)
+        print('TRANG KÝ:', one(g.evaluate('document.body.innerText'), 500), [b.inner_text() for b in g.get_by_role('button').all()])
+        cv = g.locator('canvas')
+        if cv.count():
+            x = cv.first.bounding_box(); g.mouse.move(x['x'] + 30, x['y'] + x['height'] / 2); g.mouse.down()
+            for i in range(1, 9):
+                g.mouse.move(x['x'] + 30 + i * 25, x['y'] + x['height'] / 2 + (25 if i % 2 else -25), steps=4)
+            g.mouse.up(); g.wait_for_timeout(500)
+            nm = g.locator('input[type=text]:visible')
+            if nm.count() and not nm.first.input_value():
+                nm.first.fill(flows.BORROWER)
+            for cb in g.locator('[role=checkbox], input[type=checkbox]').all():
+                cb.click()
+            b = g.get_by_role('button', name=re.compile('Ký|Gửi|Xác nhận', re.I))
+            if b.count() and b.last.is_enabled():
+                b.last.click(); g.wait_for_timeout(3000)
+            signed = one(g.evaluate('document.body.innerText'), 200)
+            g.screenshot(path=str(AUTH.parent / 'uat-ky.png'))
+        c.close()
+    l.wait_for_timeout(4000)
+    after = one(dlg(l).inner_text(), 600)
+    dlg(l).get_by_role('button', name=re.compile('^Bàn giao đơn vị')).click(); l.wait_for_timeout(3000)
+    LOG.add('lucky', 'Bàn giao kèm ảnh' + (' và chữ ký' if signed else ''), f'Món {code[-6:]} cho {flows.BORROWER}', 'Nhận trả ở bước sau')
+    row = flows._loan_row(l).inner_text(); c1 = flows.counts(l)
+    rec = _record()
+    has_sig = bool(re.search(r'chữ ký|đã ký|ký nhận', rec, re.I)) and not re.search('chưa ký|không có chữ ký', rec, re.I)
+    R('PC-05.4', 'đang mượn' in row.lower() and c1['trong_kho'] == c0['trong_kho'] - 1 and bool(signed) and has_sig,
+      f'Trong kho {c0["trong_kho"]} → {c1["trong_kho"]}; trang ký: {signed or "không ký được"}; hồ sơ phiếu: ' + ('có chữ ký' if has_sig else 'KHÔNG thấy chữ ký'))
+    R('PP-04.3', bool(signed) and 'đang mượn' in row.lower(), f'Ô Chọn đơn vị {"đã chọn sẵn" if pre else "phải tự chọn"}; chỉ có món cùng sản phẩm (đúng thiết kế, PC-36*); người mượn ký qua link: {"được" if signed else "không được"}')
+    # món đang mượn: không cho vào phiếu vận chuyển, không cho ra studio
+    e3 = to_studio('khang', code, 'Stu 1')
+    goto(k, '/staff/shipments/new'); b = k.get_by_placeholder('Quét hoặc gõ EPC…'); b.fill(code); b.press('Enter'); k.wait_for_timeout(1800)
+    t = main_text(k); blk = 'không ở trên kệ' in t or bool(k.get_by_role('button', name='Tạo phiếu vận chuyển').first.is_disabled())
+    ship_note = next((x for x in t.split('\n') if 'kệ' in x or 'mượn' in x), '')
+    txt, did = _return(photo=True); c2 = flows.counts(l)
+    rec2 = _record()
+    R('PC-05.6', 'đã trả' in txt.lower() and c2['trong_kho'] == c0['trong_kho'] and len(did) == 2, f'{", ".join(did) or "không có ô tình trạng, ảnh"}; phiếu Đã trả; trong kho {c1["trong_kho"]} → {c2["trong_kho"]}')
+    print('HỒ SƠ SAU TRẢ:', one(rec2, 900))
+    # món đang ở phiếu vận chuyển khác
+    two = in_stock()[0]
+    px = _shipment(two)
+    e4 = to_studio('lucky', two, 'Stu 1')
+    goto(k, '/staff/shipments/new'); b = k.get_by_placeholder('Quét hoặc gõ EPC…'); b.fill(two); b.press('Enter'); k.wait_for_timeout(1800)
+    t2 = main_text(k); blk2 = bool(k.get_by_role('button', name='Tạo phiếu vận chuyển').first.is_disabled()) or 'không ở trên kệ' in t2
+    n2 = next((x for x in t2.split('\n') if 'kệ' in x or 'phiếu khác' in x), '')
+    _cancel(px)
+    R('PC-06.4', blk and blk2, f'Món đang mượn: {"bị chặn" if blk else "VẪN thêm được"} ({ship_note or "không có câu báo"}); món ở phiếu khác: {"bị chặn" if blk2 else "VẪN thêm được"} ({n2 or "không có câu báo"})')
+    R('PP-03.4', bool(e3 and e4), f'Món đang mượn: {e3 or "VẪN mang ra được"}. Món ở phiếu vận chuyển: {e4 or "VẪN mang ra được"}')
+
+
+def _record():
+    """Chữ ở trang chi tiết phiếu mượn mới nhất của người mượn TEST-AUTO (Lucky xem)."""
+    l = P['lucky']
+    row = flows._loan_row(l)
+    row.get_by_role('button').last.click(); l.wait_for_timeout(600)
+    mi = l.locator('[role=menuitem]').filter(has_text=re.compile('^Xem'))
+    if mi.count():
+        mi.first.click()
+    else:
+        l.keyboard.press('Escape'); row.get_by_role('link').first.click()
+    l.wait_for_timeout(3000)
+    t = (dlg(l).inner_text() if l.locator('[role=dialog]').count() else main_text(l))
+    l.keyboard.press('Escape')
+    return t
+
+
+def _shipment(code, acc='khang', why='sẽ huỷ ngay'):
+    p = P[acc]
+    goto(p, '/staff/shipments/new'); b = p.get_by_placeholder('Quét hoặc gõ EPC…'); b.fill(code); b.press('Enter'); p.wait_for_timeout(1800)
+    p.get_by_role('button', name='Tạo phiếu vận chuyển').first.click(); p.wait_for_timeout(1200)
+    d = dlg(p)
+    d.locator('select', has=p.locator('option', has_text='Trả brand')).first.select_option(label='Trả brand')
+    d.get_by_label('Tên người nhận').fill(f'{TAG} Người nhận kiểm thử')
+    d.locator('select', has=p.locator('option', has_text='Tài xế riêng')).first.select_option(label='Tài xế riêng')
+    d.get_by_label('Ghi chú', exact=True).fill(f'{TAG}: phiếu kiểm thử UAT, {why}')
+    d.get_by_role('button', name=re.compile('^Tạo phiếu')).click(); p.wait_for_timeout(3000)
+    px = (re.search(r'PX-\d+', main_text(p)) or ['?'])[0]
+    LOG.add(acc, 'Tạo phiếu vận chuyển', f'{px} Trả brand, món {code[-6:]}', why)
+    return px, p.url
+
+
+def _cancel(px, acc='khang'):
+    p = P[acc]; p.goto(px[1], wait_until='domcontentloaded'); p.wait_for_timeout(3000)
+    p.locator('main').get_by_role('button', name=re.compile('^(Huỷ|Hủy) phiếu')).first.click(); p.wait_for_timeout(900)
+    dlg(p).get_by_role('button', name=re.compile('^(Huỷ|Hủy) phiếu|^Xác nhận')).last.click(); p.wait_for_timeout(2500)
+    LOG.add(acc, 'Huỷ phiếu vận chuyển', px[0], '(đây là bước hoàn tác)')
+
+
+def nosign():
+    """PC-05 bước 5, 7: bàn giao không chữ ký; phiếu hạn trả hôm nay có sang Quá hạn không."""
+    l, f = P['lucky'], P['phung']
+    code = in_stock()[0]
+    err = _request(code, due=TODAY)
+    late = ''
+    if err:
+        late = 'Form không nhận hạn trả là hôm nay: ' + err
+        err = _request(code)
+    if err:
+        return R('PC-05.5', None, err)
+    flows.loan_approve(l, LOG, 'lucky'); flows.loan_handover(l, LOG, 'lucky', code)
+    rec = _record()
+    says = next((x.strip() for x in rec.split('\n') if 'chữ ký' in x.lower() or 'chưa ký' in x.lower()), '')
+    R('PC-05.5', True if re.search('không chữ ký|chưa ký|không có chữ ký', rec, re.I) else False,
+      'Bàn giao không chữ ký, không ảnh vẫn qua; hồ sơ phiếu ' + (f'ghi "{says}"' if says else 'KHÔNG ghi gì về việc thiếu chữ ký (G7)'))
+    print('HỒ SƠ KHÔNG KÝ:', one(rec, 900))
+    if not late:
+        goto(l, '/staff/mine/loans'); l.locator('main button', has_text=re.compile('^Quá hạn')).first.click(); l.wait_for_timeout(1800)
+        on = l.locator('tr').filter(has_text=flows.BORROWER).count() > 0
+        late = f'Phiếu hạn trả hôm nay (hiện là 00:00 {TODAY:%d/%m}): ' + ('đã nằm ở tab Quá hạn ngay trong ngày' if on else 'chưa ở tab Quá hạn')
+        goto(f, '/head', wait=2500); t = one(main_text(f), 6000); m = re.search(r'[^.]{0,30}quá hạn[^.]{0,40}', t, re.I)
+        R('PC-05.7', True if on else None, late + f'. Tổng quan Quản kho: {m.group(0) if m else "không nhắc"}. Nhắc tự động qua chuông, SĐT phải chờ tới giờ gửi nên chưa thấy')
+    else:
+        R('PC-05.7', None, late + '. Không tạo được phiếu quá hạn để thử')
+    _return()
+
+
+def brand():
+    """PC-03 bước 11 → 14, PP-03 bước 6: trả brand thẳng từ Stu 3, giao thật trên món nhập riêng."""
+    k, a = P['khang'], P['admin']
+    code = new_unit()
+    err = to_studio('khang', code, 'Stu 3')
+    if err:
+        return R('PC-03.13', None, err)
+    c0 = flows.counts(k)
+    px = _shipment(code, why='giao thật từ studio, món nhập riêng, KHÔNG hoàn tác')
+    s1, e1 = exit_flow.unit_state(a, code); c1 = flows.counts(k)
+    fake = any('Đã mang về từ studio' in x for x in e1)
+    R('PC-03.11', True, 'Quét món ở Stu 3 vào phiếu Trả brand được; không cần nhắc (chốt 15/12/2026)')
+    R('PC-03.12', s1 == 'Chờ xuất kho' and c1['trong_kho'] == c0['trong_kho'], f'Trạng thái "{s1}"; trong kho {c0["trong_kho"]} → {c1["trong_kho"]} (đúng ra không cộng lại vì món chưa về kho); lịch sử: {" | ".join(e1)}')
+    k.goto(px[1], wait_until='domcontentloaded'); k.wait_for_timeout(3000)
+    k.locator('input[type=file]').first.set_input_files(str(PHOTO)); k.wait_for_timeout(3500)
+    _tracking(k, px[0])
+    for n in ('Giao cho vận chuyển', 'Đang giao', 'Đã giao'):
+        b = k.locator('main').get_by_role('button', name=re.compile(n)).first
+        b.click(); exit_flow._confirm(k); k.wait_for_timeout(2500)
+        LOG.add('khang', f'Phiếu {px[0]}: {n}', f'Món {code[-6:]}', 'KHÔNG hoàn tác, món nhập riêng để thử')
+    s2, e2 = exit_flow.unit_state(a, code)
+    R('PC-03.13', 'rời kho' in s2.lower() and not fake and any('Stu 3' in x and 'trả' in x.lower() for x in e2),
+      f'Giao xong: "{s2}"; lịch sử: {" | ".join(e2)}' + ('. Đúng ra phải thấy món đi từ Stu 3, không phải từ kho' if fake else ''))
+    R('PP-03.6', not fake, 'Không nhắc là đúng (chốt 15/12/2026)' + ('; nhưng lịch sử ghi khống "Đã mang về từ studio → Kho Lucky" dù món chưa về kho' if fake else '; không ghi "Nhập lại kho" khống'))
+
+
+def _tracking(p, px):
+    b = p.locator('main').get_by_role('button', name=re.compile('^Sửa')).first
+    b.click(); p.wait_for_timeout(1000)
+    d = dlg(p); d.get_by_label(re.compile('Mã vận đơn')).first.fill(f'{TAG}-VD-{px}')
+    d.get_by_role('button', name='Lưu').last.click(); p.wait_for_timeout(2000)
+    LOG.add('khang', 'Sửa phiếu vận chuyển', f'{px}: mã vận đơn', '—')
+
+
+ALL = dict(studio=studio, people=people, lists=lists, thresholds=thresholds, lost=lost, loan=loan, nosign=nosign, brand=brand)
 
 
 def main(names):

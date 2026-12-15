@@ -62,6 +62,12 @@ class Kho:
 def vai(ten, acc, db):
     raw = json.loads((RAW / f'{acc}.json').read_text(encoding='utf-8'))
     K, R = Kho(), {'khung': {}, 'trang': {}}
+    if acc == 'lucky':   # PIC chính và PIC phụ dùng chung giao diện: trang nào chưa chụp thì lấy bản của PIC phụ
+        phu = json.loads((RAW / 'khang.json').read_text(encoding='utf-8'))['trang']
+        mau = lambda u: UUID.sub('*', re.sub(r'SP-\d+|[0-9A-F]{24}|\d{6,}', '*', u))
+        co = {mau(u) for u in raw['trang']}
+        thieu = {u: t for u, t in phu.items() if mau(u) not in co}
+        print('  pic-chinh lấy tạm từ pic-phu:', list(thieu)); raw['trang'].update(thieu)
     for k, h in raw['khung'].items(): R['khung'][k] = K.luu(h)
     if acc == 'admin' and 'mb_admin' in db: R['menuMobile'] = K.luu(db['mb_admin']['ov'])
     for u, t in raw['trang'].items():
