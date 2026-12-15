@@ -28,6 +28,7 @@ STATE = 'Todo'
 REPORT_URL = 'https://github.com/AnhDao22520204/Kho-BK-HUB/blob/main/docs/kiem-thu/ket-qua/moi-nhat.md'
 API = f'/api/workspaces/{WS}/projects/{PROJECT}/'
 NAMES = {'admin': 'Admin', 'phung': 'Quản kho (Phung)', 'lucky': 'PIC chính (Lucky)', 'khang': 'PIC phụ (Khang)'}
+MERGED = {'ST-12a': 'ST-13'}             # mã đã gộp vào việc của mã khác (người dùng chốt 15/12/2026)
 LOGGED = AUTH.parent / 'hub-da-log.json'   # {mã test: số việc} đã từng tạo
 CODE = re.compile(r'^\[Test ([^\]]+)\]')
 
@@ -103,7 +104,7 @@ def log(fails, build='', dry=False):
             done |= {tc: i['sequence_id'] for tc, i in have.items()}
             out = []
             for f in uniq:
-                i, kind = have.get(f['tc']), 'đã có'
+                i, kind = have.get(MERGED.get(f['tc'], f['tc'])), 'đã có'
                 if i:
                     kind += f' ({names.get(i.get("state_id"), "?")})'
                 elif f['tc'] in done:
