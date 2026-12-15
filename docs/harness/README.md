@@ -83,7 +83,7 @@ flowchart TD
     F -- Có --> I[Bước 3: Ghép lại bản gộp<br/>nếu tài liệu đổi]
     I --> J[Bước 4: Commit + push<br/>2 repo GitHub]
     J --> K[Bước 5: Đợi GitHub Pages<br/>có bản mới]
-    K --> L[Dựng lại Artifact trên máy<br/>bản công khai: hỏi bạn trước]
+    K --> L[Dựng lại Artifact trên máy<br/>bản công khai: Claude đăng luôn]
     L --> M[Báo kết quả ĐẠT]
 ```
 
@@ -169,8 +169,8 @@ thay đổi của người khác.
 
 - Script tải lại từng trang vừa đẩy từ GitHub Pages, so với bản trên máy, đợi tối đa 3 phút.
   Pages chậm hơn thì chỉ cảnh báo, không tính là lỗi.
-- Bản Artifact trên máy được dựng lại. **Bản Artifact công khai không tự cập nhật**: Claude
-  luôn hỏi bạn trước, vì ai có link cũng xem được.
+- Bản Artifact trên máy được dựng lại. Sau đó Claude đăng luôn lên **bản Artifact công khai**
+  và cập nhật Syncore Hub, không hỏi lại (bạn đã đồng ý từ 15/12/2026). Xoá, đóng hoặc huỷ việc trên Hub thì vẫn hỏi.
 
 ## 5. Test những gì
 
@@ -292,7 +292,7 @@ Có 3 trường hợp. Các ví dụ dưới đây lấy từ lần chạy thử
 Đã đổi trong prototype: van-chuyen.html
 Đã test 2 trang: index.html, van-chuyen.html
 Đã đẩy: kho-bk-prototype 1a2b3c4 Tự đồng bộ: van-chuyen.html; Kho-BK-HUB 5d6e7f8 ...
-Đã dựng lại bản Artifact trên máy (bản công khai chưa cập nhật, cần hỏi người dùng).
+Đã dựng lại bản Artifact trên máy (bản công khai chưa cập nhật: Claude đăng luôn, không cần hỏi).
 GitHub Pages đã có bản mới.
 ```
 
@@ -336,7 +336,7 @@ Muốn **tạm tắt** tự đồng bộ: mở `D:/Downloads/DLH/Kho BK/.claude/
 |---|---|---|
 | Đánh giá giao diện đẹp hay xấu, lệch bố cục | Script chỉ biết trang chạy được hay không | Bạn nhìn, hoặc nhờ Claude mở trang xem |
 | Kiểm tra luồng nghiệp vụ đúng ý | Script không biết nghiệp vụ kho | Bạn, theo kịch bản trong `docs/kiem-thu/` |
-| Cập nhật bản Artifact công khai | Ai có link cũng xem được, cần bạn đồng ý | Claude, sau khi hỏi bạn |
+| Cập nhật bản Artifact công khai | Máy không tự đăng được, phải qua Claude | Claude, đăng ngay sau khi đẩy GitHub (bạn đã đồng ý từ 15/12/2026) |
 | Test trang không đổi | Cố ý bỏ qua để tiết kiệm | Chạy `sync.py --check` sau khi xoá bản trong repo nếu muốn test lại hết |
 | Chạy khi máy tắt | Harness chạy trên máy của bạn | – |
 

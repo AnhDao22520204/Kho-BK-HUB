@@ -20,8 +20,9 @@ Chạy lệnh trong nền nếu có thể quá 2 phút (nhiều trang đổi cù
 ## Đọc kết quả
 
 - `Không có thay đổi nào cần đồng bộ.` → không làm gì.
-- `ĐẠT` + `Đã đẩy: ...` → báo người dùng commit nào, repo nào; nhắc bản Artifact công khai
-  chưa cập nhật và hỏi có cập nhật không (không tự đăng).
+- `ĐẠT` + `Đã đẩy: ...` → báo người dùng commit nào, repo nào; nếu prototype đổi thì đăng luôn
+  bản Artifact công khai và cập nhật Syncore Hub, không cần hỏi (người dùng đã đồng ý từ 15/12/2026).
+  Xoá, đóng hoặc huỷ việc trên Hub thì vẫn hỏi.
 - `KHÔNG ĐẠT` → chưa có gì lên GitHub. Mỗi dòng lỗi có dạng `trang: lỗi`:
   - `nhắc tới trang không tồn tại "x.html"` → sửa link hoặc thêm trang.
   - `lỗi JavaScript: ...` → mở trang trong preview, xem console, sửa code.

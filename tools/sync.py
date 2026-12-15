@@ -275,7 +275,7 @@ def work(a, hook_input):
         build = SRC / 'artifact-build' / 'build_artifact.py'
         if build.exists():
             run([sys.executable, str(build), str(SRC)], check=False)
-            report.append('Đã dựng lại bản Artifact trên máy (bản công khai chưa cập nhật, cần hỏi người dùng).')
+            report.append('Đã dựng lại bản Artifact trên máy (bản công khai chưa cập nhật: Claude đăng luôn, không cần hỏi).')
         if not a.no_pages and c1:
             late = verify_pages(proto_changed)
             report.append('GitHub Pages đã có bản mới.' if not late else
