@@ -96,7 +96,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 | ST-11 | Đạt | Nhật ký ra / vào kho ghi "Nhập lại kho · Stu 2 → Kho Lucky" |
 | ST-11b | Cần xem | Nhật ký ra / vào kho không có dòng nào cho các lần chuyển studio |
 | ST-12 | **Không đạt** | Quét món đang ở Stu 3 vào phiếu Trả brand: **không nhắc gì**. Hệ thống tự ghi "Đã mang về từ studio → Kho Lucky" và nhật ký ra / vào kho ghi "Nhập lại kho · Stu 3 → Kho Lucky +1", dù món vẫn nằm ở studio. Tồn kho cộng lại 1 món không có trong kho thật |
-| ST-13 | Cần xem | Huỷ phiếu (PX-0009): món thành "Trong kho", không về lại Stu 3 |
+| ST-13 | **Không đạt** | Huỷ phiếu (PX-0009, PX-0019): món thành "Trong kho", không về lại Stu 3. Món ở studio là đang **ngoài kho**, nên tồn kho bị dư 1 (G12) |
 
 ## 4. Cho mượn
 

@@ -270,7 +270,7 @@ def ship_from_studio(page, viewer, log, A, account='khang'):
     page.wait_for_timeout(2500)
     log.add(account, 'Huỷ phiếu vận chuyển', f'Phiếu {px}', '(đây là bước hoàn tác)')
     back_to = 'studio' if _row(page, A).count() else 'kho'
-    R('ST-13', 'Đúng', 'Huỷ phiếu: món quay về đúng chỗ trước đó (Stu 3), không tự về kho', True if back_to == 'studio' else None,
+    R('ST-13', 'Đúng', 'Huỷ phiếu: món quay về đúng chỗ trước đó (Stu 3), không tự về kho', back_to == 'studio',
       f'Sau khi huỷ, món ở {back_to}' + ('' if back_to == 'studio' else ': hệ thống đã tự ghi "mang về kho" lúc quét vào phiếu, dù món vẫn ở studio'))
     if back_to == 'studio':
         back(page, log, A)
