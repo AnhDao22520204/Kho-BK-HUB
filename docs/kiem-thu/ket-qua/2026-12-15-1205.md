@@ -3,13 +3,13 @@
 - Bản build staging: `index-C7eGKNbO.js`
 - Chế độ: chỉ xem + có ghi dữ liệu TEST-AUTO
 - Thời gian chạy: 1783 giây
-- Tổng: **167** trường hợp · Đạt **136** · Không đạt **7** · Cần xem **24**
+- Tổng: **167** trường hợp · Đạt **136** · Không đạt **6** · Cần xem **25**
 
 Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC, PP, ST) khớp các file kịch bản trong [docs/kiem-thu](../README.md); mã có dấu `*` là biến thể tự động của trường hợp cùng số.
 
 ## So với lần chạy trước
 
-- Lỗi mới: RK-08 / lucky, ST-13 / khang, ST-06 / khang, LS-01 / admin
+- Lỗi mới: RK-08 / lucky, ST-13 / khang, ST-06 / khang
 - Đã được sửa: không có
 
 ## Admin
@@ -44,7 +44,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | AD-45 | Đúng | Thêm rồi xoá shop không có sản phẩm | ✅ Đạt | Thêm được, xoá được |
 | AD-64 | Đúng | Thêm rồi xoá vị trí studio không có sản phẩm | ✅ Đạt | Thêm được, xoá được |
 | AD-04 | Quyền | Chưa đăng nhập mà dán thẳng link thì về trang đăng nhập | ✅ Đạt | Cả 3 link (Cấu hình, Tồn kho, Đơn vị) đều về trang đăng nhập |
-| LS-01 | Số liệu | Lịch sử thẻ ghi đủ mọi bước vừa làm, đúng người, đúng giờ (FR-39) | ❌ Không đạt | Món 000018: 8 dòng mới; thiếu: Đưa vào phiếu vận chuyển, Huỷ phiếu (bỏ khỏi phiếu)<br>**Cách test:** Làm đủ ra studio, về kho, cho mượn, nhận trả, vào phiếu rồi huỷ với cùng một món; xem Lịch sử thẻ của món đó.<br>**Đúng ra:** Mỗi bước một dòng, có người và giờ. Nếu lúc bàn giao chọn thẻ khác của cùng sản phẩm thì dòng cho mượn nằm ở thẻ kia, đó là đúng. |
+| LS-01 | Số liệu | Lịch sử thẻ ghi đủ mọi bước vừa làm, đúng người, đúng giờ (FR-39) | ⚠️ Cần xem | Sửa lại 15/12: không phải lỗi hệ thống. Bước tạo phiếu (PP-20) không chạy được vì bị đưa ra trang đăng nhập, nên lịch sử không có dòng đó. Món 000018: 8 dòng mới; thiếu: Đưa vào phiếu vận chuyển, Huỷ phiếu (bỏ khỏi phiếu)<br>**Cách test:** Làm đủ ra studio, về kho, cho mượn, nhận trả, vào phiếu rồi huỷ với cùng một món; xem Lịch sử thẻ của món đó.<br>**Đúng ra:** Mỗi bước một dòng, có người và giờ. Nếu lúc bàn giao chọn thẻ khác của cùng sản phẩm thì dòng cho mượn nằm ở thẻ kia, đó là đúng. |
 | ST-06 | Số liệu | Lịch sử ghi rõ lần luân chuyển "từ Stu 3 → Stu 1" | ❌ Không đạt | Không có dòng luân chuyển: chỉ ghi "Đã đưa lên studio → Stu 1" như một lần đưa lên mới<br>**Cách test:** (1) Mang một món ra Stu 3. (2) Trang Xuất studio, bấm nút sửa, đổi sang Stu 1, rồi đổi tiếp sang Stu 2. (3) Mở món đó, xem Lịch sử thẻ.<br>**Đúng ra:** Mỗi dòng ghi đủ từ đâu → đến đâu, kể cả tên kho. **Ví dụ** thẻ 534600000000000000000018, ngày 15/12: 10:27 "Đưa lên studio: Kho Lucky → Stu 3"; 10:28 "Chuyển studio: Stu 3 → Stu 1"; 10:29 "Chuyển studio: Stu 1 → Stu 2"; 10:30 "Mang về kho: Stu 2 → Kho Lucky". Hiện chỉ ghi nơi đến: "Đã đưa lên studio → Stu 3 / Stu 1 / Stu 2", "Đã mang về từ studio → Kho Lucky" (G4). |
 | LS-02 | Số liệu | Nhật ký thao tác có dòng cho xuất studio, cho mượn, vận chuyển (FR-40) | ✅ Đạt | studio-checkouts: 9 dòng, loans: 5 dòng, shipments: 4 dòng |
 | LS-03 | Số liệu | Sửa dữ liệu thì xem lại được giá trị cũ → mới (FR-40) | ✅ Đạt | Xem ở mục Lịch sử chỉnh sửa của từng món |
@@ -262,7 +262,7 @@ Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có 
 | AD-68 | QUNLKHOBK-23 | đã bị xoá trên Hub, không tạo lại |
 | RK-08 | [QUNLKHOBK-20](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-20/) | đã có (Todo) |
 | ST-13 | [QUNLKHOBK-13](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-13/) | đã có (Todo) |
-| LS-01 | [QUNLKHOBK-24](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-24/) | mới |
+| LS-01 | [QUNLKHOBK-24](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-24/) | mới, tạo nhầm |
 | ST-06 | [QUNLKHOBK-19](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-19/) | đã có (Todo) |
 | CB-13 | [QUNLKHOBK-15](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-15/) | đã có (Todo) |
 

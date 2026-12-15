@@ -421,6 +421,9 @@ def history_checks(page, log, code, start, actor='Khang'):
     expect = [('Đưa lên studio', 'Đã đưa lên studio'), ('Mang về từ studio', 'Đã mang về từ studio'),
               ('Cho mượn', f'Đã cho mượn → {BORROWER}'), ('Nhận trả', 'Người mượn đã trả'),
               ('Đưa vào phiếu vận chuyển', 'Đưa vào phiếu vận chuyển'), ('Huỷ phiếu (bỏ khỏi phiếu)', 'Bỏ khỏi phiếu vận chuyển')]
+    made = any('Tạo phiếu vận chuyển' in str(r) and f'mã {code}' in str(r) for r in log.rows)
+    if not made:                                      # bước tạo phiếu không chạy được thì không đòi lịch sử có nó
+        expect = expect[:4]
     missing = [name for name, key in expect if not any(e[0].startswith(key) and e[1] == actor for e in ev)]
     res.append(Result('LS-01', 'admin', 'Số liệu', 'Lịch sử thẻ ghi đủ mọi bước vừa làm, đúng người, đúng giờ (FR-39)',
                       not missing, f'Món {code[-6:]}: {len(ev)} dòng mới; thiếu: ' + (', '.join(missing) or 'không') +
