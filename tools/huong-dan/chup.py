@@ -20,7 +20,7 @@ CLEAN = r'''()=>{const R=[[/TEST-AUTO Sản phẩm kiểm thử harness/g,'Son d
 [/Thu Trang/g,'Người mượn B'],[/^\s*tú\s*$/g,'Người mượn C'],[/TEST-AUTO Người nhận kiểm thử/g,'Kho brand Dove'],[/TEST-AUTO: kiểm thử luồng cho mượn/g,'Quay review'],
 [/TEST-AUTO: mang ra studio bởi harness test/g,'Live tối'],[/Dữ liệu do harness test tự động tạo\. Không dùng cho hàng thật\./g,'Hàng mẫu'],[/TEST-AUTO: [^\n]*/g,'Ghi chú mẫu'],
 [/TEST-AUTO-VD-/g,'VD-'],[/TEST-AUTO-(\d+)-(\d+)/g,'VD$1$2'],[/[\w.]+@sampleflow\.local/g,'ten@congty.vn'],[/\b0\d{3}[ .]?\d{3}[ .]?\d{3}\b/g,'09xx xxx xxx'],
-[/\bKhang\b/g,'PIC phụ A'],[/\bPhung\b/g,'Quản kho A'],[/\bKoc test\b/g,'Người mượn D']];
+[/\bKhang\b/g,'PIC phụ A'],[/\bPhung\b/g,'Quản kho A'],[/\bKoc test\b/g,'Người mượn D'],[/Bảo Ngọc/g,'Host A'],[/Khánh Linh/g,'Host B'],[/TEST-AUTO Mục đích kiểm thử/g,'Tết 2027'],[/\b[0-9a-f]{1,4}(:[0-9a-f]{0,4}){4,}/g,'(địa chỉ mạng)'],[/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f-]{20,}/g,'(mã)'],[/https:\/\/[\w.]+\/api\/[^\s]+/g,'https://…']];
 const f=t=>{for(const[a,b]of R)t=t.replace(a,b);return t};const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
 while(n=w.nextNode()){const t=f(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}
 document.querySelectorAll('input,textarea').forEach(e=>{const t=f(e.value||'');if(t!==e.value)e.value=t})}'''
@@ -236,7 +236,141 @@ def nhan_vien(B):
     l.chup('nhan-vien-2-them', [], cat='hop')
 
 
-BAI = {f.__name__.replace('_', '-'): f for f in (tong_quan, ton_kho, tra_cuu, san_pham, tao_san_pham, don_vi, khoan_muon, van_chuyen, nguoi_muon, shop, thuong_hieu, nhan_vien)}
+# ------------------------------------------------------------ tab chỉ Admin
+def _ad(B, duong, h=900):
+    k = B('admin', h); k.mo('/panel/' + duong, 3000); return k
+
+
+def _mo(k, loc, cho=1100):
+    loc.first.click(); k.p.wait_for_timeout(cho)
+
+
+def _tab(k, t):
+    return k.p.get_by_role('tab', name=t, exact=True)
+
+
+def nhap_du_lieu(B):
+    k = _ad(B, 'import'); p = k.p
+    k.chup('nhap-du-lieu-1', [_tab(k, t) for t in ('1. Người dùng', '2. Vị trí', '3. Thương hiệu', '4. Sản phẩm')] + [k.nut('Tải file mẫu'), p.locator('main input[type=file]').first, k.nut('Kiểm tra file')], cao=420)
+    _mo(k, _tab(k, '4. Sản phẩm')); p.set_viewport_size({'width': 1360, 'height': 1250}); p.wait_for_timeout(500)
+    print('  ', ' / '.join(x.strip() for x in p.locator('main').last.inner_text().split('\n') if x.strip())[1900:5000])
+    k.chup('nhap-du-lieu-2-san-pham', [], cao=1250)
+
+
+def nganh_hang(B):
+    k = _ad(B, 'categories'); m = re.compile('^Thao tác cho')
+    k.chup('nganh-hang-1', [k.nut('Thêm ngành'), k.o('Tìm theo tên hoặc mã Shopee…'), k.nut(re.compile('^Mở ')), k.p.locator('main a', has_text='sản phẩm').first, k.nut(m)], cao=560)
+    _mo(k, k.nut(re.compile('^Mở Sức khỏe'))); _mo(k, k.nut(m, i=2))
+    k.chup('nganh-hang-2-menu', [k.p.get_by_role('menuitem', name=t) for t in ('Thêm danh mục con', 'Sửa', 'Chuyển sang…', 'Lên trên', 'Xuống dưới', 'Ẩn', 'Xóa')], cao=640)
+    k.p.keyboard.press('Escape'); k.p.wait_for_timeout(500); _mo(k, k.nut('Thêm ngành')); d = k.hop()
+    k.chup('nganh-hang-3-them', [k.chu(t, d) for t in ('Tên tiếng Việt', 'Tên tiếng Anh', 'Mã', 'Màu')] + [d.get_by_role('button', name='Thêm', exact=True)], cat='hop')
+
+
+def _danh_muc(B, duong, ten, nuts, o, them, cao):
+    k = _ad(B, duong)
+    k.chup(ten + '-1', [k.nut(re.compile('^Kéo để di chuyển'))] + nuts(k) + [k.o(o), k.nut(them)], cao=cao)
+    return k
+
+
+def don_vi_tinh(B):
+    k = _danh_muc(B, 'samples/measure-units', 'don-vi-tinh', lambda k: [k.nut('Đổi tên'), k.nut('Xoá')], 'Đơn vị tính mới, ví dụ Chai', 'Thêm đơn vị tính', 560)
+    _mo(k, k.nut('Đổi tên')); k.chup('don-vi-tinh-2-doi-ten', [k.p.locator('main').last.get_by_role('textbox').first, k.nut('Lưu'), k.nut('Huỷ')], cao=300)
+
+
+def muc_dich_su_dung(B):
+    k = _danh_muc(B, 'samples/labels', 'muc-dich-su-dung', lambda k: [k.nut('Sửa'), k.nut('Xóa'), k.nut('Biểu tượng')], 'Nhãn mới, ví dụ Hot deal', re.compile('^Thêm$'), 580)
+    _mo(k, k.nut('Xóa')); k.chup('muc-dich-su-dung-2-xoa', [], cat='hop')
+
+
+def tinh_trang_nhap_hang(B):
+    _danh_muc(B, 'samples/conditions', 'tinh-trang-nhap-hang', lambda k: [k.nut('Biểu tượng'), (k.chu('Bắt buộc ghi chú'), 'phai'), k.nut('Đổi tên'), k.nut('Xoá')], 'Tình trạng mới, ví dụ Còn nguyên', 'Thêm tình trạng', 440)
+
+
+def tinh_trang_su_dung(B):
+    _danh_muc(B, 'samples/usage-statuses', 'tinh-trang-su-dung', lambda k: [k.nut('Biểu tượng'), k.chu('Đã mở bao bì'), k.chu('Bắt buộc ghi chú'), k.nut('Đổi tên'), k.nut('Xoá')], 'Tình trạng mới, ví dụ Chưa dùng', 'Thêm tình trạng', 340)
+
+
+def ly_do_xuat_kho(B):
+    k = _danh_muc(B, 'samples/exit-reasons', 'ly-do-xuat-kho', lambda k: [k.chu('Bắt buộc ghi chú'), k.nut('Sửa'), k.nut('Xoá')], 'Lý do mới, ví dụ Hư hỏng', 'Thêm lý do', 400)
+    _mo(k, k.nut('Sửa')); k.chup('ly-do-xuat-kho-2-sua', [k.nut('Lưu'), k.nut('Huỷ')], cao=400)
+
+
+def don_vi_van_chuyen(B):
+    _danh_muc(B, 'carriers', 'don-vi-van-chuyen', lambda k: [k.nut('Sửa'), k.nut('Tắt'), k.nut('Xóa')], 'Đơn vị mới, ví dụ Ahamove', 'Thêm đơn vị', 540)
+
+
+def danh_sach_dia_chi(B):
+    k = _ad(B, 'address-regions'); m = k.p.locator('main').last; x = lambda t: m.locator('tbody tr').first.get_by_text(t, exact=True)
+    k.chup('danh-sach-dia-chi-1', [k.nut('Thêm quốc gia'), k.o('Tìm theo mã hoặc tên'), x('Mở'), x('Sửa'), x('Xoá')], cao=400)
+    _mo(k, x('Mở'), 1800); k.chup('danh-sach-dia-chi-2-tinh', [k.nut('Thêm tỉnh'), x('Mở')], cao=560)
+    _mo(k, x('Mở'), 1800); k.chup('danh-sach-dia-chi-3-xa', [k.nut('Thêm phường/xã'), m.get_by_text('Việt Nam', exact=True).first], cao=560)
+    _mo(k, k.nut('Thêm phường/xã')); print('   hộp', ' / '.join(k.hop().inner_text().split('\n'))); k.chup('danh-sach-dia-chi-4-them', [], cat='hop')
+
+
+def vi_tri_kho(B):
+    k = _ad(B, 'locations')
+    k.chup('vi-tri-kho-1', [k.nut('Thêm vị trí'), k.nut(re.compile('^Thao tác cho'))], cao=360)
+    _mo(k, k.nut('Thêm vị trí')); d = k.hop()
+    k.chup('vi-tri-kho-2-them', [k.chu(t, d) for t in ('Tên', 'Tòa', 'Tầng', 'Địa chỉ', 'Người phụ trách (PIC)', 'Ghi chú')] + [d.get_by_role('button', name='Thêm vị trí')], cat='hop')
+
+
+def vi_tri_studio(B):
+    k = _ad(B, 'studios')
+    k.chup('vi-tri-studio-1', [k.nut('Thêm vị trí studio'), k.chu('Số món'), k.nut(re.compile('^Thao tác cho'))], cao=360)
+    _mo(k, k.nut('Thêm vị trí studio')); d = k.hop(); k.chup('vi-tri-studio-2-them', [k.chu('Tên', d), k.chu('Địa chỉ', d), d.get_by_role('button', name='Thêm', exact=True)], cat='hop')
+
+
+def nhan_su(B):
+    k = _ad(B, 'team'); p = k.p; m = p.locator('main').last; menu = lambda t: p.locator('[data-sidebar=menu-sub] a', has_text=t)
+    k.chup('nhan-su-1', [k.nut('Mời thành viên'), menu('Lời mời'), menu('Vai trò'), menu('Quản lý'), m.locator('tbody a').nth(1), m.get_by_role('combobox').or_(m.locator('tbody select')).first, k.nut('Đặt lại mật khẩu'), k.nut('Khóa'), k.nut('Sửa', i=1)], cao=720)
+    _mo(k, k.nut('Mời thành viên')); d = k.hop(); k.chup('nhan-su-2-moi', [k.chu('Email', d), k.chu('Vai trò', d), d.get_by_role('button', name='Tạo liên kết mời')], cat='hop')
+    k.mo('/panel/team'); _mo(k, k.nut('Đặt lại mật khẩu')); k.chup('nhan-su-3-mat-khau', [], cat='hop')
+    k.mo('/panel/team/invitations'); k.chup('nhan-su-4-loi-moi', [k.nut('Mời thành viên'), k.chu('Trạng thái')], cao=520)
+    k.mo('/panel/team/roles'); k.chup('nhan-su-5-vai-tro', [k.nut('Vai trò mới'), k.nut('Sửa'), k.nut('Khôi phục'), k.chu('Ai được làm gì')], cao=900)
+    k.mo('/panel/team/managers'); k.chup('nhan-su-6-quan-ly', [k.chu('Nhân viên'), m.get_by_text(re.compile('chưa có quản lý')).first], cao=760)
+    k.mo('/panel/team'); _mo(k, m.locator('tbody a', has_text='LUCKY'), 2500); k.chup('nhan-su-7-chi-tiet', [k.nut('Đặt lại mật khẩu'), k.nut('Khóa')], cao=520)
+
+
+def nhat_ky_thao_tac(B):
+    k = _ad(B, 'audit'); c = k.chu; th = lambda t: k.p.locator('main th', has_text=t)
+    k.chup('nhat-ky-thao-tac-1', [c('Người thực hiện'), c('Đối tượng'), c('Từ ngày'), c('Đến ngày'), th('Thời gian'), th('Người thực hiện'), th('Nội dung'), th('Yêu cầu')], cao=640)
+
+
+def cau_hinh(B):
+    k = _ad(B, 'config', 1250); p = k.p; m = p.locator('main').last; c = k.chu
+    k.chup('cau-hinh-1', [m.get_by_text(t, exact=True).last for t in ('Tra mã vạch', 'Mượn qua link', 'Cần chú ý: cận date và tồn kho')] + [k.nut('Lưu')], cao=1150)
+    for t, ten, so in (('Điểm lấy hàng (kho)', 'cau-hinh-2-dat-xe', ['Điểm lấy hàng (kho)', 'Địa chỉ', 'Tọa độ']), ('Tài khoản cho đơn mới', 'cau-hinh-3-api', ['Tài khoản cho đơn mới', 'API key', 'SĐT tài khoản', 'Khóa webhook', 'URL webhook'])):
+        l = m.get_by_text(t, exact=True).first; l.evaluate("e=>{window.scrollTo(0,0);window.scrollBy(0,e.getBoundingClientRect().top-" + ("170" if 'api' in ten else "90") + ")}"); p.wait_for_timeout(900)
+        k.chup(ten, [m.get_by_text(x, exact=True).first for x in so], cao=1000)
+
+
+def yeu_cau_muon(B):
+    k = _ad(B, 'requests/new'); c = k.chu
+    k.chup('yeu-cau-muon-1-tao', [c('Người mượn'), c('Mục đích'), c('Hạn trả'), c('Quét hoặc gõ thẻ'), c('Hoặc chọn theo sản phẩm'), k.nut('Huỷ'), k.nut(re.compile('^Gửi yêu cầu'))], cao=900)
+    k.mo('/panel/requests', 3000); k.chup('yeu-cau-muon-2-cua-toi', [k.p.get_by_role('link', name='Tạo yêu cầu').or_(k.nut('Tạo yêu cầu')), k.o('Người mượn, tên sản phẩm, EPC'), _tab(k, 'Chờ duyệt'), k.nut('Huỷ')], cao=520)
+
+
+def phien_live(B):
+    k = _ad(B, 'live-sessions'); k.chup('phien-live-1', [k.nut('Lên lịch live')], cao=420)
+    _mo(k, k.nut('Lên lịch live')); d = k.hop()
+    k.chup('phien-live-2-len-lich', [k.chu(t, d) for t in ('Mã phiên', 'Loại', 'Tiêu đề', 'Nền tảng', 'Bàn live', 'Host', 'Bắt đầu lúc')] + [d.get_by_role('button', name='Lên lịch')], cat='hop')
+
+
+def the_rfid(B):
+    k = _ad(B, 'tags/waiting'); m = k.p.locator('main').last
+    if not m.get_by_role('button', name=re.compile('^Không đăng ký$')).count():
+        print('   không có thẻ nào đang chờ: giữ ảnh cũ'); return
+    k.chup('the-rfid-1', [k.nut('Trang riêng'), k.nut('Gắn thẻ'), k.nut('Mở ở tab này'), (k.chu('Chỉ trên trang này'), 'phai'), k.nut(re.compile('^Không đăng ký$')), k.p.get_by_role('link', name='Đăng ký')], cao=480)
+
+
+def luot_quet(B):
+    k = _ad(B, 'scans'); th = lambda t: k.p.locator('main th', has_text=t)
+    k.chup('luot-quet-1', [k.p.locator('main input').first] + [th(t) for t in ('Thời điểm quét', 'Người quét', 'Lượt quét', 'Thẻ', 'Lần đọc')], cao=620)
+
+
+BAI = {f.__name__.replace('_', '-'): f for f in (tong_quan, ton_kho, tra_cuu, san_pham, tao_san_pham, don_vi, khoan_muon, van_chuyen, nguoi_muon, shop, thuong_hieu, nhan_vien,
+       nhap_du_lieu, nganh_hang, don_vi_tinh, muc_dich_su_dung, tinh_trang_nhap_hang, tinh_trang_su_dung, ly_do_xuat_kho, don_vi_van_chuyen, danh_sach_dia_chi, vi_tri_kho,
+       vi_tri_studio, nhan_su, nhat_ky_thao_tac, cau_hinh, yeu_cau_muon, phien_live, the_rfid, luot_quet)}
 
 
 # ------------------------------------------------------------ ảnh cần ghi dữ liệu thật: món TEST-AUTO, xong là trả về như cũ
