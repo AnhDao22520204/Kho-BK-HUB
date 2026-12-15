@@ -1,0 +1,27 @@
+# -*- coding: utf-8 -*-
+"""Dựng PDF từ bài hướng dẫn: python tools/huong-dan/pdf.py docs/huong-dan/xuat-studio.md"""
+import pathlib, sys
+import markdown
+from playwright.sync_api import sync_playwright
+
+CSS = '''body{font:11pt/1.5 "Segoe UI",Arial,sans-serif;color:#1d1d1f}h1{font-size:22pt;border-bottom:4px solid #f5c400;padding-bottom:6px}
+h2{font-size:15pt;margin-top:22px;break-after:avoid}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #ddd;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#faf3d3}tr,img,blockquote{break-inside:avoid}img{max-width:100%;max-height:150mm;zoom:.72;border:1px solid #ddd;border-radius:6px}
+p:has(+table),p:has(+p>img),ol:has(+p>img){break-after:avoid}ol{break-inside:avoid}blockquote{margin:10px 0;padding:6px 12px;background:#f6f5f1;border-left:4px solid #f5c400}'''
+
+for arg in sys.argv[1:]:
+    src = pathlib.Path(arg).resolve()
+    body = markdown.markdown(src.read_text(encoding='utf-8'), extensions=['tables', 'sane_lists'])
+    tmp = src.with_suffix('.tmp.html')                       # để cạnh file md cho đúng đường dẫn ảnh
+    tmp.write_text(f'<!doctype html><html lang="vi"><meta charset="utf-8"><style>{CSS}</style>{body}</html>', encoding='utf-8')
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch(channel='msedge')
+            page = b.new_page()
+            page.goto(tmp.as_uri(), wait_until='networkidle')
+            page.pdf(path=str(src.with_suffix('.pdf')), format='A4', print_background=True,
+                     margin={k: '16mm' for k in ('top', 'bottom', 'left', 'right')}, display_header_footer=True, header_template='<span></span>',
+                     footer_template='<div style="font-size:8px;width:100%;text-align:center;color:#888"><span class="pageNumber"></span>/<span class="totalPages"></span></div>')
+            b.close()
+    finally:
+        tmp.unlink(missing_ok=True)
