@@ -20,7 +20,7 @@ Nó là một **người test tự động**. Mỗi lần chạy, nó:
 3. Dùng tài khoản Khang chạy các **luồng có ghi dữ liệu**: nhập hàng không thẻ, mang ra studio, **chuyển studio**, mang về, cho mượn trọn vòng, tạo rồi huỷ phiếu vận chuyển. Mọi dữ liệu tên bắt đầu bằng `TEST-AUTO`, và luồng nào cũng tự hoàn tác.
 4. Dùng tài khoản Admin **kiểm lịch sử**: lịch sử thẻ của món vừa làm có đủ bước không, nhật ký thao tác có dòng không, sửa một trường thì "Lịch sử chỉnh sửa" có ghi cũ → mới không.
 5. Viết báo cáo vào `docs/kiem-thu/ket-qua/`, so với lần trước (lỗi nào mới, lỗi nào đã được sửa), rồi đẩy lên GitHub.
-6. **Log lỗi lên Syncore Hub** (từ 15/12/2026): mỗi trường hợp **Không đạt** thành một việc trong project "Quản lí kho BK", trạng thái Todo, giao cho Anh Dao. Tên việc bắt đầu bằng `[Test <mã>]`; đã có việc cùng mã thì không tạo trùng. "Cần xem" không log. Harness chỉ tạo việc mới, không sửa, không đóng việc nào. Cần đăng nhập một lần bằng `python tools/staging/login.py hub`; hết phiên thì báo cáo ghi "Chưa log được".
+6. **Log lỗi lên Syncore Hub** (từ 15/12/2026): mỗi trường hợp **Không đạt** thành một việc trong project "Quản lí kho BK", trạng thái Todo, giao cho Anh Dao. Tên việc bắt đầu bằng `[Test <mã>]`; đã có việc cùng mã thì không tạo trùng, việc người đã xoá trên Hub thì không tạo lại. "Cần xem" không log. Harness chỉ tạo việc mới, không sửa, không đóng việc nào. Cần đăng nhập một lần bằng `python tools/staging/login.py hub`; hết phiên thì báo cáo ghi "Chưa log được".
 
 ## 2. Sơ đồ
 

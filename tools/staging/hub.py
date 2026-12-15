@@ -9,10 +9,11 @@ Tự log các trường hợp Không đạt lên Syncore Hub, project "Quản l�
 run.py tự gọi sau mỗi lần test. Quy tắc:
   - Chỉ log kết quả "Không đạt". "Cần xem" là chờ người chốt hoặc lỗi kỹ thuật của script nên không log.
   - Mỗi mã test một việc, tên bắt đầu bằng "[Test <mã>]". Đã có việc cùng mã (kể cả đã Done) thì KHÔNG tạo thêm.
+  - Việc từng log mà người đã xoá trên Hub thì KHÔNG tạo lại (nhớ trong .claude/hub-da-log.json).
   - Không sửa, không đóng, không xoá việc nào trên Hub: chỉ tạo mới.
 Phiên đăng nhập do người dùng tự đăng nhập: python tools/staging/login.py hub
 """
-import html, re, sys
+import html, json, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -27,6 +28,7 @@ STATE = 'Todo'
 REPORT_URL = 'https://github.com/AnhDao22520204/Kho-BK-HUB/blob/main/docs/kiem-thu/ket-qua/moi-nhat.md'
 API = f'/api/workspaces/{WS}/projects/{PROJECT}/'
 NAMES = {'admin': 'Admin', 'phung': 'Quản kho (Phung)', 'lucky': 'PIC chính (Lucky)', 'khang': 'PIC phụ (Khang)'}
+LOGGED = AUTH.parent / 'hub-da-log.json'   # {mã test: số việc} đã từng tạo
 CODE = re.compile(r'^\[Test ([^\]]+)\]')
 
 
@@ -97,11 +99,16 @@ def log(fails, build='', dry=False):
             state = next(s['id'] for s in states if s['name'] == STATE)
             names = {s['id']: s['name'] for s in states}
             have = {m.group(1): i for i in _issues(page) if (m := CODE.match(i['name']))}
+            done = json.loads(LOGGED.read_text(encoding='utf-8')) if LOGGED.exists() else {}
+            done |= {tc: i['sequence_id'] for tc, i in have.items()}
             out = []
             for f in uniq:
                 i, kind = have.get(f['tc']), 'đã có'
                 if i:
                     kind += f' ({names.get(i.get("state_id"), "?")})'
+                elif f['tc'] in done:
+                    out.append((f['tc'], done[f['tc']], '', 'đã bị xoá trên Hub, không tạo lại'))
+                    continue
                 elif dry:
                     out.append((f['tc'], '?', '', 'sẽ tạo'))
                     continue
@@ -110,8 +117,11 @@ def log(fails, build='', dry=False):
                         'name': f'[Test {f["tc"]}] {f["title"]}'[:250], 'description_html': _body(f, build),
                         'priority': _priority(f), 'state_id': state, 'assignee_ids': who, 'project_id': PROJECT})
                     kind = 'mới'
+                    done[f['tc']] = i['sequence_id']
+                    LOGGED.write_text(json.dumps(done, ensure_ascii=False), encoding='utf-8')
                 n = i['sequence_id']
                 out.append((f['tc'], n, f'{HUB}/{WS}/browse/QUNLKHOBK-{n}/', kind))
+            LOGGED.write_text(json.dumps(done, ensure_ascii=False), encoding='utf-8')
             ctx.storage_state(path=str(auth))            # gia hạn phiên
             return out
         finally:
@@ -127,7 +137,7 @@ def section(rows=None, error=None):
         return L + ['Không có trường hợp Không đạt nào để log.', '']
     L += ['Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có việc cùng mã thì không tạo trùng.', '',
           '| Mã test | Việc | Tình trạng |', '|---|---|---|']
-    return L + [f'| {tc} | [QUNLKHOBK-{n}]({u}) | {k} |' for tc, n, u, k in rows] + ['']
+    return L + [f'| {tc} | ' + (f'[QUNLKHOBK-{n}]({u})' if u else f'QUNLKHOBK-{n}') + f' | {k} |' for tc, n, u, k in rows] + ['']
 
 
 def from_report(text):
