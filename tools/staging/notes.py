@@ -41,8 +41,9 @@ NOTES = {
     'ST-11b': ('Chuyển món Stu 3 → Stu 1 → Stu 2 → về kho, rồi xem Tồn kho › Nhật ký ra / vào kho.',
                'Cần chốt: có ghi dòng cho lần chuyển giữa các studio không. Hiện chỉ có dòng ra studio và dòng về kho.'),
     'ST-06': ('(1) Mang một món ra Stu 3. (2) Trang Xuất studio, bấm nút sửa, đổi sang Stu 1, rồi đổi tiếp sang Stu 2. (3) Mở món đó, xem Lịch sử thẻ.',
-              'Lần chuyển giữa 2 studio phải ghi rõ từ đâu sang đâu. **Ví dụ** thẻ 534600000000000000000018, ngày 15/12: 10:28 chuyển Stu 3 sang Stu 1, hiện ghi "Đã đưa lên studio → Stu 1", '
-              'nên ghi "Chuyển studio: Stu 3 → Stu 1". 10:29 chuyển Stu 1 sang Stu 2, hiện ghi "Đã đưa lên studio → Stu 2", nên ghi "Chuyển studio: Stu 1 → Stu 2" (G4).'),
+              'Mỗi dòng ghi đủ từ đâu → đến đâu, kể cả tên kho. **Ví dụ** thẻ 534600000000000000000018, ngày 15/12: '
+              '10:27 "Đưa lên studio: Kho Lucky → Stu 3"; 10:28 "Chuyển studio: Stu 3 → Stu 1"; 10:29 "Chuyển studio: Stu 1 → Stu 2"; 10:30 "Mang về kho: Stu 2 → Kho Lucky". '
+              'Hiện chỉ ghi nơi đến: "Đã đưa lên studio → Stu 3 / Stu 1 / Stu 2", "Đã mang về từ studio → Kho Lucky" (G4).'),
     'ST-06b': ('Chuyển món qua Stu 3 → Stu 1 → Stu 2, xem đơn vị › mục Xuất studio.',
                'Giữ đủ các chặng. **Ví dụ:** món đã qua Stu 3, Stu 1, Stu 2 nhưng hồ sơ chỉ còn ghi Stu 2. Mất đồ thì không biết món từng ở Stu 3 và Stu 1 nếu chỉ xem hồ sơ này (G4).'),
     'ST-09': ('Sửa dòng xuất studio, đặt hạn mang về là hôm qua, xem tab Quá hạn.',

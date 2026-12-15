@@ -76,7 +76,7 @@ Món đang ở studio này chuyển sang studio khác mà không về kho (FR-26
 | ST-03 | Số liệu | Xem Tồn kho sau ST-02 | Đang trong kho và Đã xuất chưa về **không đổi** | |
 | ST-04 | Số liệu | Lọc Xuất studio theo Vị trí studio; mở ô chọn vị trí | Mỗi studio đúng số món; ô ghi "Stu N · x món" đúng | |
 | ST-05 | Đúng | Chuyển tiếp Stu 1 → **Stu 2** và đổi hạn mang về | Lưu được cả vị trí và hạn | |
-| ST-06 | Số liệu | Lịch sử thẻ của đơn vị đã chuyển | Có dòng ghi rõ **từ Stu 3 → Stu 1**, người, giờ; hồ sơ xuất studio giữ đủ các chặng | |
+| ST-06 | Số liệu | Lịch sử thẻ của đơn vị đã chuyển | Mỗi dòng ghi đủ từ đâu → đến đâu, kể cả tên kho: **Kho Lucky → Stu 3**, **Stu 3 → Stu 1**, **Stu 2 → Kho Lucky**; có người, giờ; hồ sơ xuất studio giữ đủ các chặng | |
 | ST-07 | Chặn | Chuyển studio một đơn vị đã báo thất lạc hoặc đã mang về | Không có nút sửa hoặc bị chặn | |
 | ST-08 | Biên | Chuyển sang đúng studio đang đứng (Stu 2 → Stu 2) | Không tạo thêm dòng lịch sử thừa | |
 | ST-09 | Biên | Đơn vị đã quá hạn mang về rồi mới chuyển studio | Vẫn ở tab Quá hạn cho tới khi đổi hạn | |
