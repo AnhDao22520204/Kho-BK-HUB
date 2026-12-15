@@ -20,7 +20,7 @@ def _add(p, path, button, fields):
     d = p.locator('[role=dialog]').last
     for label, value in fields.items():
         d.get_by_label(label, exact=True).first.fill(value)
-    d.get_by_role('button', name=button, exact=True).click()
+    d.get_by_role('button', name=re.compile('^Thêm')).last.click()
     p.wait_for_timeout(2200)
     still = p.locator('[role=dialog]')
     if not still.count():

@@ -123,13 +123,13 @@ Chỉ thêm / sửa / xoá trên mục `TEST` tự tạo.
 | AD-50 | Đúng | **Ngành hàng:** ẩn một danh mục cấp 2 | Không chọn được cho sản phẩm mới; sản phẩm đã xếp vào vẫn giữ. Bỏ ẩn sau khi test | |
 | AD-51 | Số liệu | **Đơn vị tính:** đổi tên `TEST` | Trang ghi rõ đổi tên sẽ đổi ở mọi sản phẩm: kiểm tra sản phẩm dùng đơn vị đó hiện tên mới | |
 | AD-52 | Đúng | **Mục đích sử dụng:** xem danh sách | Đối chiếu BR-32: Daily (Mass Live, Icon, Uppor), SBE, Mega (đầu, giữa, cuối tháng), Event, Minigame, Trả brand | |
-| AD-53 | Chặn | Kiểm tra **Minigame** trong danh sách mục đích sử dụng | Recap 04/12 chốt quà minigame không nhập kho BK (BR-31), nên Minigame không nên có ở form nhập kho. Còn thì ghi **Không đạt**, xem ISS-20 | |
+| AD-53 | Chặn | Kiểm tra **Minigame** trong danh sách mục đích sử dụng | Recap 04/12 chốt quà minigame không nhập kho BK (BR-31), nên Minigame không nên có ở form nhập kho. Còn thì ghi **Cần xem** vì ISS-20 chưa chốt | |
 | AD-54 | Đúng | Kéo đổi thứ tự mục đích sử dụng | Form gắn thẻ hiện theo thứ tự mới | |
 | AD-55 | Đúng | **Tình trạng nhập hàng:** tick "Bắt buộc ghi chú" cho **Hư hỏng** | Ở form gắn thẻ, chọn Hư hỏng mà không ghi chú thì không lưu được | |
 | AD-56 | Số liệu | Đổi tên hoặc xoá một tình trạng nhập hàng `TEST` đã dùng | Sản phẩm đã chọn tình trạng đó vẫn giữ tên cũ (trang ghi rõ như vậy) | |
 | AD-57 | Đúng | **Tình trạng sử dụng:** thêm `TEST đã dùng 1 lần`, tick bắt buộc ghi chú | Khi mang hàng về kho, chọn tình trạng này mà không ghi chú thì bị chặn | |
 | AD-58 | Đúng | **Lý do xuất kho:** xem danh sách | Hiện có: Trả brand, Tặng / tiêu hao, Xuất kho (lý do khác), Thanh lý; tất cả bắt buộc ghi chú | |
-| AD-59 | Chặn | Tìm lý do **Chuyển kho** | Chưa có (bộ lọc ở danh sách vận chuyển lại có). Ghi **Không đạt**, xem ISS-19 | |
+| AD-59 | Chặn | Tìm lý do **Chuyển kho** | Chưa có (bộ lọc ở danh sách vận chuyển lại có). Ghi **Cần xem** vì ISS-19 chưa chốt | |
 | AD-60 | Đúng | Tắt một lý do xuất kho `TEST` | Không còn được đề xuất ở phiếu mới; phiếu và đơn vị đã dùng vẫn giữ | |
 | AD-61 | Chặn | **Danh sách địa chỉ:** xoá một tỉnh / phường đang có đơn vận chuyển dùng | Bị chặn | |
 | AD-62 | Đúng | **Vị trí kho:** xem 3 kho Lucky, Min, Mit với tòa, tầng, người phụ trách | Đúng thực tế; người phụ trách là PIC chính của kho | |

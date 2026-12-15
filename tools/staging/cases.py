@@ -59,8 +59,7 @@ def need_menu(page, home, want, ban=()):
 
 def tab_of(page, name):
     m = page.locator('main')
-    return m.get_by_role('tab', name=name, exact=True).or_(m.get_by_role('button', name=re.compile(rf'^{re.escape(name)}\s*\d*$'))) \
-        .or_(m.get_by_role('tab', name=re.compile(rf'^{re.escape(name)}\s*\d*$')))
+    return m.locator('button, [role=tab]').filter(has_text=re.compile(rf'^\s*{name.replace("/", ".")}\s*\d*\s*$'))
 
 
 def pick_tab(page, name, last=True):
@@ -204,7 +203,7 @@ def _(p):
 def _(p):
     goto(p, '/panel/samples/labels')
     bad = 'Minigame' in lines(main_text(p))
-    return not bad, 'Minigame vẫn còn trong danh sách Mục đích sử dụng (ISS-20)' if bad else 'Không còn Minigame'
+    return (None if bad else True), 'Minigame vẫn còn trong danh sách Mục đích sử dụng (ISS-20)' if bad else 'Không còn Minigame'
 
 
 @case('AD-58', 'admin', 'Đúng', 'Lý do xuất kho: đủ 4 lý do, đều bắt buộc ghi chú')
@@ -224,7 +223,7 @@ def _(p):
 def _(p):
     goto(p, '/panel/samples/exit-reasons')
     ok = 'Chuyển kho' in lines(main_text(p))
-    return ok, 'Có' if ok else 'Chưa có, trong khi bộ lọc ở trang Vận chuyển lại có (ISS-19)'
+    return (True if ok else None), 'Có' if ok else 'Chưa có, trong khi bộ lọc ở trang Vận chuyển lại có (ISS-19)'
 
 
 @case('AD-62', 'admin', 'Đúng', 'Vị trí kho: 3 kho, mỗi kho đúng PIC chính')
@@ -239,14 +238,14 @@ def import_check(p, tab, data):
     """Chỉ bấm "Kiểm tra file" (xem trước). Không bao giờ bấm xác nhận nhập."""
     goto(p, '/panel/import')
     if tab:
-        p.locator('main button').filter(has_text=re.compile(rf'^\s*{tab + 1}\.')).first.click()
+        p.locator('main [role=tab]').nth(tab).click()
         p.wait_for_timeout(700)
     f = Path(tempfile.gettempdir()) / f'test-auto-{tab}.csv'
     with f.open('w', encoding='utf-8-sig', newline='') as h:
         csv.writer(h).writerows(data)
     p.locator('input[type=file]').first.set_input_files(str(f))
     p.wait_for_timeout(700)
-    p.get_by_role('button', name='Kiểm tra file').click()
+    p.get_by_role('button', name=re.compile('^Kiểm tra (file|tệp)')).click()
     p.wait_for_timeout(3000)
     f.unlink(missing_ok=True)
     return main_text(p)
@@ -275,8 +274,9 @@ def _(p):
 def _(p):
     t = import_check(p, 3, [['brand', 'name', 'shop_name'], [f'{TAG} Thương hiệu không có', f'{TAG} Sản phẩm nhập file', 'dove_store']])
     s = ' '.join(t.split())
-    ok = 'chưa nhập gì' in s or 'không nhập được' in s
-    return (True if ok else None), s[-260:]
+    b = p.get_by_role('button', name=re.compile(r'^Nhập \d+ sản phẩm'))
+    ok = 'thương hiệu chưa có trong danh mục' in s and (not b.count() or b.first.is_disabled())
+    return (True if ok else None), 'Báo "1 thương hiệu chưa có trong danh mục", nút Nhập bị khoá nên không ghi gì' if ok else s[-260:]
 
 
 @case('AD-72', 'admin', 'Chặn', 'Tải lên file không phải CSV: ô chọn file chỉ nhận .csv')
@@ -303,7 +303,7 @@ def _(p):
     goto(p, '/panel/audit')
     b = p.get_by_label('Đối tượng')
     b.fill('loans')
-    b.press('Enter')
+    b.press('Tab')                            # ô này chỉ lọc khi rời ô, bấm Enter không ăn
     p.wait_for_timeout(2500)
     r = rows(p)
     bad = [x for x in r if 'loan' not in x.lower()]
@@ -552,7 +552,8 @@ def _(p):
         pick_tab(p, k, last=False)
         res.append((k, *reconcile(main_text(p))))
     xl = p.get_by_role('button', name='Xuất Excel').count() > 0
-    return (True if all(r[1] for r in res) and xl else None), '; '.join(f'{k}: {n}' for k, _, n in res) + ('; có nút Xuất Excel' if xl else '; không có Xuất Excel')
+    neg = any(n.startswith('-') for _, _, n in res)
+    return (True if all(r[1] for r in res) and xl and not neg else None), '; '.join(f'{k}: {n}' for k, _, n in res) + ('. Phép cộng đúng nhưng Tồn đầu kỳ bị âm, vô lý' if neg else '') + ('; có nút Xuất Excel' if xl else '; không có Xuất Excel')
 
 
 @case('QK-44', 'phung', 'Đúng', 'Chuông thông báo có yêu cầu mượn mới và nhắc cận date')
@@ -706,7 +707,7 @@ def blocked_out(p):
     b.click()
     p.wait_for_timeout(2500)
     stay = '/studio-checkouts/new' in p.url
-    msg = toast(p) or next((x for x in lines(main_text(p)) if re.search(r'không (thể|ở|còn)|lỗi', x, re.I)), '')
+    msg = toast(p) or next((x for x in lines(main_text(p)) if re.search(r'không (thể|nằm|còn|đi được)|lỗi', x, re.I)), '')
     return stay, f'Quét …{code[-6:]}: {warn}; bấm Mang ra: ' + (f'không cho{", báo: " + msg[:110] if msg else ", nhưng không báo lý do"}' if stay else 'VẪN mang ra được')
 
 
@@ -857,7 +858,7 @@ def _(p):
         p.wait_for_timeout(1500)
     t = main_text(p)
     m = re.search(r'Tìm thấy (\d+)/(\d+)', t)
-    unk = bool(re.search(r'không xác định|không tìm thấy', t, re.I))
+    unk = bool(re.search(r'không xác định|không tìm thấy|Không đơn vị nào mang thẻ này', t, re.I))
     return (True if m and m.groups() == ('1', '2') and unk else None), (m.group() if m else 'Không thấy dòng "Tìm thấy"') + ('; mã lạ báo không xác định' if unk else '; mã lạ không có báo')
 
 

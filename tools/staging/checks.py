@@ -81,7 +81,10 @@ def reconcile(t):
     sec = t[t.find('Đối soát tồn'):]
     def v(label):
         m = re.search(re.escape(label) + r'\s*\n?\s*([+−-]?\s*\d+)', sec)
-        return int(m.group(1).replace('−', '').replace('+', '').replace('-', '').strip()) if m else None
+        if not m:
+            return None
+        n = int(re.sub(r'\D', '', m.group(1)))
+        return -n if label.startswith('Tồn') and re.match('[−-]', m.group(1)) else n      # tồn có thể âm; dấu ở Xuất / Tiêu hủy chỉ để hiển thị
     vals = [v('Tồn đầu kỳ'), v('Nhập mới'), v('Nhập lại kho'), v('Xuất kho'), v('Tiêu hủy'), v('Tồn cuối kỳ (trong kho)')]
     if None in vals:
         return None, 'Không đọc được bảng đối soát'

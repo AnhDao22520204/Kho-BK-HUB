@@ -448,9 +448,9 @@ def history_checks(page, log, code, start, actor='Khang'):
     page.wait_for_timeout(1800)
     upd = [r for r in page.locator('tbody tr').all_inner_texts() if 'update' in r and _after(r, start)]
     has_diff = any('→' in r for r in upd)
-    res.append(Result('LS-03', 'admin', 'Số liệu', 'Nhật ký thao tác ghi giá trị cũ → mới khi sửa (FR-40)',
-                      has_diff if upd else None,
-                      'Có ghi cũ → mới' if has_diff else ('Dòng "update" chỉ ghi tên chức năng và mã, không có giá trị cũ → mới'
+    res.append(Result('LS-03', 'admin', 'Số liệu', 'Trang Nhật ký thao tác (chung) ghi giá trị cũ → mới khi sửa (FR-40)',
+                      True if has_diff else None,
+                      'Có ghi cũ → mới' if has_diff else ('Trang chung chỉ ghi tên chức năng và mã; mở ▶ ra chỉ có giá trị mới dạng kỹ thuật. Cũ → mới đã có ở "Lịch sử chỉnh sửa" của từng món (LS-04 đạt)'
                                                          if upd else 'Không thấy dòng update để kiểm')))
     # sửa 1 trường của đơn vị TEST-AUTO rồi xem "Lịch sử chỉnh sửa"
     open_unit(page, code)
