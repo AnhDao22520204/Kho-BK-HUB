@@ -28,7 +28,8 @@ STATE = 'Todo'
 REPORT_URL = 'https://github.com/AnhDao22520204/Kho-BK-HUB/blob/main/docs/kiem-thu/ket-qua/moi-nhat.md'
 API = f'/api/workspaces/{WS}/projects/{PROJECT}/'
 NAMES = {'admin': 'Admin', 'phung': 'Quản kho (Phung)', 'lucky': 'PIC chính (Lucky)', 'khang': 'PIC phụ (Khang)'}
-MERGED = {'ST-12d': 'ST-13'}             # mã nằm chung việc với mã khác
+MERGED = {'ST-12d': 'ST-13', 'UAT-PC-03.12': 'ST-13', 'UAT-PC-03.13': 'ST-13', 'UAT-PP-03.6': 'ST-13',
+          'UAT-QK-05.4': 'UAT-QK-07.2'}  # mã nằm chung việc với mã khác
 LOGGED = AUTH.parent / 'hub-da-log.json'   # {mã test: số việc} đã từng tạo
 CODE = re.compile(r'^\[Test ([^\]]+)\]')
 

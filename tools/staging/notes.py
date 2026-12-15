@@ -9,6 +9,22 @@ import pathlib, re, sys
 
 # mã: (cách test tay, đúng ra phải thế nào / cách hiểu)
 NOTES = {
+    'UAT-AD-01.3': ('Admin thêm vị trí studio TEST Stu 9, mang 1 món ra đó rồi mang về. Vị trí studio › nút ba chấm › Xóa.',
+                    'Studio không còn dùng thì xoá hoặc cho ngừng dùng được, không hiện ở ô chọn nữa. Nếu không cho thì báo lý do bằng tiếng Việt, ví dụ "Studio này đã có lịch sử nên không xoá được".'),
+    'UAT-AD-05.3': ('Nhập dữ liệu › Sản phẩm, chọn file có 2 dòng cùng shop, cùng item_id nhưng khác tên. Bấm Kiểm tra tệp, rồi Nhập.',
+                    'Cùng Shop ID + Item ID thì chỉ còn 1 sản phẩm, lấy thông tin dòng mới (FR-12, BR-09). **Ví dụ:** 2 dòng cùng mã 99900000077 thì không được ra 2 sản phẩm.'),
+    'UAT-QK-07.2': ('Đăng nhập Quản kho, tìm mục Nhật ký thao tác ở menu, hoặc dán link /panel/audit.',
+                    'Quản kho xem được nhật ký thao tác (FR-40, bảng phân quyền). Hiện bị đưa về Tổng quan và menu không có mục này.'),
+    'UAT-PC-03.9': ('Xuất studio, bấm biểu tượng sửa ở một món đang ở studio. Chọn Hạn mang về là hôm nay rồi bấm Lưu. Xem lại dòng đó.',
+                    'Lưu được hạn hôm nay (đi live trong ngày là chuyện thường). Ngày không hợp lệ thì phải báo lỗi, không báo "Đã lưu".'),
+    'UAT-PC-04.2': ('Xuất studio, bấm sửa ở món đang ở Stu 2, gõ lý do vào ô Ghi chú, bấm Báo thất lạc › Xác nhận thất lạc. Mở tab Thất lạc và trang của món.',
+                    'Lý do được lưu và xem lại được. **Ví dụ:** gõ "quên ở bàn live" thì dòng Thất lạc phải hiện câu đó.'),
+    'UAT-PC-04.3': ('Báo thất lạc một món đang ở Stu 2. Quản kho mở Cần chú ý › Đang mượn / thất lạc.',
+                    'Dòng đó ghi vị trí cuối là Stu 2 và tên người báo, để biết đi tìm ở đâu, hỏi ai.'),
+    'UAT-PC-05.4': ('Khoản mượn › Bàn giao, chọn đơn vị, chọn ảnh Lúc bàn giao (hiện "Chưa lưu"), bấm thẳng Bàn giao đơn vị. Mở lại phiếu.',
+                    'Ảnh vừa chọn được lưu cùng lúc bàn giao, hoặc hệ thống nhắc còn ảnh chưa lưu.'),
+    'UAT-PC-09.2': ('PIC chính mở Nhân viên › nút ba chấm của PIC phụ; mở trang Shop.',
+                    'Có chỗ chọn PIC phụ nào phụ trách shop nào. **Ví dụ:** 2 PIC phụ, mỗi người 50 shop.'),
     'AD-39': ('Admin mở Cấu hình, xem phần đặt xe.', 'Đội phát triển cài khoá trên máy chủ. Chưa cài thì chưa thử đặt xe được.'),
     'AD-53': ('Admin mở Mục đích sử dụng, tìm Minigame.',
               'Cần nhóm chốt (ISS-20 còn mở): recap 04/12 nói quà minigame không nhập kho BK, nhưng danh sách mục đích vẫn có Minigame. **Ví dụ:** PIC chọn nhầm Minigame là quà bị đếm vào tồn kho.'),

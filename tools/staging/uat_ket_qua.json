@@ -3,7 +3,7 @@
   "PP-06.3": {
    "ok": true,
    "note": "Tab Đang ở studio còn 0 món của kho mình sau khi trả hết; Tồn kho: trong kho 7, chưa về 1",
-   "luc": "15/12 15:39"
+   "luc": "15/12 16:24"
   },
   "AD-02.1": {
    "ok": true,
@@ -13,27 +13,27 @@
   "AD-01.1": {
    "ok": true,
    "note": "Có Kho Lucky (tầng G), Kho Min, Kho Mit (kho tầng 6), đúng người phụ trách",
-   "luc": "15/12 15:33"
+   "luc": "15/12 16:21"
   },
   "AD-01.2": {
    "ok": true,
    "note": "Có Stu 1, Stu 2, Stu 3, mỗi studio ghi số món đang ở đó",
-   "luc": "15/12 15:33"
+   "luc": "15/12 16:21"
   },
   "AD-03.1": {
    "ok": null,
-   "note": "Thiếu: Chuyển kho (ở exit-reasons). Chuyển kho là điểm chờ chốt (ISS-19)",
-   "luc": "15/12 15:34"
+   "note": "Đủ mục ở cả 5 danh mục, chỉ thiếu lý do xuất \"Chuyển kho\", đang chờ chốt (ISS-19)",
+   "luc": "15/12 16:22"
   },
   "AD-03.2": {
    "ok": true,
    "note": "Thử bằng mục \"TEST-AUTO Tình trạng\" bật Bắt buộc ghi chú: thiếu ghi chú thì không lưu được, báo: «TEST-AUTO Tình trạng» cần ghi chú",
-   "luc": "15/12 15:35"
+   "luc": "15/12 16:22"
   },
   "PC-02.5": {
    "ok": true,
    "note": "Như UAT-AD-03 bước 2: tình trạng bật Bắt buộc ghi chú mà để trống thì không lưu",
-   "luc": "15/12 15:35"
+   "luc": "15/12 16:22"
   },
   "PC-04.1": {
    "ok": true,
@@ -42,17 +42,17 @@
   },
   "PC-03.9": {
    "ok": false,
-   "note": "hạn 14/12: KHÔNG ở tab Quá hạn (TEST-AUTO Sản phẩm kiểm thử harness Dove 53460000000000000000001D Stu 2 15:37 15 thg 12 Khang Không hạn —; báo: Đã lưu. Sao chép); hạn 15/12: KHÔNG ở tab Quá hạn (TEST-AUTO Sản phẩm kiểm thử harness Dove 53460000000000000000001D Stu 2 15:37 15 thg 12 Khang Không hạn —; báo: Đã lưu. Sao chép). Cần chú ý của Quản kho: TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000001D Kho Lucky LUCKY Tại studio Event 15 thg 12, 2026 0 ngày",
-   "luc": "15/12 15:38"
+   "note": "Đặt hạn mang về là hôm nay (15/12) hoặc hôm qua: hệ thống báo \"Đã lưu\" nhưng dòng vẫn như cũ. Đặt ngày mai thì lưu được. Vì vậy chưa tạo được món quá hạn để xem tab Quá hạn",
+   "luc": "15/12 16:27"
   },
   "QK-02.4": {
-   "ok": false,
-   "note": "Quản kho mở tab Quá hạn: không thấy món",
-   "luc": "15/12 15:38"
+   "ok": null,
+   "note": "Chưa thử được vì không đặt được hạn đã qua (xem UAT-PC-03 bước 9). Đặt hạn ngày mai rồi xem lại vào hôm sau",
+   "luc": "15/12 16:27"
   },
   "PC-04.2": {
    "ok": false,
-   "note": "Báo bằng nút Báo thất lạc trong hộp sửa của dòng (Xuất studio); tab Thất lạc: có món; ô Thất lạc 0 → 1; chưa về 3 → 2; lý do gõ ở ô Ghi chú KHÔNG được lưu",
+   "note": "Món sang tab Thất lạc, số liệu đúng (Thất lạc 0 → 1, chưa về 3 → 2). Nhưng lý do gõ ở ô Ghi chú không được lưu: tab Thất lạc và trang của món đều không có",
    "luc": "15/12 15:52"
   },
   "PC-03.7": {
@@ -62,7 +62,7 @@
   },
   "PC-04.3": {
    "ok": false,
-   "note": "Cần chú ý của Quản kho: TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000001E Kho Lucky LUCKY Thất lạc Event 15 thg 12, 2026 0 ngày. Không ghi vị trí cuối Stu 2. Lịch sử thẻ: Đã báo thất lạc → Stu 2 | Đã đưa lên studio → Stu 2",
+   "note": "Quản kho thấy món ở Cần chú ý, trạng thái Thất lạc. Nhưng dòng đó không ghi vị trí cuối Stu 2, không ghi ai báo; phải mở món ra xem Lịch sử thẻ mới biết",
    "luc": "15/12 15:52"
   },
   "AD-04.1": {
@@ -77,7 +77,7 @@
   },
   "AD-06.1": {
    "ok": null,
-   "note": "Trang mở được, có 50 lượt quét cũ, mới nhất: 15:49 20 thg 10 56 ngày trước Admin CHAINWAY C5 3 giây Liên tục 3 0 khớp · 3 không xác địn. Chưa có lượt quét của buổi nghiệm thu vì bước đó cần máy cầm tay",
+   "note": "Trang mở được, có các lượt quét cũ (mới nhất 20/10). Chưa có lượt quét của buổi nghiệm thu vì bước đó cần máy cầm tay",
    "luc": "15/12 15:44"
   },
   "AD-06.2": {
@@ -123,36 +123,36 @@
   "PC-01.3": {
    "ok": null,
    "note": "Vẫn xem được trang sản phẩm Kho Mit, không có nút sửa, xoá. Tài liệu UAT ghi phải bị chặn; cần chốt chỉ xem có được không",
-   "luc": "15/12 15:45"
+   "luc": "15/12 16:25"
   },
   "PC-09.2": {
    "ok": false,
-   "note": "Menu của Khang ở trang Nhân viên chỉ có: Gỡ; ô PIC của shop (Admin) cho chọn: Chưa có, LUCKY lucky@sampleflow.local, MIN min@sampleflow.local, MIT mit@sampleflow.local, Thủ kho Demo manager@sampleflow.local. PIC chính không có chỗ nào gán hoặc bỏ shop cho PIC phụ",
-   "luc": "15/12 15:45"
+   "note": "Trang Nhân viên của PIC chính chỉ có Thêm và Gỡ; trang Shop chỉ để xem; ô người phụ trách shop của Admin chỉ chọn được PIC chính. Không có chỗ nào gán hay bỏ shop cho PIC phụ",
+   "luc": "15/12 16:25"
   },
   "PP-05.5": {
-   "ok": false,
-   "note": "Chọn 2 phiếu thì nút Xoá SÁNG, PIC phụ bấm được (không bấm thử). Tài liệu ghi PIC phụ không có nút Xoá (PP-19)",
-   "luc": "15/12 15:45"
+   "ok": null,
+   "note": "Chọn 2 phiếu thì nút Xoá SÁNG, PIC phụ bấm được (không bấm thử). Tài liệu UAT ghi không có nút Xoá; cần chốt PIC phụ có được xoá phiếu không (PP-19)",
+   "luc": "15/12 16:25"
   },
   "PP-05.7": {
    "ok": true,
    "note": "Bị đưa về trang của mình, không xem được lượt quét",
-   "luc": "15/12 15:45"
+   "luc": "15/12 16:25"
   },
   "PP-06.1": {
    "ok": true,
-   "note": "Gõ \"Khang\" vào ô tìm: 25 dòng trang đầu, đều do Khang làm; mới nhất: 15:42 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000001F Nhập lại kho Stu 2 → Kho Lucky +1 6 → 7 Khang",
-   "luc": "15/12 15:45"
+   "note": "Gõ \"Khang\" vào ô tìm: 25 dòng trang đầu, đều do Khang làm; mới nhất: 16:22 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000001F Nhập lại kho TEST-AUTO Stu 9 (1621) → Kho Lucky +1 6 → 7 Khang",
+   "luc": "15/12 16:25"
   },
   "AD-05.1": {
    "ok": true,
-   "note": "Đúng thứ tự 4 file; kiểm tra file xong hiện bản xem trước, chưa ghi (đúng); bấm Nhập mới ghi (được). Trang: thêm mới. Cho phép dòng không có Tên shop: lấy Username làm tên Cập nhật cả các thương hiệu đã có (PIC); nếu không thì chỉ thêm thương hiệu mới 1 mới, 0 cập nhật, 0 không đổi Dòng Thương hiệu Thay đổi 2 TEST-AUTO Thương ",
+   "note": "Đúng thứ tự 4 file. Kiểm tra file xong hiện bản xem trước, chưa ghi gì; bấm Nhập mới ghi (thử 1 thương hiệu TEST-AUTO, đã xoá)",
    "luc": "15/12 15:51"
   },
   "AD-05.3": {
    "ok": false,
-   "note": "2 dòng trùng Item ID, dòng 2 thiếu PIC: bản xem trước ghi \"sẵn sàng để nhập\", không cảnh báo; bấm Nhập thì vào 2 sản phẩm",
+   "note": "File có 2 dòng cùng shop, cùng Item ID: bản xem trước không cảnh báo, bấm Nhập ra 2 sản phẩm trùng Item ID, không ghi đè. Dòng thiếu PIC thì tự lấy PIC của shop (đúng)",
    "luc": "15/12 15:51"
   },
   "PC-04.4": {
@@ -162,13 +162,13 @@
   },
   "PC-05.1": {
    "ok": null,
-   "note": "Hệ thống chỉ giữ chỗ món sau khi duyệt; tài liệu UAT ghi giữ từ lúc gửi yêu cầu. Cần chốt. Phiếu Chờ duyệt. Chưa duyệt: mang món ra studio thì VẪN mang ra được (món chưa được giữ chỗ). Sau khi duyệt: trạng thái \"Trong kho\", mang ra thì bị chặn, không cho mang ra, báo: 1 đơn vị sẽ mang ra TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000001F HSD 31 thg 12, 2027 PAO 15 ngày Nhãn: Event Ghi chú: Dữ liệu do harness test tự động tạo. Không dùng cho hàng thật. Hạn",
+   "note": "Chỉ giữ chỗ món sau khi duyệt: phiếu Chờ duyệt thì vẫn mang món đó ra studio được, duyệt rồi thì bị chặn. Tài liệu UAT ghi giữ từ lúc gửi yêu cầu. Cần chốt",
    "luc": "15/12 15:59"
   },
   "PC-05.4": {
-   "ok": true,
-   "note": "Trong kho 7 → 6; trang ký: BK HUB · Mượn sản phẩm Chào TEST-AUTO Người mượn kiểm thử TEST-AUTO Sản phẩm kiểm thử harness Dove Hạn trả: 00:00 22 thg 12 Đã ký nhận Nhân viên sẽ bàn giao sản phẩm cho bạn. Nhớ trả trước 00:00 22 th; hồ sơ phiếu: có chữ ký",
-   "luc": "15/12 16:00"
+   "ok": false,
+   "note": "Chữ ký của người mượn lưu được, phiếu Đang mượn, tồn −1 (đúng). Nhưng chọn ảnh lúc giao rồi bấm thẳng \"Bàn giao đơn vị\" thì ảnh mất, không cảnh báo. Bấm \"Lưu thay đổi\" trước thì ảnh mới còn",
+   "luc": "15/12 16:15"
   },
   "PP-04.3": {
    "ok": true,
@@ -181,9 +181,9 @@
    "luc": "15/12 16:02"
   },
   "PC-05.6": {
-   "ok": false,
-   "note": "thêm ảnh lúc trả; phiếu Đã trả; trong kho 6 → 7",
-   "luc": "15/12 16:01"
+   "ok": true,
+   "note": "chọn tình trạng Đã dùng cần ghi chú, thêm ảnh lúc trả; phiếu Đã trả; tồn trở lại 7; hồ sơ có ảnh lúc trả",
+   "luc": "15/12 16:15"
   },
   "PC-06.4": {
    "ok": true,
@@ -192,8 +192,48 @@
   },
   "PP-03.4": {
    "ok": true,
-   "note": "Món đang mượn: không cho mang ra, báo: 1 đơn vị sẽ mang ra TEST-AUTO Sản phẩm kiểm thử harness Đang cho mượn 53460000000000000000001F HSD 31 thg 12, 2027 PAO 15 ngày Nhãn: Event Ghi chú: Dữ liệu do harness test tự động tạo. Không dùng cho . Món ở phiếu vận chuyển: không cho mang ra, báo: 1 đơn vị sẽ mang ra TEST-AUTO Sản phẩm kiểm thử harness Chờ xuất kho 53460000000000000000001F HSD 31 thg 12, 2027 PAO 15 ngày Nhãn: Event Ghi chú: Dữ liệu do harness test tự động tạo. Không dùng cho h",
+   "note": "Món đang mượn: form ghi \"Đang cho mượn\", bấm Mang ra thì không cho. Món ở phiếu vận chuyển: ghi \"Chờ xuất kho\", cũng không cho",
    "luc": "15/12 16:01"
+  },
+  "PC-03.11": {
+   "ok": true,
+   "note": "Quét món ở Stu 3 vào phiếu Trả brand được; không cần nhắc (chốt 15/12/2026)",
+   "luc": "15/12 16:07"
+  },
+  "PC-03.12": {
+   "ok": false,
+   "note": "Món sang Chờ xuất kho, nhưng trong kho 7 → 8: hệ thống tự ghi \"Đã mang về từ studio → Kho Lucky\" dù món chưa về kho",
+   "luc": "15/12 16:07"
+  },
+  "PC-03.13": {
+   "ok": false,
+   "note": "Giao xong món Đã rời kho, có dòng \"Đã trả về thương hiệu\". Nhưng lịch sử không cho thấy món đi thẳng từ Stu 3: có dòng mang về kho khống",
+   "luc": "15/12 16:07"
+  },
+  "PP-03.6": {
+   "ok": false,
+   "note": "Không nhắc là đúng (chốt 15/12/2026); nhưng lịch sử ghi khống \"Đã mang về từ studio → Kho Lucky\" dù món chưa về kho",
+   "luc": "15/12 16:07"
+  },
+  "AD-04.3": {
+   "ok": true,
+   "note": "31 ngày bị chặn, báo \"Mượn tối đa 30 ngày\". Tăng số lượng tới 5 thì nút \"Thêm một\" khoá, không lên 6 được. Góp ý: nên có câu báo vì sao dừng ở 5",
+   "luc": "15/12 16:18"
+  },
+  "QK-03.1": {
+   "ok": true,
+   "note": "Gửi yêu cầu từ link được; Quản kho thấy phiếu Chờ duyệt và có thông báo ở chuông. Thu hồi link xong thì link báo không hợp lệ",
+   "luc": "15/12 16:18"
+  },
+  "AD-01.3": {
+   "ok": false,
+   "note": "Đổi tên được; còn 1 món thì khoá nút Xóa, báo \"vẫn còn 1 đơn vị. Hãy mang về trước\" (đúng). Nhưng hết món rồi vẫn không xoá được nếu studio từng có món, không có nút ngừng dùng; câu báo tiếng Anh: \"A linked record changed meanwhile, try again\"",
+   "luc": "15/12 16:22"
+  },
+  "AD-03.3": {
+   "ok": true,
+   "note": "Món đang dùng mục này, sau khi đổi tên hiện: \"TEST-AUTO Mục đích đổi tên\"",
+   "luc": "15/12 16:24"
   }
  },
  "ghi": [
@@ -686,6 +726,391 @@
    "Ghi nhận trả",
    "TEST-AUTO Người mượn kiểm thử trả 1 món",
    "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:03:13",
+   "lucky",
+   "Tạo yêu cầu mượn",
+   "TEST-AUTO Người mượn kiểm thử, món 00001F, hạn trả 22/12/2026",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:03:19",
+   "lucky",
+   "Duyệt yêu cầu mượn",
+   "Phiếu của TEST-AUTO Người mượn kiểm thử",
+   "Bàn giao rồi nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:03:42",
+   "lucky",
+   "Bàn giao kèm ảnh",
+   "Món 00001F cho TEST-AUTO Người mượn kiểm thử",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:04:29",
+   "khang",
+   "Ghi nhận trả",
+   "TEST-AUTO Người mượn kiểm thử trả 1 món",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:05:27",
+   "admin",
+   "Tạo link mượn",
+   "TEST-AUTO Người mượn kiểm thử (không gửi cho ai)",
+   "Thu hồi link ở bước cuối"
+  ],
+  [
+   "15/12 16:05:55",
+   "admin",
+   "Thu hồi mọi link mượn",
+   "TEST-AUTO Người mượn kiểm thử",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:06:20",
+   "khang",
+   "Nhập hàng không thẻ",
+   "1 món TEST-AUTO Sản phẩm kiểm thử harness (Event, Còn nguyên, HSD 31/12/2027)",
+   "Giữ lại, dùng cho các luồng sau"
+  ],
+  [
+   "15/12 16:06:39",
+   "khang",
+   "Mang ra studio",
+   "Món 000024 → Stu 3",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 16:06:55",
+   "khang",
+   "Tạo phiếu vận chuyển",
+   "PX-0039 Trả brand, món 000024",
+   "giao thật từ studio, món nhập riêng, KHÔNG hoàn tác"
+  ],
+  [
+   "15/12 16:07:19",
+   "khang",
+   "Sửa phiếu vận chuyển",
+   "PX-0039: mã vận đơn",
+   "—"
+  ],
+  [
+   "15/12 16:07:24",
+   "khang",
+   "Phiếu PX-0039: Giao cho vận chuyển",
+   "Món 000024",
+   "KHÔNG hoàn tác, món nhập riêng để thử"
+  ],
+  [
+   "15/12 16:07:29",
+   "khang",
+   "Phiếu PX-0039: Đang giao",
+   "Món 000024",
+   "KHÔNG hoàn tác, món nhập riêng để thử"
+  ],
+  [
+   "15/12 16:07:35",
+   "khang",
+   "Phiếu PX-0039: Đã giao",
+   "Món 000024",
+   "KHÔNG hoàn tác, món nhập riêng để thử"
+  ],
+  [
+   "15/12 16:09:34",
+   "lucky",
+   "Tạo yêu cầu mượn",
+   "TEST-AUTO Người mượn kiểm thử, món 00001F, hạn trả 22/12/2026",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:09:40",
+   "lucky",
+   "Duyệt yêu cầu mượn",
+   "Phiếu của TEST-AUTO Người mượn kiểm thử",
+   "Bàn giao rồi nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:10:03",
+   "lucky",
+   "Bàn giao kèm ảnh",
+   "Món 00001F cho TEST-AUTO Người mượn kiểm thử",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:10:40",
+   "admin",
+   "Tạo link mượn",
+   "TEST-AUTO Người mượn kiểm thử (không gửi cho ai)",
+   "Thu hồi link ở bước cuối"
+  ],
+  [
+   "15/12 16:11:06",
+   "người mượn TEST-AUTO",
+   "Gửi yêu cầu mượn qua link",
+   "1 món TEST-AUTO",
+   "Quản kho từ chối ở bước sau"
+  ],
+  [
+   "15/12 16:11:42",
+   "admin",
+   "Thu hồi mọi link mượn",
+   "TEST-AUTO Người mượn kiểm thử",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:12:02",
+   "khang",
+   "Ghi nhận trả",
+   "TEST-AUTO Người mượn kiểm thử trả 1 món",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:12:23",
+   "admin",
+   "Xoá sản phẩm",
+   "Các TEST-AUTO SP file",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:13:24",
+   "lucky",
+   "Tạo yêu cầu mượn",
+   "TEST-AUTO Người mượn kiểm thử, món 00001F, hạn trả 22/12/2026",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:13:30",
+   "lucky",
+   "Duyệt yêu cầu mượn",
+   "Phiếu của TEST-AUTO Người mượn kiểm thử",
+   "Bàn giao rồi nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:13:52",
+   "lucky",
+   "Bàn giao kèm ảnh",
+   "Món 00001F cho TEST-AUTO Người mượn kiểm thử",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:14:10",
+   "lucky",
+   "Ghi nhận trả",
+   "TEST-AUTO Người mượn kiểm thử trả 1 món (chọn tình trạng Đã dùng cần ghi chú, thêm ảnh lúc trả)",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:14:32",
+   "lucky",
+   "Tạo yêu cầu mượn",
+   "TEST-AUTO Người mượn kiểm thử, món 00001F, hạn trả 22/12/2026",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:14:38",
+   "lucky",
+   "Duyệt yêu cầu mượn",
+   "Phiếu của TEST-AUTO Người mượn kiểm thử",
+   "Bàn giao rồi nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:15:03",
+   "lucky",
+   "Bàn giao kèm ảnh, có bấm Lưu thay đổi",
+   "Món 00001F cho TEST-AUTO Người mượn kiểm thử",
+   "Nhận trả ở bước sau"
+  ],
+  [
+   "15/12 16:15:22",
+   "lucky",
+   "Ghi nhận trả",
+   "TEST-AUTO Người mượn kiểm thử trả 1 món (chọn tình trạng Đã dùng cần ghi chú, thêm ảnh lúc trả)",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:15:48",
+   "admin",
+   "Tạo link mượn",
+   "TEST-AUTO Người mượn kiểm thử (không gửi cho ai)",
+   "Thu hồi link ở bước cuối"
+  ],
+  [
+   "15/12 16:16:12",
+   "người mượn TEST-AUTO",
+   "Gửi yêu cầu mượn qua link",
+   "1 món TEST-AUTO",
+   "Quản kho từ chối ở bước sau"
+  ],
+  [
+   "15/12 16:16:32",
+   "phung",
+   "Từ chối yêu cầu mượn",
+   "Phiếu gửi qua link của TEST-AUTO Người mượn kiểm thử",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:16:40",
+   "phung",
+   "Từ chối yêu cầu mượn",
+   "Phiếu gửi qua link của TEST-AUTO Người mượn kiểm thử",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:16:52",
+   "admin",
+   "Thu hồi mọi link mượn",
+   "TEST-AUTO Người mượn kiểm thử",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:18:12",
+   "admin",
+   "Tạo link mượn",
+   "TEST-AUTO Người mượn kiểm thử (không gửi cho ai)",
+   "Thu hồi link ở bước cuối"
+  ],
+  [
+   "15/12 16:18:37",
+   "người mượn TEST-AUTO",
+   "Gửi yêu cầu mượn qua link",
+   "1 món TEST-AUTO",
+   "Quản kho từ chối ở bước sau"
+  ],
+  [
+   "15/12 16:18:56",
+   "phung",
+   "Từ chối yêu cầu mượn",
+   "Phiếu gửi qua link của TEST-AUTO Người mượn kiểm thử",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:19:09",
+   "admin",
+   "Thu hồi mọi link mượn",
+   "TEST-AUTO Người mượn kiểm thử",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:21:26",
+   "admin",
+   "Thêm vị trí studio",
+   "TEST-AUTO Stu 9",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 16:21:32",
+   "admin",
+   "Đổi tên vị trí studio",
+   "TEST-AUTO Stu 9 → TEST-AUTO Stu 9 (1621)",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 16:21:46",
+   "khang",
+   "Mang ra studio",
+   "Món 00001F → TEST-AUTO Stu 9 (1621)",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 16:22:02",
+   "khang",
+   "Mang về từ studio",
+   "Món 00001F",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:22:12",
+   "admin",
+   "Xoá vị trí studio",
+   "TEST-AUTO Stu 9 (1621)",
+   "CHƯA xoá được vì đã có lịch sử, còn trong danh sách"
+  ],
+  [
+   "15/12 16:22:34",
+   "admin",
+   "Thêm Tình trạng nhập hàng (bắt buộc ghi chú)",
+   "TEST-AUTO Tình trạng",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 16:23:06",
+   "admin",
+   "Xoá Tình trạng nhập hàng",
+   "TEST-AUTO Tình trạng",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:23:11",
+   "admin",
+   "Thêm Mục đích sử dụng",
+   "TEST-AUTO Mục đích đang dùng",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 16:23:29",
+   "admin",
+   "Sửa đơn vị",
+   "Món 00001F: bật hoặc tắt nhãn TEST-AUTO Mục đích đang dùng",
+   "Bỏ nhãn ở bước sau"
+  ],
+  [
+   "15/12 16:23:35",
+   "admin",
+   "Đổi tên Mục đích sử dụng đang có món dùng",
+   "TEST-AUTO Mục đích đang dùng → TEST-AUTO Mục đích đổi tên",
+   "Xoá ở bước cuối"
+  ],
+  [
+   "15/12 16:23:56",
+   "admin",
+   "Sửa đơn vị",
+   "Món 00001F: bật hoặc tắt nhãn TEST-AUTO Mục đích đổi tên",
+   "Bỏ nhãn ở bước sau"
+  ],
+  [
+   "15/12 16:24:10",
+   "admin",
+   "Xoá Mục đích sử dụng",
+   "TEST-AUTO Mục đích đổi tên",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15/12 16:26:49",
+   "khang",
+   "Mang ra studio",
+   "Món 00001F → Stu 2",
+   "Mang về ở bước sau"
+  ],
+  [
+   "15/12 16:26:58",
+   "khang",
+   "Sửa dòng xuất studio",
+   "Món 00001F: hạn mang về → 14/12/2026",
+   "Mang về kho ở bước sau"
+  ],
+  [
+   "15/12 16:27:15",
+   "khang",
+   "Sửa dòng xuất studio",
+   "Món 00001F: hạn mang về → 15/12/2026",
+   "Mang về kho ở bước sau"
+  ],
+  [
+   "15/12 16:27:46",
+   "khang",
+   "Mang về từ studio",
+   "Món 00001F",
+   "(đây là bước hoàn tác)"
+  ],
+  [
+   "15:16:00",
+   "admin",
+   "Tạo link mượn",
+   "TEST-AUTO Người mượn kiểm thử (lúc dò màn hình, không gửi cho ai)",
+   "Đã thu hồi 16:11"
   ]
  ]
 }

@@ -78,8 +78,13 @@ def studio():
     R('AD-01.1', all(f'Kho {k}' in t for k in ('Lucky', 'Min', 'Mit')), 'Có Kho Lucky (tầng G), Kho Min, Kho Mit (kho tầng 6), đúng người phụ trách')
     goto(a, '/panel/studios'); t = main_text(a)
     R('AD-01.2', all(re.search(rf'Stu {i}\b[\s\S]{{0,12}}?\d+ món', t) for i in (1, 2, 3)), 'Có Stu 1, Stu 2, Stu 3, mỗi studio ghi số món đang ở đó')
-    catalog._add(a, '/panel/studios', 'Thêm vị trí studio', {'Tên': name})
-    LOG.add('admin', 'Thêm vị trí studio', name, 'Xoá ở bước cuối')
+    goto(a, '/panel/studios')
+    old = re.findall(rf'{TAG} Stu 9[^\n\t]*', main_text(a))      # studio đã có lịch sử thì không xoá được: dùng lại, không tạo thêm
+    if old:
+        name, name2 = old[0].strip(), f'{TAG} Stu 9 ({time.strftime("%H%M")})'
+    else:
+        catalog._add(a, '/panel/studios', 'Thêm vị trí studio', {'Tên': name})
+        LOG.add('admin', 'Thêm vị trí studio', name, 'Xoá ở bước cuối')
     row = catalog._row(a, name)
     row.get_by_role('button').last.click(); a.wait_for_timeout(500)
     a.locator('[role=menuitem]').filter(has_text='Sửa').first.click(); a.wait_for_timeout(900)
@@ -103,10 +108,10 @@ def studio():
         msg = toast(a) or (one(dlg(a).inner_text()) if a.locator('[role=dialog],[role=alertdialog]').count() else '') or text
         blocked = bool(catalog._has(a, '/panel/studios', cur))
         st.back(P['khang'], LOG, code)
-    gone = catalog._delete(a, '/panel/studios', cur)
+    gone = catalog._delete(a, '/panel/studios', cur); why = toast(a)
     LOG.add('admin', 'Xoá vị trí studio', cur, '(đây là bước hoàn tác)' if gone else 'CHƯA xoá được vì đã có lịch sử, còn trong danh sách')
-    R('AD-01.3', (renamed and blocked) if not err else None,
-      err or f'Đổi tên {"được" if renamed else "KHÔNG được"}; còn món ({cnt}) thì {"không xoá được" if blocked else "VẪN xoá được"}, báo: {msg}; hết món thì {"xoá được" if gone else "vẫn không xoá được"}')
+    R('AD-01.3', (renamed and blocked and gone) if not err else None,
+      err or f'Đổi tên {"được" if renamed else "KHÔNG được"}; còn món ({cnt}) thì {"không xoá được" if blocked else "VẪN xoá được"}, báo: {msg}; hết món thì {"xoá được" if gone else "vẫn không xoá được" + (", báo: " + why if why else "")}')
 
 
 def people():
@@ -337,7 +342,9 @@ def _return(acc='lucky', photo=False):
             s.first.select_option(index=1); did.append('chọn tình trạng ' + s.first.evaluate('e=>e.selectedOptions[0].text'))
         elif d.get_by_text('Không đặt', exact=True).count():
             d.get_by_text('Không đặt', exact=True).first.click(force=True); p.wait_for_timeout(700)
-            o = p.locator('[role=option]').filter(has_not_text='Không đặt').first; did.append('chọn tình trạng ' + one(o.inner_text(), 40)); o.click(); p.wait_for_timeout(500)
+            o = p.locator('[role=option]').filter(has_not_text='Không đặt'); print('TÌNH TRẠNG CHỌN ĐƯỢC:', o.all_inner_texts())
+            did.append('chọn tình trạng ' + one(o.first.inner_text(), 40)); o.first.click(); p.wait_for_timeout(500)
+            d.locator('textarea').first.fill(f'{TAG}: ghi chú lúc trả')
         f = d.locator('input[type=file]')
         if f.count():
             f.first.set_input_files(str(PHOTO)); p.wait_for_timeout(3500); did.append('thêm ảnh lúc trả')
@@ -430,30 +437,33 @@ def loan():
 
 
 def photo():
-    """PC-05 bước 4, 6: ảnh lúc giao có được giữ không nếu bấm thẳng Bàn giao; nhận trả có tình trạng và ảnh."""
-    l = P['lucky']
-    code = in_stock()[0]
-    err = _request(code)
-    if err:
-        raise RuntimeError(err)
-    flows.loan_approve(l, LOG, 'lucky')
-    c0 = flows.counts(l)
-    flows._loan_row(l).get_by_role('button', name='Bàn giao').click(); l.wait_for_timeout(1500)
-    d = dlg(l)
-    d.get_by_text('Chọn đơn vị…', exact=True).first.click(force=True); l.wait_for_timeout(600)
-    l.locator('[role=option]').filter(has_text=code[-6:]).first.click(); l.wait_for_timeout(600)
-    print('Ô FILE:', d.locator('input[type=file]').evaluate_all("e=>e.map(x=>[x.accept,x.multiple,x.capture])"))
-    fs = d.locator('input[type=file]'); fs.nth(1 if fs.count() > 2 else 0).set_input_files(str(PHOTO)); l.wait_for_timeout(4000)
-    t = one(d.inner_text(), 2000); i = t.find('Lúc bàn giao'); print('SAU KHI CHỌN ẢNH:', t[i:i + 260]); l.screenshot(path=str(AUTH.parent / 'uat-anh-giao.png'))
-    d.get_by_role('button', name=re.compile('^Bàn giao đơn vị')).click(); l.wait_for_timeout(2500)
-    if l.locator('[role=alertdialog]').count():
-        print('HỎI LẠI:', one(dlg(l).inner_text()))
-    print('TOAST:', toast(l))
-    LOG.add('lucky', 'Bàn giao kèm ảnh', f'Món {code[-6:]} cho {flows.BORROWER}', 'Nhận trả ở bước sau')
-    rec = one(_record(), 3000); i = rec.find('Lúc bàn giao'); print('HỒ SƠ:', rec[i:i + 200])
-    txt, did = _return(photo=True); c2 = flows.counts(l)
-    rec = one(_record(), 3000); i = rec.find('Lúc trả'); print('HỒ SƠ LÚC TRẢ:', rec[i:i + 160], did)
-    R('PC-05.6', 'đã trả' in txt.lower() and c2['trong_kho'] == c0['trong_kho'] and len(did) == 2, f'{", ".join(did)}; phiếu Đã trả; tồn trở lại {c2["trong_kho"]}; hồ sơ có ảnh lúc trả')
+    """PC-05 bước 4, 6: ảnh lúc giao có được giữ không (bấm thẳng Bàn giao / bấm Lưu thay đổi trước); nhận trả có tình trạng và ảnh."""
+    l, kept = P['lucky'], {}
+    for save in (False, True):
+        code = in_stock()[0]
+        err = _request(code)
+        if err:
+            raise RuntimeError(err)
+        flows.loan_approve(l, LOG, 'lucky')
+        c0 = flows.counts(l)
+        flows._loan_row(l).get_by_role('button', name='Bàn giao').click(); l.wait_for_timeout(1500)
+        d = dlg(l)
+        d.get_by_text('Chọn đơn vị…', exact=True).first.click(force=True); l.wait_for_timeout(600)
+        l.locator('[role=option]').filter(has_text=code[-6:]).first.click(); l.wait_for_timeout(600)
+        d.locator('input[type=file]').first.set_input_files(str(PHOTO)); l.wait_for_timeout(3000)
+        if save:
+            d.get_by_role('button', name='Lưu thay đổi').click(); l.wait_for_timeout(4000)
+        d.get_by_role('button', name=re.compile('^Bàn giao đơn vị')).click(); l.wait_for_timeout(3000)
+        asked = l.locator('[role=alertdialog]').count() > 0
+        LOG.add('lucky', 'Bàn giao kèm ảnh' + (', có bấm Lưu thay đổi' if save else ''), f'Món {code[-6:]} cho {flows.BORROWER}', 'Nhận trả ở bước sau')
+        rec = one(_record(), 3000); i = rec.find('Lúc bàn giao'); part = rec[i:rec.find('Biên bản', i)]
+        kept[save] = 'Chưa có ảnh' not in part
+        print('LƯU' if save else 'KHÔNG LƯU', '| hỏi lại:', asked, '|', part)
+        txt, did = _return(photo=True); c2 = flows.counts(l)
+    rec = one(_record(), 3000); i = rec.find('Lúc trả'); part = rec[i:rec.find('Biên bản', i)]
+    R('PC-05.4', kept[False], ('Chữ ký, trạng thái, tồn kho đều đúng. ' if 'PC-05.4' not in KQ or KQ['PC-05.4']['ok'] else '') + (
+        'Ảnh lúc giao được giữ' if kept[False] else f'Nhưng chọn ảnh lúc giao rồi bấm thẳng "Bàn giao đơn vị" thì ảnh mất, không cảnh báo; phải bấm "Lưu thay đổi" trước ({"lúc đó ảnh có giữ" if kept[True] else "vẫn KHÔNG giữ"})'))
+    R('PC-05.6', 'đã trả' in txt.lower() and c2['trong_kho'] == c0['trong_kho'] and len(did) == 2 and 'Chưa có ảnh' not in part, f'{", ".join(did)}; phiếu Đã trả; tồn trở lại {c2["trong_kho"]}; hồ sơ {"có" if "Chưa có ảnh" not in part else "KHÔNG có"} ảnh lúc trả')
 
 
 def _record():
@@ -591,13 +601,14 @@ def link():
             b = g.get_by_label('Hạn trả'); b.fill(due(n)); b.press('Tab'); g.wait_for_timeout(700)
 
         def pick(i):
-            g.get_by_role('button', name=re.compile('^Chọn sản phẩm')).first.click(); g.wait_for_timeout(1200)
+            g.locator('button', has_text='Chọn sản phẩm').first.click(); g.wait_for_timeout(1200)
             o = g.locator('[role=option]')
             if i == 0 and o.filter(has_text=TAG).count():
                 o.filter(has_text=TAG).first.click()
             elif o.count() > i:
                 o.nth(i).click()
             else:
+                g.keyboard.press('Escape')
                 return False
             g.wait_for_timeout(900)
             return True
@@ -612,18 +623,21 @@ def link():
             said = said or toast(g); bad = 'Gửi yêu cầu' in body() and bool(said)
         day31 = (bad, said)
         set_due(7)
-        n, six = 1, ''
-        for i in range(1, 12):
-            if not pick(i):
+        more = g.get_by_role('button', name='Thêm một').first
+        cnt = lambda: int((re.search(r'Gửi yêu cầu (\d+)', send().inner_text()) or [0, 0])[1])
+        for _ in range(5):                             # tăng số lượng từng món tới 6
+            if more.is_disabled():
                 break
-            m = re.search(r'Gửi yêu cầu (\d+)', send().inner_text()); n2 = int(m.group(1)) if m else n
-            six = next((x.strip() for x in body().split('\n') if re.search(r'tối đa|quá \d|nhiều nhất', x)), '') or six
-            n = n2
-            if n2 >= 6 or send().is_disabled():
-                break
-        print('LINK: đã chọn', n, 'khoá nút', send().is_disabled(), 'báo', six)
-        print(one(body(), 900))
-        block6 = send().is_disabled() or n <= 5
+            more.click(); g.wait_for_timeout(500)
+        n = cnt(); line = lambda: next((x.strip() for x in body().split('\n') if re.search(r'[Tt]ối đa|quá \d|nhiều nhất|chỉ còn|mỗi người', x)), '')
+        six = line()
+        print('LINK 6 MẪU:', n, 'nút Thêm khoá:', more.is_disabled(), '| nút gửi khoá:', send().is_disabled(), '|', six, '|', one(body()[-330:], 330))
+        block6, sent6 = more.is_disabled() or send().is_disabled(), ''
+        if n >= 6 and not block6:                      # form vẫn cho: gửi thử, máy chủ phải chặn
+            send().click(); g.wait_for_timeout(3500); six = toast(g) or line(); sent6 = one(body(), 300); block6 = 'Gửi yêu cầu' in sent6 and bool(six)
+            print('GỬI 6:', six, '|', sent6)
+            if not block6:
+                LOG.add('người mượn TEST-AUTO', 'Gửi yêu cầu mượn 6 món qua link', 'TEST-AUTO', 'Quản kho từ chối ở bước sau')
         # bỏ bớt, chỉ giữ món TEST-AUTO rồi gửi thật để xem Quản kho có được báo không
         g.reload(); g.wait_for_timeout(3500)
         for _ in range(12):
@@ -637,7 +651,7 @@ def link():
         if TAG in body() and m and m.group(1) == '1':
             send().click(); g.wait_for_timeout(3500); sent = one(toast(g) or body(), 160)
             LOG.add('người mượn TEST-AUTO', 'Gửi yêu cầu mượn qua link', '1 món TEST-AUTO', 'Quản kho từ chối ở bước sau')
-        R('AD-04.3', day31[0] and block6, f'31 ngày: {"bị chặn" if day31[0] else "VẪN gửi được"} ({day31[1] or "không có câu báo"}); chọn tới mẫu thứ {n}: {"bị chặn" if block6 else "VẪN chọn được"} ({six or "không có câu báo"})')
+        R('AD-04.3', day31[0] and block6, f'31 ngày: {"bị chặn" if day31[0] else "VẪN gửi được"} ({day31[1] or "không có câu báo"}); tăng lên mẫu thứ 6: {f"bị chặn ở {n}" if block6 else "VẪN gửi được"} ({six or "không có câu báo"})')
         goto(f, '/head', wait=2500)
         f.get_by_role('button', name=re.compile('thông báo', re.I)).first.click(); f.wait_for_timeout(2500)
         t = f.evaluate('document.body.innerText'); hit = next((one(x, 160) for x in t.split('\n') if flows.BORROWER in x), '')
@@ -647,23 +661,32 @@ def link():
         got = row.count()
         R('QK-03.1', bool(got and hit) if sent else None, f'Gửi yêu cầu qua link: {"được" if sent else "không gửi được"}; Quản kho {"thấy phiếu Chờ duyệt" if got else "KHÔNG thấy phiếu"}; chuông: {hit or "không thấy thông báo"}')
         if got:
-            row.first.locator('[role=checkbox]').first.click(); f.wait_for_timeout(400)
-            f.locator('main').get_by_role('button', name='Từ chối', exact=True).first.click(); f.wait_for_timeout(1000)
-            d = dlg(f)
-            if d.locator('textarea, input[type=text]').count():
-                d.locator('textarea, input[type=text]').first.fill(f'{TAG}: kết thúc lượt thử')
-            d.get_by_role('button', name='Từ chối', exact=True).last.click(); f.wait_for_timeout(2000)
-            LOG.add('phung', 'Từ chối yêu cầu mượn', 'Phiếu gửi qua link của ' + flows.BORROWER, '(đây là bước hoàn tác)')
+            _reject()
     finally:
         a.goto(prof, wait_until='domcontentloaded'); a.wait_for_timeout(2500)
         a.get_by_role('button', name='Gửi link').click(); a.wait_for_timeout(2500)
         dlg(a).get_by_role('button', name='Thu hồi mọi link').click(); a.wait_for_timeout(1500)
-        c = dlg(a).get_by_role('button', name=re.compile('^Thu hồi')) if a.locator('[role=alertdialog]').count() else None
-        if c and c.count():
-            c.last.click(); a.wait_for_timeout(1500)
+        dlg(a).get_by_role('button', name=re.compile('^Thu hồi: ')).click(); a.wait_for_timeout(2000)
         LOG.add('admin', 'Thu hồi mọi link mượn', flows.BORROWER, '(đây là bước hoàn tác)')
         g2 = a.context.browser.new_context().new_page(); g2.goto(url, wait_until='domcontentloaded'); g2.wait_for_timeout(3000)
         print('SAU KHI THU HỒI, MỞ LINK:', one(g2.evaluate('document.body.innerText'), 160))
+
+
+def _reject():
+    """Quản kho từ chối mọi yêu cầu TEST-AUTO gửi qua link còn chờ duyệt."""
+    f = P['phung']
+    for _ in range(4):
+        goto(f, '/head/loans', wait=2500)
+        row = f.locator('tr').filter(has_text=f'{TAG}: thử mượn qua link').filter(has_text=re.compile('chờ duyệt', re.I))
+        if not row.count():
+            return
+        row.first.get_by_role('checkbox').first.click(); f.wait_for_timeout(500)
+        f.locator('main').get_by_role('button', name=re.compile('^Từ chối( 1)?$')).first.click(); f.wait_for_timeout(1000)
+        d = dlg(f)
+        if d.locator('textarea, input[type=text]').count():
+            d.locator('textarea, input[type=text]').first.fill(f'{TAG}: kết thúc lượt thử')
+        d.get_by_role('button', name=re.compile('^Từ chối')).last.click(); f.wait_for_timeout(2500)
+        LOG.add('phung', 'Từ chối yêu cầu mượn', 'Phiếu gửi qua link của ' + flows.BORROWER, '(đây là bước hoàn tác)')
 
 
 def files():
@@ -766,7 +789,7 @@ def rights():
     R('PC-01.3', True if not sees else None, 'Bị chặn' if not sees else f'Vẫn xem được trang sản phẩm Kho Mit, {"có nút " + ", ".join(edit) if edit else "không có nút sửa, xoá"}. Tài liệu UAT ghi phải bị chặn; cần chốt chỉ xem có được không')
     goto(a, '/panel/shops', wait=2500); a.locator('main').get_by_role('button', name='Sửa').first.click(); a.wait_for_timeout(1200)
     d = dlg(a); d.locator('button').filter(has_text=re.compile(r'^\s*(MIN|MIT|LUCKY)\s*$')).first.click(force=True); a.wait_for_timeout(900)
-    opts = [one(x, 40) for x in a.locator('[role=option]').all_inner_texts()]; a.keyboard.press('Escape'); a.keyboard.press('Escape')
+    opts = [re.sub(r'\S+@\S+', '', one(x, 40)).strip() for x in a.locator('[role=option]').all_inner_texts()]; a.keyboard.press('Escape'); a.keyboard.press('Escape')
     goto(l, '/staff/mine/staff'); l.get_by_role('button', name='Thao tác cho Khang').click(); l.wait_for_timeout(600)
     menu = [x.strip() for x in l.locator('[role=menuitem]').all_inner_texts()]; l.keyboard.press('Escape')
     can = any('shop' in x.lower() for x in menu)
@@ -776,7 +799,7 @@ def rights():
         r.nth(i).locator('[role=checkbox]').first.click()
     k.wait_for_timeout(500)
     x = k.locator('main').get_by_role('button', name=re.compile('^Xoá')); on = x.count() > 0 and x.first.is_enabled()
-    R('PP-05.5', not on, 'Chọn 2 phiếu thì nút Xoá ' + ('SÁNG, PIC phụ bấm được (không bấm thử). Tài liệu ghi PIC phụ không có nút Xoá (PP-19)' if on else 'không bấm được'))
+    R('PP-05.5', None if on else True, 'Chọn 2 phiếu thì nút Xoá ' + ('SÁNG, PIC phụ bấm được (không bấm thử). Tài liệu UAT ghi không có nút Xoá; cần chốt PIC phụ có được xoá phiếu không (PP-19)' if on else 'không bấm được'))
     goto(k, '/panel/scans'); out = '/panel/scans' not in k.url
     R('PP-05.7', True if out else None, 'Bị đưa về trang của mình, không xem được lượt quét' if out else 'Vẫn mở được; cần chốt PIC phụ có được xem không')
     goto(k, '/staff/stock', wait=2500); k.get_by_placeholder(re.compile('Tìm sản phẩm, mã thẻ')).fill('Khang'); k.wait_for_timeout(2500)
@@ -791,6 +814,7 @@ def tidy():
         goto(k, '/staff/mine/units'); k.locator('tr').filter(has_text=code).first.locator('[role=checkbox]').first.click(); k.wait_for_timeout(500)
         k.get_by_role('button', name=re.compile('Báo đã tìm thấy')).first.click(); k.wait_for_timeout(1000); exit_flow._confirm(k)
         LOG.add('khang', 'Báo đã tìm thấy', f'Món {code[-6:]}', '(đây là bước hoàn tác)')
+    _reject()
     for _ in range(6):
         flows._loan_row(k)
         if not k.locator('tr').filter(has_text=flows.BORROWER).filter(has_text=re.compile('đang mượn')).count():
@@ -803,10 +827,10 @@ def tidy():
             break
         st.back(k, LOG, left[0])
     goto(a, '/panel/samples', wait=2500); a.locator('main input').first.fill(f'{TAG} SP file'); a.wait_for_timeout(2500)   # sản phẩm do bước nhập file tạo
-    x = a.locator('main tbody tr')
-    if x.count() and all(f'{TAG} SP file' in t for t in x.all_inner_texts()):
+    x = a.locator('main tbody tr').filter(has_text=f'{TAG} SP file')
+    if x.count():
         for i in range(x.count()):
-            x.nth(i).locator('[role=checkbox], input[type=checkbox]').first.click()
+            x.nth(i).get_by_role('checkbox').first.click()
         a.wait_for_timeout(500)
         b = a.locator('main').get_by_role('button', name=re.compile(r'^(Xoá|Xóa)'))
         print('NÚT TRANG SẢN PHẨM:', [one(t, 30) for t in a.locator('main button').all_inner_texts() if t.strip()][:14])

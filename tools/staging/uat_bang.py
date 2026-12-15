@@ -10,6 +10,9 @@ from pathlib import Path
 HERE = Path(__file__).parent
 KT = HERE.parent.parent / 'docs' / 'kiem-thu'
 VAI = {'AD': ('Admin', '01-admin.md'), 'QK': ('Quản kho', '02-quan-kho.md'), 'PC': ('PIC chính', '03-pic-chinh.md'), 'PP': ('PIC phụ', '04-pic-phu.md')}
+sys.path.insert(0, str(HERE))
+import notes
+
 MARK = {'dat': '✅ Đạt', 'loi': '❌ Không đạt', 'xem': '⚠️ Cần xem', 'chua': '⏳ Chưa làm'}
 
 # bước → mã harness (bước nào có trong uat_ket_qua.json thì ưu tiên kết quả ở đó)
@@ -81,7 +84,8 @@ def table():
     for uc, ten, n, viec in steps():
         key = f'{uc}.{n}'
         if o := own['buoc'].get(key):
-            st, note, src = {True: 'dat', False: 'loi', None: 'xem'}[o['ok']], o['note'], f'UAT {o["luc"]}'
+            st, src = {True: 'dat', False: 'loi', None: 'xem'}[o['ok']], f'UAT {o["luc"]}'
+            note = o['note']
         elif key in MA:
             r = [(c, got.get(c)) for c in MA[key].split()]
             miss = [c for c, v in r if not v]
@@ -114,6 +118,7 @@ def section():
             if uc.startswith(k):
                 if uc != last:
                     L.append(f'| **[{uc}](../uat/{f})** | **{ten}** | | | |'); last = uc
+                note = notes.detail(f'UAT-{uc}.{n}', MARK[st], note) if st == 'loi' else note
                 L.append(f'| {uc}.{n} | {viec} | {MARK[st]} | {note} | {src} |')
     if own['ghi']:
         L += ['', '### Dữ liệu bộ UAT đã ghi lên staging', '', 'Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại chưa.', '',
