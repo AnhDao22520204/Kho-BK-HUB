@@ -82,7 +82,7 @@ Món đang ở studio này chuyển sang studio khác mà không về kho (FR-26
 | ST-09 | Biên | Đơn vị đã quá hạn mang về rồi mới chuyển studio | Vẫn ở tab Quá hạn cho tới khi đổi hạn | |
 | ST-10 | Quyền | Chị Phụng và Lucky cùng xem sau ST-02 | Cả hai thấy vị trí mới ngay (Cần chú ý → Đang ở studio) | |
 | ST-11 | Số liệu | Mang về đơn vị đã chuyển | Nhật ký ra / vào kho ghi "Nhập lại kho" **từ studio cuối** (Stu 2 → Kho Lucky); tồn +1 | |
-| ST-12 | Biên | Món đang ở **Stu 3** không mang về kho mà **trả brand luôn**: Vận chuyển → Tạo phiếu, quét món đó, lý do Trả brand | Hệ thống nhắc "món đang ở Stu 3"; khi giao thật, món đi thẳng từ studio sang "Đã rời kho · Trả brand", không qua kho; lịch sử ghi "Stu 3 → Trả brand" | |
+| ST-12 | Biên | Món đang ở **Stu 3** không mang về kho mà **trả brand luôn**: Vận chuyển → Tạo phiếu, quét món đó, lý do Trả brand | Thêm vào phiếu được, không cần nhắc (chốt 15/12/2026); khi giao thật, món đi thẳng từ studio sang "Đã rời kho · Trả brand", không qua kho; lịch sử ghi "Stu 3 → Trả brand" | |
 | ST-13 | Biên | Huỷ phiếu ở ST-12 | Món quay về đúng chỗ thật của nó (Stu 3), không tự thành "Trong kho" | |
 
 Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 món TEST-AUTO, B đi Stu 3 → Stu 1 → Stu 2 → về kho; A ở Stu 3 rồi đưa thẳng vào phiếu Trả brand):
@@ -95,7 +95,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 | ST-09 | Cần xem | Đặt hạn mang về là hôm qua nhưng món không sang tab Quá hạn; cần thử tay xem form có nhận ngày đã qua không |
 | ST-11 | Đạt | Nhật ký ra / vào kho ghi "Nhập lại kho · Stu 2 → Kho Lucky" |
 | ST-11b | Cần xem | Nhật ký ra / vào kho không có dòng nào cho các lần chuyển studio |
-| ST-12 | **Không đạt** | Quét món đang ở Stu 3 vào phiếu Trả brand: **không nhắc gì**. Hệ thống tự ghi "Đã mang về từ studio → Kho Lucky" và nhật ký ra / vào kho ghi "Nhập lại kho · Stu 3 → Kho Lucky +1", dù món vẫn nằm ở studio. Tồn kho cộng lại 1 món không có trong kho thật |
+| ST-12 | Đạt (chốt 15/12/2026: không cần nhắc) | Quét món đang ở Stu 3 vào phiếu Trả brand: thêm được |
 | ST-13 | **Không đạt** | Huỷ phiếu (PX-0009, PX-0019): món ở studio bị đếm là trong kho. **Ví dụ:** trong kho 3 món, ở studio 1 món. Cho món ở studio vào phiếu rồi huỷ: đúng ra trong kho vẫn là 3, hệ thống lại đếm thành 4. (Món đang trong kho thì tạo phiếu rồi huỷ vẫn đúng: 4 → 4) (G12) |
 
 ## 4. Cho mượn

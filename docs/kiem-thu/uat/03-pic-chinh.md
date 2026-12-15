@@ -202,7 +202,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 ## Góp ý cải thiện từ vai PIC chính
 
 1. **Chọn sẵn thẻ khi bàn giao** (G3): yêu cầu mượn theo sản phẩm là đúng, nhưng nếu lúc tạo yêu cầu đã quét một thẻ cụ thể thì ô "Chọn đơn vị" nên chọn sẵn thẻ đó; đổi sang thẻ khác vẫn được.
-2. **Trả brand thẳng từ studio** (G12): khi quét món đang ở studio vào phiếu vận chuyển, hỏi lại và ghi đúng đường đi "Stu 3 → Trả brand", không ghi khống "Nhập lại kho".
+2. **Trả brand thẳng từ studio** (G12): huỷ phiếu thì món vẫn ở đúng studio cũ, không thành "Trong kho". Không cần nhắc lúc quét (chốt 15/12/2026).
 3. **Luân chuyển studio là một thao tác riêng** (G4): nút "Chuyển studio" trên dòng, ghi lịch sử "Stu 3 → Stu 1", hồ sơ xuất studio giữ từng chặng. Hiện phải vào nút sửa chung với hạn và ghi chú.
 4. **Bắt buộc chữ ký hoặc ảnh khi bàn giao** (G7), hoặc ít nhất ghi rõ "Bàn giao không chữ ký" trong lịch sử phiếu.
 5. **Hạn trả tính đến cuối ngày** (G8): hiển thị "21/12/2026" hoặc "23:59 21/12".

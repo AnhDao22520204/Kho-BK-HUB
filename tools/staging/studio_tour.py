@@ -222,10 +222,9 @@ def ship_from_studio(page, viewer, log, A, account='khang'):
     box.press('Enter')
     page.wait_for_timeout(2000)
     scan = ' '.join(main_text(page).split())
-    warned = any(w in scan for w in ('đang ở studio', 'Đang ở studio', 'Stu 3', 'chưa mang về'))
     added = A in scan
-    R('ST-12a', 'Chặn', 'Quét món đang ở Stu 3 vào phiếu Trả brand: hệ thống nhắc món đang ở studio', warned,
-      ('Thêm vào phiếu được' if added else 'Không thêm được') + ('; có nhắc đang ở studio' if warned else '; không nhắc gì về studio'))
+    R('ST-12a', 'Đúng', 'Quét món đang ở Stu 3 vào phiếu Trả brand: thêm được (chốt 15/12/2026: không cần nhắc)', added,
+      'Thêm vào phiếu được' if added else 'Không thêm được')
     if not added:
         return res
     page.get_by_role('button', name='Tạo phiếu vận chuyển').first.click()

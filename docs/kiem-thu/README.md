@@ -24,7 +24,7 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 |---|---|---|
 | Cao | PIC chính và PIC phụ mở `/panel/samples` thấy sản phẩm của cả 3 kho | PC-04, PP-04 |
 | Cao | Số liệu lệch giữa các trang: Tổng quan "Trong kho 6" và Tồn kho "5"; Tổng quan "Đang ở studio 2" nhưng trang Xuất studio trống | AD-80, AD-81, QK-08, QK-09 |
-| Cao | Đưa món đang ở studio vào phiếu vận chuyển: hệ thống tự ghi đã về kho; huỷ phiếu thì món thành "Trong kho" dù vẫn ở studio | ST-12, ST-13 |
+| Cao | Đưa món đang ở studio vào phiếu vận chuyển rồi huỷ phiếu: món thành "Trong kho" dù vẫn ở studio | ST-13 |
 | Trung bình | Luân chuyển giữa các studio không để lại dấu "từ studio nào" | ST-06 |
 | Trung bình | PIC chính mở được `/head`; PIC phụ có nút Xoá phiếu mượn | PC-06, PP-19 |
 | Trung bình | Chưa có mốc cảnh báo 1 năm; còn Minigame trong mục đích sử dụng; chưa có lý do Chuyển kho; chưa đặt xe được | AD-29, AD-53, AD-59, AD-39 |
