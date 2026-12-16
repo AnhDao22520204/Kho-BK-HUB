@@ -68,7 +68,8 @@ body:not(.may) .tabbar{display:none}@media(min-width:768px){.tabbar{display:none
 .may .nut-loc[aria-expanded=true]{background:#15181b;border-color:#15181b;color:#fff}
 .may .nut-loc b{min-width:18px;padding:0 5px;border-radius:9px;background:#F5C400;color:#000;font-size:11px;line-height:18px;text-align:center}
 .may main:not(.mo-loc) .loc-an{display:none!important}
-.may .hang-ngay{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.may .hang-ngay{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}.may .hang-ngay>*{min-width:0}.may .luoi-loc:has(+.hang-ngay){margin-bottom:8px}
+.may .hang-ngay>*{gap:0!important;font-size:0!important}.may .hang-ngay input::placeholder{color:#6B7280;opacity:1}
 .may [role=tablist]{display:flex;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .may [role=tablist]::-webkit-scrollbar{display:none}.may [role=tab]{flex:none}
 /* bộ lọc: 2 cột, mọi ô cùng cỡ chữ, cùng mũi tên; đang lọc thì chữ đậm */
@@ -158,11 +159,11 @@ body:not(.may) .tabbar{display:none}@media(min-width:768px){.tabbar{display:none
 .may .khung-the .bang-the thead tr{padding:2px 12px 8px;background:none!important;border:0!important}.may .khung-the .bang-the thead{background:none!important}
 .may .khung-the .bang-the tbody{display:grid;gap:8px}.may .khung-the .bang-the tbody tr{background:#fff;border:1px solid #E9E6DF!important;border-radius:12px}
 .may .khung-the .bang-the tbody tr:has([data-slot=checkbox][aria-checked=true]){border-color:#F5C400!important;background:#FFFCEF}
-/* Xuất studio: Hạn nằm cùng dòng với Vị trí, Ghi chú chiếm cả hàng cuối */
+/* Xuất studio: Hạn nằm cùng dòng với Vị trí, Ghi chú là dòng cuối cùng kiểu với Ra từ */
 .may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Vị trí"]){flex:1 1 40%}
 .may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Hạn"]){order:2;display:flex!important;flex:1 1 40%;margin:0 0 0 -8px;padding:8px 0 8px 8px!important;border-top:1px solid #EEECE7!important;border-radius:0;background:none!important}
 .may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Hạn"]):before{display:block;padding:0 8px;background:#F1EFEA;line-height:20px}
-.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Ra từ"],[data-l="Mang về lúc"],[data-l="Báo thất lạc lúc"]){order:3}.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Ghi chú"]){order:4;flex:0 0 100%}
+.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Ra từ"],[data-l="Mang về lúc"],[data-l="Báo thất lạc lúc"]){order:3}.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Ghi chú"]){order:4;display:flex!important;flex:0 0 100%;margin:0;padding:8px 0 0!important;border-top:1px solid #EEECE7!important;border-radius:0;background:none!important}.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Ghi chú"]):before{display:block;padding:0 8px;background:#F1EFEA;line-height:20px}
 /* Xuất studio: mọi chữ trên thẻ cùng nét thường, cùng màu đen; viên Stu và viên trạng thái giữ màu riêng */
 .may .bang-the.ds-studio-checkouts tbody :is(td,td *),.may .bang-the.ds-studio-checkouts tbody .c-o[data-l]:before{font-weight:400!important}
 .may .bang-the.ds-studio-checkouts tbody :is(td,td :not(:is(.rounded-full,.rounded-pill),:is(.rounded-full,.rounded-pill) *,button,button *)),.may .bang-the.ds-studio-checkouts tbody .c-o[data-l]:before{color:#15181b!important}
@@ -445,6 +446,11 @@ function gonMay(){document.body.classList.toggle('may',MAY);if(MAY)thanhDuoi();c
    luoi.forEach(x=>x.classList.add('luoi-loc'));$$('.loc-an input',V).forEach(e=>e.placeholder=e.placeholder.replace(/( vòng)?…$/,''));
    const n=an.filter(x=>{const xep=$('select',x)&&/^Sắp xếp/.test($('select',x).options[0].text);if(xep)x.classList.add('loc-dai');
     const on=!xep&&$$('select,input,[data-slot=popover-trigger]',x).some(e=>e.tagName==='SELECT'?e.selectedIndex>0:e.tagName==='INPUT'?e.value:/[^\s]/.test(e.textContent)&&!/^Mọi/.test(e.textContent.trim()));if(on)x.classList.add('dang-loc');return on}).length;
+   // ô ngày ghi tên ngay trong ô; ô đứng lẻ thì kéo hết hàng
+   ngay.flatMap(x=>$$('input[placeholder="dd/mm/yyyy"]',x)).forEach(e=>{const l=e.getAttribute('aria-label');if(l)e.placeholder=l});
+   luoi.forEach(x=>{const o=[...x.children].filter(y=>y.matches('.loc-an:not(.loc-dai)'));if(o.length%2){const xep=$('.loc-an.loc-dai',x);if(!xep)return o.pop().classList.add('loc-dai');
+    // có ô sắp xếp thì cho nó lấp chỗ trống, chữ rút ngắn để vừa nửa hàng: "Ngày yêu cầu, mới nhất trước" -> "Yêu cầu, mới nhất"
+    xep.classList.remove('loc-dai');$$('option',xep).forEach(e=>{const c=e.text.replace(/^Sắp xếp: trạng thái.*/,'Xếp theo trạng thái').replace(/^Ngày /,'').replace(/ trước$/,'');e.label=c[0].toUpperCase()+c.slice(1)})}});
    f.classList.add('o-tim');const b=document.createElement('button');b.type='button';b.className='nut-loc';b.setAttribute('aria-expanded',LOC_MO===trU);
    b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Bộ lọc${n?`<b>${n}</b>`:''}`;f.append(b)}}
  V.classList.toggle('mo-loc',LOC_MO===trU);
