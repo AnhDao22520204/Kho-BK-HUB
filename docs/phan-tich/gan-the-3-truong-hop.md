@@ -2,14 +2,7 @@
 
 Ngày 16/12/2026 · Căn cứ: prototype trang Gắn thẻ và tài liệu Kho BK phiên bản 1.4
 
-## 1. Kết luận
-
-- **Gộp 3 cách vào một form là hợp lý.** Cả 3 đều dùng chung phần chọn sản phẩm và nhận hàng. Khác nhau ở chỗ dán mấy thẻ và nhập thông tin theo món hay theo dòng.
-- **Cách chọn:** cần biết đích danh từng món thì dùng Thẻ riêng. Nhiều món nhỏ để chung một hộp thì dùng Thẻ chung. Hàng event, hàng trả brand thì dùng Không thẻ.
-- **Chưa nên đưa cho dev làm ngay.** Còn 2 điểm cần chốt trước (mục 6).
-- **Đã chốt 16/12:** (1) một nhóm chỉ chứa một sản phẩm; (2) sản phẩm phải có sẵn trong hệ thống mới nhập được, chưa có thì nhờ Quản kho tạo trước.
-
-## 2. Ba cách khác nhau thế nào
+## 1. Ba cách khác nhau thế nào
 
 | | Thẻ riêng | Thẻ chung | Không thẻ |
 |---|---|---|---|
@@ -25,7 +18,7 @@ Ngày 16/12/2026 · Căn cứ: prototype trang Gắn thẻ và tài liệu Kho B
 
 Ngày nhận cũng bắt buộc ở cả 3 cách, nhưng đã điền sẵn.
 
-## 3. Ví dụ: nhận 20 cặp mi giả
+## 2. Ví dụ: nhận 20 cặp mi giả
 
 Lô hàng gồm 10 cặp 2mm, 6 cặp 6mm, 3 cặp 8mm và 1 cặp 8mm đã mở hộp. Vậy là 4 loại thông tin khác nhau.
 
@@ -38,9 +31,9 @@ Lô hàng gồm 10 cặp 2mm, 6 cặp 6mm, 3 cặp 8mm và 1 cặp 8mm đã mở
 
 Với lô này, Thẻ chung bớt được 19 thẻ và 3 lần điền form. Đổi lại, người lấy hàng phải **tự nhập đúng loại và số lượng**. Nhập sai thì sổ lệch với hộp mà máy quét không phát hiện được.
 
-## 4. Từng trường hợp
+## 3. Từng trường hợp
 
-### 4.1. Thẻ riêng
+### 3.1. Thẻ riêng
 
 ![Form Gắn thẻ, cách Thẻ riêng](anh/rieng-may-tinh.png)
 
@@ -49,7 +42,7 @@ Với lô này, Thẻ chung bớt được 19 thẻ và 3 lần điền form. Đ
 - **Điểm yếu:** tốn thẻ và công dán. Lô có nhiều phân loại hoặc nhiều hạn dùng thì phải chia ra nhiều lần lưu.
 - **Trường hợp đặc biệt:** nếu quét trúng thẻ của một nhóm đã có, form tự chuyển sang Thẻ chung để nhập bổ sung.
 
-### 4.2. Thẻ chung
+### 3.2. Thẻ chung
 
 ![Form Gắn thẻ, cách Thẻ chung](anh/chung-may-tinh.png)
 
@@ -60,7 +53,7 @@ Với lô này, Thẻ chung bớt được 19 thẻ và 3 lần điền form. Đ
 - **Điểm yếu:** số trong nhóm chỉ đúng khi mọi người nhập đúng lúc lấy và trả. Nên đếm lại hộp định kỳ.
 - **Trên điện thoại** form này dài nhất: với 4 dòng phải cuộn khoảng 4 màn hình, Thẻ riêng khoảng 3 màn hình.
 
-### 4.3. Không thẻ
+### 3.3. Không thẻ
 
 ![Form Gắn thẻ, cách Không thẻ](anh/khong-may-tinh.png)
 
@@ -68,37 +61,5 @@ Với lô này, Thẻ chung bớt được 19 thẻ và 3 lần điền form. Đ
 - **Điểm mạnh:** không tốn thẻ, không cần máy quét.
 - **Điểm yếu:** không quét được, nên khi xuất, trả hay kiểm kho đều phải tìm và đếm bằng tay.
 - Tên phân loại **không bắt buộc**, khác với Thẻ chung.
-
-## 5. Kết quả chạy thử trên prototype
-
-| Thử | Kết quả | Đánh giá |
-|---|---|---|
-| Bấm lưu khi còn thiếu ô bắt buộc | Không lưu, báo đúng ô thiếu ở cả 3 cách | Đạt |
-| Số lượng 0 hoặc âm (Thẻ chung) | Tự đổi thành 1 | Đạt |
-| Ngày không có thật: 31/02/2027 (Thẻ chung) | Không cho lưu | Đạt |
-| Đổi qua lại giữa 3 cách | Giữ sản phẩm, khu vực, hạn dùng; **thẻ đã quét bị bỏ**, phải quét lại | Cần biết |
-| Hạn dùng đã qua: 01/01/2025 | Thẻ chung hiện cảnh báo, vẫn cho lưu. **Thẻ riêng không cảnh báo gì** | Cần sửa |
-| Ngày mở bao bì ở tương lai: 31/12/2028 (Thẻ chung) | Vẫn lưu, không báo | Cần sửa |
-| Bỏ trống ô không bắt buộc rồi lưu | Lưu luôn. Tài liệu yêu cầu phải nhắc "Quay lại điền / Vẫn lưu" | Chưa làm |
-| Nhập bổ sung một sản phẩm khác vào nhóm son | Trước đó vẫn lưu được. Nay form tự đổi về sản phẩm của nhóm và khóa ô chọn | Đã sửa |
-| Lưu ở Thẻ riêng | Trước đó báo nhầm "Đã nhập 0 món không thẻ" | Đã sửa |
-
-Phần chạy thử này **chỉ làm trên prototype**. Thẻ chung chưa có kết quả test trên hệ thống staging. Việc quét bằng máy thật cũng chưa thử. Trong prototype, Thẻ riêng và Không thẻ chỉ báo đã lưu chứ chưa thêm dòng vào danh sách.
-
-## 6. Cần chốt
-
-| # | Câu hỏi | Vì sao cần chốt | Đề xuất |
-|---|---|---|---|
-| 1 | **Mục đích sử dụng** có bắt buộc không, chọn một hay nhiều? | Tài liệu màn hình ghi bắt buộc, chọn một. Form đang cho bỏ trống và chọn nhiều | Cho chọn nhiều, bắt buộc ít nhất một; sửa lại tài liệu |
-| 2 | Món Không thẻ sau này muốn **dán thẻ** thì làm sao? | Hướng dẫn sử dụng đang ghi "chờ chốt" | Thêm nút Gắn thẻ ở dòng của món, giữ nguyên lịch sử |
-
-Nút **Minigame** vẫn còn trong Mục đích sử dụng, dù quà minigame không nhập kho. Điểm này đã ghi ở [ISS-20](../../issues/van-de-mo.md).
-
-## 7. Nên làm gì tiếp
-
-1. Chốt 2 câu ở mục 6.
-2. Sửa 2 chỗ kiểm tra ngày: Thẻ riêng cũng phải cảnh báo hàng hết hạn; không cho ngày mở bao bì sau hôm nay.
-3. Hỏi trước khi đổi cách gán nếu đã quét thẻ, để người dùng không mất công quét lại.
-4. Thử với người dùng thật ở kho: cùng nhập một lô 20 món bằng Thẻ riêng và Thẻ chung, bấm giờ và đếm lỗi. Số lần điền form ở mục 3 là tính theo cách form hoạt động, chưa phải thời gian đo thực tế.
 
 **Tài liệu liên quan:** [Yêu cầu chức năng FR-18 đến FR-21](../chi-tiet/02-yeu-cau-chuc-nang.md) · [Quy tắc BR-13, BR-16, BR-29, BR-33](../chi-tiet/03-quy-tac-nghiep-vu.md) · [Đặc tả màn hình SCR-S03](../chi-tiet/06-man-hinh.md)
