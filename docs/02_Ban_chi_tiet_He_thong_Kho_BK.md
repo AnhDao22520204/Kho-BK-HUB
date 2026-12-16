@@ -431,15 +431,21 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Ô chọn sản phẩm cho tìm theo tên, Item ID, Shop ID; chỉ liệt kê sản phẩm thuộc kho của người dùng (Quản kho thấy cả 3 kho).
 - Sau khi chọn sản phẩm, hệ thống tự điền thông tin của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC) và không cho sửa ở bước này.
 - Có thể quét mã vạch để hệ thống tự tìm sản phẩm; nếu sản phẩm chưa có mã vạch, mã vạch vừa quét được lưu cho sản phẩm.
-- **Sản phẩm lớn dùng một thẻ chung** (ví dụ một hộp bút chì là một thẻ RFID). Các sản phẩm con bên trong không dán thẻ; mỗi phân loại con có **mã con do hệ thống tự sinh** khi lưu. Hàng nhỏ như son có thể gom thành một nhóm (rổ, túi zip hoặc hộp), dán một thẻ cho cả nhóm; các món bên trong quản lý theo số lượng của từng mã con, ví dụ `SP-0301-01`. (BR-29, BR-33)
+- **Sản phẩm lớn dùng một thẻ chung** (ví dụ một hộp bút chì là một thẻ RFID). Các sản phẩm con bên trong không dán thẻ; mỗi phân loại con có **mã con do hệ thống tự sinh** khi lưu. Hàng nhỏ như son có thể gom thành một nhóm (hộp, túi zip hoặc khay), dán một thẻ cho cả nhóm; các món bên trong quản lý theo số lượng của từng mã con, ví dụ `SP-0301-01`. (BR-29, BR-33)
 
 ### FR-19 · Nhập thông tin riêng của từng món hàng (Must)
 **Người dùng:** PIC phụ, PIC chính, Quản kho · **Màn hình:** SCR-S03 · **Quy tắc:** BR-14, BR-15
 
 **Tiêu chí chấp nhận:**
 - Form có: phân loại (size / màu), hạn sử dụng (bắt buộc), ngày và **giờ** nhận (bắt buộc, mặc định lúc gán thẻ), mã vận đơn nhận (không bắt buộc), ngày mở bao bì và PAO (khi đã mở), tình trạng khi nhận (mặc định Còn nguyên), ghi chú tình trạng (bắt buộc với tình trạng được đánh dấu), mục đích sử dụng (danh sách theo BR-32).
-- **Một form dùng chung cho 3 cách gán thẻ**, chọn bằng 3 nút ở đầu form: *RFID riêng* (1 món = 1 thẻ), *RFID chung* (1 nhóm = 1 thẻ; nhóm là rổ, túi zip hoặc hộp), *Không RFID* (nhập tay, hàng event, hàng trả brand; logic giữ như hiện tại). Đổi nút không làm mất thông tin sản phẩm, nhận hàng, hạn dùng đã nhập.
+- **Một form dùng chung cho 3 cách gán thẻ**, chọn bằng 3 nút ở đầu form: *RFID riêng* (1 món = 1 thẻ), *RFID chung* (1 nhóm = 1 thẻ; nhóm là hộp, túi zip hoặc khay), *Không RFID* (nhập tay, hàng event, hàng trả brand; logic giữ như hiện tại). Đổi nút không làm mất thông tin sản phẩm, nhận hàng, hạn dùng đã nhập.
 - Form của **thẻ chung (1 nhóm = 1 thẻ)** giống hệt form thẻ riêng, chỉ khác mục Phân loại: thẻ riêng nhập **một** phân loại; thẻ chung nhập **nhiều** sản phẩm con, mỗi dòng có tên phân loại, số lượng, tình trạng (Nguyên seal / Đã dùng) và **ghi chú tình trạng** (bắt buộc khi chọn Đã dùng), ít nhất một dòng. Ghi chú tình trạng hiện ở chi tiết nhóm, nhật ký thao tác và file Excel. Vì đã chọn tình trạng ở từng dòng nên form thẻ chung không có mục "Tình trạng nhận". Quét thẻ của nhóm đã có thì thành nhập bổ sung, khu vực lấy theo nhóm. (BR-33)
+- **RFID chung và Không RFID nhập theo dòng.** Mỗi dòng là những món giống hệt nhau, gồm: phân loại, số lượng, HSD (bắt buộc, hoặc tích *Không có HSD* với hàng như dây buộc tóc), tình trạng (nguyên seal / đã dùng), ghi chú tình trạng (bắt buộc khi đã dùng). Khác HSD, tình trạng, ghi chú hoặc ngày mở thì tách dòng, mã sản phẩm con vẫn giữ nguyên. Ví dụ: 3 son đỏ nguyên seal một dòng, 1 son đỏ đã mở một dòng.
+- **Dòng đã dùng** có thêm *Ngày mở bao bì* và *Thời hạn sau mở (PAO)*, không bắt buộc. Hệ thống tự tính **Dùng được đến** = ngày tới trước giữa HSD và ngày mở + PAO. Ví dụ: HSD 30/06/2027, mở 01/12/2026, PAO 6 tháng → dùng được đến 01/06/2027.
+- Với hai cách này, mục *Tình trạng nhận* và *Hạn dùng* chung của form được ẩn vì đã nhập ở từng dòng. Không RFID: ô *Số lượng* ở đầu form tự cộng từ các dòng.
+- Ngày giờ nhận, mã vận đơn, khu vực, mục đích sử dụng nhập **một lần cho cả đợt**.
+- Đang ở *RFID riêng* mà quét trúng thẻ của một nhóm đã có thì form tự chuyển sang *RFID chung* và nhập bổ sung; khu vực lấy theo nhóm, không sửa được.
+- Khi xuất, lấy món có ngày *Dùng được đến* sớm nhất trước. Khi nhập lại, hàng giữ HSD cũ; món đi nguyên seal mà về đã dùng thì hỏi ngày mở và PAO.
 - Hạn sử dụng gõ tay theo dạng ngày / tháng / năm phải được nhận ngay, không cần nhấn Enter hay chọn lịch.
 - Khi bấm "Thêm đơn vị" mà còn ô không bắt buộc bị trống, hệ thống nhắc danh sách ô trống và cho chọn "Quay lại điền" hoặc "Vẫn lưu".
 - Mọi cách tạo món hàng (kể cả "thêm đơn vị với tem mới" ở trang sản phẩm) đều phải qua đủ các ô bắt buộc trên.
@@ -724,7 +730,7 @@ Quy tắc nghiệp vụ là những điều **luôn phải đúng**, áp dụng 
 | **BR-25** | Món hàng rời kho hẳn (trả brand, thanh lý, event, tặng) phải có **lý do** chọn từ danh mục lý do rời kho. | FR-34, FR-37 | Bản test SampleFlow, user flow 10 |
 | **BR-26** | **Mỗi phiên live có 3 người của 3 kho**; kho nào chỉ xuất hàng của kho đó. | FR-22, FR-24 | note câu hỏi |
 | **BR-27** | Ngành hàng được chuẩn hoá theo **6 ngành của Shopee VN** (HB, Fashion, ELHA, FMCG, MKB, Lifestyle) với danh mục cấp 1 và cấp 2. | FR-08, FR-15 | PDF danh mục Shopee, Cấu trúc quản lý kho |
-| **BR-29** | **Sản phẩm lớn dùng một thẻ RFID chung**; các sản phẩm con bên trong không dán thẻ, mã con do hệ thống tự sinh. Hàng nhỏ (ví dụ son) gom thành một nhóm (rổ, túi zip hoặc hộp), dán một thẻ cho cả nhóm; các món bên trong quản lý theo số lượng, xem BR-33. Khi xuất: quét thẻ → hiện danh sách món con → chọn món cần xuất. Khi nhập lại: ghi tình trạng từng món con rồi mới nhập kho. | FR-18, FR-24, FR-25 | recap demo 04/12 |
+| **BR-29** | **Sản phẩm lớn dùng một thẻ RFID chung**; các sản phẩm con bên trong không dán thẻ, mã con do hệ thống tự sinh. Hàng nhỏ (ví dụ son) gom thành một nhóm (hộp, túi zip hoặc khay), dán một thẻ cho cả nhóm; các món bên trong quản lý theo số lượng, xem BR-33. Khi xuất: quét thẻ → hiện danh sách món con → chọn món cần xuất. Khi nhập lại: ghi tình trạng từng món con rồi mới nhập kho. | FR-18, FR-24, FR-25 | recap demo 04/12 |
 | **BR-30** | Số lượng tồn kho **luôn cập nhật**: xuất thì trừ 1, nhận về kho thì cộng 1. Khi hàng về, hệ thống cho biết ngay số lượng có thay đổi so với lúc xuất hay không. | FR-25, FR-44 | recap demo 04/12 |
 | **BR-31** | **Quà minigame không nhập kho BK.** | FR-27 | recap demo 04/12 (chốt ISS-10) |
 | **BR-32** | Danh sách **mục đích sử dụng** khi nhập: Daily (Mass Live, Icon, Uppor) · SBE (phiên live độc quyền) · Mega (đầu, giữa, cuối tháng) · Minigame (xuất quà) · Trả brand · Event. *(Minigame đang mâu thuẫn với BR-31, xem ISS-20.)* | FR-19 | recap demo 04/12 |
