@@ -317,15 +317,21 @@ const quetNhom=id=>{if(kieu()==='rieng'){A.kieu('1');nhan('Đây là thẻ của
 const dat=q=>{cu='';sau.chung=q.get('kieu')==='chung';if(!sau.chung)return;THE=[];if(q.get('ro')&&roi(q.get('ro')))quet(q.get('ro'));else if(q.get('mau')){quet('');PL=MAU.pl.map(x=>({...x}))}};
 const tieuDe=()=>!THE.length?'Quét thẻ của nhóm':cu?`Nhập bổ sung vào ${roi(cu).ten} · ${cu}`:'Đang gán thông tin cho 1 nhóm mới';
 const tenQuet=r=>`＋ Giả lập quét nhóm ${r.id} (đã có)`;
-const baoRo=r=>`<div class="rfc"><section class="ro-bao"><p><b>Nhóm này đã có trong hệ thống: nhập bổ sung.</b> Giữ nguyên thẻ và mã món con, chỉ ghi thêm một đợt nhập mới. Hiện còn ${tong(r.kho)} món trong kho.</p>${bangMon(r,1)}</section></div>`;
-function banner(){const V=vung();$('#roBao',V)?.remove();if(!THE.length)cu='';if(kieu()!=='chung')cu='';const kv=oKhuVuc();if(kv)kv.disabled=!!cu;
+const baoRo=r=>`<div class="rfc"><section class="ro-bao"><p><b>Nhóm này đã có trong hệ thống: nhập bổ sung.</b> Mỗi nhóm chỉ chứa 1 sản phẩm, nhóm này là <b>${t(r.ten)}</b>. Giữ nguyên thẻ và mã món con, chỉ ghi thêm một đợt nhập mới. Hiện còn ${tong(r.kho)} món trong kho.</p>${bangMon(r,1)}</section></div>`;
+// 1 nhóm chỉ chứa 1 sản phẩm: quét lại nhóm đã có thì form lấy sản phẩm của nhóm và khoá ô chọn
+const spNhom=r=>dsSP().find(x=>x[1]===r.ten)||['',r.ten,''];
+let khoaChay=false;
+function khoaSP(){if(khoaChay||!laForm())return;const o=()=>$$('form [role=combobox]',vung())[0],r=cu&&roi(cu);if(!r){const b=o();if(b)b.disabled=false;return}
+ if(tenSPChon()!==r.ten&&tr.a['@sp']){const doiSP=coSP;khoaChay=true;coSP=true;doi(tr.a['@sp'][1],'@sp');ghiSP(spNhom(r).slice(1));khoaChay=false;if(doiSP)nhan(`Nhóm này chứa ${r.ten}: đã đổi sản phẩm theo nhóm`)}
+ const b=o();if(b){b.disabled=true;b.title='Mỗi nhóm chỉ chứa 1 sản phẩm, lấy theo nhóm đã quét'}kiemThe()}
+function banner(){setTimeout(khoaSP,0);const V=vung();$('#roBao',V)?.remove();if(!THE.length)cu='';if(kieu()!=='chung')cu='';const kv=oKhuVuc();if(kv)kv.disabled=!!cu;
  if(!cu)return;const r=roi(cu),d=document.createElement('div');d.id='roBao';d.innerHTML=baoRo(r);$('[data-epc-list]',V).closest('form>div').after(d);
  if(kv){if(![...kv.options].some(o=>o.text===r.kv))kv.add(new Option(r.kv,r.kv));kv.selectedIndex=[...kv.options].findIndex(o=>o.text===r.kv)}}
 // mã xem trước: đã có thì dùng lại, chưa có thì số kế tiếp
 function maXem(ten,n,pl,ma){if(!ten)return'Chọn sản phẩm để có mã';if(!n.trim())return'';const s=dsSP().find(x=>x[1]===ten),sp=s?s[0]:ma||'SP-'+String(301+dsSP().length).padStart(4,'0'),d=S.ma[sp]||[],k=d.findIndex(x=>bo(x)===bo(n));if(k>=0)return`${sp}-${so(k+1)} · mã đã có`;
  const moi=[];pl.forEach(x=>{if(!d.some(y=>bo(y)===bo(x.n))&&!moi.includes(bo(x.n)))moi.push(bo(x.n))});return`${sp}-${so(d.length+moi.indexOf(bo(n))+1)} · mã mới`}
 // f: {epc, sp (tên), hieu, kv, ngay, pl:[{n,q,tc,gc,hsd,mo,pao,dv}]}
-function nhap(f){let s=dsSP().find(x=>x[1]===f.sp);if(!s){s=[f.ma||'SP-'+String(301+dsSP().length).padStart(4,'0'),f.sp,f.hieu||''];(S.sp??=[]).push(s)}
+function nhap(f){const daCo=roi(f.epc);if(daCo&&daCo.ten!==f.sp)return nhan(`Mỗi nhóm chỉ chứa 1 sản phẩm. Nhóm này là ${daCo.ten}`);let s=dsSP().find(x=>x[1]===f.sp);if(!s){s=[f.ma||'SP-'+String(301+dsSP().length).padStart(4,'0'),f.sp,f.hieu||''];(S.sp??=[]).push(s)}
  const co=roi(f.epc),r=co||moiRo({epc:f.epc,ten:f.sp,nh:f.nh,kv:f.kv});
  const n=nhapRo(r,{ngay:f.ngay||homnay(),sp:[{sp:s[0],pl:gop(f.pl)}]});cu='';tab='mon';xong('/ro/'+r.id,`Đã nhập ${n} món vào ${r.ten}${co?' (nhập bổ sung)':''}. Vẫn chỉ 1 thẻ RFID.`)}
 
@@ -563,5 +569,5 @@ main>.rfc{display:grid;gap:16px}.rfc *{box-sizing:border-box}.rfc svg{display:bl
  .ro-t thead{display:none}.ro-t,.ro-t tbody,.ro-t tfoot{display:block}.ro-t tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px 0;border-bottom:1px solid #efece6}.ro-t td{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0;border:0;text-align:right}.ro-t td:first-child{grid-column:1/-1;display:block;text-align:left}.ro-t td[data-l]:not(:first-child):before{content:attr(data-l);color:var(--mu);font-size:12.5px;text-align:left}.ro-t td[data-l^="Hạn"],.ro-t td[data-l="Tình trạng"],.ro-t td[data-l="Đang ở"],.ro-t td[data-l="Nhóm"],.ro-t td:has(.ro-st),.ro-t td:has(.ro-h){grid-column:1/-1}.ro-t tfoot tr{border:0;padding:8px}.ro-t tfoot td:not(:first-child){display:none}
  .ro-cuoi>span{width:100%}.ro-cuoi .ro-b{flex:1}.ro-toi{padding:14px}.ro-gl .ro-b{white-space:normal;text-align:left}}
 `;document.head.append(st);
-window.RO={dsMon,nutKieu,hinhKieu,themDong,thieuMon,nhanHan,tongMon:()=>tong(M?.pl()||[]),dongMoi,quetNhom,sau,trang,menu,bangMon,roi,canh,nut,trangThai,ds:()=>S.ro,tong,ngoai,mon,dong:dongHop,tenMon,KV,TT,SP,MAU,kieu,dat,quet,tieuDe,banner,baoRo,maXem,nhap,epcMoi,cu:()=>cu,tenQuet};
+window.RO={dsMon,nutKieu,hinhKieu,themDong,thieuMon,nhanHan,tongMon:()=>tong(M?.pl()||[]),dongMoi,quetNhom,sau,trang,menu,bangMon,roi,canh,nut,trangThai,ds:()=>S.ro,tong,ngoai,mon,dong:dongHop,tenMon,KV,TT,SP,MAU,kieu,dat,quet,tieuDe,banner,baoRo,maXem,nhap,epcMoi,cu:()=>cu,tenQuet,spNhom};
 })();

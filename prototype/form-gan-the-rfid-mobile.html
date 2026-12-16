@@ -663,7 +663,10 @@ function drawRo(L){const r=roM&&RO.roi(roM.epc);
  L.innerHTML=roM?`<div class="mtag"><span>${roM.epc}<small>${r?`${r.ten} · ${r.id} (đã có)`:'Nhóm mới'}</small></span><button type="button" onclick="datRo('')" aria-label="Bỏ thẻ">×</button></div>`
   :`<div class="mempty">Bấm Đọc thẻ rồi đưa máy quét lại gần thẻ của nhóm.</div><div class="roql">${RO.ds().slice(0,2).map(x=>`<button type="button" class="btn" onclick="datRo('${x.epc}')">${RO.tenQuet(x)}</button>`).join('')}</div>`;
  const n=roM?1:0;document.getElementById('mReadN').textContent=n;document.getElementById('mSendN').textContent=n;document.getElementById('clrN').textContent='';
- const b=document.getElementById('roBao'),k=document.getElementById('kvuc');b.innerHTML=r?RO.baoRo(r):'';if(r){if(k.tagName==='SELECT'&&![...k.options].some(o=>o.value===r.kv))k.add(new Option(r.kv,r.kv));k.value=r.kv}k.disabled=!!r}
+ const b=document.getElementById('roBao'),k=document.getElementById('kvuc');b.innerHTML=r?RO.baoRo(r):'';if(r){if(k.tagName==='SELECT'&&![...k.options].some(o=>o.value===r.kv))k.add(new Option(r.kv,r.kv));k.value=r.kv}k.disabled=!!r;khoaSP(r)}
+// 1 nhóm chỉ chứa 1 sản phẩm: quét lại nhóm đã có thì lấy sản phẩm của nhóm và khoá ô chọn
+function khoaSP(r){const o=document.getElementById('q');o.disabled=!!r;o.placeholder=r?'Theo nhóm: '+r.ten:'Tìm theo tên, Item ID hoặc mã canonical';if(!r||(picked!==null&&P[picked].name===r.ten))return;
+ const truoc=picked;let i=P.findIndex(x=>x.name===r.ten);if(i<0)i=themSP(...RO.spNhom(r));fill(i);if(truoc!==null)fToast('Nhóm này chứa '+r.ten+': đã đổi sản phẩm theo nhóm')}
 function datRo(e){roM=e?{epc:e}:null;drawM()}
 function rmM(i){selT=selT.filter(x=>x!==i);drawChips()}
 function clearT(){const u=selT.length-newT().length;if(!u){fToast('Không có thẻ nào đã gắn sản phẩm');return}selT=newT();drawChips();fToast('Đã bỏ '+u+' thẻ đã gắn sản phẩm')}
@@ -863,8 +866,9 @@ function xepKhoi(bat){const f=document.getElementById('fPl'),g=document.getEleme
 function kieuThe(c){xepKhoi(c||NT);const bi=document.getElementById('ttl').parentElement.previousElementSibling.querySelector('svg');bi.innerHTML=RO.hinhKieu(NT?'khongthe':c?'chung':'rieng');document.body.classList.toggle('chung',!!c);document.querySelectorAll('#kieuThe button').forEach((b,i)=>{const on=i===(NT?2:+c);b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
  document.getElementById('plNhan').textContent=c||document.body.classList.contains('nt')?'Sản phẩm con':'Phân loại';
  if(!c&&!NT){PL=PL.slice(0,1);const h=document.getElementById('dHsd');if(!h.value&&PL[0]?.hsd)h.value=PL[0].hsd.split('/').reverse().join('-')}
- if(!c){roM=null;document.getElementById('roBao').innerHTML='';document.getElementById('kvuc').disabled=false}drawPl();drawM();scrollTo(0,0)}
-RO.SP.forEach(([sp,name,brand])=>{if(!P.some(x=>x.sp===sp))P.push({...P[0],sp,name,brand,item:'',can:'',img:'',gg:'',gd:'',link:'',shop:'',tenshop:'',pic:'',pic2:'',dm2:'',pl:'',loc:''})});
+ if(!c){roM=null;khoaSP(null);document.getElementById('roBao').innerHTML='';document.getElementById('kvuc').disabled=false}drawPl();drawM();scrollTo(0,0)}
+function themSP(sp,name,brand){return P.push({...P[0],sp,name,brand,item:'',can:'',img:'',gg:'',gd:'',link:'',shop:'',tenshop:'',pic:'',pic2:'',dm2:'',pl:'',loc:''})-1}
+RO.SP.forEach(([sp,name,brand])=>{if(!P.some(x=>x.sp===sp))themSP(sp,name,brand)});
 if(MOB&&!/[?&]mau=/.test(location.search))draftLoad(); // nháp có thể là sản phẩm vừa thêm ở trên
 {const q=new URLSearchParams(location.search),c=q.get('kieu')==='chung',r=c&&q.get('ro')&&RO.roi(q.get('ro'));
  if(c&&q.get('mau')){roM={epc:RO.epcMoi()};fill(P.findIndex(x=>x.name===RO.MAU.sp[0]));PL=RO.MAU.pl.map(x=>({...x}));const k=document.getElementById('kvuc');if(!k.value)k.value=k.tagName==='SELECT'?k.options[1]?.value:RO.KV[0];}
