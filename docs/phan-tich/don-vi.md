@@ -14,6 +14,7 @@ Bài này chỉ nói phần **thêm hoặc đổi** khi dùng thẻ chung. Phầ
 | Chi tiết đơn vị | Hiện nhiều trạng thái kèm số món |
 | Chi tiết đơn vị | Thêm khối Sản phẩm con |
 | Chi tiết đơn vị | Nút ⋯ cho chọn món nào, mấy món |
+| Đơn vị | Nhóm còn món thì không cho gỡ thẻ |
 
 ## 2. Trang Đơn vị
 
@@ -76,11 +77,16 @@ Không có món phù hợp thì thao tác đó không hiện.
 | Tại studio | 2 | 1 |
 | Thất lạc | 1 | 2 |
 
+### 3.3. Gỡ thẻ của nhóm
+
+Đã chốt 16/12: **nhóm còn món thì không cho gỡ thẻ**, vì gỡ xong thì các món bên trong không còn mã nào để quét hay tìm lại.
+
+**Ví dụ:** nhóm còn 10 cây trong kho và 4 cây ở ngoài. Bấm Gỡ thì hệ thống báo nhóm còn 14 món và không gỡ. Phải xử lý hết 14 cây trước.
+
 ## 4. Điểm cần chốt
 
 | Vấn đề | Đề xuất |
 |---|---|
-| Gỡ thẻ của nhóm khi bên trong còn món | Không cho gỡ, phải xử lý hết món trước |
 | Lọc theo trạng thái thì nhóm hiện khi nào | Hiện nếu có ít nhất 1 món ở trạng thái đó |
 
 **Tài liệu liên quan:** [Quy tắc BR-13, BR-29, BR-33](../chi-tiet/03-quy-tac-nghiep-vu.md) · [Hướng dẫn Đơn vị](../huong-dan/don-vi.md)

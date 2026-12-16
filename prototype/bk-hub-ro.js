@@ -595,7 +595,11 @@ function gan(k,v){if(/^(gc|mo|pao|dv)$/.test(k)&&trave){Q[k]=v;return}
 
 /* chặn ở pha đầu để phần bấm, gõ chung của prototype không xử lý trùng */
 const nutExcel=e=>{const b=WEB&&/\/stock$/.test(trU)&&e.target.closest('button');return b&&!b.closest('.rfc')&&/^Xuất Excel$/.test(chu(b))};
-document.addEventListener('click',e=>{if(e.target.closest('.ro-hang [data-slot=checkbox]'))return;const c=e.target.closest('[data-ro]');if(nutExcel(e)){e.preventDefault();e.stopPropagation();return excelTon()}
+// nhóm còn món (trong kho hoặc đang ở ngoài) thì không cho gỡ thẻ
+const nhomConMon=()=>$$('tr.ro-hang:has([data-slot=checkbox][aria-checked=true])',vung()).map(x=>roi((x.dataset.ro||'').split('/ro/')[1])).filter(r=>r&&tong(r.kho)+tong(ngoai(r)));
+document.addEventListener('click',e=>{if(e.target.closest('.ro-hang [data-slot=checkbox]'))return;
+ const bg=WEB&&e.target.closest('button');if(bg&&!bg.closest('.rfc')&&chu(bg)==='Gỡ'){const r=nhomConMon()[0];if(r){e.preventDefault();e.stopPropagation();return nhan(`Chưa gỡ được: nhóm ${r.ten} còn ${tong(r.kho)+tong(ngoai(r))} món. Xử lý hết món rồi mới gỡ thẻ`)}}
+ const c=e.target.closest('[data-ro]');if(nutExcel(e)){e.preventDefault();e.stopPropagation();return excelTon()}
  if(c){if(c.tagName==='TR'&&e.target.closest('button,a,[data-slot=checkbox]')&&e.target.closest('button,a,[data-slot=checkbox]')!==c&&!e.target.closest('.ro-mui'))return;
   e.preventDefault();e.stopPropagation();if(c.disabled)return;if(WEB&&lop.innerHTML)dong();const[k,...a]=c.dataset.ro.split('|');A[k]?.(...a);return}
  if(!WEB)return;if(e.target.closest('.rfc'))e.stopPropagation();else if(P)setTimeout(tomXuat,60)},true);
