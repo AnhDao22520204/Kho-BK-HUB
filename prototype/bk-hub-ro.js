@@ -154,7 +154,7 @@ const sach=x=>{const l=x.tc||[TC[0]];return{n:x.n.trim(),q:x.q,tt:nhomTT(l),tc:l
 const gop=ds=>ds.map(sach).reduce((a,x)=>{const c=a.find(y=>['n','tc','gc','hsd','mo','pao','dv'].every(k=>k==='n'?bo(y.n)===bo(x.n):y[k]===x[k]));c?c.q+=x.q:a.push(x);return a},[]);
 const canGC=x=>x.tc.includes(TC[2]); // Đã dùng thử thì bắt buộc ghi chú
 const thg=d=>`${d.getDate()} thg ${d.getMonth()+1}, ${d.getFullYear()}`;
-const hanDong=x=>hanMo(x)?thg(hanDung(x)):'tự tính khi có ngày mở và thời hạn';
+const hanDong=x=>hanMo(x)?'Hạn sau mở: <b>'+thg(hanDung(x))+'</b>':''; // chưa đủ ngày mở và PAO thì để trống
 const canDate=x=>{const d=dmy(x.hsd);if(!d)return'';const n=Math.round((d-new Date(new Date().toDateString()))/864e5);return n>CAN?'':`${n<0?'Đã hết hạn':n?`Còn ${n} ngày nữa hết hạn`:'Hết hạn hôm nay'}. Nên chọn dãy Kho cận date hoặc Kho thanh lý`};
 const CHEP={aH:['hsd'],aM:['mo','pao','dv']};
 function dsMon(el,c){M={el,...c};M.pl().forEach(x=>x.tc||=[TC[0]]);
@@ -180,10 +180,10 @@ function chepDi(x,k){const ds=M.pl();for(const a in CHEP){if(k&&!CHEP[a].include
   if(a==='aH'?!dmy(x.hsd):!x.mo&&!x.pao||x.mo&&!dmy(x.mo))continue;
   ds.forEach((y,i)=>{if(y===x)return;const r=$(`.mon-r[data-i="${i}"]`,M.el);CHEP[a].forEach(f=>{y[f]=x[f]||(f==='dv'?'tháng':'');const o=$(`[data-f=${f}]`,r);o.value=y[f];o.classList.remove('loi')});veHan(r,y)})}}
 const veTick=()=>$$('[data-ap]',M.el).forEach(o=>o.checked=!!M.pl()[+o.closest('.mon-r').dataset.i][o.dataset.ap]);
-const veHan=(r,x)=>{const b=$('.mon-han span',r);b.textContent=hanDong(x);b.className=hanMo(x)?'co':'';const c=$('.mon-can',r);c.textContent=canDate(x)};
+const veHan=(r,x)=>{$('.mon-han',r).innerHTML=hanDong(x);const c=$('.mon-can',r);c.textContent=canDate(x)};
 const veTT=(r,x)=>{$('.tt-nut',r).textContent=x.tc.join(', ');$('.tt-nut',r).title=x.tc.join(', ');$$('.tt-ds button',r).forEach((b,i)=>b.setAttribute('aria-checked',x.tc.includes(TC[i])));$('.sao',r).hidden=!canGC(x);if(!canGC(x))$('[data-f=gc]',r).classList.remove('loi')};
 const veMa=()=>$$('.mon-ma',M.el).forEach((e,i)=>{const m=M.chung?maXem(M.ten(),M.pl()[i].n,M.pl(),M.ma?.()).split(' · ')[0]:'';e.textContent=m;e.hidden=!/^SP-/.test(m)});
-const tomLai=()=>{const ds=M.pl();$('#plTong',M.el).innerHTML=`<div><span>Sản phẩm thực tế</span><b>${tong(ds)}</b></div><div><span>Phân loại</span><b>${new Set(ds.map(x=>bo(x.n.trim())).filter(Boolean)).size}</b></div>`;M.doi()};
+const tomLai=()=>{const ds=M.pl();$('#plTong',M.el).innerHTML=`<div><span>Số lượng</span><b>${tong(ds)}</b></div><div><span>Phân loại</span><b>${new Set(ds.map(x=>bo(x.n.trim())).filter(Boolean)).size}</b></div>`;M.doi()};
 const tick=a=>`<label class="mon-ap"><input type="checkbox" data-ap="${a}"><span>Áp dụng cho tất cả</span></label>`;
 function veDs(){const d=$('#plDs',M.el),ds=M.pl();
  d.innerHTML=ds.map((x,i)=>`<div class="mon-r" data-i="${i}"><div class="mon-t"><b>${so(i+1)}</b><span class="mon-ma" hidden></span><button type="button" class="ro-x" data-m="bo" aria-label="Bỏ dòng này" title="Bỏ dòng này">×</button></div>
@@ -195,7 +195,7 @@ function veDs(){const d=$('#plDs',M.el),ds=M.pl();
  <label><span>Ghi chú tình trạng <i class="sao" hidden>*</i></span><input class="ro-i" data-f="gc" value="${t(x.gc||'')}" placeholder="vd: móp góc hộp"></label></div>
  <div class="l3"><div><span>${MO}</span>${oNgay(`data-f="mo" aria-label="${MO}"`,x.mo||'')}</div>
  <div><span>Thời hạn sau mở (PAO)</span><span class="ro-pao"><input class="ro-i" data-f="pao" inputmode="numeric" placeholder="Nếu có" value="${t(x.pao||'')}" aria-label="Thời hạn sau mở"><select class="ro-i" data-f="dv" aria-label="Đơn vị thời hạn">${DV.map(k=>`<option${k===(x.dv||'tháng')?' selected':''}>${k}</option>`).join('')}</select></span></div></div>
- <div class="mon-duoi"><p class="mon-han">Hạn sau mở: <span></span></p>${tick('aM')}</div></div>`).join('');
+ <div class="mon-duoi"><p class="mon-han"></p>${tick('aM')}</div></div>`).join('');
  $$('.mon-r',d).forEach((r,i)=>{veHan(r,ds[i]);veTT(r,ds[i])});veTick();veMa();tomLai()}
 // dòng mới chép HSD và PAO của dòng trước (đang tick áp dụng cho tất cả thì chép cả ngày mở), còn lại để trống
 const dongMoi=x=>({n:'',q:1,tc:[TC[0]],gc:'',hsd:x?.hsd||'',pao:x?.pao||'',dv:x?.dv||'tháng',mo:''});
@@ -289,7 +289,8 @@ function sau(u,q){
   if(!P||P.l!==l){Q={};P={l,ro:coRo&&roi(coRo)?roi(coRo).id:''}}
   if(q&&q.get('lay'))Q['SP-0301-02|'+TT[0]]=+q.get('lay');
   const d=cho('<div id="roChon"></div>',e);e.style.display='none';chonMon();setTimeout(tomXuat,0);return}
- if(/\/(units|tags)$/.test(u)){const tb=$('table',V);if(!tb)return;
+ if(/\/(units|tags)$/.test(u)){// nhập hàng không thẻ nằm trong form Gắn thẻ (nút Không thẻ) nên trang Đơn vị chỉ còn nút Gắn thẻ
+  $$('a,button',V).filter(e=>/^Nhập hàng không thẻ$/.test(chu(e))).forEach(e=>e.remove());const tb=$('table',V);if(!tb)return;
   S.ro.forEach(r=>hang(tb,{'Sản phẩm':oTen(r.ten+' · '+r.id,r.epc+' · '+mon(r).length+' món con, bấm để xem'),'Trạng thái':`<span class="rfc">${trangThai(r)}</span>`,'Kho':'Kho Lucky','PIC chính':'LUCKY','Phân loại':mon(r).map(i=>t(tenMon(r,i))).join(', '),'Thương hiệu':[...new Set(mon(r).map(i=>hieu(r.ten2[i].sp)))].join(', '),'Đơn vị':`<b>${tong(r.kho)} món</b>`,'Ghi chú tình trạng':`${tong(r.kho,x=>x.tt===TT[0])} nguyên seal, ${tong(r.kho,x=>x.tt===TT[1])} đã dùng`,'Người gán':t(r.ls.at(-1).ai),'Thao tác':'<span class="rfc ro-mui">›</span>'},'moro|'+r.id));
   const h=$('h1',V)?.parentElement,c=h&&$$('p,span',h).find(x=>/thẻ đã gán|\d+ thẻ/.test(chu(x)));if(c&&!/trong nhóm/.test(c.textContent))c.textContent+=` · ${S.ro.reduce((a,r)=>a+tong(r.kho),0)} món trong ${S.ro.length} nhóm`;return}
  if(/\/audit$/.test(u)){const tb=$('table',V);if(tb)nhatKy().forEach(({r,x,n},i)=>hang(tb,{'Thời gian':`<b style="font-weight:400">${x.t}</b><br><small>${x.den===KHO?'vào kho':x.tu===KHO?'ra kho':'tồn không đổi'}</small>`,'Người':`<b style="font-weight:500">${t(x.ai)}</b>`,'Nội dung':`<div class="rfc"><b style="font-weight:500">Nhóm thẻ chung · ${x.nv}</b><small>${t(r.ten)} · ${r.id}</small></div>`,'Yêu cầu':`<div class="rfc"><details class="ro-dt"${i?'':' open'}><summary>${n} món: ${t(x.tu)} → ${t(x.den)}</summary>${bangCt(r,x)}</details></div>`}));return}
@@ -433,9 +434,9 @@ main>.rfc{display:grid;gap:16px}.rfc *{box-sizing:border-box}.rfc svg{display:bl
 .mon-t{display:flex;align-items:center;gap:8px;min-height:30px}.mon-t b{font-weight:600;color:var(--mu);font-variant-numeric:tabular-nums}.mon-ma{padding:3px 10px;border-radius:8px;background:#f1eee9;font-size:13px;color:#3c444c}.mon-t .ro-x{margin:0 -8px 0 auto}
 .l1,.l2,.l3{display:grid;gap:12px;align-items:end}.l1{grid-template-columns:minmax(0,1fr) 84px 168px}.l2{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.l3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .l1>*,.l2>*,.l3>*{display:block!important;min-width:0;margin:0!important;font-weight:400}.l1>*>span:first-child,.l2>*>span:first-child,.l3>*>span:first-child{display:block;font-weight:500;font-size:14px;margin-bottom:6px;color:#15181b}
-.mon-duoi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:4px 12px;margin-top:-4px!important}.mon-duoi p{flex:1 1 180px}.mon-can{color:#c4291c;font-size:14px}.mon-can:empty{flex:1 1 0}
+.mon-duoi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:4px 12px;margin-top:-4px!important}.mon-duoi p{flex:1 1 180px}.mon-can{color:#c4291c;font-size:14px}.mon-can:empty,.mon-han:empty{flex:1 1 0}
 .mon .mon-ap{display:inline-flex!important;align-items:center;gap:7px;margin:0 0 0 auto;font-size:13px;font-weight:400;cursor:pointer;white-space:nowrap}.mon-ap input{width:16px;height:16px;margin:0;accent-color:#15181b;cursor:pointer}
-.ro-pao{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}.mon-han{font-size:13px;color:var(--mu)}.mon-han .co{font-weight:500;color:#15181b}
+.ro-pao{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}.mon-han{font-size:13px;color:var(--mu)}.mon-han b{font-weight:500;color:#15181b}
 .tt{position:relative}.tt-nut{display:block;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:28px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2359616a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/16px}.tt-nut[aria-expanded=true]{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
 .tt-ds{position:absolute;left:0;top:calc(100% + 4px);z-index:20;width:max(100%,220px);padding:6px;border:1px solid var(--li);border-radius:12px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.16)}.tt-ds button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:6px 10px;border:0;border-radius:8px;background:none;font:400 14px Roboto,sans-serif;color:#15181b;text-align:left;cursor:pointer}.tt-ds button:hover{background:#f5f4f0}.tt-ds button[aria-checked=true]{background:#fff3c9;font-weight:500}
 .tt-ds i{flex:none;width:18px;height:18px;border:1px solid #cdd2d7;border-radius:5px;background:#fff}.tt-ds [aria-checked=true] i{border-color:#15181b;background:#15181b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}

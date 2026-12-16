@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BK HUB – Prototype</title>
-<link rel="stylesheet" href="bk-hub.css?v=0e850471">
+<link rel="stylesheet" href="bk-hub.css?v=23e81092">
 <style>
 /* phần riêng của prototype; giao diện nằm ở bk-hub.css (lấy từ hệ thống) */
 #cho{position:fixed;inset:0;display:grid;place-items:center;font:14px Roboto,sans-serif;color:#6B7280;background:#F5F3EE}
@@ -35,7 +35,7 @@ const root=$('#root'),lop=$('#lop');
 const DL={};                 // dữ liệu đã giải nén theo vai
 let R=null,vai='',tr=null,trU='',khungDang='',moBoi=null,moKey='',doiDang=null,luot=0;
 
-function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=0e850471';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
+function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=23e81092';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
 async function nap(v){
  if(DL[v])return DL[v];
  if(!(window.BK&&BK[v]))await napFile(v);
@@ -137,6 +137,8 @@ function formThe(q){
  if(!laForm())return;
  if(q){PL=[];coSP=false;const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'));RO.dat(q)}
  const V=vung();
+ // bỏ tiêu đề "Thẻ từ Web" và câu giới thiệu phiên quét
+ $$('p',V).find(e=>/đã (mở phiên|quét)/.test(e.textContent))?.closest('.mb-4').remove();
  $$('label',V).find(e=>chu(e)==='Tự lưu')?.closest('.rounded-md').classList.add('tu-luu');
  const o=$$('input',V).find(e=>/30ml|size, màu/i.test(e.placeholder));
  if(o){const f=o.closest('[data-slot=field]'),nut=$$('button',V).find(b=>chu(b).includes('Thêm vào album'));
@@ -159,7 +161,6 @@ const vePL=()=>{if($('#plDs'))khungPL()};
 const ddSP=k=>{const d=$$('dl dt',vung()).find(d=>chu(d)===k);return d?chu(d.nextElementSibling).replace(/^—$/,''):''},tenSPChon=()=>coSP?ddSP('Tên sản phẩm'):'';
 function veThe(){const d=$('[data-epc-list]',vung());if(!d)return;
  const h=d.previousElementSibling,chung=RO.kieu()==='chung';if(h)h.textContent=chung?RO.tieuDe():`Đang gán thông tin cho ${THE.length} thẻ`;
- $$('p',vung()).forEach(p=>{if(/đã (mở phiên|quét)/.test(p.textContent)){p.dataset.goc??=p.textContent;p.textContent=THE.length?p.dataset.goc.replace(/đã mở phiên này.*?chưa có thẻ nào\./,chung?'đã quét thẻ của 1 nhóm.':`đã quét ${THE.length} thẻ cho một sản phẩm.`):p.dataset.goc}});
  d.innerHTML=THE.map((e,i)=>`<span class="inline-flex items-center gap-2 rounded-md bg-sidebar-accent px-2.5 py-1.5 text-small"><span>${e}</span><button type="button" data-bothe="${i}" aria-label="Bỏ thẻ ${e}">×</button></span>`).join('')
   +`<button type="button" data-quet class="inline-flex items-center rounded-md border border-dashed border-sidebar-border px-2.5 py-1.5 text-small text-sidebar-foreground/70" title="Chỉ có ở prototype: giả lập bóp cò máy quét">＋ Giả lập quét 1 thẻ</button>`;
  if(!chung&&RO.ds().length){const r=RO.ds()[0],b=$('[data-quet]',d).cloneNode();delete b.dataset.quet;b.dataset.quetro=r.id;b.textContent=`＋ Giả lập quét ${r.ten} (thẻ của nhóm)`;d.append(b)}
@@ -271,7 +272,7 @@ addEventListener('resize',()=>{if(lop.innerHTML)dat()});
 addEventListener('hashchange',mo);
 </script>
 <script src="xlsx-mini.js"></script>
-<script src="bk-hub-ro.js?v=0e850471"></script>
+<script src="bk-hub-ro.js?v=23e81092"></script>
 <script>mo()</script>
 </body>
 </html>
