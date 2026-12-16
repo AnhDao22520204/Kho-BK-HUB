@@ -94,6 +94,7 @@ const SONG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const RO_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.3v9.4L12 21l-8-4.3V7.3zM4 7.3l8 4.4 8-4.4M12 11.7V21M8 5.2l8 4.3"/></svg>';
 // 3 nút chọn cách gán thẻ, web và máy quét dùng chung; gan(khoá, tham số, thứ tự) trả về thuộc tính bấm của từng nút
 const KIEU=[['rieng','','Thẻ riêng','1 sản phẩm / 1 thẻ','<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7.5 9.5v5M10.5 9.5v5M13.5 9.5v5M16.5 9.5v5"/>'],['chung','1','Thẻ chung','1 nhóm / 1 thẻ','<path d="M12 3l8 4.3v9.4L12 21l-8-4.3V7.3zM4 7.3l8 4.4 8-4.4M12 11.7V21"/>'],['khongthe','khong','Không thẻ','Nhập thủ công','<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 3h6v3.5H9zM9 11h6M9 15h6"/>']];
+const hinhKieu=k=>KIEU.find(x=>x[0]===k)[4];
 const nutKieu=(k,gan)=>KIEU.map(([m,a,ten,g,ic],i)=>`<button type="button" role="radio" aria-checked="${k===m}" ${gan(m,a,i)} class="${k===m?'on':''}"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="kt"><b>${ten}</b><small>${g}</small></span><span class="kr"></span></button>`).join('');
 const vun=(a,b)=>`<div class="ro-vun"><button type="button" data-ro="di|${a[0]}" aria-label="Quay lại">‹</button><a data-ro="di|${a[0]}">${a[1]}</a><em>›</em><b>${t(b)}</b></div>`;
 const bangCt=(r,x,gon)=>gon?x.ct.map(c=>`${t(tenMon(r,c.it))} · ${hienTT(c)} × ${c.q}${c.gc?` (${t(c.gc)})`:''}`).join('<br>'):`<table class="ro-t ro-ct"><thead><tr><th>Mã món con</th><th>Phân loại</th><th>Tình trạng</th><th class="n">Số lượng</th></tr></thead><tbody>${x.ct.map(c=>`<tr><td>${c.it}</td><td><b>${t(tenMon(r,c.it))}</b></td><td>${hienTT(c)}${c.gc?`<small>${t(c.gc)}</small>`:''}</td><td class="n">${c.q}</td></tr>`).join('')}</tbody></table>`;
@@ -343,6 +344,8 @@ function sau(u,q){
  if(/\/(waiting|tags)\/(new|untagged)$/.test(u)){const f=$('form',V);if(!f)return;
   // 1 form dùng chung, 3 nút chọn cách gán thẻ; phần khác nhau chỉ là thẻ, Phân loại và Tình trạng
   const k=kieu(),c=k==='chung',d=cho(`<div class="rfc ro-kieu" role="radiogroup" aria-label="Cách gán thẻ">${nutKieu(k,(m,a)=>`data-ro="kieu|${a}"`)}</div>`,f,true);
+  // icon trên dải đen giống icon của nút đang chọn
+  const bi=$$('.size-12 svg',V).find(s=>s.parentElement.classList.contains('bg-sidebar-primary'));if(bi){bi.innerHTML=hinhKieu(k);bi.setAttribute('stroke-width','1.8');bi.setAttribute('stroke-linecap','round');bi.setAttribute('stroke-linejoin','round')}
   if(q&&!GIU)NHAN='';ghiNhan();if(q&&GIU)traLai();
   d.style.marginBottom='0';if(q&&c&&q.get('mau')&&tr.a['@sp']){coSP=true;doi(tr.a['@sp'][1],'@sp');ghiSP(MAU.sp);const kv=oKhuVuc();if(kv)kv.selectedIndex=1;kiemThe()}return}
  if(/\/search$/.test(u)){const o=$$('input,textarea',V).filter(i=>/^EPC/.test(i.ariaLabel||'')),the_=$$('main>div',root).filter(x=>/EPC/.test(chu(x)))[1];
@@ -525,5 +528,5 @@ main>.rfc{display:grid;gap:16px}.rfc *{box-sizing:border-box}.rfc svg{display:bl
  .ro-t thead{display:none}.ro-t,.ro-t tbody,.ro-t tfoot{display:block}.ro-t tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px 0;border-bottom:1px solid #efece6}.ro-t td{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0;border:0;text-align:right}.ro-t td:first-child{grid-column:1/-1;display:block;text-align:left}.ro-t td[data-l]:not(:first-child):before{content:attr(data-l);color:var(--mu);font-size:12.5px;text-align:left}.ro-t td[data-l^="Hạn"],.ro-t td[data-l="Tình trạng"],.ro-t td[data-l="Đang ở"],.ro-t td[data-l="Nhóm"],.ro-t td:has(.ro-st),.ro-t td:has(.ro-h){grid-column:1/-1}.ro-t tfoot tr{border:0;padding:8px}.ro-t tfoot td:not(:first-child){display:none}
  .ro-cuoi>span{width:100%}.ro-cuoi .ro-b{flex:1}.ro-toi{padding:14px}.ro-gl .ro-b{white-space:normal;text-align:left}}
 `;document.head.append(st);
-window.RO={dsMon,nutKieu,themDong,thieuMon,nhanHan,tongMon:()=>tong(M?.pl()||[]),dongMoi,quetNhom,sau,trang,menu,bangMon,roi,canh,nut,trangThai,ds:()=>S.ro,tong,ngoai,mon,dong:dongHop,tenMon,KV,TT,SP,MAU,kieu,dat,quet,tieuDe,banner,baoRo,maXem,nhap,epcMoi,cu:()=>cu};
+window.RO={dsMon,nutKieu,hinhKieu,themDong,thieuMon,nhanHan,tongMon:()=>tong(M?.pl()||[]),dongMoi,quetNhom,sau,trang,menu,bangMon,roi,canh,nut,trangThai,ds:()=>S.ro,tong,ngoai,mon,dong:dongHop,tenMon,KV,TT,SP,MAU,kieu,dat,quet,tieuDe,banner,baoRo,maXem,nhap,epcMoi,cu:()=>cu};
 })();

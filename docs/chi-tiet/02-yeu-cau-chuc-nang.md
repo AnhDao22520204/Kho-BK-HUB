@@ -257,7 +257,7 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Với hai cách này, mục *Tình trạng nhận* và *Hạn dùng* chung của form được ẩn vì đã nhập ở từng dòng. Không thẻ: ô *Số lượng* ở đầu form tự cộng từ các dòng.
 - Ngày giờ nhận, mã vận đơn, khu vực, mục đích sử dụng nhập **một lần cho cả đợt**.
 - Trang Đơn vị chỉ có một nút *Gắn thẻ*; nhập hàng không thẻ thì vào form đó rồi chọn *Không thẻ*.
-- Đầu form không có tiêu đề *Thẻ từ Web* và câu giới thiệu phiên quét; 3 nút chọn cách gán thẻ nằm trên cùng. Dải đen không có nút *Chọn lại thẻ* và *Quay lại*; muốn thoát thì bấm *Hủy* hoặc mũi tên ở đầu trang.
+- Đầu form không có tiêu đề *Thẻ từ Web* và câu giới thiệu phiên quét; 3 nút chọn cách gán thẻ nằm trên cùng. Biểu tượng trên dải đen giống biểu tượng của nút đang chọn. Dải đen không có nút *Chọn lại thẻ* và *Quay lại*; muốn thoát thì bấm *Hủy* hoặc mũi tên ở đầu trang.
 - Mỗi dòng xếp 3 hàng: Phân loại, Số lượng; Tình trạng, Ghi chú tình trạng; HSD, Ngày mở bao bì / bóc seal, PAO.
 - Danh sách này tên là *Sản phẩm con*. Mỗi sản phẩm con có chỗ *Thêm ảnh* (không bắt buộc, tối đa 12 ảnh): chụp hoặc chọn nhiều ảnh một lần, bấm ảnh để xem lớn, bấm × để bỏ. Ảnh lưu theo mã sản phẩm con và hiện ở chi tiết nhóm.
 - Đầu các khối Nhận hàng, Tình trạng nhận, Hạn dùng là biểu tượng, không đánh số.
