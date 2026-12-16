@@ -131,6 +131,21 @@ Mang 2 cây ra Stu 2, hôm sau chỉ mang về 1 cây đã dùng.
 
 Cây còn lại vẫn nằm ở phiếu. Nếu tìm không ra thì bấm Báo thất lạc ngay trong phiếu, hệ thống chỉ trừ đúng 1 cây.
 
+### Ví dụ 6: cùng một loại nhưng nhiều tình trạng
+
+Hộp son còn 17 cây, có cây nguyên seal, cây móp hộp, cây đã mở, cây đã thử. Khi tạo phiếu xuất, mỗi tình trạng là **một dòng riêng**, kèm ghi chú, để chọn đúng cây cần lấy.
+
+![Chọn món theo từng tình trạng khi tạo phiếu xuất](anh/dv-chon-tinh-trang.png)
+
+| Cần gì | Chọn dòng nào |
+|---|---|
+| Lên live, cần hàng đẹp | Son hồng, Nguyên seal |
+| Thoa thử màu trên da | Son hồng, Đã dùng thử (Đã thử màu) |
+| Tặng cho nhân viên | Son hồng, Móp / xước vỏ hộp (Móp góc hộp) |
+| Thanh lý | Son cam, Hư hỏng (Gãy thân son) |
+
+Một cây có thể có nhiều tình trạng cùng lúc, ví dụ Son đỏ vừa Đã dùng thử vừa Thiếu phụ kiện (Mất nắp). Các tình trạng đó nằm chung trên một dòng.
+
 ### Một món và một nhóm khác nhau chỗ nào
 
 | | Một món | Một nhóm |
