@@ -48,6 +48,17 @@ svg.recharts-surface{max-width:100%}
 #mm .dau{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 16px;font-weight:600}
 #mm .dau button{width:32px;height:32px;font-size:20px;line-height:1}
 #mm nav{display:flex!important;flex-direction:column;gap:4px}
+/* thanh điều hướng dưới của máy quét, chỉ hiện khi ?may=1 */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:50;box-sizing:border-box;height:calc(58px + env(safe-area-inset-bottom));display:grid;grid-template:100%/repeat(5,minmax(0,1fr));background:#1C1D21;padding:0 2px env(safe-area-inset-bottom);font-family:'Roboto',sans-serif}
+.tabbar a{min-height:0;margin:0;border-radius:0;background:none!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:0 0 8px;color:#9CA3AF;text-decoration:none;font-size:11px;line-height:14px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabbar a span.tb-ic{color:inherit;background:none;border-radius:0;display:grid;place-items:center;width:24px;height:24px}
+.tabbar a svg{width:22px;height:22px}
+.tabbar a.on{color:#fff;font-weight:600}
+.tabbar a.on span.tb-ic{color:#F5C400}
+.tabbar a.scan .ring{width:46px;height:46px;flex:none;border-radius:50%;background:#F5C400;border:3px solid #1C1D21;color:#111;display:grid;place-items:center;margin-bottom:-3px;transition:transform .1s}
+.tabbar a.scan .ring svg{width:24px;height:24px}
+.tabbar a.scan:active .ring{transform:scale(.94)}
+body:not(.may) .tabbar{display:none}@media(min-width:768px){.tabbar{display:none}}
 /* app máy quét (?may=1): danh sách thành thẻ dọc, bộ lọc gom vào một nút. Bản web trên điện thoại giữ như hệ thống */
 .nut-loc{display:none}
 @media(max-width:767px){
@@ -71,33 +82,92 @@ svg.recharts-surface{max-width:100%}
 .may .loc-an [data-slot=input-group]{height:36px;border-radius:10px}.may .loc-an input{font-size:13px!important;padding-left:12px!important;padding-right:4px!important;text-overflow:ellipsis}.may .loc-an [data-slot=input-group] *{font-size:13px}.may .loc-an [data-slot=input-group]>:not(input){padding-left:0!important;padding-right:10px!important;margin:0!important}
 /* nút hàng loạt: chỉ hiện khi đã chọn ít nhất 1 dòng, nằm ở đáy */
 .may main:not(:has(tbody [data-slot=checkbox][aria-checked=true])) .thanh-chon,.may .thanh-chon:not(:has(button:enabled)){display:none!important}
-.may .thanh-chon{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;margin:0!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom));overflow-x:auto;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.may .thanh-chon{position:fixed;left:0;right:0;z-index:40;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;margin:0!important;padding:10px 12px 16px;overflow-x:auto;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.may main{padding-bottom:84px}.may .thanh-chon,.may .may-form .day-nut{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:16px}.may .sticky.bottom-0{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:16px}.may #tb{bottom:134px}
 .may .thanh-chon *{flex-shrink:0;white-space:nowrap}.may .thanh-chon>div{display:flex!important;flex-wrap:nowrap!important;gap:8px;align-items:center}
 .may main:has(tbody [data-slot=checkbox][aria-checked=true]){padding-bottom:76px}
-/* bảng thành thẻ */
+/* bảng thành thẻ: mỗi dòng một thẻ rời, ảnh bên trái, tên nổi nhất, thông tin phụ thẳng một cột */
 .may .bang-the{display:block;width:100%!important;min-width:0!important}
 .may .bang-the :is(thead,tbody){display:block}
 .may .bang-the thead tr{display:flex;align-items:center;gap:10px;padding:8px 12px}
-.may .bang-the thead th{display:none}.may .bang-the thead :is(.c-tich,.c-chinh){display:block;position:static!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;padding:0!important;border:0!important;text-align:left;background:none!important}
-.may .bang-the tbody tr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px}
-.may .bang-the tbody td{display:block;position:static!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;white-space:normal!important;text-align:left;background:none!important;font-size:13px;overflow-wrap:anywhere}
-.may .bang-the tbody td[data-l]:before{content:attr(data-l);display:block;margin-bottom:1px;color:#6B7280;font-size:11px;font-weight:400}
+.may .bang-the thead th{display:none}.may .bang-the thead :is(.c-tich,.c-chinh){display:block;position:static!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;padding:0!important;border:0!important;text-align:left;background:none!important;font-size:12px}
+.may .bang-the tbody tr{--le:12px;position:relative;display:flex;flex-wrap:wrap;gap:4px 14px;padding:12px 12px 12px var(--le)}
+.may .bang-the tbody .co-tich{--le:42px}.may .bang-the tbody .co-anh{--le:64px}.may .bang-the tbody .co-tich.co-anh{--le:92px}
+.may .bang-the .anh-the{position:absolute;top:12px;left:calc(var(--le) - 52px);width:42px!important;height:42px!important;border-radius:10px}
+.may .bang-the tbody td{display:block;position:static!important;flex:0 0 100%;width:auto!important;min-width:0!important;max-width:100%!important;padding:0!important;border:0!important;white-space:normal!important;text-align:left;background:none!important;font-size:12.5px;line-height:18px;overflow-wrap:anywhere}
+.may .bang-the tbody .c-chinh{margin-bottom:2px}.may .bang-the .c-chinh>div{width:auto!important;min-width:0!important;max-width:none!important}
+.may .bang-the .c-chinh :is(.font-semibold,.truncate:first-child):not(.font-mono,.rounded-sm){font-size:14px;line-height:19px;font-weight:600}
+.may .bang-the .c-chinh .font-mono{font-size:12px;letter-spacing:-.2px}.may .bang-the .c-chinh .ma-dai{display:none}
+.may .bang-the tbody .c-o{display:grid;grid-template-columns:74px minmax(0,1fr);gap:0 8px}
+.may .bang-the tbody td[data-l]:before{content:attr(data-l);color:#8A8F98;font-size:12px;font-weight:400}
+.may .bang-the tbody .c-tu{display:block;flex:0 0 auto}.may .bang-the tbody .c-tu:before{content:none!important}.may .bang-the tbody .c-dau{order:-1;flex-basis:100%}.may .bang-the tbody .c-chinh{order:-2}
 .may .bang-the tbody :is(.c-an,.c-trong){display:none}
-.may .bang-the tbody .c-tich{position:absolute!important;left:12px;top:10px}
-.may .bang-the tbody :is(.c-chinh,.c-rong,.c-nut,td[colspan]){grid-column:1/-1}
-.may .bang-the .co-tich .c-chinh{padding-left:28px!important}.may .bang-the .co-cham .c-chinh{padding-right:40px!important}
-.may .bang-the .c-chinh>div{width:auto!important;min-width:0!important;max-width:none!important}
-.may .bang-the .co-cham .c-nut{position:absolute!important;right:6px;top:8px}
+.may .bang-the tbody td{z-index:auto!important}.may .bang-the tbody :is(.c-tich,.c-nut){z-index:2!important}.may .bang-the tbody .c-tich{position:absolute!important;left:12px;top:12px}
+.may .bang-the .co-cham .c-chinh{padding-right:28px!important}
+.may .bang-the .co-cham .c-nut{position:absolute!important;right:4px;top:6px}
 .may .bang-the .c-nut>div{justify-content:flex-start!important;flex-wrap:wrap}
 .may .bang-the td:not(.c-chinh) .size-12{display:none}
-/* nhãn nằm cùng hàng với giá trị; cột tự nói lên nghĩa (trạng thái, mục đích, lý do) thì không cần nhãn */
-.may .bang-the tbody td{z-index:auto!important}.may .bang-the tbody .c-tich{z-index:2!important}.may .bang-the :is(td,th).c-chinh:is(:before,:after){display:none!important}.may .bang-the .pinned-edge-line{box-shadow:none!important;background-image:none!important}
-.may .bang-the tbody td.c-o{display:flex;gap:6px;align-items:baseline}.may .bang-the tbody td.c-o:before{flex:none;margin:0}.may .bang-the .c-o>.gt{min-width:0}
-.may .bang-the tbody .c-tu:before{display:none!important}.may .bang-the tbody .c-dau{order:1}.may .bang-the tbody .c-chinh{order:0}.may .bang-the tbody .c-o:not(.c-dau){order:2}.may .bang-the tbody .c-nut{order:3}
-.may .bang-the tbody tr{gap:6px 12px;padding:10px 12px}.may .bang-the .c-chinh .text-micro.font-mono,.may .bang-the .c-chinh .font-mono.text-micro{display:none}
-.may .bang-the .ro-doi{display:flex!important;flex-wrap:wrap;gap:6px 4px;align-items:center}.may .bang-the .ro-doi>b{margin-right:8px;min-width:0;text-align:left}
+.may .bang-the tbody td[colspan]{padding:8px 0!important;text-align:center}
+.may .bang-the .ro-doi{display:inline-flex!important;flex-wrap:wrap;align-items:center;gap:4px 6px}.may .bang-the .ngoai-kho{margin-left:6px;color:#6B7280}.may .bang-the .ngoai-kho b{color:#15181b}
+/* Sản phẩm, Đơn vị: thông tin phụ ngắn nên nằm trên một dòng */
+.may .ds-samples .c-o,.may .ds-units .c-o:not(.c-dau){display:flex!important;flex:0 0 auto!important;gap:4px;color:#6B7280}
+.may .ds-samples .c-o .gt *{font-size:12.5px;font-weight:600;color:#15181b}
+.may .ds-samples .c-o[data-l="Tên shop"]{order:-1;flex-basis:100%!important}.may :is(.ds-samples .c-o[data-l="Tên shop"],.ds-units .c-o[data-l="Kho"]):before{content:none!important}
+.may .ds-units .c-o[data-l="Mục đích sử dụng"]{order:2}.may .ds-units .c-o:not(.c-dau) .gt *{padding:0!important;background:none!important;color:#6B7280;font-size:12.5px;font-weight:400}
+.may .bang-the .pinned-edge-line:after,.may .bang-the .pinned-edge-line:before{display:none!important}
+.may .bang-the .c-o .font-mono{font-size:12px;letter-spacing:-.3px}.may .may-ct .bang-the tbody .c-o{grid-template-columns:112px minmax(0,1fr)}
+.may .ds-shipments .c-dau{flex-basis:auto!important}.may .ds-shipments .c-tu{line-height:22px}
 .may main>.mb-4:first-child{margin-bottom:10px;flex-wrap:nowrap;align-items:center}.may main>.mb-4:first-child>:first-child{min-width:0}.may main>.mb-4:first-child>:last-child{flex:none}
+.may main>.mb-4:first-child>:only-child{flex:1 1 auto}
 .may main>.mb-4:first-child h1{font-size:18px;line-height:1.25}.may main>.mb-4:first-child h1>span{display:block;margin:2px 0 0;font-size:12px}.may main>.mb-4:first-child p{display:none}
+/* Khoản mượn, Vận chuyển: 3 dòng ngắn, không chia cột nhãn và giá trị */
+.may :is(.ds-loans,.ds-shipments) .c-o:not(.c-dau){display:block!important;flex:0 0 100%!important;color:#6B7280}
+.may :is(.ds-loans,.ds-shipments) .c-o[data-l]:before{margin-right:5px}
+.may :is(.ds-loans,.ds-shipments) .c-o:is([data-l="Đơn vị"],[data-l="Vị trí"],[data-l="Người mượn"],[data-l="Người nhận"]):before{content:none!important}
+.may :is(.ds-loans,.ds-shipments) .c-o .gt,.may :is(.ds-loans,.ds-shipments) .c-o .gt :not(.rounded-pill,.rounded-full,svg,svg *,.size-12){display:inline!important;font-size:12.5px;white-space:normal}
+.may :is(.ds-loans,.ds-shipments) .c-o:not(.c-dau) .gt :is(.text-caption,.text-xs):not(.rounded-pill,.rounded-full):before{content:" · "}
+.may :is(.ds-loans,.ds-shipments) .c-o:not(.c-dau) .gt *{color:inherit}.may :is(.ds-loans,.ds-shipments) .c-o .gt .text-background{color:#fff!important}
+.may :is(.ds-loans,.ds-shipments) .c-o:is([data-l="Người mượn"],[data-l="Người nhận"]) .gt :not(.text-caption,.text-xs){color:#15181b}
+/* Xuất studio: nhãn dạng viên xám, các dòng cách nhau bằng kẻ mảnh, Hạn và Ghi chú là 2 ô ở cuối thẻ */
+.may .bang-the.ds-studio-checkouts tbody tr{--le:12px;gap:0 8px;padding:12px}
+.may .bang-the.ds-studio-checkouts tbody .c-chinh{min-height:46px;margin:0 0 10px;padding-left:58px!important}
+.may .bang-the.ds-studio-checkouts .anh-the{left:42px;width:46px!important;height:46px!important}.may .bang-the.ds-studio-checkouts tr:not(.co-tich) .anh-the{left:12px}
+.may .bang-the.ds-studio-checkouts tbody .co-tich .c-chinh{padding-left:88px!important}.may .bang-the.ds-studio-checkouts .c-chinh>div{min-height:46px}.may .bang-the.ds-studio-checkouts .c-chinh .text-caption{font-size:12.5px;margin-top:1px}
+.may .bang-the.ds-studio-checkouts tbody .co-cham .c-chinh{padding-right:40px!important}.may .bang-the.ds-studio-checkouts .co-cham .c-nut{right:10px;top:12px}.may .bang-the.ds-studio-checkouts .co-cham .c-nut button{width:34px;height:34px;border-radius:9px;background:#FFF1C2;color:#15181b}
+.may .bang-the.ds-studio-checkouts tbody .c-o{display:flex!important;align-items:flex-start;gap:8px;flex:0 0 100%;padding:8px 0!important;line-height:20px}
+.may .bang-the.ds-studio-checkouts tbody .c-o[data-l]:before{flex:none;padding:0 8px;border-radius:6px;background:#F1EFEA;color:#6B7280;font-size:11.5px;line-height:20px}
+.may .bang-the.ds-studio-checkouts tbody .c-dau{order:0!important;padding:0 0 8px!important}
+.may .bang-the.ds-studio-checkouts tbody .c-o[data-l="Đơn vị"]{order:1;padding-top:0!important}.may .bang-the.ds-studio-checkouts .c-o[data-l="Đơn vị"] .font-mono{font-size:13px;letter-spacing:-.2px;font-weight:600;color:#15181b}.may .bang-the.ds-studio-checkouts .c-o[data-l="Đơn vị"] .text-caption{font-size:12.5px;color:#4B5563}
+.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Vị trí"],[data-l="Ra từ"],[data-l="Mang về lúc"],[data-l="Báo thất lạc lúc"]){order:2;border-top:1px solid #EEECE7!important}.may .bang-the.ds-studio-checkouts .c-o:is([data-l="Ra từ"],[data-l="Mang về lúc"],[data-l="Báo thất lạc lúc"]) .gt>div{display:flex;flex-wrap:wrap;gap:0 8px}.may .bang-the.ds-studio-checkouts .c-o:is([data-l="Ra từ"],[data-l="Mang về lúc"],[data-l="Báo thất lạc lúc"]) .tabular-nums{font-weight:600;color:#15181b}
+.may .bang-the.ds-studio-checkouts .c-o:is([data-l="Ra từ"],[data-l="Mang về lúc"],[data-l="Báo thất lạc lúc"]) .text-caption{font-size:12.5px;line-height:20px;color:#4B5563}.may .bang-the.ds-studio-checkouts .c-o:is([data-l="Ra từ"],[data-l="Mang về lúc"],[data-l="Báo thất lạc lúc"]) .tabular-nums+.text-caption:before{content:"";display:inline-block;width:1px;height:11px;margin-right:8px;background:#D6D3CC;vertical-align:-1px}
+.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Hạn"],[data-l="Ghi chú"]){order:3;display:block!important;flex:1 1 calc(50% - 4px);margin-top:2px;padding:7px 10px!important;border-radius:9px;background:#F7F6F3!important}
+.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Hạn"],[data-l="Ghi chú"]):before{display:block;padding:0;background:none;line-height:16px}.may .bang-the.ds-studio-checkouts .c-o:is([data-l="Hạn"],[data-l="Ghi chú"]) .gt,.may .bang-the.ds-studio-checkouts .c-o:is([data-l="Hạn"],[data-l="Ghi chú"]) .gt *{font-size:13px;font-weight:600;color:#15181b;white-space:normal}
+.may .ds-loans tbody .c-dau{order:1!important;flex:0 0 auto!important}.may .ds-loans .c-o[data-l="Hạn trả"]{order:1;flex:0 0 auto!important;line-height:22px}.may .ds-loans .c-o[data-l="Người mượn"]{order:2}
+.may .ds-shipments .c-dau{position:absolute!important;right:12px;top:10px}.may .ds-shipments .co-cham .c-dau{right:40px}.may .ds-shipments .c-chinh{padding-right:130px!important}
+.may .ds-shipments .c-o:is([data-l="Người nhận"],[data-l="Lý do"]){order:1;flex:0 1 auto!important;line-height:18px}.may .ds-shipments .c-o:is([data-l="Đơn vị"],[data-l="Tạo lúc"]){order:2}
+/* danh sách thẻ EPC trong trang chi tiết sản phẩm */
+.may .ds-the tbody tr:after{content:"";order:1;flex:0 0 100%;height:0;margin-top:-4px}
+.may .bang-the.ds-the tbody .c-o{display:flex!important;flex:0 0 auto!important;gap:4px;color:#6B7280}.may .ds-the .c-o .gt *{color:inherit}
+.may .ds-the .c-o[data-l="Trạng thái thẻ"],.may .ds-the .c-o[data-l="Mục đích sử dụng"]{order:0}.may .ds-the .c-o[data-l="Mục đích sử dụng"]{line-height:22px}.may .ds-the .c-o[data-l="Mục đích sử dụng"] .gt *{padding:0!important;border:0!important;background:none!important;font-size:12.5px;font-weight:400}
+.may .ds-the .c-o:is([data-l="Trạng thái sản phẩm"],[data-l="Lần quét gần nhất"],[data-l="Người gán"]){order:2}
+.may .ds-the .c-o[data-l]:before{content:none!important}.may .ds-the .c-o[data-l="Lần quét gần nhất"]:before{content:"Quét"!important}
+.may .ds-the .c-o[data-l="Trạng thái thẻ"] .text-success{color:#166534}.may .ds-the .c-o[data-l="Trạng thái thẻ"] .text-warn{color:#8A5A00}.may .ds-the .c-o[data-l="Trạng thái thẻ"] .text-danger{color:#B91C1C}
+.may .ro-loc{max-width:100%;overflow-x:auto;scrollbar-width:none}
+/* trang danh sách: bỏ khung lớn, từng thẻ đứng riêng */
+.may .khung-the,.may .khung-the :is([data-slot=card],[data-slot=card-content],[data-slot=table-container],div:has(>.bang-the)){padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;border-radius:0!important}
+.may .khung-the .bang-the thead tr{padding:2px 12px 8px;background:none!important;border:0!important}.may .khung-the .bang-the thead{background:none!important}
+.may .khung-the .bang-the tbody{display:grid;gap:8px}.may .khung-the .bang-the tbody tr{background:#fff;border:1px solid #E9E6DF!important;border-radius:12px}
+.may .khung-the .bang-the tbody tr:has([data-slot=checkbox][aria-checked=true]){border-color:#F5C400!important;background:#FFFCEF}
+/* Sản phẩm: một khung, mỗi sản phẩm một dòng có mũi tên, hai số Số đơn vị và Tồn kho ngăn bằng kẻ dọc */
+.may .dem-sp{align-self:center;color:#6B7280;font-size:12.5px;white-space:nowrap}
+.may .tim-sp input{padding-left:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px center;background-size:17px}
+.may .khung-the .bang-the.ds-samples thead tr{padding:4px 2px 8px}.may .khung-the .bang-the.ds-samples thead .c-chinh{flex:1}.may .khung-the .bang-the.ds-samples thead .c-chinh>span{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:400;color:#6B7280}.may .khung-the .bang-the.ds-samples thead button{color:#374151;min-height:28px}
+.may .khung-the .bang-the.ds-samples tbody{gap:0;overflow:hidden;background:#fff;border:1px solid #E9E6DF;border-radius:12px}
+.may .khung-the .bang-the.ds-samples tbody tr{--le:68px;gap:0;padding:12px 38px 12px var(--le);border:0!important;border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat right 10px center/18px!important}.may .khung-the .bang-the.ds-samples tbody tr+tr{border-top:1px solid #E9E6DF!important}
+.may .khung-the .bang-the.ds-samples .anh-the{left:12px;width:44px!important;height:44px!important;background:#F8F7F4;border:1px solid #E9E6DF}
+.may .khung-the .bang-the.ds-samples .c-o[data-l="Tên shop"]{font-size:12.5px;margin-bottom:8px}.may .khung-the .bang-the.ds-samples .c-o[data-l="Tên shop"] .gt,.may .khung-the .bang-the.ds-samples .c-o[data-l="Tên shop"] .gt *{font-weight:400;color:#6B7280}
+.may .khung-the .bang-the.ds-samples tbody .c-o:is([data-l="Số đơn vị"],[data-l="Tồn kho"]){flex:0 0 50%!important;align-items:baseline;gap:7px;line-height:20px}.may .khung-the .bang-the.ds-samples .c-o:is([data-l="Số đơn vị"],[data-l="Tồn kho"]) .gt *{font-size:15.5px;font-weight:700}
+.may .khung-the .bang-the.ds-samples tbody .c-o[data-l="Tồn kho"]{padding-left:14px!important;border-left:1px solid #E5E2DB!important}.may .khung-the .bang-the.ds-samples .het-kho .gt *{color:#9CA3AF!important}
 /* trang chi tiết: ảnh nhỏ đứng cạnh tên, mã EPC một dòng, ẩn dòng chưa có thông tin */
 .may .may-ct section.p-6{display:block;padding:12px}.may .may-ct section.p-6>.aspect-square{float:left;width:60px!important;height:60px;margin:0 12px 10px 0;border-radius:10px}
 .may .may-ct section.p-6 h2{font-size:15px;line-height:1.35}.may .may-ct section.p-6 h2+span{margin-top:4px}
@@ -105,17 +175,20 @@ svg.recharts-surface{max-width:100%}
 .may .may-ct section.p-6 .grid.py-4{padding-bottom:0}.may .may-ct section.p-6 .border-y .text-heading{font-size:15px}.may .may-ct section.p-6 .border-y>:has(.ro-doi,.ro-nhan){grid-column:1/-1}
 .may .may-ct section.p-5{padding:12px}.may .may-ct .border-dashed.py-2{padding-top:6px;padding-bottom:6px}
 .may .may-ct .trong,.may .may-ct section.p-6 .border-y.trong{display:none!important}.may .may-ct h1.text-title,.may .may-ct .text-title{font-size:17px}
-.may .may-ct section.bg-sidebar{padding:12px;gap:8px 12px}.may .may-ct section.bg-sidebar>.size-14{width:40px;height:40px;border-radius:10px;align-self:flex-start}.may .may-ct section.bg-sidebar>.size-14 svg{width:22px;height:22px}
-.may .may-ct section.bg-sidebar>.flex-1{flex:1 1 0;min-width:calc(100% - 52px)!important}.may .may-ct section.bg-sidebar .font-mono.text-heading{font-size:15px;letter-spacing:0;white-space:nowrap}
-.may .may-ct section.bg-sidebar .gap-x-5{column-gap:14px;row-gap:2px}
-.may .may-ct section.bg-sidebar>.items-end{width:100%;align-items:flex-start}.may .may-ct section.bg-sidebar>.items-end .rounded-pill.px-2\.5{background:#fff}
-.may .may-ct section.bg-sidebar .ro-doi{display:flex!important;flex-wrap:wrap;gap:6px 4px;align-items:center}.may .may-ct section.bg-sidebar .ro-doi>b{margin-right:8px;min-width:0}
+/* mã EPC đã có ở dòng đường dẫn đầu trang, nên khối đen còn một dải mỏng: trạng thái, ngày gán, người gán, lần quét */
+.may .may-ct section.bg-sidebar{padding:10px 12px;gap:5px 8px;align-items:center;background:#fff;color:#15181b;border:1px solid #E9E6DF}
+.may .may-ct section.bg-sidebar>.size-14,.may .may-ct section.bg-sidebar .font-mono.text-heading{display:none}
+.may .may-ct section.bg-sidebar>.flex-1{display:contents}.may .may-ct section.bg-sidebar>.flex-1>.text-caption:first-child{order:-2;font-size:0}.may .may-ct section.bg-sidebar>.flex-1>.text-caption:first-child:not(:has(span)){display:none}
+.may .may-ct section.bg-sidebar .text-micro{font-size:10px}.may .may-ct section.bg-sidebar>.items-end:has(.ro-doi){display:none}
+.may .may-ct section.bg-sidebar>.items-end{order:-1;align-items:flex-start}
+.may .may-ct section.bg-sidebar .gap-x-5{flex:0 0 100%;margin:0;column-gap:12px;row-gap:1px;color:#6B7280;font-size:12px}.may .may-ct section.bg-sidebar b{color:#15181b;font-weight:500}
+.may .may-ct section.bg-sidebar .ro-doi{display:flex!important;flex-wrap:wrap;gap:5px 4px;align-items:center}.may .may-ct section.bg-sidebar .ro-doi>b{margin-right:8px;min-width:0}
 /* thẻ, tiêu đề gọn hơn ở mọi trang */
 .may main:not(.la-gan) [data-slot=card]{gap:10px;padding-top:12px;padding-bottom:12px;border-radius:12px}.may main:not(.la-gan) [data-slot=card]>.px-4{padding-left:12px;padding-right:12px}
 .may main:not(.la-gan) [data-slot=card-title]{font-size:15px;line-height:1.35}.may main:not(.la-gan) [data-slot=card-header]{padding-bottom:0}
 /* form tạo phiếu: nút xác nhận luôn ở đáy, ô quét và nút Thêm cùng hàng */
-.may .may-form{padding-bottom:100px}.may .may-form .grid>*{min-width:0}.may .may-form .loi-dan{display:none}.may .may-form>h1{font-size:18px;margin-bottom:10px}
-.may .may-form .day-nut{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex!important;flex-wrap:wrap;gap:6px 8px;margin:0!important;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.may .may-form{padding-bottom:165px}.may .may-form .grid>*{min-width:0}.may .may-form .loi-dan{display:none}.may .may-form>h1{font-size:18px;margin-bottom:10px}
+.may .may-form .day-nut{position:fixed;left:0;right:0;z-index:40;display:flex!important;flex-wrap:wrap;gap:6px 8px;margin:0!important;padding:8px 12px 16px;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
 .may .may-form .day-nut>:is(span,p){flex:1 0 100%;font-size:12px;text-align:left}.may .may-form .day-nut>button{flex:1;height:42px}.may .may-form .day-nut>button:last-child{flex:2}
 .may .may-form .hang-epc{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
 .may .may-form .ro-trong button{white-space:normal;height:auto;min-height:36px}
@@ -126,6 +199,13 @@ svg.recharts-surface{max-width:100%}
 <body>
 <div id="root"></div>
 <div id="lop"></div>
+<nav class="tabbar" id="tn" aria-label="Điều hướng chính">
+ <a href="form-gan-the-rfid-mobile.html"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.1 6.1a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></svg></span>Gắn thẻ</a>
+ <a href="#/pic-phu/staff/mine/studio-checkouts?may=1"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9.5H3zM14 9.5h4l3 3.2V16h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg></span>Xuất studio</a>
+ <a class="scan" href="tra-the-mobile.html"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span>Tra thẻ</a>
+ <a href="#/pic-phu/staff/mine/loans?may=1"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4.5 14v4.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>Khoản mượn</a>
+ <a href="#/pic-phu/staff/mine/shipments?may=1"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>Vận chuyển</a>
+</nav>
 <div id="mm"></div>
 <div id="cho">Đang mở…</div>
 <div id="tb" role="status"></div>
@@ -333,10 +413,22 @@ function menuMobile(on){const m=$('#mm');if(!on){m.innerHTML='';return}
 
 /* ---------- app máy quét: danh sách gọn ---------- */
 // cột hiện trên thẻ; trang không khai ở đây thì hiện hết. Cột còn lại xem ở trang chi tiết
-const COT_MAY={samples:['Số đơn vị','Tồn kho','Tên shop'],units:['Trạng thái','Kho','HSD','Mục đích sử dụng']};
+const COT_MAY={samples:['Số đơn vị','Tồn kho','Tên shop'],units:['Trạng thái','Kho','HSD','Mục đích sử dụng'],'studio-checkouts':['Đơn vị','Vị trí','Ra từ','Mang về lúc','Báo thất lạc lúc','Hạn','Trạng thái','Ghi chú'],loans:['Trạng thái','Người mượn','Hạn trả'],shipments:['Trạng thái','Lý do','Người nhận','Đơn vị','Tạo lúc']};
 let LOC_MO='';
-function gonMay(){document.body.classList.toggle('may',MAY);const V=vung();V?.classList.toggle('la-gan',laForm());if(!MAY||!V||!tr||laForm())return;
- const con=[...V.children],ds=/\/(samples|units|studio-checkouts|loans|shipments)$/.exec(trU)?.[1];
+// thanh dưới: sáng mục của trang đang mở, kể cả trang chi tiết và form của mục đó
+function thanhDuoi(){const k=laForm()?'Gắn thẻ':/studio-checkouts|\/phieu\/XS/.test(trU+location.hash)?'Xuất studio':/\/loans/.test(trU)?'Khoản mượn':/\/shipments/.test(trU)?'Vận chuyển':'';
+ $$('#tn a').forEach(a=>{const on=chu(a)===k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
+// trang Sản phẩm trên máy quét: số sản phẩm cạnh tiêu đề, ô tìm ngắn gọn, nút sắp xếp ghi rõ đang xếp kiểu gì
+function dauSanPham(V){const dat=(e,c)=>{if(e&&e.textContent!==c)e.textContent=c},T=$('.ds-samples',V);if(!T)return;
+ const ch=$$('.khung-the footer *',V).find(x=>!x.children.length&&/tổng \d/i.test(x.textContent)),n=ch&&ch.textContent.match(/tổng (\d+)/i)[1];if(ch)dat(ch,ch.textContent.replace('tổng','Tổng'));
+ const h=$('h1',V)?.parentElement.parentElement;if(h&&n){let d=$('.dem-sp',h);if(!d){d=document.createElement('span');d.className='dem-sp';h.append(d)}dat(d,n+' sản phẩm')}
+ const o=$('.o-tim input',V);if(o){o.closest('.o-tim').classList.add('tim-sp');const p='Tìm tên, SKU, EPC, ID Shopee...';if(o.placeholder!==p)o.placeholder=p}
+ const b=$('thead .c-chinh button',T);if(b){if(!$('.ten-ds',b.parentElement)){const l=document.createElement('span');l.className='ten-ds';l.textContent='Danh sách sản phẩm';b.before(l);const c=document.createElement('span');c.className='kieu-xep';b.firstChild.replaceWith(c)}
+  const t=$$('tbody .c-chinh .font-semibold',T).map(x=>x.textContent),a=[...t].sort((x,y)=>x.localeCompare(y,'vi')),k=a.join('|');dat($('.kieu-xep',b),t.length>1&&t.join('|')===k?'Tên A → Z':t.length>1&&t.join('|')===a.reverse().join('|')?'Tên Z → A':'Mặc định')}
+ $$('tbody [data-l="Tồn kho"]',T).forEach(c=>c.classList.toggle('het-kho',c.textContent.trim()==='0'))}
+function gonMay(){document.body.classList.toggle('may',MAY);if(MAY)thanhDuoi();const V=vung();V?.classList.toggle('la-gan',laForm());if(!MAY||!V||!tr||laForm())return;
+ const con=[...V.children];if(/\/units$/.test(trU))$$('a,button',V).forEach(x=>{if(!x.closest('table,.tabbar')&&chu(x)==='Gắn thẻ')x.style.display='none'}); // đã có ở thanh dưới
+ const ds=/\/(samples|units|studio-checkouts|loans|shipments)$/.exec(trU)?.[1];
  if(ds&&!$('.nut-loc',V)){const f=$$('form',V).find(x=>$('input[placeholder]',x)&&!x.closest('table'));
   const luoi=con.filter(x=>x.matches('.grid')&&$('select,button,input',x)),ngay=con.filter(x=>x.matches('.flex')&&$('input[placeholder="dd/mm/yyyy"]',x));
   const an=[...luoi.flatMap(x=>[...x.children]).filter(x=>x!==f&&!x.contains(f)),...ngay];ngay.forEach(x=>x.classList.add('hang-ngay'));
@@ -359,18 +451,26 @@ function gonMay(){document.body.classList.toggle('may',MAY);const V=vung();V?.cl
   $$('section.p-6 .text-small.text-muted-foreground',V).forEach(x=>{const v=x.nextElementSibling;if(v&&v.matches('.mt-1'))x.parentElement.classList.toggle('trong',rong(v))});
   $$('section.p-6 .border-y',V).forEach(x=>x.classList.toggle('trong',!!x.children.length&&[...x.children].every(y=>y.matches('.trong'))))}
  $$('table',V).forEach(T=>{if(T.closest('.rfc')||!T.tHead||T.querySelector('[rowspan]'))return;const th=[...T.tHead.rows[0].cells],ten=th.map(x=>x.textContent.trim()),giu=ds&&COT_MAY[ds];
-  const tich0=!ten[0]&&th.length>1,ch=tich0||ten[0]==='#'?1:0;T.classList.add('bang-the');
+  const tich0=!ten[0]&&th.length>1,ch=tich0||ten[0]==='#'?1:0;T.classList.add('bang-the');if(!ds&&ten.includes('Mã EPC')&&ten.includes('Trạng thái thẻ')){T.classList.add('ds-the');$$('tbody br',T).forEach(x=>x.replaceWith(', '))}
+  if(ds){$$('.pinned-edge-line',T).forEach(x=>x.classList.remove('pinned-edge-line'));T.classList.add('ds-'+ds);con.find(x=>x.contains(T))?.classList.add('khung-the')}
   th.forEach((x,i)=>{if(i===0&&tich0&&$('button',x))x.classList.add('c-tich');if(i===ch)x.classList.add('c-chinh')});
   [...T.tBodies].flatMap(b=>[...b.rows]).forEach(r=>{if(r.dataset.may||r.cells.length!==th.length)return;r.dataset.may=1;
    [...r.cells].forEach((c,i)=>{const n=ten[i],nd=c.textContent.trim();
-    if(i===0&&tich0){c.classList.add($('button',c)?'c-tich':'c-an');if($('button',c))r.classList.add('co-tich');return}
-    if(i===ch){c.classList.add('c-chinh');return}if(i<ch){c.classList.add('c-an');return}
+    if(i===0&&tich0){c.classList.add($('button',c)?'c-tich':'c-an');if(th[0].matches('.c-tich'))r.classList.add('co-tich');return}
+    if(i===ch){c.classList.add('c-chinh');const a=c.firstElementChild?.firstElementChild;if(a&&/size-1[02]/.test(a.className)){a.classList.add('anh-the');r.classList.add('co-anh')}
+     // mã canonical dài 36 ký tự: xem ở trang chi tiết
+     $$('[title]',c).forEach(x=>{if(/^[0-9a-f]{8}-/.test(x.title))x.classList.add('ma-dai')});return}if(i<ch){c.classList.add('c-an');return}
     if(!n||n==='Thao tác'){const k=$$('button,a',c);c.classList.add(k.length?'c-nut':'c-trong');if(k.length===1&&!nd)r.classList.add('co-cham');return}
     if(giu&&!giu.includes(n)){c.classList.add('c-an');return}
     if(!nd&&!$('img,svg',c)||/^[–—-]$/.test(nd)){c.classList.add('c-trong');return}
     c.dataset.l=n;const tu=/^(Trạng thái|Trạng thái thẻ|Mục đích sử dụng|Lý do)$/.test(n);if(tu)c.classList.add('c-tu');if(n==='Trạng thái')c.classList.add('c-dau');
     c.classList.add('c-o');const g=document.createElement('div');g.className='gt';g.append(...c.childNodes);c.append(g);
-    if($('.ro-doi',c)||nd.length>60||(tu?nd.length>20:nd.length>22||(n+nd).length>27))c.classList.add('c-rong')})})})}
+    // nhóm: gọn còn Trong kho và Ngoài kho, đủ từng trạng thái ở trang chi tiết
+    const d=$('.ro-doi',c),cap=d?$$(':scope>b',d).map(b=>[b.previousElementSibling,b]):[];
+    if(cap.length>1){const tk=cap.find(x=>x[0].textContent.trim()==='Trong kho'),ng=cap.filter(x=>x!==tk);const so=ng.reduce((a,x)=>a+(+x[1].textContent||0),0);ng.forEach(x=>x.forEach(y=>y.remove()));
+     d.insertAdjacentHTML('beforeend',`<span class="ngoai-kho">Ngoài kho <b>${so}</b></span>`)}
+    if($('.ro-doi',c)||nd.length>60||(tu?nd.length>20:nd.length>22||(n+nd).length>27))c.classList.add('c-rong')})})});
+ if(ds==='samples')dauSanPham(V)}
 new MutationObserver(()=>{if(MAY&&!gonMay.cho)gonMay.cho=requestAnimationFrame(()=>{gonMay.cho=0;gonMay()})}).observe(root,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('.nut-loc');if(!b)return;e.preventDefault();e.stopPropagation();LOC_MO=LOC_MO===trU?'':trU;b.setAttribute('aria-expanded',LOC_MO===trU);vung().classList.toggle('mo-loc',LOC_MO===trU)},true);
 
@@ -389,6 +489,7 @@ function lam(a,nut,key){if(a.goc){if(a[0]==='doi'){bao('Prototype chỉ mô ph�
 
 document.addEventListener('click',e=>{
  const t=e.target;
+ if(t.closest('#tn'))return; // thanh dưới là link thường
  if(t.closest('#mm .app')){const a=t.closest('a');if(a&&a.getAttribute('href').includes('.html')){e.preventDefault();location.href=a.getAttribute('href');return}if(a&&!a.getAttribute('href').startsWith('/')){e.preventDefault();menuMobile(false);if(a.dataset.chua)bao('Màn “'+a.dataset.chua+'” chưa có trong prototype');return}if(t.closest('.md-x')){menuMobile(false);return}if(!a)return}
  if(t.closest('#mm')){const a=t.closest('a[href]');if(a&&a.getAttribute('href').startsWith('/')){e.preventDefault();menuMobile(false);di(a.getAttribute('href'));return}
   if(t.closest('.nen,.dau button')||!t.closest('[role=dialog],.hop')||/đóng|close/i.test(t.closest('button')?.getAttribute('aria-label')||chu(t.closest('button'))))menuMobile(false);return}

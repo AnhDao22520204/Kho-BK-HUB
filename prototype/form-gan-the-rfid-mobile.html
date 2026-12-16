@@ -356,6 +356,13 @@ main{padding:12px 28px 66px}
  </section>
 </main>
 </div>
+<nav class="tabbar" aria-label="Điều hướng chính">
+ <a class=on aria-current="page" href="form-gan-the-rfid-mobile.html"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.1 6.1a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></svg></span>Gắn thẻ</a>
+ <a href="bk-hub.html#/pic-phu/staff/mine/studio-checkouts?may=1"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9.5H3zM14 9.5h4l3 3.2V16h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg></span>Xuất studio</a>
+ <a class="scan" href="tra-the-mobile.html"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span>Tra thẻ</a>
+ <a href="bk-hub.html#/pic-phu/staff/mine/loans?may=1"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4.5 14v4.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>Khoản mượn</a>
+ <a href="bk-hub.html#/pic-phu/staff/mine/shipments?may=1"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>Vận chuyển</a>
+</nav>
 <div class="bar" id="bar"><span id="saveHint"></span><div class="act"><button class="btn" onclick="back()">Hủy</button><button class="btn p" id="saveBtn" onclick="mSend()">Lưu</button></div></div>
 <div id="camBox" hidden onclick="if(event.target===this)closeCam()"><div class="camc">
  <video id="camVid" autoplay playsinline muted></video>
@@ -599,6 +606,23 @@ body.nt .mrow2{grid-template-columns:1fr;margin-top:0}
 .psub button.on{background:#FFF5CC;border-color:#F5C400;color:#1F2937;font-weight:500}
 .psub small{color:var(--mut);font-size:12px}
 @media (max-width:760px){#purpose{grid-template-columns:repeat(2,1fr)}.psub button{height:28px;font-size:12px}}
+/* thanh điều hướng dưới của máy quét */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:50;box-sizing:border-box;height:calc(58px + env(safe-area-inset-bottom));display:grid;grid-template:100%/repeat(5,minmax(0,1fr));background:#1C1D21;padding:0 2px env(safe-area-inset-bottom);font-family:'Roboto',sans-serif}
+.tabbar a{min-height:0;margin:0;border-radius:0;background:none!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:0 0 8px;color:#9CA3AF;text-decoration:none;font-size:11px;line-height:14px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabbar a span.tb-ic{color:inherit;background:none;border-radius:0;display:grid;place-items:center;width:24px;height:24px}
+.tabbar a svg{width:22px;height:22px}
+.tabbar a.on{color:#fff;font-weight:600}
+.tabbar a.on span.tb-ic{color:#F5C400}
+.tabbar a.scan .ring{width:46px;height:46px;flex:none;border-radius:50%;background:#F5C400;border:3px solid #1C1D21;color:#111;display:grid;place-items:center;margin-bottom:-3px;transition:transform .1s}
+.tabbar a.scan .ring svg{width:24px;height:24px}
+.tabbar a.scan:active .ring{transform:scale(.94)}
+@media (min-width:761px){.tabbar{display:none}}
+@media (max-width:760px){
+ .bar{bottom:calc(58px + env(safe-area-inset-bottom))!important;padding-bottom:16px!important}
+ #goBtn{bottom:calc(74px + env(safe-area-inset-bottom))!important}
+ main{padding-bottom:150px!important}
+ #fToast{bottom:134px!important}
+}
 </style>
 <script>
 function toggleRo(b){const o=document.getElementById('ro').classList.toggle('open');b.classList.toggle('open',o);b.firstChild.textContent=o?'Thu gọn ':'Xem đủ thông tin '}
