@@ -48,7 +48,7 @@ Với lô này, Thẻ chung bớt được 19 thẻ và 3 lần điền form. Đ
 
 - **Cách làm:** quét 1 thẻ của nhóm, chọn sản phẩm, thêm từng dòng sản phẩm con, rồi lưu. Quét lại thẻ cũ thì thành nhập bổ sung vào nhóm đó.
 - **Mỗi nhóm chỉ chứa một sản phẩm**, ví dụ một hộp chỉ để Son dưỡng Dove, bên trong có nhiều màu. Khi nhập bổ sung, form tự điền sản phẩm của nhóm và khóa ô chọn. Sản phẩm khác phải để hộp khác, thẻ khác.
-- **Sản phẩm con** phân biệt bằng tên phân loại, không có mã riêng. Ví dụ 3 cặp 8mm còn nguyên và 1 cặp 8mm đã mở là 2 dòng, vì khác tình trạng.
+- **Mã sản phẩm con** do hệ thống tự sinh. Cùng phân loại thì dùng chung mã: 3 cặp 8mm còn nguyên và 1 cặp 8mm đã mở là 2 dòng, nhưng cùng mã `SP-0302-03`.
 - **Điểm mạnh:** ít thẻ, nhập nhanh lô nhiều loại, vẫn giữ được hạn dùng riêng của từng dòng.
 - **Điểm yếu:** số trong nhóm chỉ đúng khi mọi người nhập đúng lúc lấy và trả. Nên đếm lại hộp định kỳ.
 - **Trên điện thoại** form này dài nhất: với 4 dòng phải cuộn khoảng 4 màn hình, Thẻ riêng khoảng 3 màn hình.

@@ -50,7 +50,7 @@ Kết quả: shop và sản phẩm hiện ra trên SampleFlow, đúng kho phụ 
 
 **Trường hợp sản phẩm có trong danh sách:**
 
-3. **Dán tem RFID** lên từng món hàng: mỗi món một tem. Sản phẩm lớn (ví dụ hộp bút chì) chỉ dán **một thẻ chung**; các món con bên trong không dán thẻ, phân biệt bằng tên phân loại. Hàng nhỏ như son gom thành một nhóm (hộp, túi zip hoặc khay), dán một thẻ cho cả nhóm.
+3. **Dán tem RFID** lên từng món hàng: mỗi món một tem. Sản phẩm lớn (ví dụ hộp bút chì) chỉ dán **một thẻ chung**; các món con bên trong không dán thẻ, mã con do hệ thống tự sinh. Hàng nhỏ như son gom thành một nhóm (hộp, túi zip hoặc khay), dán một thẻ cho cả nhóm.
 4. **Quét tem** bằng máy cầm tay và chụp ảnh món hàng. Mã tem hiện trên SampleFlow ở mục "Chờ chọn sản phẩm".
 5. **Gán thẻ:** chọn sản phẩm tương ứng trong danh sách. Hệ thống tự điền các thông tin có sẵn của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC).
 6. **Nhập thêm thông tin riêng của món hàng:** phân loại (size / màu), hạn sử dụng, ngày mở bao bì và thời hạn sau mở (nếu đã mở), tình trạng khi nhận, mã vận đơn nhận (không bắt buộc), ngày và giờ nhận, mục đích sử dụng (Daily, SBE, Mega, Minigame, Trả brand, Event). Có thể chọn nhiều tem cùng lúc để gán vào cùng một sản phẩm.
