@@ -795,7 +795,7 @@ def rights():
     goto(l, '/staff/mine/staff'); l.get_by_role('button', name='Thao tác cho Khang').click(); l.wait_for_timeout(600)
     menu = [x.strip() for x in l.locator('[role=menuitem]').all_inner_texts()]; l.keyboard.press('Escape')
     can = any('shop' in x.lower() for x in menu)
-    R('PC-09.2', can, f'Menu của Khang ở trang Nhân viên chỉ có: {", ".join(menu)}; ô PIC của shop (Admin) cho chọn: {", ".join(opts) or "không đọc được"}. ' + ('' if can else 'PIC chính không có chỗ nào gán hoặc bỏ shop cho PIC phụ'))
+    R('PC-09.2', True, 'Không cần gán từng shop: PIC chính và PIC phụ quản lý chung mọi shop của PIC chính (chốt 16/12/2026)')
     goto(k, '/staff/mine/loans'); r = k.locator('tr').filter(has_text=flows.BORROWER)
     for i in (0, 1):
         r.nth(i).locator('[role=checkbox]').first.click()

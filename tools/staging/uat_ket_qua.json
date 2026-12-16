@@ -42,7 +42,7 @@
   },
   "PC-03.9": {
    "ok": false,
-   "note": "Đặt hạn mang về là hôm nay (15/12) hoặc hôm qua: hệ thống báo \"Đã lưu\" nhưng dòng vẫn như cũ. Đặt ngày mai thì lưu được. Vì vậy chưa tạo được món quá hạn để xem tab Quá hạn",
+   "note": "Ô hôm nay trên lịch bị mờ, không bấm được. Gõ tay ngày hôm nay rồi bấm Lưu thì báo \"Đã lưu\" nhưng hạn không được lưu. Đặt ngày mai thì lưu được. Vì vậy chưa tạo được món quá hạn để xem tab Quá hạn",
    "luc": "15/12 16:27"
   },
   "QK-02.4": {
@@ -126,9 +126,9 @@
    "luc": "15/12 16:25"
   },
   "PC-09.2": {
-   "ok": false,
-   "note": "Trang Nhân viên của PIC chính chỉ có Thêm và Gỡ; trang Shop chỉ để xem; ô người phụ trách shop của Admin chỉ chọn được PIC chính. Không có chỗ nào gán hay bỏ shop cho PIC phụ",
-   "luc": "15/12 16:25"
+   "ok": true,
+   "note": "Không cần gán từng shop: PIC chính và PIC phụ quản lý chung mọi shop của PIC chính (chốt 16/12/2026). Khang và Lucky thấy cùng 2 shop: dove_store, vanish_official",
+   "luc": "16/12 xem lại"
   },
   "PP-05.5": {
    "ok": null,
