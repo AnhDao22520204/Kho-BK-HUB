@@ -11,10 +11,6 @@ import pathlib, re, sys
 NOTES = {
     'UAT-AD-01.3': ('Admin thêm vị trí studio TEST Stu 9, mang 1 món ra đó rồi mang về. Vị trí studio › nút ba chấm › Xóa.',
                     'Studio không còn dùng thì xoá hoặc cho ngừng dùng được, không hiện ở ô chọn nữa. Nếu không cho thì báo lý do bằng tiếng Việt, ví dụ "Studio này đã có lịch sử nên không xoá được".'),
-    'UAT-AD-05.3': ('Nhập dữ liệu › Sản phẩm, chọn file có 2 dòng cùng shop, cùng item_id nhưng khác tên. Bấm Kiểm tra tệp, rồi Nhập.',
-                    'Cùng Shop ID + Item ID thì chỉ còn 1 sản phẩm, lấy thông tin dòng mới (FR-12, BR-09). **Ví dụ:** 2 dòng cùng mã 99900000077 thì không được ra 2 sản phẩm.'),
-    'UAT-QK-07.2': ('Đăng nhập Quản kho, tìm mục Nhật ký thao tác ở menu, hoặc dán link /panel/audit.',
-                    'Quản kho xem được nhật ký thao tác (FR-40, bảng phân quyền). Hiện bị đưa về Tổng quan và menu không có mục này.'),
     'UAT-PC-03.9': ('Xuất studio, bấm biểu tượng sửa ở một món đang ở studio. Chọn Hạn mang về là hôm nay rồi bấm Lưu. Xem lại dòng đó.',
                     'Lưu được hạn hôm nay (đi live trong ngày là chuyện thường). Ngày không hợp lệ thì phải báo lỗi, không báo "Đã lưu".'),
     'UAT-PC-04.2': ('Xuất studio, bấm sửa ở món đang ở Stu 2, gõ lý do vào ô Ghi chú, bấm Báo thất lạc › Xác nhận thất lạc. Mở tab Thất lạc và trang của món.',

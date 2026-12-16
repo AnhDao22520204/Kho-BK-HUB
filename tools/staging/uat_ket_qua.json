@@ -106,13 +106,13 @@
    "luc": "15/12 15:45"
   },
   "QK-05.4": {
-   "ok": false,
-   "note": "Quản kho mở /panel/audit thì bị đưa về Tổng quan; menu cũng không có mục này, nên không đối chiếu được theo người",
+   "ok": null,
+   "note": "Quản kho không mở được Nhật ký thao tác nên chưa đối chiếu được theo người. Chờ chốt như UAT-QK-07 bước 2",
    "luc": "15/12 15:45"
   },
   "QK-07.2": {
-   "ok": false,
-   "note": "Bị đưa về Tổng quan, không xem được nhật ký thao tác",
+   "ok": null,
+   "note": "Quản kho không mở được Nhật ký thao tác, bị đưa về Tổng quan. Việc trên Hub đã gỡ theo yêu cầu 16/12/2026; cần chốt Quản kho có cần xem trang này không",
    "luc": "15/12 15:45"
   },
   "QK-05.5": {
@@ -151,8 +151,8 @@
    "luc": "15/12 15:51"
   },
   "AD-05.3": {
-   "ok": false,
-   "note": "File có 2 dòng cùng shop, cùng Item ID: bản xem trước không cảnh báo, bấm Nhập ra 2 sản phẩm trùng Item ID, không ghi đè. Dòng thiếu PIC thì tự lấy PIC của shop (đúng)",
+   "ok": null,
+   "note": "2 dòng trùng Item ID nhưng không trùng mã canonical thì ra 2 sản phẩm: đúng, vì chỉ xét trùng theo mã canonical (chốt 16/12/2026). Dòng thiếu PIC thì tự lấy PIC của shop (đúng). Còn thiếu: thử 2 dòng trùng mã canonical",
    "luc": "15/12 15:51"
   },
   "PC-04.4": {

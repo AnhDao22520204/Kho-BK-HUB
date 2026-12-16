@@ -742,7 +742,7 @@ def files():
         got = [one(x, 120) for x in a.locator('main tbody tr').all_inner_texts() if f'{TAG} SP file' in x]
         print('SẢN PHẨM ĐÃ VÀO:', got)
         LOG.add('admin', 'Nhập file sản phẩm (2 dòng trùng Item ID)', f'{len(got)} sản phẩm {TAG} SP file', 'Xoá ở bước sau' if got else 'Không ghi gì')
-        R('AD-05.3', False if len(got) == 2 else True if not got else None, f'2 dòng trùng Item ID, dòng 2 thiếu PIC: bản xem trước ghi "sẵn sàng để nhập", không cảnh báo; bấm Nhập thì vào {len(got)} sản phẩm')
+        R('AD-05.3', None, f'Chỉ xét trùng theo mã canonical (chốt 16/12/2026), cần thử 2 dòng trùng mã canonical. 2 dòng trùng Item ID, dòng 2 thiếu PIC: bản xem trước ghi "sẵn sàng để nhập", không cảnh báo; bấm Nhập thì vào {len(got)} sản phẩm')
     else:
         R('AD-05.3', True, 'Nút Nhập bị khoá: ' + one(s[-300:], 300))
 
@@ -773,8 +773,8 @@ def trace():
     R('QK-05.3', bool(tb) and all(code[-8:] in x or code[-6:] in x for x in tb), f'Lọc theo mã ra {len(tb)} dòng, đều của món này; mới nhất: {one(tb[0], 190) if tb else "trống"}')
     goto(f, '/panel/audit', wait=2500)
     blocked = '/head' in f.url
-    R('QK-05.4', not blocked, 'Mở được Nhật ký thao tác' if not blocked else 'Quản kho mở /panel/audit thì bị đưa về Tổng quan; menu cũng không có mục này, nên không đối chiếu được theo người')
-    R('QK-07.2', not blocked, 'Xem được' if not blocked else 'Bị đưa về Tổng quan, không xem được nhật ký thao tác')
+    R('QK-05.4', None if blocked else True, 'Mở được Nhật ký thao tác' if not blocked else 'Quản kho mở /panel/audit thì bị đưa về Tổng quan; menu cũng không có mục này, nên không đối chiếu được theo người')
+    R('QK-07.2', None if blocked else True, 'Xem được' if not blocked else 'Bị đưa về Tổng quan, không xem được nhật ký thao tác')
     f.goto(BASE + '/head/search'); f.wait_for_timeout(1500)
     b = f.locator('main textarea, main input').first; b.fill(code); b.press('Enter'); f.wait_for_timeout(2500)
     f.get_by_text('Xem đơn vị', exact=True).first.click(); f.wait_for_timeout(3000); t = main_text(f)
