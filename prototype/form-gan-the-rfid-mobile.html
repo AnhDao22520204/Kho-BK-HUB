@@ -736,14 +736,14 @@ function save(){
  // gửi xong: ở lại màn này, xoá thẻ đã đọc để đọc lô tiếp theo (giữ thông tin sản phẩm)
  try{localStorage.removeItem('sfGanDraft')}catch(_){}selT=[];btn.disabled=false;btn.textContent='Lưu';drawChips();scrollTo(0,0);draftSt('');
  fToast(`Đã gán <b style="color:#F5C400;font-weight:500">${ep.length} thẻ</b> vào ${p.sp}`)}
-// phân loại = sản phẩm con: 1 thẻ cho sản phẩm lớn, mỗi phân loại là 1 sản phẩm con (mã con sinh khi lưu, hiện ở chi tiết thẻ)
+// phân loại = sản phẩm con: 1 thẻ cho sản phẩm lớn, mỗi phân loại là 1 sản phẩm con
 let PL=[],plSeq=0;
 const plEsc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const laChung=()=>document.body.classList.contains('chung'),laDs=()=>laChung()||NT;
 // Thẻ chung và Không thẻ: danh sách dòng dùng chung với bản web (RO.dsMon trong bk-hub-ro.js)
 function drawPl(){if(!window.RO)return;document.getElementById('plMot').value=PL[0]?.n||'';if(!laDs()){document.getElementById('plMon').innerHTML='';return}
  const h=document.getElementById('dHsd').value;RO.nhanHan(PL,h.split('-').reverse().join('/'));if(!PL.length)PL=[RO.dongMoi({hsd:h.split('-').reverse().join('/')})];
- RO.dsMon(document.getElementById('plMon'),{chung:laChung(),pl:()=>PL,ten:()=>picked===null?'':P[picked].name,ma:()=>picked===null?'':P[picked].sp,doi:()=>{if(NT){const i=document.getElementById('sl');i.value=RO.tongMon();i.readOnly=true;document.getElementById('mSendN').textContent=i.value}}})}
+ RO.dsMon(document.getElementById('plMon'),{chung:laChung(),pl:()=>PL,ten:()=>picked===null?'':P[picked].name,doi:()=>{if(NT){const i=document.getElementById('sl');i.value=RO.tongMon();i.readOnly=true;document.getElementById('mSendN').textContent=i.value}}})}
 // segmented
 // mục đích sử dụng: nhóm chính + lựa chọn con (Daily, Mega) hoặc ghi chú
 const PSUB={daily:['Mash Live','Icon','Uppor']},PNOTE={sbe:'Phiên live độc quyền',mini:'Xuất quà cho người trúng minigame',tra:'Hàng sẽ trả lại brand'};
