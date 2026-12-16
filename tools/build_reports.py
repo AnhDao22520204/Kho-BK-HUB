@@ -106,3 +106,6 @@ if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     for n, t, fs in REPORTS:
         print('Đã dựng', build(n, t, fs))
+    # trang báo cáo Gắn thẻ trong prototype lấy nội dung từ docs/phan-tich
+    import runpy
+    runpy.run_path(str(REPO / 'tools' / 'prototype' / 'bao_cao.py'), run_name='__main__')
