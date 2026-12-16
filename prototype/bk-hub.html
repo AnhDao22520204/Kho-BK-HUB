@@ -10,6 +10,8 @@
 #cho{position:fixed;inset:0;display:grid;place-items:center;font:14px Roboto,sans-serif;color:#6B7280;background:#F5F3EE}
 #cho[hidden]{display:none}
 /* nút đang chọn (Mục đích sử dụng, Tình trạng nhận): nền đen chữ trắng ở cả 3 cách gán thẻ */
+.form-gon dl{grid-template-columns:repeat(3,minmax(0,1fr))}.form-gon dl>*{min-width:0;overflow-wrap:anywhere}.form-gon dl>:first-child,.form-gon dl>[class*=col-span-full]{grid-column:1/-1}
+.form-gon .bg-sidebar:has(>.size-12){align-items:center}
 .form-gon [data-slot=button]:is([role=checkbox],[role=radio])[aria-checked=true]{background:#15181b!important;border-color:#15181b!important;color:#fff!important}
 /* form Gắn thẻ trên điện thoại: ô và chữ nhỏ gọn */
 @media(max-width:767px){.form-gon{--sf-size-control:32px;gap:8px}.form-gon .grid{--g:8px}.form-gon :is(input,select,textarea,button,[role=combobox]){font-size:13px}.form-gon :is(label,[data-slot=field-label]){font-size:12px}.form-gon [data-slot=card] .p-4{padding:10px}.form-gon [data-slot=card]{border-radius:12px}.form-gon [data-slot=card-title]{font-size:13px}.form-gon [data-slot=card-title] .text-body{font-size:13px}
@@ -20,6 +22,27 @@
 #tb.on{opacity:1}
 svg.recharts-surface{max-width:100%}
 #mm:empty{display:none}
+/* menu app máy quét: dùng cho màn Gắn thẻ trên điện thoại */
+#mm .app{position:fixed;inset:0 auto 0 0;z-index:91;display:flex;flex-direction:column;width:min(78vw,290px);background:#fff;color:#1F2937;font-family:Roboto,sans-serif;box-shadow:8px 0 30px rgba(0,0,0,.25)}
+#mm .md-hd{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 6px 0 16px;background:#1F1F1F;color:#fff;flex:none}
+#mm .md-hd b{font-size:16px;font-weight:600}
+#mm .md-x{width:36px;height:36px;border:0;background:none;color:#D1D5DB;display:grid;place-items:center;cursor:pointer}
+#mm .md-x svg{width:20px;height:20px}
+#mm .md-acc{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEECE7;flex:none}
+#mm .md-av{width:32px;height:32px;border-radius:50%;background:#FFF5CC;color:#8A6A00;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+#mm .md-acc b{display:block;font-size:13.5px;font-weight:500;color:#1F2937}
+#mm .md-acc small{display:block;font-size:11.5px;color:#6B7280}
+#mm .md-nav{flex:1;overflow:auto;padding:4px 8px 8px}
+#mm .md-g{padding:6px 0;border-bottom:1px solid #F1EFEA}
+#mm .md-g:last-child{border-bottom:0}
+#mm .md-g i{display:block;font-style:normal;font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#9CA3AF;padding:6px 8px 4px}
+#mm .md-nav a{display:flex;align-items:center;gap:12px;height:38px;padding:0 8px;border-radius:8px;color:#374151;font-size:13.5px;text-decoration:none}
+#mm .md-nav a svg{width:19px;height:19px;color:#6B7280;flex:none}
+#mm .md-nav a:active{background:#F7F7F5}
+#mm .md-nav a.on{background:#FFF5CC;color:#1F2937;font-weight:500}
+#mm .md-nav a.on svg{color:#8A6A00}
+#mm .md-ft{flex:none;padding:10px 16px 14px;border-top:1px solid #EEECE7;font-size:11px;color:#9CA3AF}
+#mm .app .md-nav{display:block!important}
 #mm .nen{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:90}
 #mm .hop{position:fixed;inset:0 auto 0 0;width:288px;max-width:85vw;z-index:91;overflow-y:auto;padding:12px 8px}
 #mm .dau{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 16px;font-weight:600}
@@ -146,6 +169,11 @@ function formThe(q){
  // bỏ tiêu đề "Thẻ từ Web" và câu giới thiệu phiên quét
  $$('p',V).find(e=>/đã (mở phiên|quét)/.test(e.textContent))?.closest('.mb-4').remove();
  $('form',V)?.classList.add('form-gon');
+ // thứ tự ô thông tin sản phẩm, 3 ô một hàng; ô ngoài danh sách (Ghi chú) đứng cuối
+ const TT=['Tên sản phẩm','Mã canonical','Thương hiệu','Đơn vị tính','Ngành','Danh mục cấp 1','Danh mục cấp 2','Tên shop','Shop ID','Item ID','Vị trí','PIC chính','PIC phụ','Link sản phẩm','Giá gốc','Giá deal'],bo=$$('.form-gon dt',V).find(e=>chu(e)===TT[0])?.closest('dl');
+ if(bo){const th=e=>{const i=TT.indexOf(chu($('dt',e)));return i<0?99:i};[...bo.children].sort((a,b)=>th(a)-th(b)).forEach(e=>bo.append(e))}
+ // Không thẻ: dải đen chỉ còn tiêu đề. Ô Số lượng vẫn giữ ngầm để cộng từ các dòng, tổng hiện ở cuối khối Sản phẩm con
+ const sl=$('#untagged-quantity',V);if(sl){const d=sl.closest('.bg-sidebar');[...d.children].find(x=>x.contains(sl)).style.display='none';$$('p',d).find(e=>/Không có thẻ RFID/.test(chu(e)))?.remove()}
  // số 1, 2, 3 ở đầu khối thay bằng icon
  const ICK={'Nhận hàng':'<path d="M12 3v9m0 0 3.5-3.5M12 12 8.500 8.500"/><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5h-4.500l-1.500 2.500h-4L8.500 13z"/>','Tình trạng nhận':'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.500h6V5M9 13l2 2 4-4"/>','Hạn dùng':'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.200 2"/>'};
  $$('span',V).forEach(e=>{if(!/^\d$/.test(e.textContent)||e.children.length)return;const k=Object.keys(ICK).find(k=>chu(e.nextElementSibling).startsWith(k));if(k)e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICK[k]}</svg>`});
@@ -188,7 +216,6 @@ function veThe(){const d=$('[data-epc-list]',vung());if(!d)return;
  const h=d.previousElementSibling,chung=RO.kieu()==='chung';if(h)h.textContent=chung?RO.tieuDe():`Đang gán thông tin cho ${THE.length} thẻ`;
  d.innerHTML=THE.map((e,i)=>`<span class="inline-flex items-center gap-2 rounded-md bg-sidebar-accent px-2.5 py-1.5 text-small"><span>${e}</span><button type="button" data-bothe="${i}" aria-label="Bỏ thẻ ${e}">×</button></span>`).join('')
   +`<button type="button" data-quet class="inline-flex items-center rounded-md border border-dashed border-sidebar-border px-2.5 py-1.5 text-small text-sidebar-foreground/70" title="Chỉ có ở prototype: giả lập bóp cò máy quét">＋ Giả lập quét 1 thẻ</button>`;
- if(!chung&&RO.ds().length){const r=RO.ds()[0],b=$('[data-quet]',d).cloneNode();delete b.dataset.quet;b.dataset.quetro=r.id;b.textContent=`＋ Giả lập quét ${r.ten} (thẻ của nhóm)`;d.append(b)}
  if(chung){const m=$('[data-quet]',d);if(THE.length)m.remove();else{m.textContent='＋ Giả lập quét thẻ nhóm mới';RO.ds().slice(0,2).forEach(r=>{const b=m.cloneNode();delete b.dataset.quet;b.dataset.quetro=r.id;b.textContent=`＋ Giả lập quét ${r.ten} (đã có)`;d.append(b)})}}
  RO.banner()}
 function thieu(to){const V=vung(),t=[];if($('[data-epc-list]',V)&&!THE.length)t.push(RO.kieu()==='chung'?'thẻ của nhóm':'thẻ RFID');if(!coSP)t.push('sản phẩm');if(RO.kieu()!=='rieng')t.push(...RO.thieuMon(to));
@@ -197,7 +224,13 @@ function thieu(to){const V=vung(),t=[];if($('[data-epc-list]',V)&&!THE.length)t.
 function kiemThe(){if(!laForm())return;const b=$$('button[type=submit]',vung()).find(b=>/^Thêm/.test(chu(b)));if(b){b.disabled=false;b.style.opacity=thieu().length?.5:''}}
 
 /* ---------- menu trên điện thoại ---------- */
+const MENU_APP=`<nav class="md-nav"><div class="md-g"><i>Kho mẫu</i><a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.1 6.1a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></svg><span>Gắn thẻ</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h17v4h-17zM5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12h4"/></svg><span>Sản phẩm</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Tra thẻ</span></a></div><div class="md-g"><i>Xuất &amp; mượn</i><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9.5H3zM14 9.5h4l3 3.2V16h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg><span>Xuất studio</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4.5 14v4.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V14"/></svg><span>Khoản mượn</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Vận chuyển</span></a></div><div class="md-g"><i>Máy quét</i><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1.5"/><path d="M8.5 20h7M12 16v4"/></svg><span>Quét vào trang web</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M8 14h8"/></svg><span>Bàn phím Bluetooth</span></a></div><div class="md-g"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Cài đặt</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Công cụ</span></a></div></nav>`;
+const TEN_VAI={admin:['Admin','Quản trị'],'quan-kho':['Quản kho A','Quản kho'],'pic-chinh':['PIC chính A','PIC chính'],'pic-phu':['PIC phụ A','PIC phụ']};
+function menuApp(m,goc){const [t,v]=TEN_VAI[vai],L={'Tra thẻ':'Tra cứu'};
+ m.innerHTML=`<div class="nen"></div><aside class="app" aria-label="Menu"><header class="md-hd"><b>SampleFlow</b><button type="button" class="md-x" aria-label="Đóng menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="md-acc"><span class="md-av">${t[0]}</span><span><b>${t}</b><small>${v}</small></span></div>${MENU_APP}<footer class="md-ft">v0.0.8-dev · BK HUB</footer></aside>`;
+ $$('.md-nav a',m).forEach(a=>{const k=chu(a),n=L[k]||k,g=goc&&$$('a[href]',goc).find(x=>chu(x)===n);if(g)a.setAttribute('href',g.getAttribute('href'));else if(k!=='Gắn thẻ')a.dataset.chua=k})}
 function menuMobile(on){const m=$('#mm');if(!on){m.innerHTML='';return}
+ if(laForm()){const x=document.createElement('div');if(R.menuMobile!=null)x.innerHTML=doc(R.menuMobile);menuApp(m,$('aside nav',root)||x);return}
  const nav=$('aside nav',root);if(nav){m.innerHTML='<div class="nen"></div><div class="hop bg-sidebar text-sidebar-foreground"><div class="dau"><span>BK HUB</span><button aria-label="Đóng menu">×</button></div></div>';$('.hop',m).append(nav.cloneNode(true));return}
  if(R.menuMobile!=null){m.innerHTML=doc(R.menuMobile);const a=$('a[data-active=true]',m);a&&a.setAttribute('data-active','false');const t=$$('a[href]',m).find(a=>a.getAttribute('href')===trU);t&&t.setAttribute('data-active','true')}}
 
@@ -216,6 +249,7 @@ function lam(a,nut,key){if(a.goc){if(a[0]==='doi'){bao('Prototype chỉ mô ph�
 
 document.addEventListener('click',e=>{
  const t=e.target;
+ if(t.closest('#mm .app')){const a=t.closest('a');if(a&&!a.getAttribute('href').startsWith('/')){e.preventDefault();menuMobile(false);if(a.dataset.chua)bao('Màn “'+a.dataset.chua+'” chưa có trong prototype');return}if(t.closest('.md-x')){menuMobile(false);return}if(!a)return}
  if(t.closest('#mm')){const a=t.closest('a[href]');if(a&&a.getAttribute('href').startsWith('/')){e.preventDefault();menuMobile(false);di(a.getAttribute('href'));return}
   if(t.closest('.nen,.dau button')||!t.closest('[role=dialog],.hop')||/đóng|close/i.test(t.closest('button')?.getAttribute('aria-label')||chu(t.closest('button'))))menuMobile(false);return}
  const a=t.closest('a[href]');
