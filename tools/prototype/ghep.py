@@ -69,6 +69,12 @@ def vai(ten, acc, db):
         co = {mau(u) for u in raw['trang']}
         thieu = {u: t for u, t in phu.items() if mau(u) not in co}
         print('  pic-chinh lấy tạm từ pic-phu:', list(thieu)); raw['trang'].update(thieu)
+    # phiếu xuất studio: mới chụp 1 phiếu đang ở studio (lucky) và 1 phiếu đã mang về (khang), vai nào cũng dùng chung
+    goc = {'admin': '/panel/', 'phung': '/head/'}.get(acc, '/staff/')
+    for f2 in ('lucky', 'khang'):
+        for u, t in json.loads((RAW / f'{f2}.json').read_text(encoding='utf-8'))['trang'].items():
+            if re.search(r'/studio-checkouts/[0-9a-f-]{36}$', u):
+                raw['trang'].setdefault(u.replace('/staff/', goc), json.loads(json.dumps(t, ensure_ascii=False).replace('/staff/mine/', goc).replace('/staff/', goc)))
     for k, h in raw['khung'].items(): R['khung'][k] = K.luu(h)
     if acc == 'admin' and 'mb_admin' in db: R['menuMobile'] = K.luu(db['mb_admin']['ov'])
     for u, t in raw['trang'].items():

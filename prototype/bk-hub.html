@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BK HUB – Prototype</title>
-<link rel="stylesheet" href="bk-hub.css?v=ae10f43f">
+<link rel="stylesheet" href="bk-hub.css?v=aed6836a">
 <style>
 /* phần riêng của prototype; giao diện nằm ở bk-hub.css (lấy từ hệ thống) */
 #cho{position:fixed;inset:0;display:grid;place-items:center;font:14px Roboto,sans-serif;color:#6B7280;background:#F5F3EE}
@@ -64,7 +64,7 @@ const root=$('#root'),lop=$('#lop');
 const DL={};                 // dữ liệu đã giải nén theo vai
 let R=null,vai='',tr=null,trU='',khungDang='',moBoi=null,moKey='',doiDang=null,luot=0;
 
-function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=ae10f43f';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
+function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=aed6836a';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
 async function nap(v){
  if(DL[v])return DL[v];
  if(!(window.BK&&BK[v]))await napFile(v);
@@ -96,8 +96,25 @@ async function mo(){
  if(khungDang!==k||!vung()){root.innerHTML=doc(R.khung[k]??Object.values(R.khung)[0]);khungDang=k}
  const V=vung();V.className=tr.c||V.className;laRo?RO.trang(u,q):ve(doc(tr.m));sangMenu(laRo?RO.menu(u):u);
  if(!laRo)document.title=(tr.t||'BK HUB')+' – Prototype';$('#cho').hidden=true;scrollTo(0,0);V.scrollTop=0;
- if(!laRo){formThe(q);RO.sau(u,q)}
+ if(!laRo){formThe(q);if(q.get('dong'))ghiPhieuStu();RO.sau(u,q)}
 }
+// bấm một dòng ở danh sách Xuất studio: mở phiếu của dòng đó, điền theo dữ liệu trong dòng
+function moPhieuStu(r){const th=[...r.closest('table').tHead.rows[0].cells].map(chu),o=t=>r.cells[th.indexOf(t)],hai=e=>(e?.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean),
+  sp=hai(o('Sản phẩm')),ra=hai(o('Ra từ')),sau_=hai(r.cells[th.findIndex(x=>/lạc|mất|mang về|về lúc/i.test(x))]),bd=$('[data-slot=badge]',o('Trạng thái')||document.createElement('i')),tab=chu($('[role=tab][aria-selected=true]',vung())),tt=chu(bd)||(tab==='Thất lạc'||tab==='Đã mang về'?tab:'Đang ở studio');
+ const ds=Object.keys(R.trang).filter(u=>/\/studio-checkouts\/[0-9a-f-]{36}$/.test(u)),xong=/mang về|Thất lạc/i.test(tt),u=ds.find(u=>doc(R.trang[u].m).includes('Mang về lúc')===xong);if(!u)return bao('Màn này chưa có trong prototype');
+ const L=e=>$('a',e||r)?.getAttribute('href');
+ sessionStorage.bkStu=JSON.stringify({ten:sp[0],hieu:sp[1]||'',lsp:L(o('Sản phẩm')),dv:chu(o('Đơn vị')),ldv:L(o('Đơn vị')),vt:chu(o('Vị trí')),gio:ra[0]||'',ai:ra[1]||'',gio2:/^\d+:\d+/.test(sau_[0]||'')?sau_[0]:'',ai2:sau_.slice(1).find(x=>!/^(Thất lạc|Đã mang về)$/.test(x))||'',han:chu(o('Hạn')),gc:chu(o('Ghi chú')),tt,kieu:tt==='Thất lạc'&&bd?bd.className:''});
+ di(u+'?dong=1')}
+function ghiPhieuStu(){let d;try{d=JSON.parse(sessionStorage.bkStu)}catch(e){return}const V=vung(),td=d.ten+' · '+d.vt,mat=d.tt==='Thất lạc';
+ const nav=$('nav[aria-label]',V);if(nav){nav.setAttribute('aria-label',td);$('h1',nav).textContent=td}
+ const a=$$('h1 a',V).pop();if(a){a.textContent=d.ten;if(d.lsp)a.setAttribute('href',d.lsp)}
+ const b=$('[data-slot=badge]',V);if(b){b.textContent=d.tt;if(d.kieu)b.className=d.kieu;if(b.nextElementSibling)b.nextElementSibling.textContent=d.hieu}
+ // danh sách không có giờ mang về: lấy mẫu 30 phút sau lúc ra
+ const g=d.gio.match(/(\d+):(\d+) (\d+) thg (\d+)/),h2=x=>String(x).padStart(2,'0');let ve2=d.gio;if(g){const x=new Date(2026,g[4]-1,+g[3],+g[1],+g[2]+30);ve2=`${h2(x.getHours())}:${h2(x.getMinutes())} ${x.getDate()} thg ${x.getMonth()+1}`}
+ if(d.gio2)ve2=d.gio2;const ai2=d.gio2&&d.ai2||d.ai;
+ const M={'Vị trí':d.vt,'Ra từ':d.gio+' · '+d.ai,'Hạn':d.han||'—','Ghi chú':d.gc||'—','Mang về lúc':ve2+' · '+ai2};
+ $$('dl dt',V).forEach(t=>{const k=chu(t),o=t.nextElementSibling;if(k==='Đơn vị'){const l=$('a',o);if(l){l.textContent=d.dv;if(d.ldv)l.setAttribute('href',d.ldv)}}else if(k==='Mang về lúc'&&mat)t.parentElement.remove();else if(k in M)o.textContent=M[k]});
+ $$('ol li',V).forEach((l,i)=>{const s=$$('span:not([aria-hidden])',l),t=$('time',l),p=$('p',l);if(i&&mat)s[0].textContent='Báo thất lạc';if(s[1])s[1].textContent='bởi '+(i?ai2:d.ai);if(t){t.textContent=i?ve2:d.gio;t.removeAttribute('title')}if(p)/^[—–-]?$/.test(d.gc)?p.remove():p.textContent=d.gc})}
 function ve(h){const V=vung();V.innerHTML=h;
  $$('svg.recharts-surface',V).forEach(s=>{const w=s.getAttribute('width'),c=s.getAttribute('height');if(w&&!s.getAttribute('viewBox'))s.setAttribute('viewBox',`0 0 ${w} ${c}`)});
  $$('img',V).forEach(i=>i.loading='lazy')}
@@ -275,6 +292,7 @@ document.addEventListener('click',e=>{
   const loi=RO.kieu()==='khongthe'?`Đã nhập ${PL.reduce((a,x)=>a+x.q,0)} món không thẻ, ${PL.length} dòng (prototype, không lưu thật)`:`Đã thêm đơn vị cho ${THE.length} thẻ (prototype, không lưu thật)`;di(vai==='admin'?'/panel/tags':vai==='quan-kho'?'/head/units':'/staff/mine/units');setTimeout(()=>bao(loi),300);return}}
  if(c.matches('[role=switch]')){tich(c);return}
  if(c.matches('[data-slot=checkbox]')){oDong(c,k);return}
+ if(/^tr\|dong/.test(k)&&/\/studio-checkouts$/.test(trU)){moPhieuStu(c);return}
  const x=tim(k);
  if(x){lam(x,c,k);return}
  if(doiDang&&!/^(tr|combobox)\|/.test(k)){const V=vung();const b=document.createElement('div');b.innerHTML=doc(tr.m);if($$('[data-k]',b).some(z=>z.getAttribute('data-k')===k&&(z.getAttribute('aria-selected')==='true'||z.getAttribute('data-state')==='active'||z.getAttribute('aria-pressed')==='true'))||c.matches('[role=tab]')||/#|Bỏ lọc|Xoá lọc|Xóa lọc|Tất cả|Toàn kho/.test(k)){const y=scrollY;ve(doc(tr.m));doiDang=null;if(!laForm())RO.sau(trU,null);scrollTo(0,y);return}}
@@ -331,7 +349,7 @@ addEventListener('resize',()=>{if(lop.innerHTML)dat()});
 addEventListener('hashchange',mo);
 </script>
 <script src="xlsx-mini.js"></script>
-<script src="bk-hub-ro.js?v=ae10f43f"></script>
+<script src="bk-hub-ro.js?v=aed6836a"></script>
 <script>mo()</script>
 </body>
 </html>
