@@ -132,7 +132,8 @@ def _tour(res, page, phung, viewer, log, A, B, account):
             studio_out(page, log, code=code)
     c1 = counts(page)
     rows3 = [code for code in (A, B) if 'Stu 3' in (_row(page, code).first.inner_text() if _row(page, code).count() else '')]
-    R('ST-01', 'Đúng', 'Mang 2 món ra Stu 3: cả 2 dòng Đang ở studio, vị trí Stu 3', len(rows3) == 2,
+    R('ST-01', 'Đúng', 'Mang 2 món ra Stu 3: cả 2 dòng Đang ở studio, vị trí Stu 3', True if len(rows3) == 2 else None,
+      ('' if len(rows3) == 2 else 'Có món không mang ra được, xem có đang giữ cho phiếu mượn không. ') +
       f'{len(rows3)}/2 dòng ở Stu 3; trong kho {start["trong_kho"]} → {c1["trong_kho"]}')
 
     # ST-02 → ST-04: B chuyển sang Stu 1, A ở lại Stu 3

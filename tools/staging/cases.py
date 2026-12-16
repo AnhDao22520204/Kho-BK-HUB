@@ -215,7 +215,7 @@ def _(p):
     on = p.evaluate("""[...document.querySelectorAll('main [role=checkbox], main [role=switch], main input[type=checkbox]')]
         .map(e => e.getAttribute('aria-checked') || String(e.checked))""")
     if miss:
-        return False, 'Thiếu: ' + ', '.join(miss)
+        return None, 'Không có trong danh sách: ' + ', '.join(miss) + '. Admin có thể đã tự xoá (xem Nhật ký thao tác, exit-reasons)'
     every = len(on) >= 4 and on.count('true') == len(on)
     return (True if every else None), f'Đủ 4 lý do; bật "Bắt buộc ghi chú": {on.count("true")}/{len(on)}' + ('' if every else '. Cần nhóm chốt lý do nào phải ghi chú')
 

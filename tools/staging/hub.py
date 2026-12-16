@@ -10,6 +10,7 @@ run.py tự gọi sau mỗi lần test. Quy tắc:
   - Chỉ log kết quả "Không đạt". "Cần xem" là chờ người chốt hoặc lỗi kỹ thuật của script nên không log.
   - Mỗi mã test một việc, tên bắt đầu bằng "[Test <mã>]". Đã có việc cùng mã (kể cả đã Done) thì KHÔNG tạo thêm.
   - Việc từng log mà người đã xoá trên Hub thì KHÔNG tạo lại (nhớ trong .claude/hub-da-log.json).
+  - Lời văn dễ hiểu nằm ở viec_hub.py. Lỗi mới chưa có ở đó thì viết thêm rồi chạy viec_hub.py <số việc>.
   - Không sửa, không đóng, không xoá việc nào trên Hub: chỉ tạo mới.
 Phiên đăng nhập do người dùng tự đăng nhập: python tools/staging/login.py hub
 """
@@ -20,6 +21,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH, RESULT_DIR
 import notes
+import viec_hub
 
 HUB = 'https://hub.trysyncore.xyz'
 WS, PROJECT = 'syncore-team', '183c8e39-656f-4e83-bce8-6752f4bd9935'
@@ -69,9 +71,11 @@ def _issues(page):
 
 def _body(f, build):
     strip = lambda s: re.sub(r'`([^`]*)`', r'<code>\1</code>', re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', html.escape(s)))
+    who = NAMES.get(f['account'], f['account'])
+    if f['tc'] in viec_hub.VIEC:                       # đã có lời văn dễ hiểu
+        return viec_hub.than(f['tc'], who)
     how, want = notes.NOTES.get(f['tc'], ('', ''))
-    p = [('Tài khoản test', NAMES.get(f['account'], f['account'])), ('Cần đạt', f['title']), ('Hiện tại', f['note']),
-         ('Cách test', how), ('Đúng ra', want), ('Bản staging', build)]
+    p = [('Đang thử', f['title']), ('Vấn đề', f['note']), ('Nên thế nào', want), ('Cách thử lại', how), ('Thử bằng tài khoản', who)]
     rows = ''.join(f'<p><strong>{k}:</strong> {strip(v)}</p>' for k, v in p if v)
     return rows + f'<p><a href="{REPORT_URL}">Báo cáo test mới nhất trên GitHub</a></p>'
 
@@ -107,18 +111,19 @@ def log(fails, build='', dry=False):
             done |= {tc: i['sequence_id'] for tc, i in have.items()}
             out = []
             for f in uniq:
-                i, kind = have.get(MERGED.get(f['tc'], f['tc'])), 'đã có'
+                key = MERGED.get(f['tc'], f['tc'])
+                i, kind = have.get(key), 'đã có'
                 if i:
                     kind += f' ({names.get(i.get("state_id"), "?")})'
-                elif f['tc'] in done:
-                    out.append((f['tc'], done[f['tc']], '', 'đã bị xoá trên Hub, không tạo lại'))
+                elif key in done:
+                    out.append((f['tc'], done[key], '', 'đã bị xoá trên Hub, không tạo lại'))
                     continue
                 elif dry:
                     out.append((f['tc'], '?', '', 'sẽ tạo'))
                     continue
                 else:
                     i = _call(page, 'POST', API + 'issues/', {
-                        'name': f'[Test {f["tc"]}] {f["title"]}'[:250], 'description_html': _body(f, build),
+                        'name': f'[Test {f["tc"]}] {viec_hub.VIEC[f["tc"]][0] if f["tc"] in viec_hub.VIEC else f["title"]}'[:250], 'description_html': _body(f, build),
                         'priority': _priority(f), 'state_id': state, 'assignee_ids': who, 'project_id': PROJECT})
                     kind = 'mới'
                     done[f['tc']] = i['sequence_id']

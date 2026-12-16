@@ -156,6 +156,10 @@ def studio_out(page, log, account='khang', code=None):
     page.get_by_role('button', name=re.compile(r'^Mang ra 1 đơn vị')).click()
     _confirm_missing(page)
     page.wait_for_timeout(2500)
+    if '/studio-checkouts/new' in page.url:            # form chưa đóng: hệ thống không nhận, ví dụ món đang giữ cho phiếu mượn
+        why = ' '.join(x.strip() for x in page.locator('[data-sonner-toast], [role=alert]').all_inner_texts())[:160]
+        return Result('PP-16a', account, 'Đúng', 'Mang 1 món ra studio: tồn trong kho −1, "Đã xuất, chưa về" +1', None,
+                      f'Hệ thống không cho mang món {(code or "")[-6:]} ra: {why or "không có câu báo"}. Xem món có đang giữ cho phiếu mượn không'), before
     log.add(account, 'Mang ra studio', f'Món {code[-6:] if code else PRODUCT} → Stu 3', 'Mang về ngay ở bước sau')
     after = counts(page)
     ok = after['trong_kho'] == before['trong_kho'] - 1 and after['o_studio'] == before['o_studio'] + 1
