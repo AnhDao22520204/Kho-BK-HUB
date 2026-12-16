@@ -101,5 +101,5 @@ Kho BK là kho **hàng mẫu (sample)** do các brand gửi để phục vụ li
 - Có **3 kho**: LUCKY và MIN ở Lầu 6, MIT ở Lầu G. Hàng từ brand về tầng Trệt trước. Có **3 phòng live** là ST2, ST3, ST5.
 - **Phân quyền theo Shop ID**: mỗi shop thuộc một kho; người của kho nào chỉ thấy dữ liệu của kho đó.
 - **Super Admin** nhập danh sách shop, người phụ trách và deal list cho từng phiên live. **PIC phụ** nhận hàng, dán tem, nhập thông tin. **PIC chính** duyệt xuất kho. **Phiếu mượn thì tài khoản nào cũng duyệt được.** **Quản kho** theo dõi cả 3 kho. **KOL** tự gửi yêu cầu mượn qua một đường link riêng.
-- Hệ thống tự **cảnh báo** hàng sắp hết hạn (còn 90 ngày trở xuống) và hàng lưu kho lâu: từ 3 tháng cần xử lý (cam), từ 9 tháng cần thanh lý (đỏ), từ 1 năm tiếp tục nhắc thanh lý, để PIC chính quyết định trả brand hoặc thanh lý.
+- Hệ thống tự **cảnh báo** hàng sắp hết hạn (còn 90 ngày trở xuống) và hàng lưu kho lâu: từ 3 tháng cần xử lý (cam), từ 9 tháng cần thanh lý (đỏ), từ 1 năm tiếp tục nhắc thanh lý, để PIC chính quyết định trả brand; hàng không cần trả brand thì PIC chính hoặc PIC phụ tự quyết thanh lý.
 - **Quà minigame không nhập kho BK.** Hàng trả brand và hàng event nhập tay, không dán tem, để tiết kiệm tem.

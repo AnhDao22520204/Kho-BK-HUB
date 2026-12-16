@@ -2,9 +2,9 @@
    Phần này hệ thống CHƯA CÓ, là thiết kế đề xuất. Dùng chung cho bk-hub.html và 2 màn điện thoại.
    Dữ liệu nằm ở localStorage "sfRo" (nút Đặt lại dữ liệu ở mục lục sẽ xoá). */
 (()=>{
-const KHOA='sfRo3',TT=['Nguyên seal','Đã dùng'];
+const KHOA='sfRo4',TT=['Nguyên seal','Đã dùng'];
 const SP=[['SP-0301','Son dưỡng Dove (hàng mẫu)','Dove'],['SP-0302','Mi giả tự nhiên (hàng mẫu)','Mây Atelier'],['SP-0303','Bút chì kẻ mày (hàng mẫu)','Clio'],['SP-0304','Dây buộc tóc (hàng mẫu)','An Nhiên Home']];
-const KV=['Tòa chính · Tầng G · Kho Lucky','Tòa chính · Tầng G · Kho Min','Tòa chính · Tầng G · Kho Mit'];
+const KV=['Tòa chính · Kho tầng 6 · Kho Lucky','Tòa chính · Kho tầng 6 · Kho Min','Tòa chính · Tầng G · Kho Mit'];
 const STU=['Stu 1','Stu 2','Stu 3'];
 const LOAI={studio:['Xuất studio','XS','studio-checkouts'],muon:['Khoản mượn','KM','loans'],vc:['Vận chuyển','PX','shipments']};
 const dsSP=()=>[...SP,...(S.sp||[])];

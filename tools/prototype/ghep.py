@@ -15,7 +15,8 @@ THAY = [(r'TEST-AUTO Sản phẩm kiểm thử harness', 'Son dưỡng Dove (hà
         (r'TEST-AUTO Mục đích kiểm thử', 'Tết 2027'), (r'TEST-AUTO: [^<"\n]*', 'Ghi chú mẫu'), (r'TEST-AUTO-VD-', 'VD-'), (r'TEST-AUTO-(\d+)-(\d+)', r'VD\1\2'),
         (r'(?i)test-auto(-\d+)?\.(csv|xlsx|png|jpg)', r'mau\1.\2'), (r'(?i)TEST-AUTO[ \-:]*', 'Mẫu '), (r'[\w.+-]+@[\w-]+(\.[\w-]+)+', 'ten@congty.vn'), (r'(?<![\d.])(?:\+84|0)\d{2,3}[ .]?\d{3}[ .]?\d{3,4}(?![\d.])', '09xx xxx xxx'),
         (r'\bKhang\b', 'PIC phụ A'), (r'\bPhung\b|\bPhụng\b', 'Quản kho A'), (r'\bKoc test\b', 'Người mượn D'), (r'Bảo Ngọc', 'Host A'), (r'Khánh Linh', 'Host B'),
-        (r'\b[0-9a-f]{1,4}(:[0-9a-f]{0,4}){4,}', '(địa chỉ mạng)'), (r'\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b', '(địa chỉ mạng)'), (r'\bharness\b', 'mẫu')]
+        (r'\b[0-9a-f]{1,4}(:[0-9a-f]{0,4}){4,}', '(địa chỉ mạng)'), (r'\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b', '(địa chỉ mạng)'), (r'\bharness\b', 'mẫu'),
+        (r'\bTầng G\b', 'Kho tầng 6')]      # staging khai kho Lucky ở Tầng G là sai, thực tế lầu 6 (chốt 16/12/2026)
 THAY = [(re.compile(a), b) for a, b in THAY]
 CAM = re.compile(r'TEST-AUTO|@sampleflow|Thu Trang|\bKhang\b|\bPhung\b|Bảo Ngọc|Khánh Linh|eyJ[\w-]{10}|[?&](token|key|signature)=', re.I)
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')

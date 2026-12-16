@@ -28,7 +28,7 @@ Các con số dưới đây do **Super Admin cấu hình** trên trang ADMIN, gi
 | Cấu hình | Giá trị hiện tại | Ý nghĩa |
 |---|---|---|
 | Ngưỡng cận date | **90 ngày** | Cảnh báo khi hạn sử dụng còn 90 ngày trở xuống |
-| Cảnh báo lưu kho mốc 1 | **3 tháng** | Cần xử lý, màu cam. Hàng cần trả brand: PIC chính liên hệ brand; hàng không cần trả brand: PIC chính tự quyết |
+| Cảnh báo lưu kho mốc 1 | **3 tháng** | Cần xử lý, màu cam. Hàng cần trả brand: PIC chính liên hệ brand; hàng không cần trả brand: PIC chính hoặc PIC phụ tự quyết |
 | Cảnh báo lưu kho mốc 2 | **9 tháng** | Cần thanh lý, màu đỏ |
 | Cảnh báo lưu kho mốc 3 | **1 năm** | Tiếp tục cảnh báo cần thanh lý với món chưa được xử lý |
 | Hiện popup khi đăng nhập | Bật | Quản kho và PIC chính thấy danh sách hàng cần xử lý ngay khi đăng nhập |

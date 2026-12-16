@@ -11,9 +11,9 @@
    "luc": "15/12 15:32"
   },
   "AD-01.1": {
-   "ok": true,
-   "note": "Có Kho Lucky (tầng G), Kho Min, Kho Mit (kho tầng 6), đúng người phụ trách",
-   "luc": "15/12 16:21"
+   "ok": false,
+   "note": "Đủ 3 kho, đúng người phụ trách; Kho Lucky đang khai Tầng G, đúng phải là tầng 6",
+   "luc": "16/12 xem lại"
   },
   "AD-01.2": {
    "ok": true,

@@ -9,13 +9,13 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 
 ## Kết quả UAT
 
-Đã rà hết **133** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **91** · Không đạt **14** · Cần xem **17** · Chưa làm **11**.
+Đã rà hết **133** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **90** · Không đạt **15** · Cần xem **17** · Chưa làm **11**.
 
 Đây là phần máy chạy thử trước. Người nghiệm thu của từng vai vẫn phải tự làm và ký. "Cần xem" là chỗ cần nhóm chốt hoặc cần người xem bằng mắt. "Chưa làm" có ghi lý do.
 
 | Vai | Số bước | Đạt | Không đạt | Cần xem | Chưa làm |
 |---|---|---|---|---|---|
-| Admin | 26 | 16 | 2 | 6 | 2 |
+| Admin | 26 | 15 | 3 | 6 | 2 |
 | Quản kho | 27 | 18 | 2 | 6 | 1 |
 | PIC chính | 53 | 37 | 9 | 4 | 3 |
 | PIC phụ | 27 | 20 | 1 | 1 | 5 |
@@ -25,7 +25,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | Bước | Việc | Kết quả | Thấy gì | Nguồn |
 |---|---|---|---|---|
 | **[AD-01](../uat/01-admin.md)** | **Dựng kho và vị trí** | | | |
-| AD-01.1 | Vị trí kho: kiểm 3 kho Lucky, Min, Mit có khu vực | ✅ Đạt | Có Kho Lucky (tầng G), Kho Min, Kho Mit (kho tầng 6), đúng người phụ trách | UAT 15/12 16:21 |
+| AD-01.1 | Vị trí kho: kiểm 3 kho Lucky, Min, Mit có khu vực | ❌ Không đạt | Đủ 3 kho, đúng người phụ trách; Kho Lucky đang khai Tầng G, đúng phải là tầng 6 | UAT 16/12 xem lại |
 | AD-01.2 | Vị trí studio: có Stu 1, Stu 2, Stu 3 | ✅ Đạt | Có Stu 1, Stu 2, Stu 3, mỗi studio ghi số món đang ở đó | UAT 15/12 16:21 |
 | AD-01.3 | Thêm `TEST Stu 9`, đổi tên, rồi ngừng dùng | ❌ Không đạt | Đổi tên được; còn 1 món thì khoá nút Xóa, báo "vẫn còn 1 đơn vị. Hãy mang về trước" (đúng). Nhưng hết món rồi vẫn không xoá được nếu studio từng có món, không có nút ngừng dùng; câu báo tiếng Anh: "A linked record changed meanwhile, try again"<br>**Cách test:** Admin thêm vị trí studio TEST Stu 9, mang 1 món ra đó rồi mang về. Vị trí studio › nút ba chấm › Xóa.<br>**Đúng ra:** Studio không còn dùng thì xoá hoặc cho ngừng dùng được, không hiện ở ô chọn nữa. Nếu không cho thì báo lý do bằng tiếng Việt, ví dụ "Studio này đã có lịch sử nên không xoá được". | UAT 15/12 16:22 |
 | **[AD-02](../uat/01-admin.md)** | **Người dùng và phân quyền** | | | |

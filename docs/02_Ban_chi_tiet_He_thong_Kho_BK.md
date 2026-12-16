@@ -1030,7 +1030,7 @@ flowchart TD
 3. Quản kho báo PIC chính của kho tương ứng.
 4. PIC chính xem cờ "Cần trả brand":
    - Có: PIC chính liên hệ brand, ghi kết quả (brand nhận lại / brand đồng ý thanh lý).
-   - Không: PIC chính tự quyết.
+   - Không: PIC chính hoặc PIC phụ tự quyết thanh lý.
 5. Thực hiện trả brand (UC-08) hoặc thanh lý (ghi lý do Thanh lý, món rời kho).
 6. Hệ thống cập nhật trạng thái, lưu lịch sử, cập nhật danh sách hàng trả về brand.
 

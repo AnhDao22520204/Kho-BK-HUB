@@ -75,7 +75,9 @@ def studio():
     """AD-01 bước 1 → 3."""
     a, name, name2 = P['admin'], f'{TAG} Stu 9', f'{TAG} Stu 9 (đã sửa)'
     goto(a, '/panel/locations'); t = main_text(a)
-    R('AD-01.1', all(f'Kho {k}' in t for k in ('Lucky', 'Min', 'Mit')), 'Có Kho Lucky (tầng G), Kho Min, Kho Mit (kho tầng 6), đúng người phụ trách')
+    tang = re.search(r'Kho Lucky[\s\S]{0,40}?([Tt]ầng \w+)', t)                     # thực tế Lucky ở lầu 6 (chốt 16/12/2026)
+    du, dung = all(f'Kho {k}' in t for k in ('Lucky', 'Min', 'Mit')), bool(tang) and tang[1].lower() == 'tầng 6'
+    R('AD-01.1', du and dung, ('Đủ 3 kho Lucky, Min, Mit' if du else 'Thiếu kho') + ('' if dung else f'; Kho Lucky đang khai {tang[1] if tang else "không rõ tầng"}, đúng phải là tầng 6'))
     goto(a, '/panel/studios'); t = main_text(a)
     R('AD-01.2', all(re.search(rf'Stu {i}\b[\s\S]{{0,12}}?\d+ món', t) for i in (1, 2, 3)), 'Có Stu 1, Stu 2, Stu 3, mỗi studio ghi số món đang ở đó')
     goto(a, '/panel/studios')

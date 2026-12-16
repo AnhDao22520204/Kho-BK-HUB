@@ -196,6 +196,7 @@ Hệ thống được thiết kế để thêm được tòa, tầng, kho và st
 - Là người **nhận hàng chính**: nhận hàng brand giao, dán tem RFID, quét, nhập thông tin sản phẩm.
 - Soạn hàng, quét xuất hàng đi live, giao hàng cho người mượn, nhận hàng trả về.
 - **Duyệt yêu cầu mượn** của kho mình.
+- **Tự quyết định thanh lý** hàng không cần trả brand của kho mình (chốt 15/12/2026). Trả brand vẫn do PIC chính quyết định.
 - Chỉ nhập dữ liệu cho các shop mình phụ trách, nhưng **được sửa dữ liệu shop của PIC phụ khác trong cùng kho**. Mọi lần sửa đều được lưu lịch sử (thời gian, ai sửa, sửa trường nào, giá trị cũ → mới).
 - Ví dụ: một kho có 100 shop với 2 PIC phụ, mỗi người phụ trách 50 shop. Ở kho LUCKY, PIC phụ của team Sample và team BD có quyền ngang nhau.
 
@@ -218,7 +219,8 @@ Hệ thống được thiết kế để thêm được tòa, tầng, kho và st
 | Duyệt yêu cầu mượn | Có (cả 3 kho) | Có (cả 3 kho) | Có (kho mình) | Có (kho mình) | Không |
 | Soạn hàng, quét xuất, nhận hàng trả về | Không | Có | Có | Có | Không |
 | Nhận cảnh báo cận date, lưu kho quá hạn | Không | Có (cả 3 kho) | Có (kho mình) | Có (kho mình) | Không |
-| Quyết định trả brand hay thanh lý | Không | Không | Có | Không | Không |
+| Quyết định trả brand | Không | Không | Có | Không | Không |
+| Quyết định thanh lý hàng **không** cần trả brand (chốt 15/12/2026) | Không | Không | Có | Có | Không |
 | Gửi yêu cầu mượn qua link riêng | Không | Không | Không | Không | Có |
 | Xem nhật ký thao tác | Có | Có | Không | Không | Không |
 
@@ -544,7 +546,7 @@ Các con số dưới đây do **Super Admin cấu hình** trên trang ADMIN, gi
 | Cấu hình | Giá trị hiện tại | Ý nghĩa |
 |---|---|---|
 | Ngưỡng cận date | **90 ngày** | Cảnh báo khi hạn sử dụng còn 90 ngày trở xuống |
-| Cảnh báo lưu kho mốc 1 | **3 tháng** | Cần xử lý, màu cam. Hàng cần trả brand: PIC chính liên hệ brand; hàng không cần trả brand: PIC chính tự quyết |
+| Cảnh báo lưu kho mốc 1 | **3 tháng** | Cần xử lý, màu cam. Hàng cần trả brand: PIC chính liên hệ brand; hàng không cần trả brand: PIC chính hoặc PIC phụ tự quyết |
 | Cảnh báo lưu kho mốc 2 | **9 tháng** | Cần thanh lý, màu đỏ |
 | Cảnh báo lưu kho mốc 3 | **1 năm** | Tiếp tục cảnh báo cần thanh lý với món chưa được xử lý |
 | Hiện popup khi đăng nhập | Bật | Quản kho và PIC chính thấy danh sách hàng cần xử lý ngay khi đăng nhập |
