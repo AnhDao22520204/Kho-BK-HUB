@@ -445,7 +445,12 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Với hai cách này, mục *Tình trạng nhận* và *Hạn dùng* chung của form được ẩn vì đã nhập ở từng dòng. Không thẻ: ô *Số lượng* ở đầu form tự cộng từ các dòng.
 - Ngày giờ nhận, mã vận đơn, khu vực, mục đích sử dụng nhập **một lần cho cả đợt**.
 - Trang Đơn vị chỉ có một nút *Gắn thẻ*; nhập hàng không thẻ thì vào form đó rồi chọn *Không thẻ*.
-- Đầu form không có tiêu đề *Thẻ từ Web* và câu giới thiệu phiên quét; 3 nút chọn cách gán thẻ nằm trên cùng.
+- Đầu form không có tiêu đề *Thẻ từ Web* và câu giới thiệu phiên quét; 3 nút chọn cách gán thẻ nằm trên cùng. Dải đen không có nút *Chọn lại thẻ* và *Quay lại*; muốn thoát thì bấm *Hủy* hoặc mũi tên ở đầu trang.
+- Mỗi dòng xếp 3 hàng: Phân loại, Số lượng; Tình trạng, Ghi chú tình trạng; HSD, Ngày mở bao bì / bóc seal, PAO.
+- Danh sách này tên là *Sản phẩm con*. Mỗi sản phẩm con có chỗ *Thêm ảnh* (không bắt buộc, tối đa 12 ảnh): chụp hoặc chọn nhiều ảnh một lần, bấm ảnh để xem lớn, bấm × để bỏ. Ảnh lưu theo mã sản phẩm con và hiện ở chi tiết nhóm.
+- Đầu các khối Nhận hàng, Tình trạng nhận, Hạn dùng là biểu tượng, không đánh số.
+- Ô ngày: gõ tay hoặc bấm vào ô để chọn trên lịch (chuyển tháng, gõ năm, Hôm nay, Xoá ngày). Ngày nhận chọn thêm được giờ, phút.
+- Ô chọn (Khu vực, ngày / tháng / năm…) dùng chung một kiểu menu của hệ thống, không dùng menu mặc định của trình duyệt trên máy tính.
 - Dòng bật / tắt *Tự lưu* chỉ hiện trên điện thoại; trên máy tính không có dòng này.
 - Đang ở *Thẻ riêng* mà quét trúng thẻ của một nhóm đã có thì form tự chuyển sang *Thẻ chung* và nhập bổ sung; khu vực lấy theo nhóm, không sửa được.
 - Khi xuất, lấy món hết hạn sớm nhất trước, tính cả hạn sau mở. Khi nhập lại, hàng giữ HSD cũ; món đi nguyên seal mà về đã dùng thì hỏi ngày mở và PAO.

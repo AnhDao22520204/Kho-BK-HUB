@@ -298,7 +298,7 @@ main{padding:12px 28px 66px}
      <div class="kv"><span>Giá gốc</span><b data-k="gg">—</b></div><div class="kv"><span>Giá deal</span><b data-k="gd">—</b></div><div class="kv"><span>Link sản phẩm</span><b data-k="link">—</b></div>
     </div>
     <button type="button" class="rotg" onclick="toggleRo(this)">Xem đủ thông tin <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="f" id="fPl"><label><span id="plNhan">Phân loại · sản phẩm con</span><small class="plc" id="plc"></small></label>
+    <div class="f" id="fPl"><label><span id="plNhan">Sản phẩm con</span><small class="plc" id="plc"></small></label>
      <div class="lnk" id="plMotW"><input id="plMot" placeholder="vd: 30ml, màu đỏ" oninput="PL=this.value.trim()?[{n:this.value.trim(),q:1,s:1}]:[]"></div>
      <div id="plMon"></div></div>
     <div class="f"><label>Ghi chú</label><input id="noteOther" placeholder="Thông tin khác cho người dùng hàng…"></div>
@@ -307,7 +307,7 @@ main{padding:12px 28px 66px}
 
   <!-- CỘT PHẢI: nhận hàng (kèm mục đích) → tình trạng → hạn dùng -->
   <div class="col">
-   <section class="box"><header><i>1</i>Nhận hàng</header><div class="bb">
+   <section class="box"><header><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9m0 0 3.5-3.5M12 12 8.500 8.500"/><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5h-4.500l-1.500 2.500h-4L8.500 13z"/></svg></i>Nhận hàng</header><div class="bb">
     <div class="g2 gdt">
      <div class="f" id="fNhan"><label>Ngày nhận <b>*</b></label><div class="dt"><input type="date" id="dNhan"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div></div>
      <div class="f" id="fGio"><label>Giờ nhận <b>*</b></label><div class="dt"><input type="time" id="tNhan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div></div>
@@ -329,7 +329,7 @@ main{padding:12px 28px 66px}
     <div class="hint2 nth" id="ntHint" hidden>Hàng không thẻ: vị trí và trạng thái ra/vào kho phải cập nhật tay.</div>
    </div></section>
 
-   <section class="box" id="boxTt"><header><i>2</i>Tình trạng nhận<small>Chọn được nhiều</small></header><div class="bb">
+   <section class="box" id="boxTt"><header><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.500h6V5M9 13l2 2 4-4"/></svg></i>Tình trạng nhận<small>Chọn được nhiều</small></header><div class="bb">
     <div class="seg st" id="st">
      <button type="button" class="on" data-x="1">Còn nguyên</button>
      <button type="button">Đã mở seal</button>
@@ -856,7 +856,7 @@ body:is(.chung,.nt) :is(#boxTt,#boxHd,#plMotW,#plc),body.nt #fSl button{display:
 function chonKieu(c){if((c===2)===NT){if(!NT)kieuThe(c);return}draftSave();const q=new URLSearchParams(location.search);['mode','kieu','mau','ro'].forEach(k=>q.delete(k));if(c===2)q.set('mode','nt');if(c===1)q.set('kieu','chung');location.search=q}
 document.getElementById('kieuThe').innerHTML=RO.nutKieu('',(m,a,i)=>`onclick="chonKieu(${i})"`);
 function kieuThe(c){document.body.classList.toggle('chung',!!c);document.querySelectorAll('#kieuThe button').forEach((b,i)=>{const on=i===(NT?2:+c);b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
- document.getElementById('plNhan').textContent=c||document.body.classList.contains('nt')?'Phân loại · sản phẩm con':'Phân loại';
+ document.getElementById('plNhan').textContent=c||document.body.classList.contains('nt')?'Sản phẩm con':'Phân loại';
  if(!c&&!NT){PL=PL.slice(0,1);const h=document.getElementById('dHsd');if(!h.value&&PL[0]?.hsd)h.value=PL[0].hsd.split('/').reverse().join('-')}
  if(!c){roM=null;document.getElementById('roBao').innerHTML='';document.getElementById('kvuc').disabled=false}drawPl();drawM();scrollTo(0,0)}
 RO.SP.forEach(([sp,name,brand])=>{if(!P.some(x=>x.sp===sp))P.push({...P[0],sp,name,brand,item:'',can:'',img:'',gg:'',gd:'',link:'',shop:'',tenshop:'',pic:'',pic2:'',dm2:'',pl:'',loc:''})});

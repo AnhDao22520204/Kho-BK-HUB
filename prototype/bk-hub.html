@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BK HUB – Prototype</title>
-<link rel="stylesheet" href="bk-hub.css?v=b25fffd4">
+<link rel="stylesheet" href="bk-hub.css?v=25a9c051">
 <style>
 /* phần riêng của prototype; giao diện nằm ở bk-hub.css (lấy từ hệ thống) */
 #cho{position:fixed;inset:0;display:grid;place-items:center;font:14px Roboto,sans-serif;color:#6B7280;background:#F5F3EE}
@@ -35,7 +35,7 @@ const root=$('#root'),lop=$('#lop');
 const DL={};                 // dữ liệu đã giải nén theo vai
 let R=null,vai='',tr=null,trU='',khungDang='',moBoi=null,moKey='',doiDang=null,luot=0;
 
-function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=b25fffd4';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
+function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=25a9c051';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
 async function nap(v){
  if(DL[v])return DL[v];
  if(!(window.BK&&BK[v]))await napFile(v);
@@ -139,6 +139,11 @@ function formThe(q){
  const V=vung();
  // bỏ tiêu đề "Thẻ từ Web" và câu giới thiệu phiên quét
  $$('p',V).find(e=>/đã (mở phiên|quét)/.test(e.textContent))?.closest('.mb-4').remove();
+ // số 1, 2, 3 ở đầu khối thay bằng icon
+ const ICK={'Nhận hàng':'<path d="M12 3v9m0 0 3.5-3.5M12 12 8.500 8.500"/><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5h-4.500l-1.500 2.500h-4L8.500 13z"/>','Tình trạng nhận':'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.500h6V5M9 13l2 2 4-4"/>','Hạn dùng':'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.200 2"/>'};
+ $$('span',V).forEach(e=>{if(!/^\d$/.test(e.textContent)||e.children.length)return;const k=Object.keys(ICK).find(k=>chu(e.nextElementSibling).startsWith(k));if(k)e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICK[k]}</svg>`});
+ // bỏ 2 nút trên dải đen: Chọn lại thẻ, Quay lại
+ $$('button,a',V).filter(e=>/^(Chọn lại thẻ|Quay lại)$/.test(chu(e))).forEach(e=>e.remove());
  $$('label',V).find(e=>chu(e)==='Tự lưu')?.closest('.rounded-md').classList.add('tu-luu');
  const o=$$('input',V).find(e=>/30ml|size, màu/i.test(e.placeholder));
  if(o){const f=o.closest('[data-slot=field]'),nut=$$('button',V).find(b=>chu(b).includes('Thêm vào album'));
@@ -272,7 +277,7 @@ addEventListener('resize',()=>{if(lop.innerHTML)dat()});
 addEventListener('hashchange',mo);
 </script>
 <script src="xlsx-mini.js"></script>
-<script src="bk-hub-ro.js?v=b25fffd4"></script>
+<script src="bk-hub-ro.js?v=25a9c051"></script>
 <script>mo()</script>
 </body>
 </html>
