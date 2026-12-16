@@ -58,7 +58,7 @@ async function mo(){
  try{const r=await nap(v);if(n!==luot)return;R=r}catch(e){$('#cho').hidden=false;$('#cho').textContent=e.message;return}
  if(vai!==v){vai=v;khungDang=''}
  dong();menuMobile(false);RO.dong();
- const laRo=/\/ro\/[\w/-]+$/.test(u);      // trang riêng của RFID chung (bk-hub-ro.js)
+ const laRo=/\/ro\/[\w/-]+$/.test(u);      // trang riêng của Thẻ chung (bk-hub-ro.js)
  const that=laRo?VAI[v]:R.trang[u]?u:R.mau[mau(u)];
  if(!that){bao('Màn này chưa có trong prototype');if(tr)return history.replaceState(null,'','#/'+v+trU);u=VAI[v]}
  trU=u;tr=laRo?{...R.trang[VAI[v]],a:{}}:R.trang[that||u];doiDang=null;
@@ -143,15 +143,15 @@ function formThe(q){
  const kv=oKhuVuc();if(kv&&kv.options.length<2)RO.KV.forEach(x=>kv.add(new Option(x,x)));
  veThe();kiemThe()}
 const oKhuVuc=()=>$$('select',vung()).find(s=>/khu vực/i.test(s.options[0]?.text||''));
-// khối Phân loại: RFID riêng = 1 ô như hệ thống; RFID chung và Không RFID = danh sách dòng (RO.dsMon), mỗi dòng có HSD, tình trạng riêng
+// khối Phân loại: Thẻ riêng = 1 ô như hệ thống; Thẻ chung và Không thẻ = danh sách dòng (RO.dsMon), mỗi dòng có HSD, tình trạng riêng
 const oHsd=()=>{const f=$$('[data-slot=field]',vung()).find(f=>/^Hạn sử dụng/.test(chu($('label',f))));return f&&$('input',f)};
 function khungPL(){const f=$('#pl'),{o,nhan}=MAU_PL,k=RO.kieu(),ds=k!=='rieng',h=oHsd();
  // đã ghi hạn và tình trạng ở từng dòng thì bỏ 2 mục Tình trạng nhận, Hạn dùng
  $$('[data-slot=card-title]',vung()).forEach(h=>{if(/(Tình trạng nhận|Hạn dùng)/.test(chu(h)))h.closest('[data-slot=card]').style.display=ds?'none':''});
  if(!ds){PL=PL.slice(0,1);const g=o.cloneNode(true),i=$('input',g);i.id='plMot';i.placeholder='vd: 30ml, màu đỏ';f.innerHTML=`<label class="${nhan}" for="plMot">Phân loại</label>${g.outerHTML}`;const m=$('#plMot');m.value=PL[0]?.n||'';m.oninput=()=>{PL=m.value.trim()?[{n:m.value.trim(),q:1}]:[]};if(h&&!h.value&&PL[0]?.hsd)h.value=PL[0].hsd;return}
- if(h)RO.nhanHan(PL,h.value);PL.forEach(x=>x.tt||=RO.TT[0]);if(!PL.length)PL=[RO.dongMoi({hsd:h?.value})];
+ if(h)RO.nhanHan(PL,h.value);if(!PL.length)PL=[RO.dongMoi({hsd:h?.value})];
  RO.dsMon(f,{chung:k==='chung',pl:()=>PL,ten:tenSPChon,doi:()=>{soMon();kiemThe()}})}
-// Không RFID: ô Số lượng trên đầu tự cộng từ các dòng
+// Không thẻ: ô Số lượng trên đầu tự cộng từ các dòng
 function soMon(){const i=$('#untagged-quantity');if(!i)return;i.value=RO.tongMon();i.readOnly=true;i.title='Tự cộng từ các dòng bên dưới';$$('button',i.parentElement).forEach(b=>b.style.display='none')}
 const vePL=()=>{if($('#plDs'))khungPL()};
 const ddSP=k=>{const d=$$('dl dt',vung()).find(d=>chu(d)===k);return d?chu(d.nextElementSibling).replace(/^—$/,''):''},tenSPChon=()=>coSP?ddSP('Tên sản phẩm'):'';

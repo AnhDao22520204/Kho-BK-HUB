@@ -174,8 +174,8 @@ const T=[
   where:['Không còn trong kho','Đã trả brand Sunplay','Phiếu trả TB-0041 · 28/11/2026'],kv:[['PIC chính','MIT'],['Người nhận','Đại diện Sunplay']],
   tl:[['Trả brand · phiếu TB-0041','28/11/2026 10:20 · Mít'],['Nhập kho · Kệ G-01','18/11/2026 16:55 · Min']]}
 ];
-// nhóm RFID chung: 1 thẻ, bên trong nhiều món
-RO.ds().forEach(r=>T.push({epc:r.epc,st:'kho',name:r.ten,sp:r.id,shop:'RFID chung',ro:r.id,where:[],kv:[],tl:[]}));
+// nhóm Thẻ chung: 1 thẻ, bên trong nhiều món
+RO.ds().forEach(r=>T.push({epc:r.epc,st:'kho',name:r.ten,sp:r.id,shop:'Thẻ chung',ro:r.id,where:[],kv:[],tl:[]}));
 let seen=[],cur=-1,rdT=null;
 const $=id=>document.getElementById(id);
 function fToast(h){const t=$('fToast');t.innerHTML=h;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,3000)}
@@ -197,7 +197,7 @@ function veHist(){
  $('hist').innerHTML=seen.length>1?`<div class="mcard hist"><header><span>Đã tra (${seen.length})</span><button onclick="clearH()">Xoá</button></header>${seen.map(i=>`<div class="hrow${i===cur?' on':''}" onclick="cur=${i};draw();scrollTo(0,0)"><div><b>${T[i].sp?T[i].sp+' · '+T[i].name:'Thẻ chưa gắn SP'}</b><small>${T[i].epc}</small></div>${chip(T[i].st)}</div>`).join('')}</div>`:'';
 }
 function veRo(r){$('res').innerHTML=`<div class="mcard res"><div class="res-hd"><code>${r.epc}</code>${chip(RO.tong(r.kho)?'kho':'studio')}</div>
-  <div class="res-sp"><span class="im">${IMG}</span><div><b>${r.ten} · ${r.id}</b><small>RFID chung · 1 thẻ cho cả nhóm</small><small>${r.kv}</small></div></div>
+  <div class="res-sp"><span class="im">${IMG}</span><div><b>${r.ten} · ${r.id}</b><small>Thẻ chung · 1 thẻ cho cả nhóm</small><small>${r.kv}</small></div></div>
   <div class="where"><div><i>Trong nhóm có ${RO.mon(r).length} món con</i><b>Còn ${RO.tong(r.kho)} món trong kho</b><small>${RO.tong(RO.ngoai(r))} món đang ở ngoài</small></div></div>
   <div class="rfc" style="padding:0 12px">${RO.bangMon(r,1)}</div>
   <div class="rfc ro-nut" style="padding:8px 10px 10px">${RO.nut('moxuat|studio|'+r.id,'Xuất studio','p')}${RO.nut('di|/ro/'+r.id,'Chi tiết nhóm')}<a class="ro-b" style="text-decoration:none" href="form-gan-the-rfid-mobile.html?kieu=chung&ro=${r.id}">Nhập bổ sung</a></div></div>`}

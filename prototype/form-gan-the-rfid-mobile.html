@@ -259,7 +259,7 @@ main{padding:12px 28px 66px}
  <!-- BƯỚC 2: form gán -->
  <section id="formView">
  <div class="mcard mauto"><div class="ma-t"><b>Tự lưu nháp</b><small id="draftSt">Lưu sau 1,5 giây · thẻ và ảnh gửi khi bấm Lưu</small></div><label class="sw" title="Bật/tắt tự lưu"><input type="checkbox" id="autoSave" checked onchange="draftSt()"><span></span></label></div>
- <div class="rfc ro-kieu" id="kieuThe" role="radiogroup" aria-label="Cách gán thẻ"><button type="button" role="radio" onclick="chonKieu(0)"><b>RFID riêng</b><small>1 món = 1 thẻ</small></button><button type="button" role="radio" onclick="chonKieu(1)"><b>RFID chung</b><small>1 nhóm = 1 thẻ</small></button><button type="button" role="radio" onclick="chonKieu(2)"><b>Không RFID</b><small>nhập tay</small></button></div>
+ <div class="rfc ro-kieu" id="kieuThe" role="radiogroup" aria-label="Cách gán thẻ"></div>
  <div class="mtop">
  <div class="mcard mread"><div class="mrow"><label class="msel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg><select id="rMode"><option value="c">Thẻ RFID · Liên tục</option><option value="1">Thẻ RFID · Từng thẻ</option></select><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></label><button type="button" class="mic" title="Nhập mã EPC bằng tay" onclick="typeEpc()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="mic clr" id="clrBtn" title="Bỏ các thẻ đã gắn sản phẩm khỏi danh sách" onclick="clearT()"><b id="clrN"></b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9.5l-5 5M12 9.5l5 5"/></svg></button></div><div class="mrow2"><button type="button" class="btn p" id="readBtn" onclick="readTag()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg><span>Đọc thẻ</span></button><button type="button" class="btn p" onclick="mSend()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Gửi (<span id="mSendN">0</span>)</span></button></div></div>
  <div class="mcard mtags"><header><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><span>Thẻ RFID — đã đọc <span id="mReadN">0</span></span></header><div id="mTagList"></div></div>
@@ -658,7 +658,7 @@ function drawM(){const L=document.getElementById('mTagList');if(!L)return;
  L.innerHTML=selT.length?selT.map(i=>`<div class="mtag${isU(i)?' u':''}"><span>${TAGS[i][0]}${isU(i)?`<small>Đã gắn ${TAGS[i][4]}</small>`:''}</span><button type="button" onclick="rmM(${i})" aria-label="Bỏ thẻ">×</button></div>`).join(''):'<div class="mempty">Chưa có thẻ. Bấm Đọc thẻ rồi đưa máy quét lại gần tem.</div>';
  const u=selT.length-newT().length;document.getElementById('mReadN').textContent=selT.length+(u?` · ${u} thẻ đã gắn SP`:'');document.getElementById('mSendN').textContent=NT?1:newT().length;
  document.getElementById('clrN').textContent=u||''}
-// RFID chung: cả nhóm 1 thẻ. Quét thẻ nhóm đã có thì thành nhập bổ sung
+// Thẻ chung: cả nhóm 1 thẻ. Quét thẻ nhóm đã có thì thành nhập bổ sung
 let roM=null;
 function drawRo(L){const r=roM&&RO.roi(roM.epc);
  L.innerHTML=roM?`<div class="mtag"><span>${roM.epc}<small>${r?`${r.ten} · ${r.id} (đã có)`:'Nhóm mới'}</small></span><button type="button" onclick="datRo('')" aria-label="Bỏ thẻ">×</button></div>`
@@ -738,9 +738,9 @@ function save(){
 let PL=[],plSeq=0;
 const plEsc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const laChung=()=>document.body.classList.contains('chung'),laDs=()=>laChung()||NT;
-// RFID chung và Không RFID: danh sách dòng dùng chung với bản web (RO.dsMon trong bk-hub-ro.js)
+// Thẻ chung và Không thẻ: danh sách dòng dùng chung với bản web (RO.dsMon trong bk-hub-ro.js)
 function drawPl(){if(!window.RO)return;document.getElementById('plMot').value=PL[0]?.n||'';if(!laDs()){document.getElementById('plMon').innerHTML='';return}
- const h=document.getElementById('dHsd').value;RO.nhanHan(PL,h.split('-').reverse().join('/'));PL.forEach(x=>x.tt||=RO.TT[0]);if(!PL.length)PL=[RO.dongMoi({hsd:h.split('-').reverse().join('/')})];
+ const h=document.getElementById('dHsd').value;RO.nhanHan(PL,h.split('-').reverse().join('/'));if(!PL.length)PL=[RO.dongMoi({hsd:h.split('-').reverse().join('/')})];
  RO.dsMon(document.getElementById('plMon'),{chung:laChung(),pl:()=>PL,ten:()=>picked===null?'':P[picked].name,ma:()=>picked===null?'':P[picked].sp,doi:()=>{if(NT){const i=document.getElementById('sl');i.value=RO.tongMon();i.readOnly=true;document.getElementById('mSendN').textContent=i.value}}})}
 // segmented
 // mục đích sử dụng: nhóm chính + lựa chọn con (Daily, Mega) hoặc ghi chú
@@ -851,9 +851,10 @@ body:is(.chung,.nt) :is(#boxTt,#boxHd,#plMotW,#plc),body.nt #fSl button{display:
 #kieuThe{order:-1}
 </style>
 <script>
-/* RFID chung: 1 nhóm = 1 thẻ, dùng chung form với bản web (bk-hub-ro.js) */
-// Không RFID là chế độ ?mode=nt của cùng form: lưu nháp rồi mở lại để giữ thông tin đã nhập
+/* Thẻ chung: 1 nhóm = 1 thẻ, dùng chung form với bản web (bk-hub-ro.js) */
+// Không thẻ là chế độ ?mode=nt của cùng form: lưu nháp rồi mở lại để giữ thông tin đã nhập
 function chonKieu(c){if((c===2)===NT){if(!NT)kieuThe(c);return}draftSave();const q=new URLSearchParams(location.search);['mode','kieu','mau','ro'].forEach(k=>q.delete(k));if(c===2)q.set('mode','nt');if(c===1)q.set('kieu','chung');location.search=q}
+document.getElementById('kieuThe').innerHTML=RO.nutKieu('',(m,a,i)=>`onclick="chonKieu(${i})"`);
 function kieuThe(c){document.body.classList.toggle('chung',!!c);document.querySelectorAll('#kieuThe button').forEach((b,i)=>{const on=i===(NT?2:+c);b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
  document.getElementById('plNhan').textContent=c||document.body.classList.contains('nt')?'Phân loại · sản phẩm con':'Phân loại';
  if(!c&&!NT){PL=PL.slice(0,1);const h=document.getElementById('dHsd');if(!h.value&&PL[0]?.hsd)h.value=PL[0].hsd.split('/').reverse().join('-')}
