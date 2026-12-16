@@ -15,7 +15,7 @@ from pathlib import Path
 
 REPO = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
 OUT_DIR = REPO / 'docs'
-VERSION = 'phiên bản 1.3 · cập nhật 14/12/2026'
+VERSION = 'phiên bản 1.4 · cập nhật 16/12/2026'
 
 REPORTS = [
     ('01_Ban_tom_tat_He_thong_Kho_BK.md', 'Hệ thống Kho BK – Bản tóm tắt',

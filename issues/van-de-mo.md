@@ -8,11 +8,11 @@ Các điểm chưa có câu trả lời cuối cùng. Mỗi điểm cần một 
 
 | Mã | Vấn đề | Ảnh hưởng tới | Đề xuất hiện tại | Người chốt | Hạn | Trạng thái | Quyết định |
 |---|---|---|---|---|---|---|---|
-| ISS-01 | Khoá nhận ra sản phẩm trùng khi nhập file: Shop ID + Item ID hay mã canonical | BR-09, FR-12, UC-02 | Dùng Shop ID + Item ID (+ Model ID khi có) để ghi đè; mã canonical chỉ để gộp hiển thị | | | Mở | |
+| ISS-01 | Khoá nhận ra sản phẩm trùng khi nhập file: Shop ID + Item ID hay mã canonical | BR-09, FR-12, UC-02 | Dùng Shop ID + Item ID (+ Model ID khi có) để ghi đè; mã canonical chỉ để gộp hiển thị | | 16/12/2026 | Đã chốt | Chỉ xét trùng theo mã canonical (BR-09). Còn để ngỏ: dòng không có mã canonical thì tạo mới hay báo lỗi |
 | ISS-02 | Một mẫu sản phẩm = Item ID hay Model ID | FR-15, UC-02, dữ liệu products | 1 mẫu = 1 Model ID; không có biến thể thì dùng Item ID | | | Mở | |
 | ISS-03 | Có quản lý số lô thật không | FR-19, SCR-S03 | Chỉ quản lý hạn sử dụng; số lô là trường tuỳ chọn | | | Mở | |
 | ISS-04 | Hàng cũ trên KiotViet có chuyển sang không | UC-03, kế hoạch triển khai | Chuyển dần: mỗi món dán tem và nhập như hàng mới | | | Mở | |
-| ISS-05 | Làm sạch dữ liệu shop (64 shop chưa có kho, 132 shop MIT chưa có PIC phụ, tên viết khác nhau, người làm 2 kho) | UC-02, BR-01 | Làm sạch file trước lần nhập đầu; dùng lọc "Chưa có PIC phụ" để theo dõi | | | Mở | |
+| ISS-05 | Làm sạch dữ liệu shop (64 shop chưa có kho, tên viết khác nhau, người làm 2 kho) | UC-02, BR-01 | Làm sạch file trước lần nhập đầu; dùng lọc "Chưa có PIC chính" để theo dõi | | | Mở | |
 | ISS-06 | Trả brand ngay sau Live Mega: gửi thẳng từ studio hay về kho rồi gửi | UC-04, UC-08, FR-34 | Chờ Super Admin chốt. Hệ thống thử nghiệm hiện chặn gửi thẳng từ studio | Super Admin | | Mở | |
 | ISS-07 | Thời điểm trừ tồn: lúc quét xuất hay lúc bàn giao xong | FR-24, RPT-01 | Trừ tồn khi quét xuất | | | Mở | |
 | ISS-08 | Có duyệt một phần không (xin 10, còn 8) | FR-23, UC-04, UC-05 | Cho PIC chính duyệt số lượng thực có, ghi lý do | | | Mở | |

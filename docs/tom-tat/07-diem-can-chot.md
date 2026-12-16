@@ -6,11 +6,11 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 
 ## 7.1. Về nhập dữ liệu
 
-1. **Khoá dùng để nhận ra sản phẩm trùng khi nhập file:** quy tắc ghi đè đang dùng **Shop ID + Item ID**, trong khi dữ liệu sản phẩm có **mã canonical** dùng để chống trùng. Cần chốt dùng khoá nào, hay dùng cả hai cho hai mục đích khác nhau.
+1. **Khoá dùng để nhận ra sản phẩm trùng khi nhập file:** **đã chốt 16/12/2026, chỉ dùng mã canonical**. Còn chờ chốt: dòng không có mã canonical thì tạo sản phẩm mới hay báo lỗi.
 2. **Một mẫu sản phẩm tương ứng với Item ID hay Model ID:** đề xuất 1 mẫu = 1 Model ID (mỗi màu, mỗi size là một mẫu), sản phẩm không có biến thể thì dùng Item ID.
 3. **Số lô:** có cần quản lý số lô thật không, hay chỉ cần hạn sử dụng?
 4. **Hàng cũ trên KiotViet:** có chuyển sang hệ thống mới không? Nếu chuyển thì mỗi món phải được dán tem và nhập như hàng mới.
-5. **Dữ liệu shop chưa đầy đủ:** 64 shop chưa có kho, 132 shop của kho MIT chưa có PIC phụ; một số tên người viết khác nhau (cùng một tên nhưng viết hoa, viết thường khác nhau); một số người làm ở 2 kho. Cần làm sạch trước khi nhập.
+5. **Dữ liệu shop chưa đầy đủ:** 64 shop chưa có kho; một số tên người viết khác nhau (cùng một tên nhưng viết hoa, viết thường khác nhau); một số người làm ở 2 kho. Cần làm sạch trước khi nhập.
 
 ## 7.2. Về xuất kho và live
 

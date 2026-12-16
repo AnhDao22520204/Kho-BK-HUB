@@ -83,7 +83,7 @@
 |---|---|---|
 | 1 | Nhập theo thứ tự Người dùng → Vị trí → Thương hiệu → Sản phẩm | Xem trước rồi mới ghi |
 | 2 | File có 1 dòng lỗi | Không ghi dòng nào, báo rõ dòng lỗi |
-| 3 | Sản phẩm trùng Item ID, thiếu PIC | Báo lỗi hoặc ghi đè theo FR-12 |
+| 3 | Sản phẩm trùng mã canonical, thiếu PIC | Ghi đè theo FR-12, không ra sản phẩm thứ 2; thiếu PIC thì lấy PIC của shop |
 
 **Lịch sử phải thấy:** lịch sử nhập file (FR-12): file gốc, người nhập, số dòng.
 

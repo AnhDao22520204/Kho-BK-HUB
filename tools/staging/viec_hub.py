@@ -76,13 +76,6 @@ VIEC = {
         'Ghi ngay trên dòng, ví dụ: "Thất lạc · lần cuối ở Stu 2 · Khang báo 15/12".',
         ['Dùng tài khoản PIC, báo thất lạc 1 món đang ở Stu 2.', 'Đăng nhập Quản kho, vào Tổng quan › Cần chú ý › Đang mượn / thất lạc.',
          'Dòng của món phải có Stu 2 và tên người báo.']),
-    'UAT-PC-05.4': ('Chọn ảnh lúc bàn giao nhưng ảnh bị mất',
-        'Ở form Bàn giao, chọn ảnh xong bấm thẳng "Bàn giao đơn vị" thì ảnh không được lưu, cũng không có cảnh báo. Phải bấm "Lưu thay đổi" trước thì ảnh mới còn.',
-        'Chụp hộp phấn còn nguyên rồi bấm Bàn giao đơn vị. Khách trả hộp bị vỡ, mở phiếu ra tìm ảnh thì chỉ thấy "Chưa có ảnh".',
-        'Mất bằng chứng tình trạng món lúc giao, khó nói chuyện với người mượn.',
-        'Bấm "Bàn giao đơn vị" thì lưu luôn ảnh vừa chọn. Nếu không làm được thì phải nhắc "Còn ảnh chưa lưu".',
-        ['Khoản mượn, mở 1 phiếu đã duyệt, bấm Bàn giao.', 'Chọn đơn vị, thêm 1 ảnh ở phần Lúc bàn giao.',
-         'Không bấm Lưu thay đổi, bấm thẳng Bàn giao đơn vị.', 'Mở lại phiếu: phải thấy ảnh.']),
 }
 TAI_KHOAN = {'ST-13': 'khang', 'ST-06': 'khang', 'UAT-AD-01.3': 'admin'}
 

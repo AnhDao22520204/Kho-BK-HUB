@@ -463,8 +463,7 @@ def photo():
         print('LƯU' if save else 'KHÔNG LƯU', '| hỏi lại:', asked, '|', part)
         txt, did = _return(photo=True); c2 = flows.counts(l)
     rec = one(_record(), 3000); i = rec.find('Lúc trả'); part = rec[i:rec.find('Biên bản', i)]
-    R('PC-05.4', kept[False], ('Chữ ký, trạng thái, tồn kho đều đúng. ' if 'PC-05.4' not in KQ or KQ['PC-05.4']['ok'] else '') + (
-        'Ảnh lúc giao được giữ' if kept[False] else f'Nhưng chọn ảnh lúc giao rồi bấm thẳng "Bàn giao đơn vị" thì ảnh mất, không cảnh báo; phải bấm "Lưu thay đổi" trước ({"lúc đó ảnh có giữ" if kept[True] else "vẫn KHÔNG giữ"})'))
+    R('PC-05.4', kept[True], 'Ảnh lúc giao: bấm Lưu thay đổi trước rồi Bàn giao đơn vị thì ' + ('ảnh còn (đúng cách dùng, chốt 16/12/2026)' if kept[True] else 'ảnh vẫn mất'))
     R('PC-05.6', 'đã trả' in txt.lower() and c2['trong_kho'] == c0['trong_kho'] and len(did) == 2 and 'Chưa có ảnh' not in part, f'{", ".join(did)}; phiếu Đã trả; tồn trở lại {c2["trong_kho"]}; hồ sơ {"có" if "Chưa có ảnh" not in part else "KHÔNG có"} ảnh lúc trả')
 
 

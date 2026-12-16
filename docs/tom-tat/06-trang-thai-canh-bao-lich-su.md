@@ -71,4 +71,4 @@ Mỗi dòng ghi thời gian, người thực hiện, vị trí trước và sau,
 - **Trường** bị sửa.
 - **Giá trị cũ → giá trị mới.**
 
-Nhật ký này đặc biệt cần thiết vì **PIC phụ được sửa dữ liệu shop của nhau**: khi có sai sót, Quản kho và Super Admin xem được ai đã sửa gì.
+Nhật ký này đặc biệt cần thiết vì **nhiều PIC phụ cùng quản lý chung shop**: khi có sai sót, Quản kho và Super Admin xem được ai đã sửa gì.

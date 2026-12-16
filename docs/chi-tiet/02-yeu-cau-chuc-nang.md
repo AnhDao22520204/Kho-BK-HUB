@@ -21,7 +21,7 @@ Mỗi yêu cầu gồm: mô tả, người dùng, mức ưu tiên, màn hình v�
 | FR-11 | Xem trước kết quả nhập trước khi ghi | Super Admin | Must |
 | FR-12 | Ghi đè dữ liệu trùng, lưu file gốc và lịch sử nhập | Super Admin | Must |
 | FR-13 | Gắn file nhập với phiên live | Super Admin | Should |
-| FR-14 | Quản lý shop: kho, PIC chính, PIC phụ, lọc shop chưa có PIC phụ | Super Admin, Quản kho | Must |
+| FR-14 | Quản lý shop: kho, PIC chính, lọc shop chưa có PIC chính | Super Admin, Quản kho | Must |
 | FR-15 | Quản lý sản phẩm: xem, lọc thiếu thông tin, sửa, đánh dấu cần trả brand | Super Admin, Quản kho, PIC | Must |
 | FR-16 | Quản lý thương hiệu: tìm kiếm, đổi tên, gộp trùng | Super Admin | Should |
 | FR-17 | Nhận mã tem từ máy quét vào danh sách chờ gán | PIC phụ, PIC chính, Quản kho | Must |
@@ -108,10 +108,10 @@ Mỗi kho gồm: tòa, tầng, tên kho, PIC chính, các PIC phụ. Mã kho do 
 - Khi tạo kho thiếu tòa, tầng, tên kho hoặc PIC chính, thì hệ thống không cho lưu.
 - Khi tên kho trùng với kho đã có (không phân biệt hoa thường), thì hệ thống báo "Tên kho đã tồn tại".
 - Ô PIC chính chỉ liệt kê tài khoản vai trò PIC chính (Thủ kho); ô PIC phụ chỉ liệt kê tài khoản vai trò PIC phụ (Nhân viên kho) và chọn được nhiều người.
-- Khi bỏ một PIC phụ đang phụ trách shop, thì hệ thống cảnh báo các shop đó sẽ thành "Chưa có PIC phụ" trước khi lưu.
+- Khi bỏ một PIC phụ khỏi kho, thì người đó không còn thấy shop nào của kho; các shop vẫn do PIC chính và các PIC phụ còn lại quản lý chung (chốt 16/12/2026).
 - Khi xoá một kho còn shop, còn người hoặc còn máy quét, thì hệ thống chặn và cho biết còn bao nhiêu shop, người, máy.
 - Khi xoá kho đủ điều kiện, thì người dùng phải gõ lại tên kho để xác nhận.
-- Bấm vào một kho thì mở trang chi tiết kho: số shop, số sản phẩm, số món trong kho, PIC chính, PIC phụ kèm số shop mỗi người, máy quét, danh sách shop có tìm kiếm và phân trang.
+- Bấm vào một kho thì mở trang chi tiết kho: số shop, số sản phẩm, số món trong kho, PIC chính, danh sách PIC phụ, máy quét, danh sách shop có tìm kiếm và phân trang.
 
 ### FR-06 · Khai báo khu nhận hàng và studio (Must)
 **Người dùng:** Super Admin · **Màn hình:** SCR-A02 · **Quy tắc:** BR-05
@@ -160,7 +160,7 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 
 **Tiêu chí chấp nhận:**
 - Hệ thống nhận file .xlsx và .csv.
-- Có nút tải file mẫu, ghi rõ cột bắt buộc: Shop ID, Tên shop, Kho, PIC phụ, Item ID, Tên sản phẩm, Thương hiệu. Cột tuỳ chọn: phân loại, Model ID, giá gốc, giá deal, đơn vị tính, ngành và danh mục, link, ảnh, cần trả brand.
+- Có nút tải file mẫu, ghi rõ cột bắt buộc: Shop ID, Tên shop, Kho, Item ID, Tên sản phẩm, Thương hiệu. Cột tuỳ chọn: mã canonical (cần có để nhận ra sản phẩm đã có), phân loại, Model ID, giá gốc, giá deal, đơn vị tính, ngành và danh mục, link, ảnh, cần trả brand.
 - Mọi cột trong file mẫu đều được đọc và lưu (không bỏ qua cột phân loại).
 - Chỉ tài khoản Super Admin thấy và dùng được chức năng này.
 
@@ -178,12 +178,13 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 **Người dùng:** Super Admin · **Màn hình:** SCR-A05 · **Quy tắc:** BR-09, BR-10
 
 **Tiêu chí chấp nhận:**
-- Khi một dòng có cùng Shop ID + Item ID với dữ liệu đã có nhưng khác thông tin, thì hệ thống ghi đè bằng dữ liệu của file mới và ghi giá trị cũ vào nhật ký.
-- Khi PIC phụ của một shop trong file khác với hiện tại, thì hệ thống cập nhật PIC phụ của shop theo file.
+- Khi một dòng có cùng mã canonical với sản phẩm đã có nhưng khác thông tin, thì hệ thống ghi đè bằng dữ liệu của file mới và ghi giá trị cũ vào nhật ký.
+- Chỉ xét trùng theo mã canonical (chốt 16/12/2026). Hai dòng cùng Shop ID + Item ID nhưng khác mã canonical thì ra 2 sản phẩm, không báo lỗi.
+- Khi PIC chính của một shop trong file khác với hiện tại, thì hệ thống cập nhật theo file; PIC phụ đi theo PIC chính, không gán riêng từng shop.
 - Mọi file gốc đều được lưu; có danh sách lịch sử nhập gồm tên file, người tải, thời gian, số tạo mới / ghi đè / không đổi / lỗi, và nút tải lại file gốc.
 
 ### FR-13 · Gắn file nhập với phiên live (Should)
-**Người dùng:** Super Admin · **Màn hình:** SCR-A05 · **Vấn đề mở:** ISS-01
+**Người dùng:** Super Admin · **Màn hình:** SCR-A05
 
 **Tiêu chí chấp nhận:**
 - Khi tải file, Super Admin chọn phiên live (hoặc tạo phiên mới: tên, loại Mega / Daily, ngày, studio).
@@ -195,12 +196,11 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 **Người dùng:** Super Admin (sửa), Quản kho (xem) · **Màn hình:** SCR-A06 · **Quy tắc:** BR-01, BR-11
 
 **Tiêu chí chấp nhận:**
-- Bảng shop có các cột: Shop, Shop ID, Kho, PIC chính, PIC phụ, Ngành hàng, Số sản phẩm, Cập nhật lần cuối.
-- Lọc được theo kho, theo PIC phụ và theo "Chưa có PIC phụ"; tìm theo tên shop, Shop ID, PIC.
-- Bấm tên shop mở form sửa: kho, PIC chính (tự điền theo kho, chỉ hiển thị), PIC phụ (chọn nhiều, chỉ liệt kê PIC phụ của kho đã chọn), ngành hàng.
+- Bảng shop có các cột: Shop, Shop ID, Kho, PIC chính, Ngành hàng, Số sản phẩm, Cập nhật lần cuối.
+- Lọc được theo kho, theo PIC chính và theo "Chưa có PIC chính"; tìm theo tên shop, Shop ID, PIC.
+- Bấm tên shop mở form sửa: kho, PIC chính (tự điền theo kho, chỉ hiển thị), ngành hàng.
 - Form thêm shop cho dán nguyên link shop Shopee, hệ thống tự tách lấy Shop ID; báo ngay nếu Shop ID đã tồn tại.
-- Gắn được PIC phụ cho nhiều shop cùng lúc.
-- Có chức năng chuyển toàn bộ shop của một PIC phụ sang người khác (khi có người nghỉ việc).
+- PIC phụ quản lý chung mọi shop của PIC chính, không gán từng shop cho PIC phụ (chốt 16/12/2026). Thêm hoặc gỡ PIC phụ ở trang Nhân viên thì người đó thấy hoặc mất toàn bộ shop của PIC chính.
 - Mọi thay đổi kho và PIC được ghi nhật ký.
 
 ### FR-15 · Quản lý sản phẩm (Must)
@@ -484,7 +484,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 
 **Tiêu chí chấp nhận:**
 - Lọc theo kho (Quản kho, Super Admin).
-- Hiện: số món trong kho, ở studio, đang cho mượn; hàng cận date; hàng lưu quá hạn; khoản mượn quá hạn; yêu cầu chờ duyệt; shop chưa có PIC phụ; sản phẩm thiếu thông tin; lần nhập file gần nhất.
+- Hiện: số món trong kho, ở studio, đang cho mượn; hàng cận date; hàng lưu quá hạn; khoản mượn quá hạn; yêu cầu chờ duyệt; shop chưa có PIC chính; sản phẩm thiếu thông tin; lần nhập file gần nhất.
 - Trang ADMIN có nút vào nhanh "Nhập file phiên live".
 - Có các tab theo dõi **Tồn kho**, **Vận chuyển**, **Đang ở Studio** (chốt ngày 04/12). Tab Tồn kho dẫn sang trang Tồn kho (FR-44).
 

@@ -204,7 +204,7 @@ Danh sách shop do Super Admin tải CSV lên hoặc tạo thủ công trên tra
 
 #### `shop_staff` · PIC phụ của shop
 
-PIC phụ nào phụ trách shop nào, lấy theo file shop + PIC Super Admin tải lên. Khi file có PIC thay đổi, tải lại là hệ thống tự cập nhật bảng này; Super Admin cũng sửa tay được trên màn hình. Mọi thay đổi ghi audit_logs.
+> **Không còn dùng (chốt 16/12/2026):** PIC phụ quản lý chung mọi shop của PIC chính, nên không cần lưu ai phụ trách shop nào. PIC phụ thấy shop nào là suy ra từ PIC chính của mình. Bảng giữ lại ở đây để khớp với sơ đồ ERD cho tới khi vẽ lại.
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|
@@ -229,9 +229,9 @@ Mỗi loại sản phẩm (chưa phải từng món), gắn với một shop. Ng
 | id | bigint | PK | Có | Mã nội bộ. |
 | bk_code | varchar(30) | UQ | Có | Mã BK tự sinh. |
 | shop_id | varchar(20) | FK | Có | Shop, tham chiếu shops.shop_id. Quyết định kho và PIC phụ trách. |
-| item_id | varchar(20) |  | Không | Item ID trên Shopee. Cặp shop_id + item_id dùng để nhận ra sản phẩm trùng khi import lại. |
+| item_id | varchar(20) |  | Không | Item ID trên Shopee. Không dùng để xét trùng khi import; được phép trùng nếu khác mã canonical. |
 | model_id | varchar(20) |  | Không | Model ID (biến thể). Cần chốt: 1 mẫu = 1 Item hay 1 Model. |
-| canonical_uid | varchar(64) | UQ | Không | Mã gốc canonical, dùng chống trùng khi import. |
+| canonical_uid | varchar(64) | UQ | Không | Mã gốc canonical, khoá duy nhất để xét trùng khi import (chốt 16/12/2026). |
 | name | varchar(500) |  | Có | Tên sản phẩm. |
 | brand_id | bigint | FK | Không | Brand, tham chiếu brands.id. |
 | category_id | bigint | FK | Không | Danh mục cấp 2, tham chiếu categories.id. |
@@ -463,7 +463,7 @@ Mỗi lần món hàng thay đổi (gán thẻ, xuất live, nhận lại, chuy�
 
 #### `audit_logs` · Nhật ký chỉnh sửa
 
-Ai sửa shop, sản phẩm, món hàng, phân quyền; sửa gì, lúc nào. Dùng để xem lịch sử khi PIC phụ sửa sản phẩm, món hàng thuộc shop của nhau.
+Ai sửa shop, sản phẩm, món hàng, phân quyền; sửa gì, lúc nào. Dùng để xem lịch sử khi nhiều PIC phụ cùng sửa sản phẩm, món hàng của shop chung.
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|

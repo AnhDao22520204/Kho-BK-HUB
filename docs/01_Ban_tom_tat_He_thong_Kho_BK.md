@@ -1,6 +1,6 @@
 # Hệ thống Kho BK – Bản tóm tắt
 
-Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.3 · cập nhật 14/12/2026
+Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.4 · cập nhật 16/12/2026
 
 - [Giới thiệu](#giới-thiệu)
 - [1. Tổng quan hệ thống](#1-tổng-quan-hệ-thống)
@@ -140,7 +140,7 @@ Mỗi kho phụ trách một nhóm shop. Theo danh sách shop hiện tại (file
 Mỗi kho có:
 
 - **1 PIC chính** (người phụ trách chính của kho): Lucky, Min, Mít.
-- **Nhiều PIC phụ**, không giới hạn số lượng. Mỗi PIC phụ phụ trách một nhóm shop trong kho.
+- **Nhiều PIC phụ**, không giới hạn số lượng. PIC phụ cùng PIC chính quản lý chung mọi shop của PIC chính, không chia shop riêng cho từng người (chốt 16/12/2026).
 - **1 máy quét RFID cầm tay.**
 
 ## 2.3. Mở rộng sau này
@@ -197,8 +197,8 @@ Hệ thống được thiết kế để thêm được tòa, tầng, kho và st
 - Soạn hàng, quét xuất hàng đi live, giao hàng cho người mượn, nhận hàng trả về.
 - **Duyệt yêu cầu mượn** của kho mình.
 - **Tự quyết định thanh lý** hàng không cần trả brand của kho mình (chốt 15/12/2026). Trả brand vẫn do PIC chính quyết định.
-- Chỉ nhập dữ liệu cho các shop mình phụ trách, nhưng **được sửa dữ liệu shop của PIC phụ khác trong cùng kho**. Mọi lần sửa đều được lưu lịch sử (thời gian, ai sửa, sửa trường nào, giá trị cũ → mới).
-- Ví dụ: một kho có 100 shop với 2 PIC phụ, mỗi người phụ trách 50 shop. Ở kho LUCKY, PIC phụ của team Sample và team BD có quyền ngang nhau.
+- **Quản lý chung mọi shop của PIC chính** (chốt 16/12/2026): không chia shop riêng cho từng PIC phụ, ai trong nhóm cũng nhập và sửa được. Mọi lần sửa đều được lưu lịch sử (thời gian, ai sửa, sửa trường nào, giá trị cũ → mới).
+- Ví dụ: PIC chính phụ trách 100 shop và có 2 PIC phụ thì cả 3 người cùng thấy và cùng làm với đủ 100 shop. Ở kho LUCKY, PIC phụ của team Sample và team BD có quyền ngang nhau.
 
 ### KOL (và KOC, host, team social)
 
@@ -243,7 +243,7 @@ Shop là một gian hàng trên Shopee, được xác định bằng **Shop ID**
 | Ngành hàng | Ngành theo danh mục chung (HB, Fashion, ELHA, FMCG, MKB, Lifestyle) |
 | Kho | Kho phụ trách shop: LUCKY, MIN hoặc MIT |
 | PIC chính | Lấy theo kho (mỗi kho có 1 PIC chính) |
-| PIC phụ | Một hoặc nhiều người phụ trách shop trong kho |
+| PIC phụ | Các PIC phụ của PIC chính, cùng quản lý chung shop; không gán riêng từng shop |
 | Link shop | Đường dẫn đến shop trên Shopee |
 
 Nguồn dữ liệu là file danh sách shop do Super Admin nhập. Khi file có thay đổi về kho hoặc PIC, nhập lại file thì hệ thống tự cập nhật.
@@ -268,7 +268,7 @@ Mẫu là một **loại hàng**, ví dụ "Kem chống nắng Sunplay Skin Aqua
 | Tên shop, link sản phẩm, ảnh | Thông tin hiển thị |
 | Giá gốc, giá deal | Lấy từ deal list (chỉ lấy giá và model) |
 | Đơn vị tính | Chai, lọ, tuýp, hũ, thỏi, hộp, gói, bộ, cái… |
-| PIC chính, PIC phụ | Tra theo Shop ID từ danh sách shop |
+| PIC chính, PIC phụ | PIC chính tra theo Shop ID từ danh sách shop; PIC phụ là người trong nhóm của PIC chính đó |
 | Cần trả brand | Có / Không. Quyết định cách xử lý khi hàng cận date hoặc lưu quá hạn |
 | Mã vạch (GTIN) | Nhập khi gắn thẻ cho món hàng đầu tiên của mẫu, rồi lưu lại cho mẫu |
 | Đợt nhập, ngày cập nhật, người tạo | Thông tin quản trị |
@@ -324,7 +324,7 @@ Super Admin thiết lập sẵn các danh sách để mọi người **chọn** 
 
 - **Chỉ Super Admin được nhập file.** Mỗi phiên live, Super Admin nhập **một file gồm danh sách shop, người phụ trách và deal list**.
 - **Nhập được nhiều file, nhiều lần.** Mọi file gốc đều được lưu lại để xem lại về sau.
-- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **Shop ID + Item ID** với dữ liệu đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử.
+- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **mã canonical** với sản phẩm đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử. Chỉ xét mã canonical (chốt 16/12/2026): hai dòng trùng Item ID mà khác mã canonical là 2 sản phẩm khác nhau.
 - **Người phụ trách thay đổi trong file thì tự cập nhật** vào shop.
 - **Kiểm tra trước khi ghi:** hệ thống cho xem trước kết quả (bao nhiêu dòng tạo mới, ghi đè, không đổi, lỗi) và chỉ ghi khi Super Admin xác nhận.
 - **Sửa tay vẫn được phép:** sau khi nhập, Super Admin sửa được từng shop, từng sản phẩm.
@@ -364,12 +364,12 @@ Thứ tự này là bắt buộc: phải có kho thì mới gắn được ngư�
 2. Tải file lên trang ADMIN. Hệ thống **lưu file gốc** và đọc từng dòng.
 3. Hệ thống kiểm tra và cho xem trước kết quả:
    - **Tạo mới:** shop hoặc sản phẩm chưa có.
-   - **Ghi đè:** cùng Shop ID + Item ID nhưng khác dữ liệu, lấy theo file mới.
+   - **Ghi đè:** sản phẩm có cùng mã canonical nhưng khác dữ liệu, lấy theo file mới.
    - **Không đổi:** trùng hoàn toàn với dữ liệu đã có.
    - **Lỗi:** thiếu Shop ID hoặc Item ID, sai định dạng, kho không tồn tại.
 4. Nếu có dòng lỗi, Super Admin sửa file rồi tải lại.
 5. Super Admin xác nhận. Hệ thống ghi dữ liệu, gắn PIC theo Shop ID và ghi các thay đổi vào nhật ký.
-6. Sau khi nhập, Super Admin kiểm tra lại danh sách shop (shop nào chưa có PIC phụ) và danh sách sản phẩm (sản phẩm nào thiếu thông tin), đánh dấu **sản phẩm cần trả brand**.
+6. Sau khi nhập, Super Admin kiểm tra lại danh sách shop (shop nào chưa có PIC chính) và danh sách sản phẩm (sản phẩm nào thiếu thông tin), đánh dấu **sản phẩm cần trả brand**.
 
 Kết quả: shop và sản phẩm hiện ra trên SampleFlow, đúng kho phụ trách. Lúc này **chưa có món hàng nào** trong kho, vì hàng thật chưa được nhận và dán tem.
 
@@ -589,7 +589,7 @@ Mỗi dòng ghi thời gian, người thực hiện, vị trí trước và sau,
 - **Trường** bị sửa.
 - **Giá trị cũ → giá trị mới.**
 
-Nhật ký này đặc biệt cần thiết vì **PIC phụ được sửa dữ liệu shop của nhau**: khi có sai sót, Quản kho và Super Admin xem được ai đã sửa gì.
+Nhật ký này đặc biệt cần thiết vì **nhiều PIC phụ cùng quản lý chung shop**: khi có sai sót, Quản kho và Super Admin xem được ai đã sửa gì.
 
 
 ---
@@ -601,11 +601,11 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 
 ## 7.1. Về nhập dữ liệu
 
-1. **Khoá dùng để nhận ra sản phẩm trùng khi nhập file:** quy tắc ghi đè đang dùng **Shop ID + Item ID**, trong khi dữ liệu sản phẩm có **mã canonical** dùng để chống trùng. Cần chốt dùng khoá nào, hay dùng cả hai cho hai mục đích khác nhau.
+1. **Khoá dùng để nhận ra sản phẩm trùng khi nhập file:** **đã chốt 16/12/2026, chỉ dùng mã canonical**. Còn chờ chốt: dòng không có mã canonical thì tạo sản phẩm mới hay báo lỗi.
 2. **Một mẫu sản phẩm tương ứng với Item ID hay Model ID:** đề xuất 1 mẫu = 1 Model ID (mỗi màu, mỗi size là một mẫu), sản phẩm không có biến thể thì dùng Item ID.
 3. **Số lô:** có cần quản lý số lô thật không, hay chỉ cần hạn sử dụng?
 4. **Hàng cũ trên KiotViet:** có chuyển sang hệ thống mới không? Nếu chuyển thì mỗi món phải được dán tem và nhập như hàng mới.
-5. **Dữ liệu shop chưa đầy đủ:** 64 shop chưa có kho, 132 shop của kho MIT chưa có PIC phụ; một số tên người viết khác nhau (cùng một tên nhưng viết hoa, viết thường khác nhau); một số người làm ở 2 kho. Cần làm sạch trước khi nhập.
+5. **Dữ liệu shop chưa đầy đủ:** 64 shop chưa có kho; một số tên người viết khác nhau (cùng một tên nhưng viết hoa, viết thường khác nhau); một số người làm ở 2 kho. Cần làm sạch trước khi nhập.
 
 ## 7.2. Về xuất kho và live
 

@@ -33,7 +33,7 @@ Menu được xếp theo thứ tự công việc:
 
 - Bộ lọc kho (chọn nhóm theo tòa / tầng).
 - Thẻ số liệu: số shop, sản phẩm, món trong kho, ở studio, đang cho mượn.
-- Danh sách "Cần chú ý": hàng cận date, lưu kho quá hạn, khoản mượn quá hạn, yêu cầu chờ duyệt lâu, shop chưa có PIC phụ, sản phẩm thiếu thông tin.
+- Danh sách "Cần chú ý": hàng cận date, lưu kho quá hạn, khoản mượn quá hạn, yêu cầu chờ duyệt lâu, shop chưa có PIC chính, sản phẩm thiếu thông tin.
 - Lần nhập file gần nhất và kết quả.
 - Nút vào nhanh **Nhập file phiên live**.
 
@@ -44,7 +44,7 @@ Menu được xếp theo thứ tự công việc:
 |---|---|
 | Thẻ kho | Tòa, tầng, PIC chính, số PIC phụ, số shop, máy quét; nút Sửa, Xem kho, Xoá |
 | Form Tạo / Sửa kho | Tòa \* · Tầng \* · Tên kho \* (không trùng) · PIC chính \* (chỉ tài khoản PIC chính, 1 người) · PIC phụ (chỉ tài khoản PIC phụ, chọn nhiều). Không có ô mã kho (tự sinh) |
-| Xem kho (trang chi tiết) | Số liệu, PIC phụ kèm số shop mỗi người, máy quét, danh sách shop có tìm kiếm, lọc PIC phụ, phân trang (20 / 50 / 100) |
+| Xem kho (trang chi tiết) | Số liệu, danh sách PIC phụ, máy quét, danh sách shop có tìm kiếm, phân trang (20 / 50 / 100) |
 | Studio live | Bảng ST2, ST3, ST5 (mã, tên, tầng); thêm, sửa, ẩn, xoá |
 | Máy quét | Mã máy, kho, lần gửi gần nhất, trạng thái; đăng ký, cấp lại token, khoá; lịch sử lượt quét |
 | Xoá | Chặn khi còn shop / người / máy (kho) hoặc còn hàng (studio); xác nhận bằng cách gõ lại tên |
@@ -57,7 +57,7 @@ Menu được xếp theo thứ tự công việc:
 | Bảng tài khoản | Tên, email, vai trò, kho, trạng thái, lần đăng nhập gần nhất; tìm kiếm, lọc vai trò, lọc kho |
 | Form Tạo / Sửa | Họ tên \*, email \* (đúng định dạng, không trùng), vai trò \*, kho (bắt buộc với PIC chính và PIC phụ) |
 | Đổi vai trò | Chỉ trong form, có hỏi xác nhận; không đổi trực tiếp trên bảng |
-| Trang chi tiết | Thông tin; shop phụ trách (PIC phụ); kho phụ trách (PIC chính); lịch sử thao tác; nút Sửa, Gửi lại mật khẩu, Khoá / Mở khoá |
+| Trang chi tiết | Thông tin; PIC chính của mình (PIC phụ); kho phụ trách (PIC chính); lịch sử thao tác; nút Sửa, Gửi lại mật khẩu, Khoá / Mở khoá |
 | Bảng quyền theo vai trò | Chỉ xem, liệt kê việc nào vai trò nào được làm |
 
 ### SCR-A04 · Danh mục và Cấu hình
@@ -84,10 +84,10 @@ Menu được xếp theo thứ tự công việc:
 
 | Thành phần | Mô tả / kiểm tra |
 |---|---|
-| Bảng shop | Shop, Shop ID (link Shopee), Kho, PIC chính, PIC phụ, Ngành hàng, Số sản phẩm, Cập nhật lần cuối |
-| Bộ lọc | Tìm kiếm; lọc kho (chọn nhóm); lọc PIC phụ; lọc "Chưa có PIC phụ"; phân trang |
-| Form Thêm / Sửa shop | Shop ID \* (cho dán link shop, tự tách số; báo trùng) · Tên shop \* · Ngành hàng · Kho \* · PIC chính (tự điền theo kho) · PIC phụ (chọn nhiều, lọc theo kho) |
-| Thao tác hàng loạt | Gắn PIC phụ cho nhiều shop; chuyển toàn bộ shop của một PIC phụ sang người khác |
+| Bảng shop | Shop, Shop ID (link Shopee), Kho, PIC chính, Ngành hàng, Số sản phẩm, Cập nhật lần cuối |
+| Bộ lọc | Tìm kiếm; lọc kho (chọn nhóm); lọc PIC chính; lọc "Chưa có PIC chính"; phân trang |
+| Form Thêm / Sửa shop | Shop ID \* (cho dán link shop, tự tách số; báo trùng) · Tên shop \* · Ngành hàng · Kho \* · PIC chính (tự điền theo kho) |
+| PIC phụ | Không gán ở đây: PIC phụ quản lý chung mọi shop của PIC chính (chốt 16/12/2026) |
 
 ### SCR-A07 · Sản phẩm
 **Yêu cầu:** FR-15

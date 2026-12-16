@@ -36,7 +36,7 @@ Mỗi kho phụ trách một nhóm shop. Theo danh sách shop hiện tại (file
 Mỗi kho có:
 
 - **1 PIC chính** (người phụ trách chính của kho): Lucky, Min, Mít.
-- **Nhiều PIC phụ**, không giới hạn số lượng. Mỗi PIC phụ phụ trách một nhóm shop trong kho.
+- **Nhiều PIC phụ**, không giới hạn số lượng. PIC phụ cùng PIC chính quản lý chung mọi shop của PIC chính, không chia shop riêng cho từng người (chốt 16/12/2026).
 - **1 máy quét RFID cầm tay.**
 
 ## 2.3. Mở rộng sau này

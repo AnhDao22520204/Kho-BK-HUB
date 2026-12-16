@@ -30,12 +30,12 @@ Thứ tự này là bắt buộc: phải có kho thì mới gắn được ngư�
 2. Tải file lên trang ADMIN. Hệ thống **lưu file gốc** và đọc từng dòng.
 3. Hệ thống kiểm tra và cho xem trước kết quả:
    - **Tạo mới:** shop hoặc sản phẩm chưa có.
-   - **Ghi đè:** cùng Shop ID + Item ID nhưng khác dữ liệu, lấy theo file mới.
+   - **Ghi đè:** sản phẩm có cùng mã canonical nhưng khác dữ liệu, lấy theo file mới.
    - **Không đổi:** trùng hoàn toàn với dữ liệu đã có.
    - **Lỗi:** thiếu Shop ID hoặc Item ID, sai định dạng, kho không tồn tại.
 4. Nếu có dòng lỗi, Super Admin sửa file rồi tải lại.
 5. Super Admin xác nhận. Hệ thống ghi dữ liệu, gắn PIC theo Shop ID và ghi các thay đổi vào nhật ký.
-6. Sau khi nhập, Super Admin kiểm tra lại danh sách shop (shop nào chưa có PIC phụ) và danh sách sản phẩm (sản phẩm nào thiếu thông tin), đánh dấu **sản phẩm cần trả brand**.
+6. Sau khi nhập, Super Admin kiểm tra lại danh sách shop (shop nào chưa có PIC chính) và danh sách sản phẩm (sản phẩm nào thiếu thông tin), đánh dấu **sản phẩm cần trả brand**.
 
 Kết quả: shop và sản phẩm hiện ra trên SampleFlow, đúng kho phụ trách. Lúc này **chưa có món hàng nào** trong kho, vì hàng thật chưa được nhận và dán tem.
 

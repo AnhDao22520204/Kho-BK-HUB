@@ -42,8 +42,8 @@
 - Soạn hàng, quét xuất hàng đi live, giao hàng cho người mượn, nhận hàng trả về.
 - **Duyệt yêu cầu mượn** của kho mình.
 - **Tự quyết định thanh lý** hàng không cần trả brand của kho mình (chốt 15/12/2026). Trả brand vẫn do PIC chính quyết định.
-- Chỉ nhập dữ liệu cho các shop mình phụ trách, nhưng **được sửa dữ liệu shop của PIC phụ khác trong cùng kho**. Mọi lần sửa đều được lưu lịch sử (thời gian, ai sửa, sửa trường nào, giá trị cũ → mới).
-- Ví dụ: một kho có 100 shop với 2 PIC phụ, mỗi người phụ trách 50 shop. Ở kho LUCKY, PIC phụ của team Sample và team BD có quyền ngang nhau.
+- **Quản lý chung mọi shop của PIC chính** (chốt 16/12/2026): không chia shop riêng cho từng PIC phụ, ai trong nhóm cũng nhập và sửa được. Mọi lần sửa đều được lưu lịch sử (thời gian, ai sửa, sửa trường nào, giá trị cũ → mới).
+- Ví dụ: PIC chính phụ trách 100 shop và có 2 PIC phụ thì cả 3 người cùng thấy và cùng làm với đủ 100 shop. Ở kho LUCKY, PIC phụ của team Sample và team BD có quyền ngang nhau.
 
 ### KOL (và KOC, host, team social)
 

@@ -17,8 +17,6 @@ NOTES = {
                     'Lý do được lưu và xem lại được. **Ví dụ:** gõ "quên ở bàn live" thì dòng Thất lạc phải hiện câu đó.'),
     'UAT-PC-04.3': ('Báo thất lạc một món đang ở Stu 2. Quản kho mở Cần chú ý › Đang mượn / thất lạc.',
                     'Dòng đó ghi vị trí cuối là Stu 2 và tên người báo, để biết đi tìm ở đâu, hỏi ai.'),
-    'UAT-PC-05.4': ('Khoản mượn › Bàn giao, chọn đơn vị, chọn ảnh Lúc bàn giao (hiện "Chưa lưu"), bấm thẳng Bàn giao đơn vị. Mở lại phiếu.',
-                    'Ảnh vừa chọn được lưu cùng lúc bàn giao, hoặc hệ thống nhắc còn ảnh chưa lưu.'),
     'AD-39': ('Admin mở Cấu hình, xem phần đặt xe.', 'Đội phát triển cài khoá trên máy chủ. Chưa cài thì chưa thử đặt xe được.'),
     'AD-53': ('Admin mở Mục đích sử dụng, tìm Minigame.',
               'Cần nhóm chốt (ISS-20 còn mở): recap 04/12 nói quà minigame không nhập kho BK, nhưng danh sách mục đích vẫn có Minigame. **Ví dụ:** PIC chọn nhầm Minigame là quà bị đếm vào tồn kho.'),

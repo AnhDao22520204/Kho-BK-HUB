@@ -121,11 +121,11 @@ Hệ thống mới quản lý **từng món hàng bằng tem RFID**, phân quy�
 | Đơn vị hàng | Một món hàng thật, gắn với một EPC |
 | Gán thẻ | Gắn một EPC vào một mẫu sản phẩm và nhập thông tin riêng của món hàng |
 | Shop ID / Item ID / Model ID | Mã shop, mã sản phẩm và mã biến thể trên Shopee |
-| Mã canonical | Mã sản phẩm gốc sau khi chuẩn hoá dữ liệu Shopee; nhiều Item ID có thể cùng một mã canonical |
+| Mã canonical | Mã sản phẩm gốc sau khi chuẩn hoá dữ liệu Shopee; nhiều Item ID có thể cùng một mã canonical. Khoá duy nhất để nhận ra sản phẩm trùng khi nhập file |
 | Deal list | Danh sách sản phẩm và giá của một phiên live |
 | PIC | Người phụ trách (Person In Charge) |
 | PIC chính | Người phụ trách chính của một kho |
-| PIC phụ | Người phụ trách một nhóm shop trong kho, nhận hàng chính |
+| PIC phụ | Người trong nhóm của PIC chính, quản lý chung mọi shop của PIC chính, nhận hàng chính |
 | Live Mega | Phiên live lớn vào ngày đôi, đầu tháng, cuối tháng, ngày 15 |
 | Live Daily | Phiên live hằng ngày |
 | Studio | Phòng livestream (ST2, ST3, ST5) |

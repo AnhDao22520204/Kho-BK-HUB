@@ -15,7 +15,7 @@ Shop là một gian hàng trên Shopee, được xác định bằng **Shop ID**
 | Ngành hàng | Ngành theo danh mục chung (HB, Fashion, ELHA, FMCG, MKB, Lifestyle) |
 | Kho | Kho phụ trách shop: LUCKY, MIN hoặc MIT |
 | PIC chính | Lấy theo kho (mỗi kho có 1 PIC chính) |
-| PIC phụ | Một hoặc nhiều người phụ trách shop trong kho |
+| PIC phụ | Các PIC phụ của PIC chính, cùng quản lý chung shop; không gán riêng từng shop |
 | Link shop | Đường dẫn đến shop trên Shopee |
 
 Nguồn dữ liệu là file danh sách shop do Super Admin nhập. Khi file có thay đổi về kho hoặc PIC, nhập lại file thì hệ thống tự cập nhật.
@@ -40,7 +40,7 @@ Mẫu là một **loại hàng**, ví dụ "Kem chống nắng Sunplay Skin Aqua
 | Tên shop, link sản phẩm, ảnh | Thông tin hiển thị |
 | Giá gốc, giá deal | Lấy từ deal list (chỉ lấy giá và model) |
 | Đơn vị tính | Chai, lọ, tuýp, hũ, thỏi, hộp, gói, bộ, cái… |
-| PIC chính, PIC phụ | Tra theo Shop ID từ danh sách shop |
+| PIC chính, PIC phụ | PIC chính tra theo Shop ID từ danh sách shop; PIC phụ là người trong nhóm của PIC chính đó |
 | Cần trả brand | Có / Không. Quyết định cách xử lý khi hàng cận date hoặc lưu quá hạn |
 | Mã vạch (GTIN) | Nhập khi gắn thẻ cho món hàng đầu tiên của mẫu, rồi lưu lại cho mẫu |
 | Đợt nhập, ngày cập nhật, người tạo | Thông tin quản trị |
@@ -96,7 +96,7 @@ Super Admin thiết lập sẵn các danh sách để mọi người **chọn** 
 
 - **Chỉ Super Admin được nhập file.** Mỗi phiên live, Super Admin nhập **một file gồm danh sách shop, người phụ trách và deal list**.
 - **Nhập được nhiều file, nhiều lần.** Mọi file gốc đều được lưu lại để xem lại về sau.
-- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **Shop ID + Item ID** với dữ liệu đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử.
+- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **mã canonical** với sản phẩm đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử. Chỉ xét mã canonical (chốt 16/12/2026): hai dòng trùng Item ID mà khác mã canonical là 2 sản phẩm khác nhau.
 - **Người phụ trách thay đổi trong file thì tự cập nhật** vào shop.
 - **Kiểm tra trước khi ghi:** hệ thống cho xem trước kết quả (bao nhiêu dòng tạo mới, ghi đè, không đổi, lỗi) và chỉ ghi khi Super Admin xác nhận.
 - **Sửa tay vẫn được phép:** sau khi nhập, Super Admin sửa được từng shop, từng sản phẩm.

@@ -193,9 +193,9 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
 | 1 | Nhân viên → xem Khang | Thấy đúng PIC phụ của Kho Lucky |
-| 2 | Gán / bỏ shop cho Khang | Khang thấy / mất hàng của shop đó ngay |
+| 2 | Mở trang Shop bằng Lucky, rồi bằng Khang | Hai người thấy cùng danh sách shop (quản lý chung, không gán từng shop) |
 
-**Lịch sử phải thấy:** H4 dòng đổi phân công, người Lucky.
+**Lịch sử phải thấy:** không có, phần này chỉ xem.
 
 ---
 

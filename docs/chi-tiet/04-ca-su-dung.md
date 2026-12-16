@@ -65,7 +65,7 @@ Sơ đồ dưới mỗi ca sử dụng được vẽ bằng Mermaid, hiển th�
 4. Hệ thống hiện kết quả xem trước: tạo mới / ghi đè (kèm cũ → mới) / không đổi / lỗi.
 5. Super Admin kiểm tra và bấm **Xác nhận**.
 6. Hệ thống ghi shop, sản phẩm, PIC; ghi nhật ký; thêm một dòng vào lịch sử nhập.
-7. Super Admin vào trang Shop, lọc "Chưa có PIC phụ" và gắn người còn thiếu.
+7. Super Admin vào trang Shop, lọc "Chưa có PIC chính" và gắn người còn thiếu.
 8. Super Admin vào trang Sản phẩm, lọc "Còn thiếu thông tin", bổ sung, và đánh dấu "Cần trả brand".
 
 **Luồng thay thế:**
@@ -74,7 +74,7 @@ Sơ đồ dưới mỗi ca sử dụng được vẽ bằng Mermaid, hiển th�
 **Luồng ngoại lệ:**
 - **E1 – File sai định dạng hoặc thiếu cột bắt buộc:** hệ thống báo lỗi ngay, không đọc tiếp.
 - **E2 – Có dòng lỗi** (thiếu Shop ID / Item ID, kho không tồn tại): hệ thống liệt kê dòng lỗi, không cho xác nhận; Super Admin sửa file và tải lại.
-- **E3 – Tên PIC phụ trong file chưa có tài khoản:** hệ thống đánh dấu dòng đó, đề nghị tạo tài khoản PIC phụ cho kho tương ứng hoặc bỏ trống PIC phụ.
+- **E3 – PIC chính trong file chưa có tài khoản:** hệ thống đánh dấu dòng đó, đề nghị tạo tài khoản hoặc bỏ trống. PIC phụ không cần có trong file vì quản lý chung shop của PIC chính.
 - **E4 – Shop trong file chưa có kho:** dòng bị báo lỗi; Super Admin bổ sung kho trong file.
 - **E5 – Danh mục / đơn vị tính không khớp danh mục:** dòng vẫn được nhập, ô đó để trống kèm cảnh báo để bổ sung sau.
 
@@ -88,7 +88,7 @@ flowchart TD
   C -- Không --> F[Xem trước: tạo mới / ghi đè / không đổi]
   F --> G[Super Admin xác nhận]
   G --> H[Ghi dữ liệu, ghi nhật ký, lưu lịch sử nhập]
-  H --> I[Kiểm tra shop chưa có PIC phụ, sản phẩm thiếu thông tin]
+  H --> I[Kiểm tra shop chưa có PIC chính, sản phẩm thiếu thông tin]
 ```
 
 ---
