@@ -713,7 +713,7 @@ function save(){
  if(!laDs()&&needNote()&&!$('stNote').value.trim())miss.push('fNote');
  if(!laDs()&&!$('dHsd').value)miss.push('fHsd');
  if(miss.length){miss.forEach(id=>$(id).classList.add('err'));$(miss[0]).scrollIntoView({behavior:'smooth',block:'center'});fToast('Còn thiếu thông tin bắt buộc');return}
- if(laDs()){if($('plTen').value.trim())RO.themDong();const t=RO.thieuMon(true);if(t.length){$('fPl').closest('.box').classList.remove('pcol');if(!document.querySelector('.mon .loi'))$('fPl').scrollIntoView({behavior:'smooth',block:'center'});fToast('Còn thiếu: '+t.join(', '));return}}
+ if(laDs()){const t=RO.thieuMon(true);if(t.length){$('fPl').closest('.box').classList.remove('pcol');if(!document.querySelector('.mon .loi'))$('fPl').scrollIntoView({behavior:'smooth',block:'center'});fToast('Còn thiếu: '+t.join(', '));return}}
  if(laChung()){const d=v=>/^\d{4}-/.test(v)?v.split('-').reverse().join('/'):v;try{localStorage.removeItem('sfGanDraft')}catch(_){}
   return RO.nhap({epc:roM.epc,sp:P[picked].name,ma:P[picked].sp,hieu:P[picked].brand||'',kv:$('kvuc').value,ngay:d($('dNhan').value),pl:PL})}
  if(NT){const p=P[picked],qty=Math.floor(+$('sl').value);
@@ -740,7 +740,7 @@ const plEsc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const laChung=()=>document.body.classList.contains('chung'),laDs=()=>laChung()||NT;
 // RFID chung và Không RFID: danh sách dòng dùng chung với bản web (RO.dsMon trong bk-hub-ro.js)
 function drawPl(){if(!window.RO)return;document.getElementById('plMot').value=PL[0]?.n||'';if(!laDs()){document.getElementById('plMon').innerHTML='';return}
- const h=document.getElementById('dHsd').value;RO.nhanHan(PL,h.split('-').reverse().join('/'));PL.forEach(x=>x.tt||=RO.TT[0]);if(NT&&!PL.length)PL=[{n:'',q:1,tt:RO.TT[0],hsd:''}];
+ const h=document.getElementById('dHsd').value;RO.nhanHan(PL,h.split('-').reverse().join('/'));PL.forEach(x=>x.tt||=RO.TT[0]);if(!PL.length)PL=[RO.dongMoi({hsd:h.split('-').reverse().join('/')})];
  RO.dsMon(document.getElementById('plMon'),{chung:laChung(),pl:()=>PL,ten:()=>picked===null?'':P[picked].name,ma:()=>picked===null?'':P[picked].sp,doi:()=>{if(NT){const i=document.getElementById('sl');i.value=RO.tongMon();i.readOnly=true;document.getElementById('mSendN').textContent=i.value}}})}
 // segmented
 // mục đích sử dụng: nhóm chính + lựa chọn con (Daily, Mega) hoặc ghi chú
@@ -796,7 +796,7 @@ function fill(i){const p=P[i];picked=i;document.querySelector('.quick').classLis
   if(el.tagName==='B'){el.className=v?'':'em';el.innerHTML=roV(el.dataset.k,v);return}
   if(v){el.value=v;el.classList.add('auto');n++}});
  if(p.img&&!imgs.length){imgs.push(p.img);draw()}
- if(p.pl&&!PL.length)PL.push({n:p.pl,q:1,s:++plSeq});drawPl();
+ if(p.pl){if(!PL.length)PL.push({n:p.pl,q:1,s:++plSeq});else if(PL.length===1&&!PL[0].n.trim())PL[0].n=p.pl}drawPl();
  hideS()}
 // giá trị trong bảng chỉ đọc
 const escH=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

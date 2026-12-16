@@ -134,7 +134,7 @@ const thoat=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const laForm=()=>/\/(waiting|tags)\/(new|untagged)$/.test(trU);
 function formThe(q){
  if(!laForm())return;
- if(q){PL=[];coSP=false;RO.datHan({hsd:''});const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'));RO.dat(q)}
+ if(q){PL=[];coSP=false;const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'));RO.dat(q)}
  const V=vung();
  const o=$$('input',V).find(e=>/30ml|size, màu/i.test(e.placeholder));
  if(o){const f=o.closest('[data-slot=field]'),nut=$$('button',V).find(b=>chu(b).includes('Thêm vào album'));
@@ -149,7 +149,7 @@ function khungPL(){const f=$('#pl'),{o,nhan}=MAU_PL,k=RO.kieu(),ds=k!=='rieng',h
  // đã ghi hạn và tình trạng ở từng dòng thì bỏ 2 mục Tình trạng nhận, Hạn dùng
  $$('[data-slot=card-title]',vung()).forEach(h=>{if(/(Tình trạng nhận|Hạn dùng)/.test(chu(h)))h.closest('[data-slot=card]').style.display=ds?'none':''});
  if(!ds){PL=PL.slice(0,1);const g=o.cloneNode(true),i=$('input',g);i.id='plMot';i.placeholder='vd: 30ml, màu đỏ';f.innerHTML=`<label class="${nhan}" for="plMot">Phân loại</label>${g.outerHTML}`;const m=$('#plMot');m.value=PL[0]?.n||'';m.oninput=()=>{PL=m.value.trim()?[{n:m.value.trim(),q:1}]:[]};if(h&&!h.value&&PL[0]?.hsd)h.value=PL[0].hsd;return}
- if(h)RO.nhanHan(PL,h.value);PL.forEach(x=>x.tt||=RO.TT[0]);if(k==='khongthe'&&!PL.length)PL=[{n:'',q:1,tt:RO.TT[0],hsd:h?.value||''}];
+ if(h)RO.nhanHan(PL,h.value);PL.forEach(x=>x.tt||=RO.TT[0]);if(!PL.length)PL=[RO.dongMoi({hsd:h?.value})];
  RO.dsMon(f,{chung:k==='chung',pl:()=>PL,ten:tenSPChon,doi:()=>{soMon();kiemThe()}})}
 // Không RFID: ô Số lượng trên đầu tự cộng từ các dòng
 function soMon(){const i=$('#untagged-quantity');if(!i)return;i.value=RO.tongMon();i.readOnly=true;i.title='Tự cộng từ các dòng bên dưới';$$('button',i.parentElement).forEach(b=>b.style.display='none')}
@@ -208,7 +208,7 @@ document.addEventListener('click',e=>{
   if(/chọn lại thẻ/i.test(k)){THE=[];veThe();kiemThe();return}
   if(/^button\|(Hủy|Huỷ|Quay lại)/.test(k)){history.length>1?history.back():di(VAI[vai]);return}
   if(c.matches('[role=combobox]')&&tr.a['@ds']&&!c.closest('td')&&$$('[role=combobox]',vung())[0]===c){moLop(tr.a['@ds'][1],'noi',c,'@sp');return}
-  if(c.type==='submit'){if($('#plTen')?.value.trim())RO.themDong();const x=thieu(true);if(x.length)return bao('Còn thiếu: '+x.join(', '));if(RO.kieu()==='chung'){const V=vung(),kv=oKhuVuc(),ng=$$('button,input',V).filter(e=>!e.closest('.mon')).map(e=>e.value||chu(e)).find(x=>/^\d\d\/\d\d\/\d{4}/.test(x));
+  if(c.type==='submit'){const x=thieu(true);if(x.length)return bao('Còn thiếu: '+x.join(', '));if(RO.kieu()==='chung'){const V=vung(),kv=oKhuVuc(),ng=$$('button,input',V).filter(e=>!e.closest('.mon')).map(e=>e.value||chu(e)).find(x=>/^\d\d\/\d\d\/\d{4}/.test(x));
    return RO.nhap({epc:THE[0],sp:tenSPChon(),hieu:ddSP('Thương hiệu'),kv:kv?kv.options[kv.selectedIndex].text:'',ngay:(ng||'').slice(0,10),pl:PL})}
   const n=$('[data-epc-list]',vung())?THE.length+' thẻ':'hàng';di(vai==='admin'?'/panel/tags':vai==='quan-kho'?'/head/units':'/staff/mine/units');setTimeout(()=>bao(RO.kieu()==='khongthe'?`Đã nhập ${PL.reduce((a,x)=>a+x.q,0)} món không thẻ, ${PL.length} dòng (prototype, không lưu thật)`:`Đã thêm đơn vị cho ${n} (prototype, không lưu thật)`),300);return}}
  if(c.matches('[role=switch]')){tich(c);return}
