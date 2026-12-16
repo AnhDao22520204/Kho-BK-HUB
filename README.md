@@ -64,6 +64,8 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 ## Báo cáo phân tích
 
 - [Trang Gắn thẻ: Thẻ riêng, Thẻ chung, Không thẻ](docs/phan-tich/gan-the-3-truong-hop.md) (16/12/2026)
+- [Trang Sản phẩm và Chi tiết sản phẩm](docs/phan-tich/san-pham.md) (16/12/2026)
+- [Trang Đơn vị và Chi tiết đơn vị](docs/phan-tich/don-vi.md) (16/12/2026)
 
 ## Kịch bản kiểm thử
 

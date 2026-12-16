@@ -1,5 +1,5 @@
-# Dựng trang báo cáo phân tích Gắn thẻ cho prototype từ file md (ảnh nhúng sẵn, 1 file duy nhất).
-# Sửa docs/phan-tich/gan-the-3-truong-hop.md rồi chạy lại file này (build_reports.py cũng tự gọi).
+# Dựng các trang phân tích cho prototype từ file md (ảnh nhúng sẵn, mỗi bài 1 file).
+# Sửa file trong docs/phan-tich/ rồi chạy lại file này (build_reports.py cũng tự gọi).
 import base64
 import io
 import re
@@ -9,21 +9,23 @@ import markdown
 from PIL import Image
 
 GOC = Path(__file__).resolve().parents[2]
-MD = GOC / 'docs' / 'phan-tich' / 'gan-the-3-truong-hop.md'
+MD = GOC / 'docs' / 'phan-tich'
+BAI = [('gan-the-3-truong-hop.md', 'bao-cao-gan-the.html', 'Phân tích trang Gắn thẻ'),
+       ('san-pham.md', 'phan-tich-san-pham.html', 'Phân tích trang Sản phẩm và Chi tiết sản phẩm'),
+       ('don-vi.md', 'phan-tich-don-vi.html', 'Phân tích trang Đơn vị và Chi tiết đơn vị')]
 SRC = GOC.parent / 'Kho BK'
-RA = SRC / 'bao-cao-gan-the.html'
 
 
 def anh(m):
-    i = Image.open(MD.parent / m.group(2)).convert('RGB')
+    i = Image.open(MD / m.group(2)).convert('RGB')
     b = io.BytesIO()
     i.save(b, 'JPEG', quality=82, optimize=True)
     d = base64.b64encode(b.getvalue()).decode()
     return f'<figure><img src="data:image/jpeg;base64,{d}" alt="{m.group(1)}" width="{i.width}" height="{i.height}"><figcaption>{m.group(1)}</figcaption></figure>'
 
 
-def dung():
-    s = MD.read_text(encoding='utf-8')
+def dung(md, ra, ten):
+    s = (MD / md).read_text(encoding='utf-8')
     s = re.sub(r'\n\*\*Tài liệu liên quan:\*\*.*', '', s)                      # link tới repo riêng, người xem ngoài không mở được
     s = re.sub(r'(?<!!)\[([^\]]+)\]\((?!https?:)[^)]+\)', r'\1', s)
     s = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)', anh, s)
@@ -34,12 +36,13 @@ def dung():
     css = re.search(r'<style>.*?</style>', (SRC / 'bao-cao-phan-tich.html').read_text(encoding='utf-8'), re.S).group(0)
     css = css.replace('</style>', 'h3{font-size:15.5px;margin:24px 0 8px}figure{padding:8px}figure img{width:100%;height:auto;display:block;border-radius:10px}'
                       'table{min-width:620px}td:first-child{font-weight:500}\n</style>')
-    RA.write_text('<!DOCTYPE html>\n<html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>\n'
-                  '<title>Báo cáo phân tích trang Gắn thẻ</title>\n'
+    (SRC / ra).write_text('<!DOCTYPE html>\n<html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>\n'
+                  f'<title>{ten}</title>\n'
                   '<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>\n'
                   f'{css}</head><body><div class="wrap"><article class="doc">\n{h}\n</article></div></body></html>\n', encoding='utf-8', newline='\n')
-    print('Đã dựng', RA.name, RA.stat().st_size // 1024, 'KB')
+    print('Đã dựng', ra, (SRC / ra).stat().st_size // 1024, 'KB')
 
 
 if __name__ == '__main__':
-    dung()
+    for b in BAI:
+        dung(*b)
