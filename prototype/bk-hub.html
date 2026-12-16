@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BK HUB – Prototype</title>
-<link rel="stylesheet" href="bk-hub.css?v=611273fb">
+<link rel="stylesheet" href="bk-hub.css?v=dc89f7fd">
 <style>
 /* phần riêng của prototype; giao diện nằm ở bk-hub.css (lấy từ hệ thống) */
 #cho{position:fixed;inset:0;display:grid;place-items:center;font:14px Roboto,sans-serif;color:#6B7280;background:#F5F3EE}
@@ -34,7 +34,7 @@ const root=$('#root'),lop=$('#lop');
 const DL={};                 // dữ liệu đã giải nén theo vai
 let R=null,vai='',tr=null,trU='',khungDang='',moBoi=null,moKey='',doiDang=null,luot=0;
 
-function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=611273fb';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
+function napFile(v){return new Promise((ok,loi)=>{const s=document.createElement('script');s.src='bk-hub-'+v+'.js?v=dc89f7fd';s.onload=ok;s.onerror=()=>loi(Error('Không tải được dữ liệu của vai '+v));document.head.append(s)})}
 async function nap(v){
  if(DL[v])return DL[v];
  if(!(window.BK&&BK[v]))await napFile(v);
@@ -134,7 +134,7 @@ const thoat=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const laForm=()=>/\/(waiting|tags)\/(new|untagged)$/.test(trU);
 function formThe(q){
  if(!laForm())return;
- if(q){PL=[];coSP=false;RO.datHan({hsd:'',kh:false});const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'));RO.dat(q)}
+ if(q){PL=[];coSP=false;RO.datHan({hsd:''});const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'));RO.dat(q)}
  const V=vung();
  const o=$$('input',V).find(e=>/30ml|size, màu/i.test(e.placeholder));
  if(o){const f=o.closest('[data-slot=field]'),nut=$$('button',V).find(b=>chu(b).includes('Thêm vào album'));
@@ -269,7 +269,7 @@ addEventListener('resize',()=>{if(lop.innerHTML)dat()});
 addEventListener('hashchange',mo);
 </script>
 <script src="xlsx-mini.js"></script>
-<script src="bk-hub-ro.js?v=611273fb"></script>
+<script src="bk-hub-ro.js?v=dc89f7fd"></script>
 <script>mo()</script>
 </body>
 </html>

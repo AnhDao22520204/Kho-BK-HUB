@@ -134,7 +134,7 @@ const thoat=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const laForm=()=>/\/(waiting|tags)\/(new|untagged)$/.test(trU);
 function formThe(q){
  if(!laForm())return;
- if(q){PL=[];coSP=false;RO.datHan({hsd:'',kh:false});const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'));RO.dat(q)}
+ if(q){PL=[];coSP=false;RO.datHan({hsd:''});const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'));RO.dat(q)}
  const V=vung();
  const o=$$('input',V).find(e=>/30ml|size, màu/i.test(e.placeholder));
  if(o){const f=o.closest('[data-slot=field]'),nut=$$('button',V).find(b=>chu(b).includes('Thêm vào album'));
