@@ -151,9 +151,9 @@
    "luc": "15/12 15:51"
   },
   "AD-05.3": {
-   "ok": null,
-   "note": "2 dòng trùng Item ID nhưng không trùng mã canonical thì ra 2 sản phẩm: đúng, vì chỉ xét trùng theo mã canonical (chốt 16/12/2026). Dòng thiếu PIC thì tự lấy PIC của shop (đúng). Còn thiếu: thử 2 dòng trùng mã canonical",
-   "luc": "15/12 15:51"
+   "ok": false,
+   "note": "Dòng không có mã canonical vẫn ghi \"1 sản phẩm sẵn sàng để nhập\", đúng ra phải báo lỗi (chốt 16/12/2026). Các trường hợp khác đúng: trùng mã canonical thì chặn và báo rõ dòng; bật ô Cập nhật thì ghi đè; chỉ trùng Item ID thì nhận 2 sản phẩm; thiếu PIC thì lấy PIC của shop",
+   "luc": "16/12 16:20"
   },
   "PC-04.4": {
    "ok": true,

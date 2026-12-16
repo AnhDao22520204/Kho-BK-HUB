@@ -147,7 +147,7 @@ Nhập theo thứ tự: **Người dùng → Vị trí → Thương hiệu → S
 | AD-67 | Biên | File có email đã có tài khoản | Dòng đó được bỏ qua, các dòng khác vẫn ghi | |
 | AD-68 | Biên | File người dùng 501 dòng | Bị chặn vì vượt 500 dòng | |
 | AD-69 | Chặn | Nhập file sản phẩm **trước** file thương hiệu, có thương hiệu chưa tồn tại | Báo lỗi không tìm thấy thương hiệu / PIC theo tên | |
-| AD-70 | Biên | File sản phẩm có dòng trùng mã canonical với sản phẩm đã có | Bật ô "Cập nhật sản phẩm đã có canonical id của dòng" thì ghi đè theo file mới, không ra sản phẩm thứ 2. Chỉ trùng Item ID thì ra sản phẩm mới là đúng (BR-09) | |
+| AD-70 | Biên | File sản phẩm có dòng trùng mã canonical với sản phẩm đã có | Bật ô "Cập nhật sản phẩm đã có canonical id của dòng" thì ghi đè theo file mới, không ra sản phẩm thứ 2. Chỉ trùng Item ID thì ra sản phẩm mới là đúng. Dòng thiếu mã canonical thì báo lỗi, không nhập (BR-09) | |
 | AD-71 | Biên | File có dấu tiếng Việt, dấu phẩy trong tên sản phẩm, giá có dấu chấm ngăn cách | Đọc đúng, không lỗi font, không tách sai cột | |
 | AD-72 | Chặn | Tải lên file không phải CSV (xlsx, ảnh) | Bị chặn ngay | |
 | AD-73 | Số liệu | Sau khi nhập xong | Số sản phẩm ở trang Sản phẩm, số shop, số thương hiệu tăng đúng bằng số dòng đã ghi; Nhật ký thao tác có dòng ghi nhận | |

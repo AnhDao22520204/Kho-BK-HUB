@@ -73,7 +73,7 @@ Sơ đồ dưới mỗi ca sử dụng được vẽ bằng Mermaid, hiển th�
 
 **Luồng ngoại lệ:**
 - **E1 – File sai định dạng hoặc thiếu cột bắt buộc:** hệ thống báo lỗi ngay, không đọc tiếp.
-- **E2 – Có dòng lỗi** (thiếu Shop ID / Item ID, kho không tồn tại): hệ thống liệt kê dòng lỗi, không cho xác nhận; Super Admin sửa file và tải lại.
+- **E2 – Có dòng lỗi** (thiếu Shop ID / Item ID / mã canonical, kho không tồn tại): hệ thống liệt kê dòng lỗi, không cho xác nhận; Super Admin sửa file và tải lại.
 - **E3 – PIC chính trong file chưa có tài khoản:** hệ thống đánh dấu dòng đó, đề nghị tạo tài khoản hoặc bỏ trống. PIC phụ không cần có trong file vì quản lý chung shop của PIC chính.
 - **E4 – Shop trong file chưa có kho:** dòng bị báo lỗi; Super Admin bổ sung kho trong file.
 - **E5 – Danh mục / đơn vị tính không khớp danh mục:** dòng vẫn được nhập, ô đó để trống kèm cảnh báo để bổ sung sau.

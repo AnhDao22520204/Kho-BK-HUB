@@ -725,26 +725,37 @@ def files():
         if wrote:
             gone = catalog._delete(a, '/panel/brands', br); LOG.add('admin', 'Xoá thương hiệu', br, '(đây là bước hoàn tác)' if gone else 'CHƯA xoá được')
     R('AD-05.1', order == sorted(order) and -1 not in order and before and none_yet and wrote, f'Đúng thứ tự 4 file; kiểm tra file xong hiện bản xem trước, chưa ghi ({"đúng" if none_yet else "SAI, đã ghi"}); bấm Nhập mới ghi ({"được" if wrote else "không thấy ghi"}). Trang: {pv}')
-    iid = '99900000077'
-    t = check(3, [['brand', 'name', 'shop_name', 'item_id', 'pic'], ['Dove', f'{TAG} SP file 1', 'dove_store', iid, 'LUCKY'], ['Dove', f'{TAG} SP file 2', 'dove_store', iid, '']])
-    s = one(t[-700:], 700)
-    b = a.get_by_role('button', name=re.compile(r'^Nhập \d+ sản phẩm'))
-    if b.count() and b.first.is_enabled():            # xem trước không báo gì: nhập thử 2 sản phẩm TEST-AUTO rồi xoá
-        b.first.click(); a.wait_for_timeout(1500)
-        if a.locator('[role=dialog],[role=alertdialog]').count():
-            print('HỘP NHẬP SP:', one(dlg(a).inner_text()))
-            dlg(a).get_by_role('button', name=re.compile('^(Nhập|Xác nhận|Tiếp tục)')).last.click()
-        a.wait_for_timeout(4000)
-        print('SAU NHẬP SP:', toast(a), '|', one(main_text(a)[-500:], 500))
-        goto(a, '/panel/samples', wait=2500)
-        a.locator('main input').first.fill(f'{TAG} SP file'); a.wait_for_timeout(2500)
-        got = [one(x, 120) for x in a.locator('main tbody tr').all_inner_texts() if f'{TAG} SP file' in x]
-        print('SẢN PHẨM ĐÃ VÀO:', got)
-        LOG.add('admin', 'Nhập file sản phẩm (2 dòng trùng Item ID)', f'{len(got)} sản phẩm {TAG} SP file', 'Xoá ở bước sau' if got else 'Không ghi gì')
-        R('AD-05.3', None, f'Chỉ xét trùng theo mã canonical (chốt 16/12/2026), cần thử 2 dòng trùng mã canonical. 2 dòng trùng Item ID, dòng 2 thiếu PIC: bản xem trước ghi "sẵn sàng để nhập", không cảnh báo; bấm Nhập thì vào {len(got)} sản phẩm')
-    else:
-        R('AD-05.3', True, 'Nút Nhập bị khoá: ' + one(s[-300:], 300))
+    canon()
 
+
+def canon():
+    """AD-05 bước 3: chỉ xét trùng theo mã canonical, thiếu mã thì báo lỗi (chốt 16/12/2026). Chỉ bấm Kiểm tra tệp (dryRun), không ghi gì."""
+    import csv, tempfile, uuid
+    a, tmp = P['admin'], Path(tempfile.mkdtemp())
+    a.route('**/api/v1/samples/import', lambda r: r.continue_() if re.search(r'name="dryRun"\s+true', r.request.post_data or '') else r.abort())
+    iid, co = '99900000077', '66b9fac6-e97d-405e-8fc6-3b701b6992eb'      # co: mã canonical của sản phẩm Dove đang có
+
+    def check(rows, tick=False):
+        goto(a, '/panel/import'); a.locator('main [role=tab]').nth(3).click(); a.wait_for_timeout(700)
+        f = tmp / f'{uuid.uuid4().hex}.csv'
+        with f.open('w', encoding='utf-8-sig', newline='') as h:
+            csv.writer(h).writerows([['brand', 'name', 'shop_name', 'item_id', 'canonical_id']] + [['Dove', f'{TAG} SP file {n}', 'dove_store', iid, c] for n, c in enumerate(rows, 1)])
+        if tick:
+            a.get_by_text('Cập nhật sản phẩm đã có canonical id của dòng', exact=False).last.click(); a.wait_for_timeout(400)
+        a.locator('input[type=file]').first.set_input_files(str(f)); a.wait_for_timeout(700)
+        a.get_by_role('button', name=re.compile('^Kiểm tra (file|tệp)')).click(); a.wait_for_timeout(3500)
+        b, t = a.get_by_role('button', name=re.compile(r'^Nhập \d+')), one(main_text(a), 6000)
+        t = t[t.find('Tạo shop chưa có trong danh sách', t.find('Tệp CSV')) + 33:]
+        return b.count() > 0 and b.first.is_enabled(), t
+    x, y = str(uuid.uuid4()), str(uuid.uuid4())
+    res = {k: check(*v) for k, v in {'khác mã': ([x, y],), 'trùng trong file': ([x, x],), 'trùng mã đã có': ([co],), 'trùng, bật ô Cập nhật': ([co], True)}.items()} | {'thiếu mã': check([''])}
+    a.unroute('**/api/v1/samples/import')
+    for k, (on, t) in res.items():
+        print('CANON', k, '| nhập được:', on, '|', t[:420])
+    ok = {'thiếu mã': not res['thiếu mã'][0], 'khác mã': res['khác mã'][0], 'trùng trong file': not res['trùng trong file'][0],
+          'trùng mã đã có': not res['trùng mã đã có'][0], 'trùng, bật ô Cập nhật': res['trùng, bật ô Cập nhật'][0]}
+    R('AD-05.3', all(ok.values()), ('Dòng thiếu mã canonical vẫn ghi "sẵn sàng để nhập", đúng ra phải báo lỗi. ' if not ok['thiếu mã'] else 'Thiếu mã canonical: báo lỗi. ')
+      + 'Các trường hợp còn lại: ' + '; '.join(f'{k}: {"đúng" if v else "SAI"}' for k, v in ok.items() if k != 'thiếu mã'))
 
 def trace():
     """AD-06, QK-05, QK-06 bước 3, PC-08 bước 3: lần theo một món đã đi lại nhiều."""
@@ -847,7 +858,7 @@ def tidy():
     print('TRẠNG THÁI CÒN LẠI:', {s: len(flows.unit_codes(k, status=s)) for s in ('Trong kho', 'Tại studio', 'Thất lạc', 'Đang cho mượn', 'Chờ xuất kho')})
 
 
-ALL = dict(tidy=tidy, studio=studio, people=people, lists=lists, thresholds=thresholds, lost=lost, loan=loan, nosign=nosign, photo=photo, overdue=overdue, brand=brand, link=link, files=files, trace=trace, rights=rights)
+ALL = dict(tidy=tidy, studio=studio, people=people, lists=lists, thresholds=thresholds, lost=lost, loan=loan, nosign=nosign, photo=photo, canon=canon, overdue=overdue, brand=brand, link=link, files=files, trace=trace, rights=rights)
 
 
 def main(names):
