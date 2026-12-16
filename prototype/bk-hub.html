@@ -158,6 +158,14 @@ body:not(.may) .tabbar{display:none}@media(min-width:768px){.tabbar{display:none
 .may .khung-the .bang-the thead tr{padding:2px 12px 8px;background:none!important;border:0!important}.may .khung-the .bang-the thead{background:none!important}
 .may .khung-the .bang-the tbody{display:grid;gap:8px}.may .khung-the .bang-the tbody tr{background:#fff;border:1px solid #E9E6DF!important;border-radius:12px}
 .may .khung-the .bang-the tbody tr:has([data-slot=checkbox][aria-checked=true]){border-color:#F5C400!important;background:#FFFCEF}
+/* Xuất studio: Hạn nằm cùng dòng với Vị trí, Ghi chú chiếm cả hàng cuối */
+.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Vị trí"]){flex:1 1 40%}
+.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Hạn"]){order:2;display:flex!important;flex:1 1 40%;margin:0 0 0 -8px;padding:8px 0 8px 8px!important;border-top:1px solid #EEECE7!important;border-radius:0;background:none!important}
+.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Hạn"]):before{display:block;padding:0 8px;background:#F1EFEA;line-height:20px}
+.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Ra từ"],[data-l="Mang về lúc"],[data-l="Báo thất lạc lúc"]){order:3}.may .bang-the.ds-studio-checkouts tbody .c-o:is([data-l="Ghi chú"]){order:4;flex:0 0 100%}
+/* Xuất studio: mọi chữ trên thẻ cùng nét thường, cùng màu đen; viên Stu và viên trạng thái giữ màu riêng */
+.may .bang-the.ds-studio-checkouts tbody :is(td,td *),.may .bang-the.ds-studio-checkouts tbody .c-o[data-l]:before{font-weight:400!important}
+.may .bang-the.ds-studio-checkouts tbody :is(td,td :not(:is(.rounded-full,.rounded-pill),:is(.rounded-full,.rounded-pill) *,button,button *)),.may .bang-the.ds-studio-checkouts tbody .c-o[data-l]:before{color:#15181b!important}
 /* Sản phẩm: một khung, mỗi sản phẩm một dòng có mũi tên, hai số Số đơn vị và Tồn kho ngăn bằng kẻ dọc */
 .may .dem-sp{align-self:center;color:#6B7280;font-size:12.5px;white-space:nowrap}
 .may .tim-sp input{padding-left:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px center;background-size:17px}
