@@ -272,7 +272,7 @@ document.addEventListener('click',e=>{
   if(c.matches('[role=combobox]')&&tr.a['@ds']&&!c.closest('td')&&$$('[role=combobox]',vung())[0]===c){moLop(tr.a['@ds'][1],'noi',c,'@sp');return}
   if(c.type==='submit'){const x=thieu(true);if(x.length)return bao('Còn thiếu: '+x.join(', '));if(RO.kieu()==='chung'){const V=vung(),kv=oKhuVuc(),ng=$$('button,input',V).filter(e=>!e.closest('.mon')).map(e=>e.value||chu(e)).find(x=>/^\d\d\/\d\d\/\d{4}/.test(x));
    return RO.nhap({epc:THE[0],sp:tenSPChon(),hieu:ddSP('Thương hiệu'),kv:kv?kv.options[kv.selectedIndex].text:'',ngay:(ng||'').slice(0,10),pl:PL,nh:{muc:$$('[aria-label="Mục đích sử dụng"] [aria-checked=true]',vung()).map(chu),vd:$$('input',vung()).find(e=>/^GHN/.test(e.placeholder))?.value.trim()||'',gc:$$('textarea',vung()).find(e=>!e.closest('.mon'))?.value.trim()||''}})}
-  const n=$('[data-epc-list]',vung())?THE.length+' thẻ':'hàng';di(vai==='admin'?'/panel/tags':vai==='quan-kho'?'/head/units':'/staff/mine/units');setTimeout(()=>bao(RO.kieu()==='khongthe'?`Đã nhập ${PL.reduce((a,x)=>a+x.q,0)} món không thẻ, ${PL.length} dòng (prototype, không lưu thật)`:`Đã thêm đơn vị cho ${n} (prototype, không lưu thật)`),300);return}}
+  const loi=RO.kieu()==='khongthe'?`Đã nhập ${PL.reduce((a,x)=>a+x.q,0)} món không thẻ, ${PL.length} dòng (prototype, không lưu thật)`:`Đã thêm đơn vị cho ${THE.length} thẻ (prototype, không lưu thật)`;di(vai==='admin'?'/panel/tags':vai==='quan-kho'?'/head/units':'/staff/mine/units');setTimeout(()=>bao(loi),300);return}}
  if(c.matches('[role=switch]')){tich(c);return}
  if(c.matches('[data-slot=checkbox]')){oDong(c,k);return}
  const x=tim(k);

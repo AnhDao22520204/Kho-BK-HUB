@@ -61,6 +61,10 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 | 9 | [Ma trận truy vết](docs/chi-tiet/09-ma-tran-truy-vet.md) | UC ↔ FR ↔ BR ↔ màn hình ↔ vấn đề mở |
 | 10 | [Danh sách vấn đề mở](issues/van-de-mo.md) | ISS-01 → ISS-21, người chốt, hạn, trạng thái |
 
+## Báo cáo phân tích
+
+- [Trang Gắn thẻ: Thẻ riêng, Thẻ chung, Không thẻ](docs/phan-tich/gan-the-3-truong-hop.md) (16/12/2026)
+
 ## Kịch bản kiểm thử
 
 Kịch bản test hệ thống thử nghiệm BK HUB, mỗi tài khoản một kịch bản: [docs/kiem-thu](docs/kiem-thu/README.md).
