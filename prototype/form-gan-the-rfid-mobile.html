@@ -661,7 +661,7 @@ function drawM(){const L=document.getElementById('mTagList');if(!L)return;
 let roM=null;
 function drawRo(L){const r=roM&&RO.roi(roM.epc);
  L.innerHTML=roM?`<div class="mtag"><span>${roM.epc}<small>${r?`${r.ten} · ${r.id} (đã có)`:'Nhóm mới'}</small></span><button type="button" onclick="datRo('')" aria-label="Bỏ thẻ">×</button></div>`
-  :`<div class="mempty">Bấm Đọc thẻ rồi đưa máy quét lại gần thẻ của nhóm.</div><div class="roql">${RO.ds().slice(0,2).map(x=>`<button type="button" class="btn" onclick="datRo('${x.epc}')">＋ Giả lập quét ${x.ten} (đã có)</button>`).join('')}</div>`;
+  :`<div class="mempty">Bấm Đọc thẻ rồi đưa máy quét lại gần thẻ của nhóm.</div><div class="roql">${RO.ds().slice(0,2).map(x=>`<button type="button" class="btn" onclick="datRo('${x.epc}')">${RO.tenQuet(x)}</button>`).join('')}</div>`;
  const n=roM?1:0;document.getElementById('mReadN').textContent=n;document.getElementById('mSendN').textContent=n;document.getElementById('clrN').textContent='';
  const b=document.getElementById('roBao'),k=document.getElementById('kvuc');b.innerHTML=r?RO.baoRo(r):'';if(r){if(k.tagName==='SELECT'&&![...k.options].some(o=>o.value===r.kv))k.add(new Option(r.kv,r.kv));k.value=r.kv}k.disabled=!!r}
 function datRo(e){roM=e?{epc:e}:null;drawM()}
@@ -714,7 +714,7 @@ function save(){
  if(miss.length){miss.forEach(id=>$(id).classList.add('err'));$(miss[0]).scrollIntoView({behavior:'smooth',block:'center'});fToast('Còn thiếu thông tin bắt buộc');return}
  if(laDs()){const t=RO.thieuMon(true);if(t.length){$('fPl').closest('.box').classList.remove('pcol');if(!document.querySelector('.mon .loi'))$('fPl').scrollIntoView({behavior:'smooth',block:'center'});fToast('Còn thiếu: '+t.join(', '));return}}
  if(laChung()){const d=v=>/^\d{4}-/.test(v)?v.split('-').reverse().join('/'):v;try{localStorage.removeItem('sfGanDraft')}catch(_){}
-  return RO.nhap({epc:roM.epc,sp:P[picked].name,ma:P[picked].sp,hieu:P[picked].brand||'',kv:$('kvuc').value,ngay:d($('dNhan').value),pl:PL})}
+  return RO.nhap({epc:roM.epc,sp:P[picked].name,ma:P[picked].sp,hieu:P[picked].brand||'',kv:$('kvuc').value,ngay:d($('dNhan').value),pl:PL,nh:{gc:$('noteOther').value.trim()}})}
  if(NT){const p=P[picked],qty=Math.floor(+$('sl').value);
   // ghi lại để trang Thẻ RFID hiện dòng KHÔNG THẺ (minh hoạ bằng sessionStorage)
   try{const a=JSON.parse(sessionStorage.getItem('sfNoTag')||'[]');

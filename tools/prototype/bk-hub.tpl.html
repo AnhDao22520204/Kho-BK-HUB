@@ -216,7 +216,7 @@ function veThe(){const d=$('[data-epc-list]',vung());if(!d)return;
  const h=d.previousElementSibling,chung=RO.kieu()==='chung';if(h)h.textContent=chung?RO.tieuDe():`Đang gán thông tin cho ${THE.length} thẻ`;
  d.innerHTML=THE.map((e,i)=>`<span class="inline-flex items-center gap-2 rounded-md bg-sidebar-accent px-2.5 py-1.5 text-small"><span>${e}</span><button type="button" data-bothe="${i}" aria-label="Bỏ thẻ ${e}">×</button></span>`).join('')
   +`<button type="button" data-quet class="inline-flex items-center rounded-md border border-dashed border-sidebar-border px-2.5 py-1.5 text-small text-sidebar-foreground/70" title="Chỉ có ở prototype: giả lập bóp cò máy quét">＋ Giả lập quét 1 thẻ</button>`;
- if(chung){const m=$('[data-quet]',d);if(THE.length)m.remove();else{m.textContent='＋ Giả lập quét thẻ nhóm mới';RO.ds().slice(0,2).forEach(r=>{const b=m.cloneNode();delete b.dataset.quet;b.dataset.quetro=r.id;b.textContent=`＋ Giả lập quét ${r.ten} (đã có)`;d.append(b)})}}
+ if(chung){const m=$('[data-quet]',d);if(THE.length)m.remove();else{m.textContent='＋ Giả lập quét thẻ nhóm mới';RO.ds().slice(0,2).forEach(r=>{const b=m.cloneNode();delete b.dataset.quet;b.dataset.quetro=r.id;b.textContent=RO.tenQuet(r);d.append(b)})}}
  RO.banner()}
 function thieu(to){const V=vung(),t=[];if($('[data-epc-list]',V)&&!THE.length)t.push(RO.kieu()==='chung'?'thẻ của nhóm':'thẻ RFID');if(!coSP)t.push('sản phẩm');if(RO.kieu()!=='rieng')t.push(...RO.thieuMon(to));
  const kv=oKhuVuc();if(kv&&kv.selectedIndex<1)t.push('khu vực');
@@ -271,13 +271,13 @@ document.addEventListener('click',e=>{
   if(/^button\|(Hủy|Huỷ|Quay lại)/.test(k)){history.length>1?history.back():di(VAI[vai]);return}
   if(c.matches('[role=combobox]')&&tr.a['@ds']&&!c.closest('td')&&$$('[role=combobox]',vung())[0]===c){moLop(tr.a['@ds'][1],'noi',c,'@sp');return}
   if(c.type==='submit'){const x=thieu(true);if(x.length)return bao('Còn thiếu: '+x.join(', '));if(RO.kieu()==='chung'){const V=vung(),kv=oKhuVuc(),ng=$$('button,input',V).filter(e=>!e.closest('.mon')).map(e=>e.value||chu(e)).find(x=>/^\d\d\/\d\d\/\d{4}/.test(x));
-   return RO.nhap({epc:THE[0],sp:tenSPChon(),hieu:ddSP('Thương hiệu'),kv:kv?kv.options[kv.selectedIndex].text:'',ngay:(ng||'').slice(0,10),pl:PL})}
+   return RO.nhap({epc:THE[0],sp:tenSPChon(),hieu:ddSP('Thương hiệu'),kv:kv?kv.options[kv.selectedIndex].text:'',ngay:(ng||'').slice(0,10),pl:PL,nh:{muc:$$('[aria-label="Mục đích sử dụng"] [aria-checked=true]',vung()).map(chu),vd:$$('input',vung()).find(e=>/^GHN/.test(e.placeholder))?.value.trim()||'',gc:$$('textarea',vung()).find(e=>!e.closest('.mon'))?.value.trim()||''}})}
   const n=$('[data-epc-list]',vung())?THE.length+' thẻ':'hàng';di(vai==='admin'?'/panel/tags':vai==='quan-kho'?'/head/units':'/staff/mine/units');setTimeout(()=>bao(RO.kieu()==='khongthe'?`Đã nhập ${PL.reduce((a,x)=>a+x.q,0)} món không thẻ, ${PL.length} dòng (prototype, không lưu thật)`:`Đã thêm đơn vị cho ${n} (prototype, không lưu thật)`),300);return}}
  if(c.matches('[role=switch]')){tich(c);return}
  if(c.matches('[data-slot=checkbox]')){oDong(c,k);return}
  const x=tim(k);
  if(x){lam(x,c,k);return}
- if(doiDang&&!/^(tr|combobox)\|/.test(k)){const V=vung();const b=document.createElement('div');b.innerHTML=doc(tr.m);if($$('[data-k]',b).some(z=>z.getAttribute('data-k')===k&&(z.getAttribute('aria-selected')==='true'||z.getAttribute('data-state')==='active'||z.getAttribute('aria-pressed')==='true'))||c.matches('[role=tab]')||/#|Bỏ lọc|Xoá lọc|Xóa lọc|Tất cả|Toàn kho/.test(k)){const y=scrollY;ve(doc(tr.m));doiDang=null;scrollTo(0,y);return}}
+ if(doiDang&&!/^(tr|combobox)\|/.test(k)){const V=vung();const b=document.createElement('div');b.innerHTML=doc(tr.m);if($$('[data-k]',b).some(z=>z.getAttribute('data-k')===k&&(z.getAttribute('aria-selected')==='true'||z.getAttribute('data-state')==='active'||z.getAttribute('aria-pressed')==='true'))||c.matches('[role=tab]')||/#|Bỏ lọc|Xoá lọc|Xóa lọc|Tất cả|Toàn kho/.test(k)){const y=scrollY;ve(doc(tr.m));doiDang=null;if(!laForm())RO.sau(trU,null);scrollTo(0,y);return}}
  if(c.closest('thead')||/sắp xếp/i.test(k)){sapXep(c);return}
  if(c.matches('[role=tab]'))return;
  // thao tác hàng loạt: dùng chung hộp thoại của menu Thao tác ở từng dòng
