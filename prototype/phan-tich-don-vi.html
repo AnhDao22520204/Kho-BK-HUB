@@ -64,6 +64,10 @@ h3{font-size:15.5px;margin:24px 0 8px}figure{padding:8px}figure img{width:100%;h
 <td>Nút ⋯ cho chọn món nào, mấy món</td>
 </tr>
 <tr>
+<td>Chi tiết đơn vị</td>
+<td>Nút Sửa thông tin: tình trạng và hạn sửa theo từng sản phẩm con</td>
+</tr>
+<tr>
 <td>Đơn vị</td>
 <td>Nhóm còn món thì không cho gỡ thẻ</td>
 </tr>
@@ -223,7 +227,33 @@ h3{font-size:15.5px;margin:24px 0 8px}figure{padding:8px}figure img{width:100%;h
 </tr>
 </tbody>
 </table></div>
-<h3>3.3. Gỡ thẻ của nhóm</h3>
+<h3>3.3. Nút Sửa thông tin</h3>
+<p>Nút nằm cạnh nút ⋯, mở form Sửa giống hệ thống. Điểm khác là Tình trạng và Hạn dùng nằm ở <strong>từng dòng Sản phẩm con</strong>, vì mỗi loại một khác.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Sửa được</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chung cả nhóm</td>
+<td>Ngày nhận, mã vận đơn, mục đích sử dụng, khu vực, ghi chú</td>
+</tr>
+<tr>
+<td>Từng sản phẩm con</td>
+<td>Tên phân loại, ảnh, tình trạng, ghi chú tình trạng, HSD, ngày mở, PAO</td>
+</tr>
+<tr>
+<td>Không sửa ở đây</td>
+<td>Số lượng: chỉ đổi khi nhập, xuất, báo thất lạc, tiêu hủy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Form chỉ liệt kê món đang trong kho. Nhóm nhập nhiều đợt thì không sửa Ngày nhận, vì mỗi đợt một ngày.</p>
+<p><strong>Ví dụ:</strong> nhập nhầm hạn của 3 cây Son hồng. Bấm Sửa thông tin, đổi HSD từ 31/12/2027 thành 31/01/2028 rồi Lưu. Lịch sử thẻ ghi lại hạn cũ và hạn mới.</p>
+<h3>3.4. Gỡ thẻ của nhóm</h3>
 <p>Đã chốt 16/12: <strong>nhóm còn món thì không cho gỡ thẻ</strong>, vì gỡ xong thì các món bên trong không còn mã nào để quét hay tìm lại.</p>
 <p><strong>Ví dụ:</strong> nhóm còn 10 cây trong kho và 4 cây ở ngoài. Bấm Gỡ thì hệ thống báo nhóm còn 14 món và không gỡ. Phải xử lý hết 14 cây trước.</p>
 <h2>4. Điểm cần chốt</h2>
@@ -238,6 +268,10 @@ h3{font-size:15.5px;margin:24px 0 8px}figure{padding:8px}figure img{width:100%;h
 <tr>
 <td>Lọc theo trạng thái thì nhóm hiện khi nào</td>
 <td>Hiện nếu có ít nhất 1 món ở trạng thái đó</td>
+</tr>
+<tr>
+<td>Dòng có 3 cây mà chỉ 1 cây bị móp thì sửa thế nào</td>
+<td>Cho tách dòng: 2 cây còn nguyên, 1 cây móp, tổng vẫn 3. Hiện form chỉ sửa được cả dòng</td>
 </tr>
 </tbody>
 </table></div>

@@ -14,6 +14,7 @@ Bài này chỉ nói phần **thêm hoặc đổi** khi dùng thẻ chung. Phầ
 | Chi tiết đơn vị | Hiện nhiều trạng thái kèm số món |
 | Chi tiết đơn vị | Thêm khối Sản phẩm con |
 | Chi tiết đơn vị | Nút ⋯ cho chọn món nào, mấy món |
+| Chi tiết đơn vị | Nút Sửa thông tin: tình trạng và hạn sửa theo từng sản phẩm con |
 | Đơn vị | Nhóm còn món thì không cho gỡ thẻ |
 
 ## 2. Trang Đơn vị
@@ -77,7 +78,21 @@ Không có món phù hợp thì thao tác đó không hiện.
 | Tại studio | 2 | 1 |
 | Thất lạc | 1 | 2 |
 
-### 3.3. Gỡ thẻ của nhóm
+### 3.3. Nút Sửa thông tin
+
+Nút nằm cạnh nút ⋯, mở form Sửa giống hệ thống. Điểm khác là Tình trạng và Hạn dùng nằm ở **từng dòng Sản phẩm con**, vì mỗi loại một khác.
+
+| Phần | Sửa được |
+|---|---|
+| Chung cả nhóm | Ngày nhận, mã vận đơn, mục đích sử dụng, khu vực, ghi chú |
+| Từng sản phẩm con | Tên phân loại, ảnh, tình trạng, ghi chú tình trạng, HSD, ngày mở, PAO |
+| Không sửa ở đây | Số lượng: chỉ đổi khi nhập, xuất, báo thất lạc, tiêu hủy |
+
+Form chỉ liệt kê món đang trong kho. Nhóm nhập nhiều đợt thì không sửa Ngày nhận, vì mỗi đợt một ngày.
+
+**Ví dụ:** nhập nhầm hạn của 3 cây Son hồng. Bấm Sửa thông tin, đổi HSD từ 31/12/2027 thành 31/01/2028 rồi Lưu. Lịch sử thẻ ghi lại hạn cũ và hạn mới.
+
+### 3.4. Gỡ thẻ của nhóm
 
 Đã chốt 16/12: **nhóm còn món thì không cho gỡ thẻ**, vì gỡ xong thì các món bên trong không còn mã nào để quét hay tìm lại.
 
@@ -88,5 +103,6 @@ Không có món phù hợp thì thao tác đó không hiện.
 | Vấn đề | Đề xuất |
 |---|---|
 | Lọc theo trạng thái thì nhóm hiện khi nào | Hiện nếu có ít nhất 1 món ở trạng thái đó |
+| Dòng có 3 cây mà chỉ 1 cây bị móp thì sửa thế nào | Cho tách dòng: 2 cây còn nguyên, 1 cây móp, tổng vẫn 3. Hiện form chỉ sửa được cả dòng |
 
 **Tài liệu liên quan:** [Quy tắc BR-13, BR-29, BR-33](../chi-tiet/03-quy-tac-nghiep-vu.md) · [Hướng dẫn Đơn vị](../huong-dan/don-vi.md)
