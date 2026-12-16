@@ -41,18 +41,22 @@ Khối này cho biết mỗi loại còn mấy món, nguyên seal hay đã dùng
 
 | Phân loại | Đã nhập | Đang trong kho | Đã ra ngoài kho |
 |---|---|---|---|
-| Son hồng | 8: 5 còn nguyên, 3 đã dùng | 5: 3 còn nguyên, 2 đã dùng | 2 tại studio, 1 đang cho mượn |
-| Son đỏ | 5: 4 còn nguyên, 1 đã dùng | 3 còn nguyên | 1 đang vận chuyển, 1 đã tặng |
-| Son cam | 3 còn nguyên | 2 còn nguyên | 1 thất lạc |
+| Son hồng | 8: 5 nguyên seal, 3 đã dùng | 5: 3 nguyên seal, 2 đã dùng | 2 tại studio, 1 đang cho mượn |
+| Son đỏ | 5: 4 nguyên seal, 1 đã dùng | 3 nguyên seal | 1 đang vận chuyển, 1 đã tặng |
+| Son cam | 3 nguyên seal | 2 nguyên seal | 1 thất lạc |
 | **Cộng** | **16** | **10** | **6** |
 
-Tab **Đợt nhập** tách cùng một loại theo hạn dùng và tình trạng. Ví dụ 8 cây Son hồng thành 3 dòng:
+Món chỉ móp hoặc xước vỏ hộp vẫn tính là nguyên seal, vì chưa bóc.
+
+Tab **Đợt nhập** tách cùng một loại theo hạn dùng và tình trạng. Ví dụ 8 cây Son hồng thành 5 dòng:
 
 | Tình trạng | Đã nhập | Dùng được đến | Còn trong kho |
 |---|---|---|---|
 | Nguyên seal | 2 | 30/06/2027 | 0 |
-| Nguyên seal | 3 | 31/12/2027 | 3 |
-| Đã dùng thử, mở ngày 01/12/2026, dùng trong 6 tháng | 3 | 01/06/2027 | 2 |
+| Nguyên seal | 2 | 31/12/2027 | 2 |
+| Móp / xước vỏ hộp | 1 | 31/12/2027 | 1 |
+| Đã dùng thử, mở ngày 01/12/2026, dùng trong 6 tháng | 2 | 01/06/2027 | 1 |
+| Đã mở seal, mở ngày 01/12/2026, dùng trong 6 tháng | 1 | 01/06/2027 | 1 |
 
 ### 3.2. Nút ⋯ để thao tác
 
@@ -90,7 +94,7 @@ Nút nằm cạnh nút ⋯, mở form Sửa giống hệ thống. Điểm khác 
 
 Form chỉ liệt kê món đang trong kho. Nhóm nhập nhiều đợt thì không sửa Ngày nhận, vì mỗi đợt một ngày.
 
-**Ví dụ:** nhập nhầm hạn của 3 cây Son hồng. Bấm Sửa thông tin, đổi HSD từ 31/12/2027 thành 31/01/2028 rồi Lưu. Lịch sử thẻ ghi lại hạn cũ và hạn mới.
+**Ví dụ:** nhập nhầm hạn của 2 cây Son hồng nguyên seal. Bấm Sửa thông tin, đổi HSD từ 31/12/2027 thành 31/01/2028 rồi Lưu. Lịch sử thẻ ghi lại hạn cũ và hạn mới.
 
 ### 3.4. Gỡ thẻ của nhóm
 

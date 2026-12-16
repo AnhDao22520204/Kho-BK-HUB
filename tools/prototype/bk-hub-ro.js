@@ -2,7 +2,7 @@
    Phần này hệ thống CHƯA CÓ, là thiết kế đề xuất. Dùng chung cho bk-hub.html và 2 màn điện thoại.
    Dữ liệu nằm ở localStorage "sfRo" (nút Đặt lại dữ liệu ở mục lục sẽ xoá). */
 (()=>{
-const KHOA='sfRo12',TT=['Nguyên seal','Đã dùng'];
+const KHOA='sfRo13',TT=['Nguyên seal','Đã dùng'];
 // tình trạng khi nhận: 6 mục như form Gắn thẻ cũ, chọn được nhiều. Tồn kho vẫn đếm theo 2 nhóm TT: còn seal (Còn nguyên, Móp / xước vỏ hộp) và đã dùng (các mục còn lại)
 const TC=['Còn nguyên','Đã mở seal','Đã dùng thử','Móp / xước vỏ hộp','Thiếu phụ kiện','Hư hỏng'];
 const nhomTT=l=>l.every(x=>x===TC[0]||x===TC[3])?TT[0]:TT[1],hienTT=x=>x.tc||x.tt;
@@ -84,7 +84,7 @@ function nhanVe(p,ds,gc,mo,pao,dv){const r=roi(p.ro),ct=[],tuDau=new Set();let n
  r.ve+=n;const v=`Nhập lại kho ${n} món: ${ten.join(', ')}`+(gc?` · ${gc}`:'');ghiP(p,p.l==='studio'?'Mang về':'Đã trả',ten.join(', ')+(gc?' · '+gc:''));ghi(r,`${p.id}: ${v}`,{nv:'Nhập lại kho',tu:[...tuDau].join(', '),den:KHO,ct});return n}
 
 /* cảnh dựng sẵn theo ví dụ nhóm son: nhap → xuat → chuyen → tra */
-function canh(c){S={ma:{},ro:[],px:[]};const f={epc:'E2003412000000000000B001',ten:SP[0][1],nh:{muc:['Event']},kv:KV[0],ngay:homnay(),sp:[{sp:'SP-0301',pl:c==='tinhtrang'?[['Son hồng',5],['Son hồng',2,TC[3],'Móp góc hộp'],['Son hồng',1,TC[1],'Mở để chụp ảnh'],['Son hồng',2,TC[2],'Đã thử màu'],['Son đỏ',3],['Son đỏ',1,TC[2]+', '+TC[4],'Mất nắp'],['Son cam',2],['Son cam',1,TC[5],'Gãy thân son']].map(([n,q,tc,gc])=>({n,q,tt:tc?nhomTT(tc.split(', ')):TT[0],hsd:'31/12/2027',...(tc?{tc,gc}:{}),...(tc&&tc!==TC[3]?{mo:'01/12/2026',pao:6,dv:'tháng'}:{})})):c==='ngoai'?[['Son hồng',3],['Son hồng',2,'30/06/2027'],['Son hồng',3,0,'Đã thử màu'],['Son đỏ',4],['Son đỏ',1,0,'Đã quay review'],['Son cam',3]].map(([n,q,h,gc])=>({n,q,tt:TT[gc?1:0],hsd:h||'31/12/2027',...(gc?{gc,tc:TC[2],mo:'01/12/2026',pao:6,dv:'tháng'}:{})})):(c==='nhan'?[['Son hồng',7],['Son đỏ',3],['Son cam',3]]:[['Son hồng',5],['Son đỏ',3],['Son cam',2]]).map(([n,q])=>({n,q,tt:TT[0],hsd:'31/12/2027'}))}]};
+function canh(c){S={ma:{},ro:[],px:[]};const f={epc:'E2003412000000000000B001',ten:SP[0][1],nh:{muc:['Event']},kv:KV[0],ngay:homnay(),sp:[{sp:'SP-0301',pl:c==='tinhtrang'?[['Son hồng',5],['Son hồng',2,TC[3],'Móp góc hộp'],['Son hồng',1,TC[1],'Mở để chụp ảnh'],['Son hồng',2,TC[2],'Đã thử màu'],['Son đỏ',3],['Son đỏ',1,TC[2]+', '+TC[4],'Mất nắp'],['Son cam',2],['Son cam',1,TC[5],'Gãy thân son']].map(([n,q,tc,gc])=>({n,q,tt:tc?nhomTT(tc.split(', ')):TT[0],hsd:'31/12/2027',...(tc?{tc,gc}:{}),...(tc&&tc!==TC[3]?{mo:'01/12/2026',pao:6,dv:'tháng'}:{})})):c==='ngoai'?[['Son hồng',2],['Son hồng',2,'30/06/2027'],['Son hồng',1,0,'Móp góc hộp',TC[3]],['Son hồng',2,0,'Đã thử màu',TC[2]],['Son hồng',1,0,'Mở để chụp ảnh',TC[1]],['Son đỏ',3],['Son đỏ',1,0,'Xước nắp hộp',TC[3]],['Son đỏ',1,0,'Đã quay review',TC[2]],['Son cam',3]].map(([n,q,h,gc,tc])=>({n,q,tt:tc?nhomTT([tc]):TT[0],hsd:h||'31/12/2027',...(tc?{gc,tc}:{}),...(tc&&tc!==TC[3]?{mo:'01/12/2026',pao:6,dv:'tháng'}:{})})):(c==='nhan'?[['Son hồng',7],['Son đỏ',3],['Son cam',3]]:[['Son hồng',5],['Son đỏ',3],['Son cam',2]]).map(([n,q])=>({n,q,tt:TT[0],hsd:'31/12/2027'}))}]};
  const r=moiRo(f);nhapRo(r,f);const b=['nhap','xuat','chuyen','tra'].indexOf(c);
  if(b>0){const p=taoPhieu('studio',r,[{it:'SP-0301-02',tt:TT[0],q:2}],{noi:'Stu 2',gc:'Phục vụ Live'});
   if(b>1)chuyen(p,'SP-0301-02','Stu 2',TT[0],1,'Stu 3',TT[0],'');
