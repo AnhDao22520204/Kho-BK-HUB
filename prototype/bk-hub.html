@@ -48,6 +48,79 @@ svg.recharts-surface{max-width:100%}
 #mm .dau{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 16px;font-weight:600}
 #mm .dau button{width:32px;height:32px;font-size:20px;line-height:1}
 #mm nav{display:flex!important;flex-direction:column;gap:4px}
+/* app máy quét (?may=1): danh sách thành thẻ dọc, bộ lọc gom vào một nút. Bản web trên điện thoại giữ như hệ thống */
+.nut-loc{display:none}
+@media(max-width:767px){
+.may .o-tim{display:flex;gap:8px;align-items:center}.may .o-tim>:first-child{flex:1;min-width:0}
+.may .nut-loc{display:inline-flex;align-items:center;gap:6px;flex:none;height:36px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;color:#1F2937;font-size:13px;font-weight:500}
+.may .nut-loc svg{width:16px;height:16px}
+.may .nut-loc[aria-expanded=true]{background:#15181b;border-color:#15181b;color:#fff}
+.may .nut-loc b{min-width:18px;padding:0 5px;border-radius:9px;background:#F5C400;color:#000;font-size:11px;line-height:18px;text-align:center}
+.may main:not(.mo-loc) .loc-an{display:none!important}
+.may .hang-ngay{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.may [role=tablist]{display:flex;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.may [role=tablist]::-webkit-scrollbar{display:none}.may [role=tab]{flex:none}
+/* bộ lọc: 2 cột, mọi ô cùng cỡ chữ, cùng mũi tên; đang lọc thì chữ đậm */
+.may .luoi-loc{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.may .luoi-loc>*{min-width:0}.may .luoi-loc>:is(.o-tim,.loc-dai,:has(.o-tim)){grid-column:1/-1}
+.may .loc-an [data-slot=native-select-wrapper]{width:100%}
+.may .loc-an [data-slot=native-select-wrapper]>svg,.may .loc-an [data-slot=popover-trigger]:not([data-slot=input-group] *)>svg{display:none}
+.may .loc-an :is(select,[data-slot=popover-trigger]:not([data-slot=input-group] *)){display:block;width:100%;height:36px;padding:0 28px 0 12px!important;border:1px solid #E5E3DD!important;border-radius:10px;color:#6B7280!important;font:400 13px/34px Roboto,sans-serif!important;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/16px!important}
+.may .loc-an [data-slot=popover-trigger]:not([data-slot=input-group] *) *{display:inline;font:inherit;color:inherit!important}
+.may .loc-an.dang-loc :is(select,[data-slot=popover-trigger]:not([data-slot=input-group] *)){color:#15181b!important;font-weight:500!important}
+.may .loc-an [data-slot=input-group]{height:36px;border-radius:10px}.may .loc-an input{font-size:13px!important;padding-left:12px!important;padding-right:4px!important;text-overflow:ellipsis}.may .loc-an [data-slot=input-group] *{font-size:13px}.may .loc-an [data-slot=input-group]>:not(input){padding-left:0!important;padding-right:10px!important;margin:0!important}
+/* nút hàng loạt: chỉ hiện khi đã chọn ít nhất 1 dòng, nằm ở đáy */
+.may main:not(:has(tbody [data-slot=checkbox][aria-checked=true])) .thanh-chon,.may .thanh-chon:not(:has(button:enabled)){display:none!important}
+.may .thanh-chon{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;margin:0!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom));overflow-x:auto;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.may .thanh-chon *{flex-shrink:0;white-space:nowrap}.may .thanh-chon>div{display:flex!important;flex-wrap:nowrap!important;gap:8px;align-items:center}
+.may main:has(tbody [data-slot=checkbox][aria-checked=true]){padding-bottom:76px}
+/* bảng thành thẻ */
+.may .bang-the{display:block;width:100%!important;min-width:0!important}
+.may .bang-the :is(thead,tbody){display:block}
+.may .bang-the thead tr{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.may .bang-the thead th{display:none}.may .bang-the thead :is(.c-tich,.c-chinh){display:block;position:static!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;padding:0!important;border:0!important;text-align:left;background:none!important}
+.may .bang-the tbody tr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px}
+.may .bang-the tbody td{display:block;position:static!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;white-space:normal!important;text-align:left;background:none!important;font-size:13px;overflow-wrap:anywhere}
+.may .bang-the tbody td[data-l]:before{content:attr(data-l);display:block;margin-bottom:1px;color:#6B7280;font-size:11px;font-weight:400}
+.may .bang-the tbody :is(.c-an,.c-trong){display:none}
+.may .bang-the tbody .c-tich{position:absolute!important;left:12px;top:10px}
+.may .bang-the tbody :is(.c-chinh,.c-rong,.c-nut,td[colspan]){grid-column:1/-1}
+.may .bang-the .co-tich .c-chinh{padding-left:28px!important}.may .bang-the .co-cham .c-chinh{padding-right:40px!important}
+.may .bang-the .c-chinh>div{width:auto!important;min-width:0!important;max-width:none!important}
+.may .bang-the .co-cham .c-nut{position:absolute!important;right:6px;top:8px}
+.may .bang-the .c-nut>div{justify-content:flex-start!important;flex-wrap:wrap}
+.may .bang-the td:not(.c-chinh) .size-12{display:none}
+/* nhãn nằm cùng hàng với giá trị; cột tự nói lên nghĩa (trạng thái, mục đích, lý do) thì không cần nhãn */
+.may .bang-the tbody td{z-index:auto!important}.may .bang-the tbody .c-tich{z-index:2!important}.may .bang-the :is(td,th).c-chinh:is(:before,:after){display:none!important}.may .bang-the .pinned-edge-line{box-shadow:none!important;background-image:none!important}
+.may .bang-the tbody td.c-o{display:flex;gap:6px;align-items:baseline}.may .bang-the tbody td.c-o:before{flex:none;margin:0}.may .bang-the .c-o>.gt{min-width:0}
+.may .bang-the tbody .c-tu:before{display:none!important}.may .bang-the tbody .c-dau{order:1}.may .bang-the tbody .c-chinh{order:0}.may .bang-the tbody .c-o:not(.c-dau){order:2}.may .bang-the tbody .c-nut{order:3}
+.may .bang-the tbody tr{gap:6px 12px;padding:10px 12px}.may .bang-the .c-chinh .text-micro.font-mono,.may .bang-the .c-chinh .font-mono.text-micro{display:none}
+.may .bang-the .ro-doi{display:flex!important;flex-wrap:wrap;gap:6px 4px;align-items:center}.may .bang-the .ro-doi>b{margin-right:8px;min-width:0;text-align:left}
+.may main>.mb-4:first-child{margin-bottom:10px;flex-wrap:nowrap;align-items:center}.may main>.mb-4:first-child>:first-child{min-width:0}.may main>.mb-4:first-child>:last-child{flex:none}
+.may main>.mb-4:first-child h1{font-size:18px;line-height:1.25}.may main>.mb-4:first-child h1>span{display:block;margin:2px 0 0;font-size:12px}.may main>.mb-4:first-child p{display:none}
+/* trang chi tiết: ảnh nhỏ đứng cạnh tên, mã EPC một dòng, ẩn dòng chưa có thông tin */
+.may .may-ct section.p-6{display:block;padding:12px}.may .may-ct section.p-6>.aspect-square{float:left;width:60px!important;height:60px;margin:0 12px 10px 0;border-radius:10px}
+.may .may-ct section.p-6 h2{font-size:15px;line-height:1.35}.may .may-ct section.p-6 h2+span{margin-top:4px}
+.may .may-ct section.p-6 .border-y,.may .may-ct section.p-6 .grid.py-4{clear:both;margin-top:0;padding:10px 0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.may .may-ct section.p-6 .grid.py-4{padding-bottom:0}.may .may-ct section.p-6 .border-y .text-heading{font-size:15px}.may .may-ct section.p-6 .border-y>:has(.ro-doi,.ro-nhan){grid-column:1/-1}
+.may .may-ct section.p-5{padding:12px}.may .may-ct .border-dashed.py-2{padding-top:6px;padding-bottom:6px}
+.may .may-ct .trong,.may .may-ct section.p-6 .border-y.trong{display:none!important}.may .may-ct h1.text-title,.may .may-ct .text-title{font-size:17px}
+.may .may-ct section.bg-sidebar{padding:12px;gap:8px 12px}.may .may-ct section.bg-sidebar>.size-14{width:40px;height:40px;border-radius:10px;align-self:flex-start}.may .may-ct section.bg-sidebar>.size-14 svg{width:22px;height:22px}
+.may .may-ct section.bg-sidebar>.flex-1{flex:1 1 0;min-width:calc(100% - 52px)!important}.may .may-ct section.bg-sidebar .font-mono.text-heading{font-size:15px;letter-spacing:0;white-space:nowrap}
+.may .may-ct section.bg-sidebar .gap-x-5{column-gap:14px;row-gap:2px}
+.may .may-ct section.bg-sidebar>.items-end{width:100%;align-items:flex-start}.may .may-ct section.bg-sidebar>.items-end .rounded-pill.px-2\.5{background:#fff}
+.may .may-ct section.bg-sidebar .ro-doi{display:flex!important;flex-wrap:wrap;gap:6px 4px;align-items:center}.may .may-ct section.bg-sidebar .ro-doi>b{margin-right:8px;min-width:0}
+/* thẻ, tiêu đề gọn hơn ở mọi trang */
+.may main:not(.la-gan) [data-slot=card]{gap:10px;padding-top:12px;padding-bottom:12px;border-radius:12px}.may main:not(.la-gan) [data-slot=card]>.px-4{padding-left:12px;padding-right:12px}
+.may main:not(.la-gan) [data-slot=card-title]{font-size:15px;line-height:1.35}.may main:not(.la-gan) [data-slot=card-header]{padding-bottom:0}
+/* form tạo phiếu: nút xác nhận luôn ở đáy, ô quét và nút Thêm cùng hàng */
+.may .may-form{padding-bottom:100px}.may .may-form .grid>*{min-width:0}.may .may-form .loi-dan{display:none}.may .may-form>h1{font-size:18px;margin-bottom:10px}
+.may .may-form .day-nut{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex!important;flex-wrap:wrap;gap:6px 8px;margin:0!important;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.may .may-form .day-nut>:is(span,p){flex:1 0 100%;font-size:12px;text-align:left}.may .may-form .day-nut>button{flex:1;height:42px}.may .may-form .day-nut>button:last-child{flex:2}
+.may .may-form .hang-epc{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+.may .may-form .ro-trong button{white-space:normal;height:auto;min-height:36px}
+.may .bang-the td .truncate{white-space:normal;overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -98,6 +171,7 @@ async function mo(){
  const V=vung();V.className=tr.c||V.className;laRo?RO.trang(u,q):ve(doc(tr.m));sangMenu(laRo?RO.menu(u):u);
  if(!laRo)document.title=(tr.t||'BK HUB')+' – Prototype';$('#cho').hidden=true;scrollTo(0,0);V.scrollTop=0;
  if(!laRo){formThe(q);if(q.get('dong'))ghiPhieuStu();RO.sau(u,q)}
+ gonMay();
 }
 // bấm một dòng ở danh sách Xuất studio: mở phiếu của dòng đó, điền theo dữ liệu trong dòng
 function moPhieuStu(r){const th=[...r.closest('table').tHead.rows[0].cells].map(chu),o=t=>r.cells[th.indexOf(t)],hai=e=>(e?.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean),
@@ -256,6 +330,49 @@ function menuMobile(on){const m=$('#mm');if(!on){m.innerHTML='';return}
  if(laForm()||MAY){const x=document.createElement('div');if(R.menuMobile!=null)x.innerHTML=doc(R.menuMobile);menuApp(m,$('aside nav',root)||x);return}
  const nav=$('aside nav',root);if(nav){m.innerHTML='<div class="nen"></div><div class="hop bg-sidebar text-sidebar-foreground"><div class="dau"><span>BK HUB</span><button aria-label="Đóng menu">×</button></div></div>';$('.hop',m).append(nav.cloneNode(true));return}
  if(R.menuMobile!=null){m.innerHTML=doc(R.menuMobile);const a=$('a[data-active=true]',m);a&&a.setAttribute('data-active','false');const t=$$('a[href]',m).find(a=>a.getAttribute('href')===trU);t&&t.setAttribute('data-active','true')}}
+
+/* ---------- app máy quét: danh sách gọn ---------- */
+// cột hiện trên thẻ; trang không khai ở đây thì hiện hết. Cột còn lại xem ở trang chi tiết
+const COT_MAY={samples:['Số đơn vị','Tồn kho','Tên shop'],units:['Trạng thái','Kho','HSD','Mục đích sử dụng']};
+let LOC_MO='';
+function gonMay(){document.body.classList.toggle('may',MAY);const V=vung();V?.classList.toggle('la-gan',laForm());if(!MAY||!V||!tr||laForm())return;
+ const con=[...V.children],ds=/\/(samples|units|studio-checkouts|loans|shipments)$/.exec(trU)?.[1];
+ if(ds&&!$('.nut-loc',V)){const f=$$('form',V).find(x=>$('input[placeholder]',x)&&!x.closest('table'));
+  const luoi=con.filter(x=>x.matches('.grid')&&$('select,button,input',x)),ngay=con.filter(x=>x.matches('.flex')&&$('input[placeholder="dd/mm/yyyy"]',x));
+  const an=[...luoi.flatMap(x=>[...x.children]).filter(x=>x!==f&&!x.contains(f)),...ngay];ngay.forEach(x=>x.classList.add('hang-ngay'));
+  if(f&&an.length){an.forEach(x=>x.classList.add('loc-an'));luoi.filter(x=>!x.contains(f)).forEach(x=>x.classList.add('loc-an'));
+   // đếm bộ lọc đang dùng, để gom lại vẫn biết là đang lọc
+   luoi.forEach(x=>x.classList.add('luoi-loc'));$$('.loc-an input',V).forEach(e=>e.placeholder=e.placeholder.replace(/( vòng)?…$/,''));
+   const n=an.filter(x=>{const xep=$('select',x)&&/^Sắp xếp/.test($('select',x).options[0].text);if(xep)x.classList.add('loc-dai');
+    const on=!xep&&$$('select,input,[data-slot=popover-trigger]',x).some(e=>e.tagName==='SELECT'?e.selectedIndex>0:e.tagName==='INPUT'?e.value:/[^\s]/.test(e.textContent)&&!/^Mọi/.test(e.textContent.trim()));if(on)x.classList.add('dang-loc');return on}).length;
+   f.classList.add('o-tim');const b=document.createElement('button');b.type='button';b.className='nut-loc';b.setAttribute('aria-expanded',LOC_MO===trU);
+   b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Bộ lọc${n?`<b>${n}</b>`:''}`;f.append(b)}}
+ V.classList.toggle('mo-loc',LOC_MO===trU);
+ if(ds)con.forEach(x=>{if(!$('table,form',x)&&!x.matches('table')&&$('button',x)&&/Đã chọn \d+|Mang về \d+ đơn vị/.test(x.textContent))x.classList.add('thanh-chon')});
+ const form=!ds&&/\/new$|quick-export$/.test(trU);V.classList.toggle('may-form',form);V.classList.toggle('may-ct',!ds&&!form);
+ if(form){const nut=$$('button',V).filter(b=>!b.closest('.rfc')&&/^(Mang ra|Gửi yêu cầu|Tạo phiếu|Xuất)/.test(b.textContent.trim())).pop();nut?.parentElement.classList.add('day-nut');
+  $$('p',V).forEach(x=>{if(!x.closest('.rfc,[role=alert],.day-nut')&&x.textContent.trim().length>30)x.classList.add('loi-dan')});
+  const th=$$('button',V).find(b=>chu(b)==='Nhập nhiều');if(th&&th.parentElement.matches('.grid'))th.parentElement.classList.add('hang-epc')}
+ if(!ds&&!form){if($('input[type=file],[data-slot=card] form',V)||/\/edit$/.test(trU)||/[?&]sua=1/.test(location.hash))$$('form',V).forEach(f=>{if($$('[data-slot=field]',f).length>4)f.classList.add('form-gon')});
+  const rong=e=>e&&!$('img,button,input',e)&&/^[–—-]?$/.test(e.textContent.trim());
+  $$('.border-dashed',V).forEach(x=>{if(x.children.length===2&&!x.closest('.rfc'))x.classList.toggle('trong',rong(x.lastElementChild))});
+  $$('section.p-6 .text-small.text-muted-foreground',V).forEach(x=>{const v=x.nextElementSibling;if(v&&v.matches('.mt-1'))x.parentElement.classList.toggle('trong',rong(v))});
+  $$('section.p-6 .border-y',V).forEach(x=>x.classList.toggle('trong',!!x.children.length&&[...x.children].every(y=>y.matches('.trong'))))}
+ $$('table',V).forEach(T=>{if(T.closest('.rfc')||!T.tHead||T.querySelector('[rowspan]'))return;const th=[...T.tHead.rows[0].cells],ten=th.map(x=>x.textContent.trim()),giu=ds&&COT_MAY[ds];
+  const tich0=!ten[0]&&th.length>1,ch=tich0||ten[0]==='#'?1:0;T.classList.add('bang-the');
+  th.forEach((x,i)=>{if(i===0&&tich0&&$('button',x))x.classList.add('c-tich');if(i===ch)x.classList.add('c-chinh')});
+  [...T.tBodies].flatMap(b=>[...b.rows]).forEach(r=>{if(r.dataset.may||r.cells.length!==th.length)return;r.dataset.may=1;
+   [...r.cells].forEach((c,i)=>{const n=ten[i],nd=c.textContent.trim();
+    if(i===0&&tich0){c.classList.add($('button',c)?'c-tich':'c-an');if($('button',c))r.classList.add('co-tich');return}
+    if(i===ch){c.classList.add('c-chinh');return}if(i<ch){c.classList.add('c-an');return}
+    if(!n||n==='Thao tác'){const k=$$('button,a',c);c.classList.add(k.length?'c-nut':'c-trong');if(k.length===1&&!nd)r.classList.add('co-cham');return}
+    if(giu&&!giu.includes(n)){c.classList.add('c-an');return}
+    if(!nd&&!$('img,svg',c)||/^[–—-]$/.test(nd)){c.classList.add('c-trong');return}
+    c.dataset.l=n;const tu=/^(Trạng thái|Trạng thái thẻ|Mục đích sử dụng|Lý do)$/.test(n);if(tu)c.classList.add('c-tu');if(n==='Trạng thái')c.classList.add('c-dau');
+    c.classList.add('c-o');const g=document.createElement('div');g.className='gt';g.append(...c.childNodes);c.append(g);
+    if($('.ro-doi',c)||nd.length>60||(tu?nd.length>20:nd.length>22||(n+nd).length>27))c.classList.add('c-rong')})})})}
+new MutationObserver(()=>{if(MAY&&!gonMay.cho)gonMay.cho=requestAnimationFrame(()=>{gonMay.cho=0;gonMay()})}).observe(root,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('.nut-loc');if(!b)return;e.preventDefault();e.stopPropagation();LOC_MO=LOC_MO===trU?'':trU;b.setAttribute('aria-expanded',LOC_MO===trU);vung().classList.toggle('mo-loc',LOC_MO===trU)},true);
 
 const thayChu=(a,b)=>{if(!a||a===b)return;const w=document.createTreeWalker(lop,4);let n;while(n=w.nextNode())if(n.nodeValue.includes(a))n.nodeValue=n.nodeValue.replaceAll(a,b)};
 
