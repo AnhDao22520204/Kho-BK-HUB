@@ -9,6 +9,7 @@
 /* phần riêng của prototype; giao diện nằm ở bk-hub.css (lấy từ hệ thống) */
 #cho{position:fixed;inset:0;display:grid;place-items:center;font:14px Roboto,sans-serif;color:#6B7280;background:#F5F3EE}
 #cho[hidden]{display:none}
+@media(min-width:768px){.tu-luu{display:none!important}} /* dòng Tự lưu chỉ có trên điện thoại */
 #tb{position:fixed;right:20px;bottom:20px;z-index:200;background:#fff;color:#1F2937;border:1px solid #E5E7EB;border-radius:10px;padding:12px 16px;font:14px Roboto,sans-serif;max-width:360px;box-shadow:0 8px 24px rgba(0,0,0,.14);opacity:0;pointer-events:none;transition:opacity .18s}
 #tb.on{opacity:1}
 svg.recharts-surface{max-width:100%}
@@ -136,6 +137,7 @@ function formThe(q){
  if(!laForm())return;
  if(q){PL=[];coSP=false;const n=Math.min(+(q.get('the')||0),20);THE=Array.from({length:n},(_,i)=>'E2003412000000000000A9'+String(i+1).padStart(2,'0'));RO.dat(q)}
  const V=vung();
+ $$('label',V).find(e=>chu(e)==='Tự lưu')?.closest('.rounded-md').classList.add('tu-luu');
  const o=$$('input',V).find(e=>/30ml|size, màu/i.test(e.placeholder));
  if(o){const f=o.closest('[data-slot=field]'),nut=$$('button',V).find(b=>chu(b).includes('Thêm vào album'));
   MAU_PL={o:$('[data-slot=input-group]',f),nhan:$('label',f).className,nut:nut?nut.className:''};f.id='pl';khungPL()}

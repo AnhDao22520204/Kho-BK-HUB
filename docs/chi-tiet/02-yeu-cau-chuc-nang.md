@@ -256,6 +256,7 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Phần hạn dùng ở mỗi dòng **giữ đúng các trường của form cũ**: Hạn sử dụng; Ngày mở bao bì / bóc seal; Thời hạn sau mở (PAO) nhập số và chọn ngày / tháng / năm. Dòng *Hạn sau mở* tự tính; nếu HSD tới trước thì lấy HSD. Ví dụ: HSD 24/12/2026, mở 18/12/2026, PAO 2 tháng → Hạn sau mở 24/12/2026. HSD còn từ 90 ngày trở xuống thì hiện cảnh báo số ngày còn lại và nhắc chọn dãy Kho cận date hoặc Kho thanh lý.
 - Với hai cách này, mục *Tình trạng nhận* và *Hạn dùng* chung của form được ẩn vì đã nhập ở từng dòng. Không thẻ: ô *Số lượng* ở đầu form tự cộng từ các dòng.
 - Ngày giờ nhận, mã vận đơn, khu vực, mục đích sử dụng nhập **một lần cho cả đợt**.
+- Dòng bật / tắt *Tự lưu* chỉ hiện trên điện thoại; trên máy tính không có dòng này.
 - Đang ở *Thẻ riêng* mà quét trúng thẻ của một nhóm đã có thì form tự chuyển sang *Thẻ chung* và nhập bổ sung; khu vực lấy theo nhóm, không sửa được.
 - Khi xuất, lấy món hết hạn sớm nhất trước, tính cả hạn sau mở. Khi nhập lại, hàng giữ HSD cũ; món đi nguyên seal mà về đã dùng thì hỏi ngày mở và PAO.
 - Hạn sử dụng gõ tay theo dạng ngày / tháng / năm phải được nhận ngay, không cần nhấn Enter hay chọn lịch.
