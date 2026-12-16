@@ -855,7 +855,13 @@ body:is(.chung,.nt) :is(#boxTt,#boxHd,#plMotW,#plc),body.nt #fSl button{display:
 // Không thẻ là chế độ ?mode=nt của cùng form: lưu nháp rồi mở lại để giữ thông tin đã nhập
 function chonKieu(c){if((c===2)===NT){if(!NT)kieuThe(c);return}draftSave();const q=new URLSearchParams(location.search);['mode','kieu','mau','ro'].forEach(k=>q.delete(k));if(c===2)q.set('mode','nt');if(c===1)q.set('kieu','chung');location.search=q}
 document.getElementById('kieuThe').innerHTML=RO.nutKieu('',(m,a,i)=>`onclick="chonKieu(${i})"`);
-function kieuThe(c){const bi=document.getElementById('ttl').parentElement.previousElementSibling.querySelector('svg');bi.innerHTML=RO.hinhKieu(NT?'khongthe':c?'chung':'rieng');document.body.classList.toggle('chung',!!c);document.querySelectorAll('#kieuThe button').forEach((b,i)=>{const on=i===(NT?2:+c);b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+// điện thoại: khối Sản phẩm con (kèm Ghi chú) nằm sau Nhận hàng
+let KHOI=null;
+function xepKhoi(bat){const f=document.getElementById('fPl'),g=document.getElementById('noteOther').closest('.f');
+ if(!bat||!MOB){if(KHOI){KHOI.nha.append(f,g);KHOI.c.remove();KHOI=null}return}
+ if(!KHOI){const n=document.getElementById('fNhan').closest('section'),c=document.createElement('section');c.className='box khoi-con';c.innerHTML='<header><i><svg viewBox="0 0 24 24"><path d="M12 3l8 4.3v9.4L12 21l-8-4.3V7.3zM4 7.3l8 4.4 8-4.4M12 11.7V21"/></svg></i><span>Sản phẩm con <b style="color:#c4291c">*</b></span></header><div class="bb"></div>';KHOI={nha:f.parentElement,c};c.lastChild.append(f,g);n.after(c)}
+ KHOI.c.querySelector('b').hidden=NT}
+function kieuThe(c){xepKhoi(c||NT);const bi=document.getElementById('ttl').parentElement.previousElementSibling.querySelector('svg');bi.innerHTML=RO.hinhKieu(NT?'khongthe':c?'chung':'rieng');document.body.classList.toggle('chung',!!c);document.querySelectorAll('#kieuThe button').forEach((b,i)=>{const on=i===(NT?2:+c);b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
  document.getElementById('plNhan').textContent=c||document.body.classList.contains('nt')?'Sản phẩm con':'Phân loại';
  if(!c&&!NT){PL=PL.slice(0,1);const h=document.getElementById('dHsd');if(!h.value&&PL[0]?.hsd)h.value=PL[0].hsd.split('/').reverse().join('-')}
  if(!c){roM=null;document.getElementById('roBao').innerHTML='';document.getElementById('kvuc').disabled=false}drawPl();drawM();scrollTo(0,0)}

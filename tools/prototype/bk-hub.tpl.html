@@ -9,6 +9,12 @@
 /* phần riêng của prototype; giao diện nằm ở bk-hub.css (lấy từ hệ thống) */
 #cho{position:fixed;inset:0;display:grid;place-items:center;font:14px Roboto,sans-serif;color:#6B7280;background:#F5F3EE}
 #cho[hidden]{display:none}
+/* nút đang chọn (Mục đích sử dụng, Tình trạng nhận): nền đen chữ trắng ở cả 3 cách gán thẻ */
+.form-gon [data-slot=button]:is([role=checkbox],[role=radio])[aria-checked=true]{background:#15181b!important;border-color:#15181b!important;color:#fff!important}
+/* form Gắn thẻ trên điện thoại: ô và chữ nhỏ gọn */
+@media(max-width:767px){.form-gon{--sf-size-control:32px;gap:8px}.form-gon .grid{--g:8px}.form-gon :is(input,select,textarea,button,[role=combobox]){font-size:13px}.form-gon :is(label,[data-slot=field-label]){font-size:12px}.form-gon [data-slot=card] .p-4{padding:10px}.form-gon [data-slot=card]{border-radius:12px}.form-gon [data-slot=card-title]{font-size:13px}.form-gon [data-slot=card-title] .text-body{font-size:13px}
+.form-gon dl{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px 8px!important;padding:9px 10px!important}.form-gon dl dt{font-size:10.5px;line-height:1.3}.form-gon dl dd{font-size:12px;line-height:1.3}.form-gon textarea{min-height:48px;height:48px}.form-gon .size-12{width:36px;height:36px}.form-gon .size-12 svg{width:20px;height:20px}.form-gon .size-20{width:56px;height:56px}.form-gon .size-20 *{font-size:10px;line-height:1.2}.form-gon [data-epc-list] *{font-size:12px}.form-gon [data-slot=button]:is([role=checkbox],[role=radio]){font-size:12.5px}
+.form-gon .tu-luu{padding:8px 10px}.form-gon .tu-luu :is(p,span,small){font-size:11px;line-height:1.35}}
 @media(min-width:768px){.tu-luu{display:none!important}} /* dòng Tự lưu chỉ có trên điện thoại */
 #tb{position:fixed;right:20px;bottom:20px;z-index:200;background:#fff;color:#1F2937;border:1px solid #E5E7EB;border-radius:10px;padding:12px 16px;font:14px Roboto,sans-serif;max-width:360px;box-shadow:0 8px 24px rgba(0,0,0,.14);opacity:0;pointer-events:none;transition:opacity .18s}
 #tb.on{opacity:1}
@@ -139,6 +145,7 @@ function formThe(q){
  const V=vung();
  // bỏ tiêu đề "Thẻ từ Web" và câu giới thiệu phiên quét
  $$('p',V).find(e=>/đã (mở phiên|quét)/.test(e.textContent))?.closest('.mb-4').remove();
+ $('form',V)?.classList.add('form-gon');
  // số 1, 2, 3 ở đầu khối thay bằng icon
  const ICK={'Nhận hàng':'<path d="M12 3v9m0 0 3.5-3.5M12 12 8.500 8.500"/><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5h-4.500l-1.500 2.500h-4L8.500 13z"/>','Tình trạng nhận':'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.500h6V5M9 13l2 2 4-4"/>','Hạn dùng':'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.200 2"/>'};
  $$('span',V).forEach(e=>{if(!/^\d$/.test(e.textContent)||e.children.length)return;const k=Object.keys(ICK).find(k=>chu(e.nextElementSibling).startsWith(k));if(k)e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICK[k]}</svg>`});
@@ -154,9 +161,22 @@ function formThe(q){
 const oKhuVuc=()=>$$('select',vung()).find(s=>/khu vực/i.test(s.options[0]?.text||''));
 // khối Phân loại: Thẻ riêng = 1 ô như hệ thống; Thẻ chung và Không thẻ = danh sách dòng (RO.dsMon), mỗi dòng có HSD, tình trạng riêng
 const oHsd=()=>{const f=$$('[data-slot=field]',vung()).find(f=>/^Hạn sử dụng/.test(chu($('label',f))));return f&&$('input',f)};
+// điện thoại: Thông tin sản phẩm, Nhận hàng, rồi mới tới Sản phẩm con (kèm Ghi chú) thành khối riêng
+const NHO=matchMedia('(max-width:767px)');let KHOI=null;
+function xepKhoi(){const f=$('#pl'),V=vung();if(!f||!laForm())return;const bat=NHO.matches&&RO.kieu()!=='rieng';if(KHOI&&KHOI.f!==f)KHOI=null;
+ if(!bat){if(KHOI){KHOI.nf.append(f);if(KHOI.g)KHOI.ng.append(KHOI.g);KHOI.c.remove();KHOI=null}return}
+ if(!KHOI){const tieu=$$('[data-slot=card-title]',V).find(h=>/Nhận hàng/.test(chu(h))),n=tieu?.closest('[data-slot=card]');if(!n)return;
+  const g=$$('[data-slot=field]',f.closest('[data-slot=card]')).find(x=>/^Ghi chú$/.test(chu($('label',x)))),goc=g&&[...f.closest('.\\@container').firstElementChild.parentElement.children].find(x=>x.contains(g))||g;
+  const c=n.cloneNode(false);let d=tieu;while(d.parentElement!==n)d=d.parentElement;const dau=d.cloneNode(true),than=document.createElement('div');than.className='p-4 grid gap-2';
+  const ten=$$('*',dau).find(x=>!x.children.length&&x.textContent.trim()==='Nhận hàng');ten.innerHTML='Sản phẩm con<span data-bb style="color:#c4291c"> *</span>';const s=$('svg',dau);if(s)s.innerHTML='<path d="M12 3l8 4.3v9.4L12 21l-8-4.3V7.3zM4 7.3l8 4.4 8-4.4M12 11.7V21"/>';
+  c.classList.add('khoi-con');c.append(dau,than);KHOI={f,g:goc,nf:f.parentElement,ng:goc?.parentElement,c};than.append(f);if(goc)than.append(goc);n.after(c)}
+ $('[data-bb]',KHOI.c).hidden=RO.kieu()!=='chung'}
+NHO.addEventListener('change',xepKhoi);
+// iPhone tự phóng to khi bấm vào ô chữ nhỏ: chặn việc đó, vẫn chụm tay phóng được
+if(/iP(hone|ad|od)/.test(navigator.userAgent))$('meta[name=viewport]').content+=', maximum-scale=1';
 function khungPL(){const f=$('#pl'),{o,nhan}=MAU_PL,k=RO.kieu(),ds=k!=='rieng',h=oHsd();
  // đã ghi hạn và tình trạng ở từng dòng thì bỏ 2 mục Tình trạng nhận, Hạn dùng
- $$('[data-slot=card-title]',vung()).forEach(h=>{if(/(Tình trạng nhận|Hạn dùng)/.test(chu(h)))h.closest('[data-slot=card]').style.display=ds?'none':''});
+ $$('[data-slot=card-title]',vung()).forEach(h=>{if(/(Tình trạng nhận|Hạn dùng)/.test(chu(h)))h.closest('[data-slot=card]').style.display=ds?'none':''});xepKhoi();
  if(!ds){PL=PL.slice(0,1);const g=o.cloneNode(true),i=$('input',g);i.id='plMot';i.placeholder='vd: 30ml, màu đỏ';f.innerHTML=`<label class="${nhan}" for="plMot">Phân loại</label>${g.outerHTML}`;const m=$('#plMot');m.value=PL[0]?.n||'';m.oninput=()=>{PL=m.value.trim()?[{n:m.value.trim(),q:1}]:[]};if(h&&!h.value&&PL[0]?.hsd)h.value=PL[0].hsd;return}
  if(h)RO.nhanHan(PL,h.value);if(!PL.length)PL=[RO.dongMoi({hsd:h?.value})];
  RO.dsMon(f,{chung:k==='chung',pl:()=>PL,ten:tenSPChon,doi:()=>{soMon();kiemThe()}})}
