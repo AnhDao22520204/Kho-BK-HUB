@@ -100,4 +100,4 @@ Super Admin thiết lập sẵn các danh sách để mọi người **chọn** 
 - **Người phụ trách thay đổi trong file thì tự cập nhật** vào shop.
 - **Kiểm tra trước khi ghi:** hệ thống cho xem trước kết quả (bao nhiêu dòng tạo mới, ghi đè, không đổi, lỗi) và chỉ ghi khi Super Admin xác nhận.
 - **Sửa tay vẫn được phép:** sau khi nhập, Super Admin sửa được từng shop, từng sản phẩm.
-- **Sản phẩm không có trong file** mà brand vẫn gửi tới thì vẫn được lưu vào kho. PIC nhập tay vào mục **Tồn kho lưu trữ** và báo Quản kho là "sản phẩm chưa rõ" để xử lý.
+- **Sản phẩm không có trong file** mà brand vẫn gửi tới thì vẫn được lưu vào kho. Sản phẩm phải có sẵn trong hệ thống: chưa có thì nhờ Quản kho tạo trước, rồi PIC nhập vào mục **Tồn kho lưu trữ**.

@@ -292,11 +292,10 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 Hàng brand gửi tới nhưng không có trong deal list.
 
 **Tiêu chí chấp nhận:**
-- Nhập tay: tên sản phẩm, shop (nếu biết), số lượng, hạn sử dụng, có cần trả brand không, ghi chú.
+- **Sản phẩm phải có sẵn trong hệ thống** (chốt 16/12): người nhập chọn từ danh sách, không gõ tên mới. Chưa có thì Quản kho hoặc Admin tạo sản phẩm trước rồi mới nhập.
+- Nhập tay: số lượng, hạn sử dụng, có cần trả brand không, ghi chú.
 - Không yêu cầu tem RFID.
 - Áp dụng cả cho **hàng trả brand và hàng event**: nhập tay, không dán tem (BR-16).
-- Khi lưu, hệ thống gửi thông báo "Sản phẩm chưa rõ" cho Quản kho.
-- Quản kho chuyển được một dòng tồn kho lưu trữ thành sản phẩm chính thức khi đã rõ thông tin.
 
 ## 2.6. Xuất hàng đi live
 

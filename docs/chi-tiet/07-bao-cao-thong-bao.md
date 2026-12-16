@@ -28,7 +28,7 @@ Mọi báo cáo lọc được theo kho và khoảng thời gian, và xuất đ�
 | NOTI-06 | Kết quả duyệt | Khi có người duyệt / từ chối | Người tạo yêu cầu; người mượn (trên link) | Chuông; trang link |
 | NOTI-07 | Nhắc hạn trả | Trước hạn trả theo số ngày cấu hình | Người mượn | Tin nhắn điện thoại / Zalo |
 | NOTI-08 | Quá hạn trả | Ngày đầu tiên quá hạn | PIC chính, PIC phụ của kho, Quản kho | Chuông |
-| NOTI-09 | Sản phẩm chưa rõ | Khi PIC nhập Tồn kho lưu trữ | Quản kho | Chuông |
+| NOTI-09 | Sản phẩm chưa rõ | **Không còn dùng** (chốt 16/12): sản phẩm phải có sẵn mới nhập được | – | – |
 | NOTI-10 | Kết quả nhập file | Khi nhập file xong | Super Admin | Trên trang Nhập file |
 | NOTI-11 | Hàng về khác số lượng đã xuất | Khi nhận hàng về kho mà số lượng khác lúc xuất | PIC chính, PIC phụ của kho, Quản kho | Chuông |
 

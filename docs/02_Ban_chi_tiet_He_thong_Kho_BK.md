@@ -480,11 +480,10 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 Hàng brand gửi tới nhưng không có trong deal list.
 
 **Tiêu chí chấp nhận:**
-- Nhập tay: tên sản phẩm, shop (nếu biết), số lượng, hạn sử dụng, có cần trả brand không, ghi chú.
+- **Sản phẩm phải có sẵn trong hệ thống** (chốt 16/12): người nhập chọn từ danh sách, không gõ tên mới. Chưa có thì Quản kho hoặc Admin tạo sản phẩm trước rồi mới nhập.
+- Nhập tay: số lượng, hạn sử dụng, có cần trả brand không, ghi chú.
 - Không yêu cầu tem RFID.
 - Áp dụng cả cho **hàng trả brand và hàng event**: nhập tay, không dán tem (BR-16).
-- Khi lưu, hệ thống gửi thông báo "Sản phẩm chưa rõ" cho Quản kho.
-- Quản kho chuyển được một dòng tồn kho lưu trữ thành sản phẩm chính thức khi đã rõ thông tin.
 
 ## 2.6. Xuất hàng đi live
 
@@ -733,7 +732,7 @@ Quy tắc nghiệp vụ là những điều **luôn phải đúng**, áp dụng 
 | **BR-13** | **Một món hàng gắn đúng một mã EPC**, một EPC chỉ thuộc một món hàng (ngoại lệ: sản phẩm lớn hoặc nhóm hàng nhỏ dùng thẻ chung, xem BR-29). Một món hàng chỉ được **nhập kho một lần**; việc gắn EPC và tăng tồn phải cùng thành công hoặc cùng không thực hiện. | FR-17, FR-18, FR-24 | Ảnh luồng nhập kho, kho BK.docx |
 | **BR-14** | Khi gán thẻ, thông tin của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC) được **tự điền**; người nhận chỉ nhập thông tin riêng của món hàng. | FR-18, FR-19 | kho BK.docx |
 | **BR-15** | Hạn sử dụng và ngày **giờ** nhận là **bắt buộc** khi nhập món hàng (lưu cả giờ nhập, chốt 04/12). Hạn sau mở = ngày mở bao bì + PAO, do hệ thống tự tính. Mã vận đơn nhận không bắt buộc. | FR-19 | kho BK.docx, note câu hỏi |
-| **BR-16** | Hàng brand gửi tới nhưng **không có trong deal list** vẫn được lưu: không dán tem, nhập tay vào Tồn kho lưu trữ theo số lượng, và báo Quản kho là "sản phẩm chưa rõ". **Hàng trả brand và hàng event** cũng nhập tay, không dán tem, để tiết kiệm tem. | FR-21 | note câu hỏi; recap demo 04/12 |
+| **BR-16** | Hàng brand gửi tới nhưng **không có trong deal list** vẫn được lưu: không dán tem, nhập vào Tồn kho lưu trữ theo số lượng. **Sản phẩm phải có sẵn trong hệ thống** (chốt 16/12): chưa có thì nhờ Quản kho hoặc Admin tạo trước, không gõ tên mới khi nhập hàng. **Hàng trả brand và hàng event** cũng nhập tay, không dán tem, để tiết kiệm tem. | FR-21 | note câu hỏi; recap demo 04/12 |
 | **BR-17** | Hàng **cận date** khi hạn sử dụng còn **≤ 90 ngày** (cấu hình được). Cảnh báo **thời gian lưu kho** theo 3 mốc: **từ 3 tháng** cần xử lý (màu cam), **từ 9 tháng** cần thanh lý (màu đỏ), **từ 1 năm** tiếp tục cảnh báo cần thanh lý với món chưa xử lý (cấu hình được, tách riêng hàng cần trả brand và không cần trả brand). Hệ thống kiểm tra mỗi ngày và gửi thông báo đến tất cả tài khoản liên quan theo từng nhánh. | FR-09, FR-35, FR-36 | note câu hỏi; recap demo 04/12 *(ngưỡng cận date cần xác nhận, ISS-15)* |
 | **BR-18** | Người mượn **không được giữ quá số món tối đa** và **không được mượn quá số ngày tối đa** theo cấu hình; chỉ mượn được hàng **đang có trong kho**. | FR-09, FR-29 | Syncore task QUNLKHOBK |
 | **BR-19** | Quá hạn trả thì hệ thống cảnh báo PIC chính, PIC phụ của kho và Quản kho để đòi hàng. | FR-32 | user flow 9 |
@@ -870,7 +869,7 @@ flowchart TD
 - **A2 – Thẻ trắng:** nếu dùng thẻ chưa có mã, hệ thống tạo mã EPC mới để ghi vào thẻ, sau đó tiếp tục từ bước 5.
 
 **Luồng ngoại lệ:**
-- **E1 – Sản phẩm không có trong danh sách:** không dán tem; PIC phụ nhập vào **Tồn kho lưu trữ** và hệ thống báo Quản kho "sản phẩm chưa rõ".
+- **E1 – Sản phẩm không có trong danh sách:** không dán tem. Sản phẩm chưa có trong hệ thống thì PIC phụ nhờ Quản kho tạo trước, rồi mới nhập vào **Tồn kho lưu trữ**.
 - **E2 – Tem đã được dùng cho món khác:** hệ thống báo tem đã gắn với món nào; PIC phụ dùng tem khác.
 - **E3 – Tem không đọc được:** PIC phụ quét lại hoặc thay tem; có thể gõ tay mã EPC.
 - **E4 – Thiếu hạn sử dụng hoặc ngày nhận:** hệ thống không cho lưu.
@@ -882,7 +881,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   A[Brand giao hàng về Trệt] --> B{Có trong danh sách?}
-  B -- Không --> C[Nhập Tồn kho lưu trữ] --> D[Báo Quản kho: sản phẩm chưa rõ]
+  B -- Không --> C[Chưa có sản phẩm thì Quản kho tạo trước] --> D[Nhập Tồn kho lưu trữ]
   B -- Có --> E[Dán tem từng món] --> F[Quét tem, chụp ảnh]
   F --> G[Chọn tem, chọn sản phẩm, tự điền]
   G --> H[Nhập phân loại, HSD, tình trạng...]
@@ -1415,14 +1414,14 @@ Mỗi món hàng có thật, gắn một EPC: thuộc shop nào, đang ở đâu
 
 #### `storage_stock` · Tồn kho lưu trữ
 
-Hàng không có trong file deal list / không tồn tại trong hệ thống: không dán tem RFID, PIC hoặc Quản kho nhập tay, quản lý theo số lượng.
+Hàng không có trong file deal list: không dán tem RFID, PIC hoặc Quản kho nhập tay, quản lý theo số lượng. Sản phẩm phải có sẵn trong hệ thống (BR-16).
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|
 | id | bigint | PK | Có | Mã dòng. |
 | team_id | bigint | FK | Có | Kho, tham chiếu teams.id. |
 | shop_id | varchar(20) | FK | Không | Shop (nếu biết), tham chiếu shops.shop_id. |
-| product_name | varchar(500) |  | Có | Tên sản phẩm nhập tay. |
+| product_name | varchar(500) |  | Có | Tên sản phẩm, lấy từ sản phẩm có sẵn đã chọn, không gõ tự do. |
 | qty | int |  | Có | Số lượng. |
 | expiry_date | date |  | Không | Hạn sử dụng. |
 | must_return_brand | boolean |  | Có | Cần trả lại Brand hay không. |
@@ -1780,7 +1779,7 @@ Mọi báo cáo lọc được theo kho và khoảng thời gian, và xuất đ�
 | NOTI-06 | Kết quả duyệt | Khi có người duyệt / từ chối | Người tạo yêu cầu; người mượn (trên link) | Chuông; trang link |
 | NOTI-07 | Nhắc hạn trả | Trước hạn trả theo số ngày cấu hình | Người mượn | Tin nhắn điện thoại / Zalo |
 | NOTI-08 | Quá hạn trả | Ngày đầu tiên quá hạn | PIC chính, PIC phụ của kho, Quản kho | Chuông |
-| NOTI-09 | Sản phẩm chưa rõ | Khi PIC nhập Tồn kho lưu trữ | Quản kho | Chuông |
+| NOTI-09 | Sản phẩm chưa rõ | **Không còn dùng** (chốt 16/12): sản phẩm phải có sẵn mới nhập được | – | – |
 | NOTI-10 | Kết quả nhập file | Khi nhập file xong | Super Admin | Trên trang Nhập file |
 | NOTI-11 | Hàng về khác số lượng đã xuất | Khi nhận hàng về kho mà số lượng khác lúc xuất | PIC chính, PIC phụ của kho, Quản kho | Chuông |
 

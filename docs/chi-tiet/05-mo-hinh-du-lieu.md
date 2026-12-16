@@ -335,14 +335,14 @@ Mỗi món hàng có thật, gắn một EPC: thuộc shop nào, đang ở đâu
 
 #### `storage_stock` · Tồn kho lưu trữ
 
-Hàng không có trong file deal list / không tồn tại trong hệ thống: không dán tem RFID, PIC hoặc Quản kho nhập tay, quản lý theo số lượng.
+Hàng không có trong file deal list: không dán tem RFID, PIC hoặc Quản kho nhập tay, quản lý theo số lượng. Sản phẩm phải có sẵn trong hệ thống (BR-16).
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|
 | id | bigint | PK | Có | Mã dòng. |
 | team_id | bigint | FK | Có | Kho, tham chiếu teams.id. |
 | shop_id | varchar(20) | FK | Không | Shop (nếu biết), tham chiếu shops.shop_id. |
-| product_name | varchar(500) |  | Có | Tên sản phẩm nhập tay. |
+| product_name | varchar(500) |  | Có | Tên sản phẩm, lấy từ sản phẩm có sẵn đã chọn, không gõ tự do. |
 | qty | int |  | Có | Số lượng. |
 | expiry_date | date |  | Không | Hạn sử dụng. |
 | must_return_brand | boolean |  | Có | Cần trả lại Brand hay không. |

@@ -6,8 +6,8 @@ Ngày 16/12/2026 · Căn cứ: prototype trang Gắn thẻ và tài liệu Kho B
 
 - **Gộp 3 cách vào một form là hợp lý.** Cả 3 đều dùng chung phần chọn sản phẩm và nhận hàng. Khác nhau ở chỗ dán mấy thẻ và nhập thông tin theo món hay theo dòng.
 - **Cách chọn:** cần biết đích danh từng món thì dùng Thẻ riêng. Nhiều món nhỏ để chung một hộp thì dùng Thẻ chung. Hàng event, hàng trả brand thì dùng Không thẻ.
-- **Chưa nên đưa cho dev làm ngay.** Còn 3 điểm cần chốt trước (mục 6), quan trọng nhất là: hàng chưa có trong hệ thống thì nhập ở đâu.
-- **Đã chốt 16/12:** một nhóm chỉ chứa một sản phẩm.
+- **Chưa nên đưa cho dev làm ngay.** Còn 2 điểm cần chốt trước (mục 6).
+- **Đã chốt 16/12:** (1) một nhóm chỉ chứa một sản phẩm; (2) sản phẩm phải có sẵn trong hệ thống mới nhập được, chưa có thì nhờ Quản kho tạo trước.
 
 ## 2. Ba cách khác nhau thế nào
 
@@ -89,15 +89,14 @@ Phần chạy thử này **chỉ làm trên prototype**. Thẻ chung chưa có k
 
 | # | Câu hỏi | Vì sao cần chốt | Đề xuất |
 |---|---|---|---|
-| 1 | Hàng **chưa có trong hệ thống** nhập ở đâu? | Form bắt buộc chọn sản phẩm có sẵn. Tài liệu (BR-16, FR-21) lại cho brand gửi hàng ngoài deal list và nhập tay tên | Trong Không thẻ, cho gõ tên mới và báo Quản kho "sản phẩm chưa rõ" |
-| 2 | **Mục đích sử dụng** có bắt buộc không, chọn một hay nhiều? | Tài liệu màn hình ghi bắt buộc, chọn một. Form đang cho bỏ trống và chọn nhiều | Cho chọn nhiều, bắt buộc ít nhất một; sửa lại tài liệu |
-| 3 | Món Không thẻ sau này muốn **dán thẻ** thì làm sao? | Hướng dẫn sử dụng đang ghi "chờ chốt" | Thêm nút Gắn thẻ ở dòng của món, giữ nguyên lịch sử |
+| 1 | **Mục đích sử dụng** có bắt buộc không, chọn một hay nhiều? | Tài liệu màn hình ghi bắt buộc, chọn một. Form đang cho bỏ trống và chọn nhiều | Cho chọn nhiều, bắt buộc ít nhất một; sửa lại tài liệu |
+| 2 | Món Không thẻ sau này muốn **dán thẻ** thì làm sao? | Hướng dẫn sử dụng đang ghi "chờ chốt" | Thêm nút Gắn thẻ ở dòng của món, giữ nguyên lịch sử |
 
 Nút **Minigame** vẫn còn trong Mục đích sử dụng, dù quà minigame không nhập kho. Điểm này đã ghi ở [ISS-20](../../issues/van-de-mo.md).
 
 ## 7. Nên làm gì tiếp
 
-1. Chốt 3 câu ở mục 6.
+1. Chốt 2 câu ở mục 6.
 2. Sửa 2 chỗ kiểm tra ngày: Thẻ riêng cũng phải cảnh báo hàng hết hạn; không cho ngày mở bao bì sau hôm nay.
 3. Hỏi trước khi đổi cách gán nếu đã quét thẻ, để người dùng không mất công quét lại.
 4. Thử với người dùng thật ở kho: cùng nhập một lô 20 món bằng Thẻ riêng và Thẻ chung, bấm giờ và đếm lỗi. Số lần điền form ở mục 3 là tính theo cách form hoạt động, chưa phải thời gian đo thực tế.

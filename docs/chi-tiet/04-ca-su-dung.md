@@ -114,7 +114,7 @@ flowchart TD
 - **A2 – Thẻ trắng:** nếu dùng thẻ chưa có mã, hệ thống tạo mã EPC mới để ghi vào thẻ, sau đó tiếp tục từ bước 5.
 
 **Luồng ngoại lệ:**
-- **E1 – Sản phẩm không có trong danh sách:** không dán tem; PIC phụ nhập vào **Tồn kho lưu trữ** và hệ thống báo Quản kho "sản phẩm chưa rõ".
+- **E1 – Sản phẩm không có trong danh sách:** không dán tem. Sản phẩm chưa có trong hệ thống thì PIC phụ nhờ Quản kho tạo trước, rồi mới nhập vào **Tồn kho lưu trữ**.
 - **E2 – Tem đã được dùng cho món khác:** hệ thống báo tem đã gắn với món nào; PIC phụ dùng tem khác.
 - **E3 – Tem không đọc được:** PIC phụ quét lại hoặc thay tem; có thể gõ tay mã EPC.
 - **E4 – Thiếu hạn sử dụng hoặc ngày nhận:** hệ thống không cho lưu.
@@ -126,7 +126,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   A[Brand giao hàng về Trệt] --> B{Có trong danh sách?}
-  B -- Không --> C[Nhập Tồn kho lưu trữ] --> D[Báo Quản kho: sản phẩm chưa rõ]
+  B -- Không --> C[Chưa có sản phẩm thì Quản kho tạo trước] --> D[Nhập Tồn kho lưu trữ]
   B -- Có --> E[Dán tem từng món] --> F[Quét tem, chụp ảnh]
   F --> G[Chọn tem, chọn sản phẩm, tự điền]
   G --> H[Nhập phân loại, HSD, tình trạng...]

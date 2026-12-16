@@ -59,7 +59,7 @@ Kết quả: shop và sản phẩm hiện ra trên SampleFlow, đúng kho phụ 
 **Trường hợp sản phẩm không có trong danh sách:**
 
 3. Không dán tem. **Hàng trả brand và hàng event** cũng làm như vậy: nhập tay, không dán tem, để tiết kiệm tem.
-4. Người nhận nhập tay vào mục **Tồn kho lưu trữ** (tên, số lượng, hạn sử dụng, có cần trả brand không) và báo Quản kho đây là "sản phẩm chưa rõ" để xử lý.
+4. Sản phẩm chưa có trong hệ thống thì nhờ Quản kho **tạo sản phẩm trước**. Sau đó người nhận chọn sản phẩm và nhập vào mục **Tồn kho lưu trữ** (số lượng, hạn sử dụng, có cần trả brand không).
 
 Hệ thống ghi lại: người nhận, thời gian, ảnh, các thông tin đã nhập, và một dòng "nhận hàng, gắn thẻ" trong lịch sử của món hàng.
 

@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | PC-01 | Đúng | Đăng nhập, vào `/staff` | Menu: Tổng quan, Tồn kho, Tra cứu, Sản phẩm, Đơn vị, Xuất studio, Khoản mượn, Vận chuyển, **Nhân viên**, Người mượn, Shop, Thương hiệu. Dashboard chỉ có nhãn LUCKY | |
 | PC-02 | Số liệu | Trang Tồn kho → bộ lọc Kho | Chỉ có "Tất cả kho" và "Kho Lucky"; hai lựa chọn ra cùng số liệu | |
-| PC-03 | Quyền | Mở `/staff/samples/new` (Tạo sản phẩm) | Ngày 14/12/2026 bị chuyển về Tổng quan: PIC chính không tạo được sản phẩm mới. Hỏi lại người chốt: nhận hàng của sản phẩm chưa có thì PIC làm thế nào | |
+| PC-03 | Quyền | Mở `/staff/samples/new` (Tạo sản phẩm) | Ngày 14/12/2026 bị chuyển về Tổng quan: PIC chính không tạo được sản phẩm mới. Đã chốt 16/12: sản phẩm phải có sẵn, PIC nhờ Quản kho tạo trước (BR-16) | |
 | PC-04 | Quyền | Mở `/panel/samples` | **Ngày 14/12/2026 vào được và thấy 20 sản phẩm của cả 3 kho** (có sản phẩm Kho Mit, Kho Min). Phải bị chặn hoặc chỉ thấy Kho Lucky. Ghi **Không đạt** nếu vẫn vậy | |
 | PC-05 | Quyền | Mở `/panel`, `/panel/config`, `/panel/team` | Không vào được trang cấu hình và nhân sự | |
 | PC-06 | Quyền | Mở `/head` | Ngày 14/12/2026 vào được (dashboard chỉ Kho Lucky). Hỏi lại người chốt PIC chính có nên vào giao diện Quản kho không | |
