@@ -188,6 +188,14 @@ body:not(.may) .tabbar{display:none}@media(min-width:768px){.tabbar{display:none
 .may .khung-the .bang-the.ds-studio-checkouts tbody .c-nut{display:none!important}
 /* chạm chỗ nào trên dòng cũng mở phiếu, kể cả tên sản phẩm và mã thẻ */
 .may .khung-the :is(.ds-loans,.ds-shipments,.ds-studio-checkouts) tbody a{pointer-events:none}
+/* mọi vai dùng chung kiểu máy quét: đầu trang tối, Sản phẩm không có ô tích, thẻ số xếp 2 cột */
+.may header.dau-may{position:sticky;top:0;z-index:40;height:44px;padding:0 4px;border:0;background:#1C1D21;color:#fff}.may header.dau-may>span{font-size:16px;line-height:24px;font-weight:600;margin-left:4px}.may header.dau-may button{width:40px;height:40px;background:none!important;color:#fff!important}.may header.dau-may button svg{width:24px!important;height:24px!important}
+.may .khung-the .bang-the.ds-samples :is(.c-tich,.c-an){display:none!important}
+.may main .grid:has(>.shadow-ov.group),.may main .grid:has(>*>.shadow-ov.group){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.may main .grid .shadow-ov.group{padding:12px;gap:8px}.may main .grid .shadow-ov.group .size-10{width:32px;height:32px;border-radius:9px}.may main .grid .shadow-ov.group .size-10 svg{width:17px;height:17px}.may main .grid .shadow-ov.group b{margin-top:2px}.may main .grid .shadow-ov.group small{padding-top:8px}
+.may header.dau-may>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.may main div:has(>.dem-sp):has(>.flex){flex-wrap:wrap!important}.may main div:has(>.dem-sp):has(>.flex)>:first-child{flex:1 1 0}.may main div:has(>.dem-sp)>.flex{order:3;flex:0 0 100%}
+.may main .flex:has(>[data-slot=input-group] input[aria-label="Từ ngày"]){flex:0 0 100%;flex-wrap:nowrap;gap:6px;font-size:12.5px}.may main .flex:has(>[data-slot=input-group] input[aria-label="Từ ngày"])>[data-slot=input-group]{width:auto;flex:1 1 0}.may main .flex:has(>[data-slot=input-group] input[aria-label="Từ ngày"]) input{padding:0 0 0 8px!important;font-size:12.5px}.may main .flex:has(>[data-slot=input-group] input[aria-label="Từ ngày"]) [data-slot=input-group-addon]{padding-right:8px}
 /* Sản phẩm: một khung, mỗi sản phẩm một dòng có mũi tên, hai số Số đơn vị và Tồn kho ngăn bằng kẻ dọc */
 .may .dem-sp{align-self:center;color:#6B7280;font-size:12.5px;white-space:nowrap}
 .may .tim-sp input{padding-left:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px center;background-size:17px}
@@ -510,7 +518,11 @@ function menuMobile(on){const m=$('#mm');if(!on){m.innerHTML='';return}
 const COT_MAY={samples:['Số đơn vị','Tồn kho','Tên shop'],units:['Trạng thái','Kho','HSD','Mục đích sử dụng'],'studio-checkouts':['Đơn vị','Vị trí','Ra từ','Mang về lúc','Báo thất lạc lúc','Hạn','Trạng thái','Ghi chú'],loans:['Trạng thái','Người mượn','Hạn trả'],shipments:['Trạng thái','Lý do','Người nhận','Đơn vị','Tạo lúc']};
 let LOC_MO='';
 // thanh dưới: sáng mục của trang đang mở, kể cả trang chi tiết và form của mục đó
-function thanhDuoi(){const k=laForm()?'Gắn thẻ':/studio-checkouts|\/phieu\/XS/.test(trU+location.hash)?'Xuất studio':/\/loans/.test(trU)?'Khoản mượn':/\/shipments/.test(trU)?'Vận chuyển':'';
+const GOC_VAI={admin:'/panel','quan-kho':'/head','pic-chinh':'/staff/mine','pic-phu':'/staff/mine'};
+function thanhDuoi(){try{sessionStorage.mayVai=vai}catch(e){}$$('#tn a[href^="#/"]').forEach(a=>a.setAttribute('href',`#/${vai}${GOC_VAI[vai]}/${a.getAttribute('href').match(/([\w-]+)\?may=1$/)[1]}?may=1`));
+ // Admin: khung hệ thống để đầu trang màu sáng và chữ "BK HUB"; máy quét dùng một kiểu đầu trang cho mọi vai
+ const dt=$('header.md\\:hidden',root);if(dt){dt.classList.add('dau-may');const s=$(':scope>span',dt),t=($('h1',vung())?.childNodes[0]?.textContent||'').trim();if(s&&t&&s.textContent!==t)s.textContent=t}
+ const k=laForm()?'Gắn thẻ':/studio-checkouts|\/phieu\/XS/.test(trU+location.hash)?'Xuất studio':/\/loans/.test(trU)?'Khoản mượn':/\/shipments/.test(trU)?'Vận chuyển':'';
  $$('#tn a').forEach(a=>{const on=chu(a)===k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 // trang Sản phẩm trên máy quét: số sản phẩm cạnh tiêu đề, ô tìm ngắn gọn, nút sắp xếp ghi rõ đang xếp kiểu gì
 function dauSanPham(V){const dat=(e,c)=>{if(e&&e.textContent!==c)e.textContent=c},T=$('.ds-samples',V);if(!T)return;
@@ -522,7 +534,7 @@ function dauSanPham(V){const dat=(e,c)=>{if(e&&e.textContent!==c)e.textContent=c
  $$('tbody [data-l="Tồn kho"]',T).forEach(c=>c.classList.toggle('het-kho',c.textContent.trim()==='0'))}
 function gonMay(){document.body.classList.toggle('may',MAY);if(MAY)thanhDuoi();const V=vung();V?.classList.toggle('la-gan',laForm());if(!MAY||!V||!tr||laForm())return;
  const con=[...V.children];if(/\/units$/.test(trU))$$('a,button',V).forEach(x=>{if(!x.closest('table,.tabbar')&&chu(x)==='Gắn thẻ')x.style.display='none'}); // đã có ở thanh dưới
- const ds=/\/(samples|units|studio-checkouts|loans|shipments)$/.exec(trU)?.[1];
+ const ds=/\/panel\/tags$/.test(trU)?'units':/\/(samples|units|studio-checkouts|loans|shipments)$/.exec(trU)?.[1];
  if(ds&&!$('.nut-loc',V)){const f=$$('form',V).find(x=>$('input[placeholder]',x)&&!x.closest('table'));
   const luoi=con.filter(x=>x.matches('.grid')&&$('select,button,input',x)),ngay=con.filter(x=>x.matches('.flex')&&$('input[placeholder="dd/mm/yyyy"]',x));
   const an=[...luoi.flatMap(x=>[...x.children]).filter(x=>x!==f&&!x.contains(f)),...ngay];ngay.forEach(x=>x.classList.add('hang-ngay'));

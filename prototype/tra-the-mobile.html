@@ -211,5 +211,12 @@ const qRo=new URLSearchParams(location.search).get('ro');if(qRo){cur=T.findIndex
 const n=+new URLSearchParams(location.search).get('scan')||0;for(let i=0;i<n;i++)readOne();
 draw();
 </script>
+<script>
+/* đang xem ở vai nào thì menu và thanh dưới đi tiếp ở vai đó (?vai=…, hoặc vai vừa mở ở bk-hub.html) */
+(()=>{const T={admin:['Admin','Quản trị','/panel'],'quan-kho':['Quản kho A','Quản kho','/head'],'pic-chinh':['PIC chính A','PIC chính','/staff/mine'],'pic-phu':['PIC phụ A','PIC phụ','/staff/mine']};
+ let v=new URLSearchParams(location.search).get('vai');try{v=T[v]?v:sessionStorage.mayVai;if(T[v])sessionStorage.mayVai=v}catch(e){}if(!T[v]||v==='pic-phu')return;
+ document.querySelectorAll('a[href*="#/pic-phu/staff/mine/"]').forEach(a=>a.setAttribute('href',a.getAttribute('href').replace('#/pic-phu/staff/mine',`#/${v}${T[v][2]}`).replace('/panel/units','/panel/tags')));
+ document.querySelectorAll('.md-acc').forEach(m=>{m.querySelector('.md-av').textContent=T[v][0][0];m.querySelector('b').textContent=T[v][0];m.querySelector('small').textContent=T[v][1]})})();
+</script>
 </body>
 </html>
