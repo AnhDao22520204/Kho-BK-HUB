@@ -1,40 +1,104 @@
 # Kho BK HUB
 
-Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng dụng **SampleFlow**) theo thiết kế đang được chốt hiện tại.
+<p align="center">
+  <a href="prototype/index.html"><img src="docs/readme-anh/bia.png" alt="Kho BK HUB: trang Tổng quan trên máy tính và trang Gắn thẻ trên điện thoại" width="900"></a>
+</p>
 
-Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các phương án cũ đã được thay thế không được đưa vào đây.
+<p align="center">
+  <img src="https://img.shields.io/badge/Phi%C3%AAn%20b%E1%BA%A3n-1.4-F5C400?style=flat" alt="Phiên bản: 1.4">
+  <img src="https://img.shields.io/badge/Y%C3%AAu%20c%E1%BA%A7u%20ch%E1%BB%A9c%20n%C4%83ng-45-3A3A3D?style=flat" alt="Yêu cầu chức năng: 45">
+  <img src="https://img.shields.io/badge/Quy%20t%E1%BA%AFc%20nghi%E1%BB%87p%20v%E1%BB%A5-33-3A3A3D?style=flat" alt="Quy tắc nghiệp vụ: 33">
+  <img src="https://img.shields.io/badge/B%C3%A0i%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn-31-3A3A3D?style=flat" alt="Bài hướng dẫn: 31">
+  <img src="https://img.shields.io/badge/Tr%E1%BA%A1ng%20th%C3%A1i-Nh%C3%A1p%20ch%E1%BB%9D%20duy%E1%BB%87t-8A6D00?style=flat" alt="Trạng thái: Nháp chờ duyệt">
+</p>
 
+<p align="center">
+  <b>Tài liệu, prototype và bộ kiểm thử của hệ thống quản lý kho hàng mẫu Kho BK (ứng dụng SampleFlow).</b>
+  <br>
+  Hệ thống cho biết từng món hàng mẫu đang ở đâu, ai đang giữ, dùng cho việc gì và còn hạn đến khi nào.
+</p>
 
-## Kiểm soát tài liệu
+<p align="center">
+  <a href="prototype/index.html"><b>Xem prototype</b></a> &nbsp;&middot;&nbsp;
+  <a href="docs/01_Ban_tom_tat_He_thong_Kho_BK.md"><b>Bản tóm tắt</b></a> &nbsp;&middot;&nbsp;
+  <a href="docs/02_Ban_chi_tiet_He_thong_Kho_BK.md"><b>Bản chi tiết</b></a> &nbsp;&middot;&nbsp;
+  <a href="docs/huong-dan/README.md"><b>Hướng dẫn sử dụng</b></a> &nbsp;&middot;&nbsp;
+  <a href="docs/kiem-thu/README.md"><b>Kiểm thử</b></a>
+</p>
 
-| Mục | Nội dung |
+---
+
+Brand gửi hàng mẫu về để livestream, làm sự kiện và cho KOL mượn. Hàng ra vào liên tục nên rất dễ thất lạc hoặc để quá hạn. Hệ thống giải quyết bằng ba cách:
+
+- **Mỗi món có mã riêng.** Dán tem RFID lên món hàng, quét là biết món nào. Ba thỏi son giống hệt nhau vẫn là ba món khác nhau.
+- **Đi đâu cũng có dấu vết.** Mang ra phòng live, cho mượn hay gửi đi đều được ghi lại: ai làm, lúc nào, từ đâu đến đâu.
+- **Tự nhắc khi cần xử lý.** Hàng còn 90 ngày là hết hạn, lưu kho quá lâu hoặc mượn quá hạn thì hệ thống cảnh báo.
+
+Repo này chỉ mô tả hệ thống **theo thiết kế hiện tại**. Các phương án cũ đã thay thế không được đưa vào đây.
+
+## Hành trình của một món hàng
+
+<p align="center">
+  <img src="docs/readme-anh/hanh-trinh.svg" alt="Brand gửi hàng, nhận hàng và dán tem, vào kho, đi phòng live hoặc cho KOL mượn rồi quay về, hoặc rời kho hẳn" width="860">
+</p>
+
+Ví dụ với một thỏi son:
+
+1. Brand giao về tầng Trệt. PIC phụ dán tem, quét và nhập hạn sử dụng. Thỏi son vào **kho phụ trách shop đó**.
+2. Có phiên live, PIC chính duyệt. PIC phụ quét thỏi son và chọn phòng **ST3**. Giờ ai tra cũng thấy nó đang ở ST3.
+3. Live xong, quét lại để nhập về kho và ghi tình trạng "đã dùng".
+4. Gần hết hạn, hệ thống báo. PIC chính liên hệ brand để trả lại hay thanh lý.
+
+Đọc kỹ hơn: [Các quy trình nghiệp vụ](docs/tom-tat/05-quy-trinh.md).
+
+## Giao diện
+
+Ảnh chụp từ prototype, số liệu là dữ liệu mẫu. Muốn bấm thử thì tải repo về máy rồi mở [prototype/index.html](prototype/index.html) bằng trình duyệt.
+
+**Tổng quan.** Mở đầu ngày để xem kho có bao nhiêu món, món nào sắp hết hạn, món nào đang cho mượn.
+
+<p align="center"><img src="docs/readme-anh/tong-quan.png" alt="Trang Tổng quan" width="860"></p>
+
+**Gắn thẻ.** Quét tem, chọn sản phẩm, hệ thống tự điền tên, thương hiệu, shop và giá. Người nhận chỉ nhập phần riêng của món đó.
+
+<p align="center"><img src="docs/readme-anh/gan-the.png" alt="Trang Gắn thẻ" width="860"></p>
+
+**Xuất studio.** Mỗi phiếu cho biết đã mang ra mấy món, về mấy món, còn thiếu món nào.
+
+<p align="center"><img src="docs/readme-anh/xuat-studio.png" alt="Trang Xuất studio" width="860"></p>
+
+**Trên điện thoại.** Dùng cùng máy quét cầm tay để gắn thẻ, gửi mã vào trang web và tra một món đang ở đâu.
+
+<p align="center"><img src="docs/readme-anh/dien-thoai.png" alt="Ba màn trên điện thoại: Gắn thẻ, Quét vào trang web, Tra thẻ" width="860"></p>
+
+## Bạn cần gì, đọc ở đâu
+
+| Bạn là | Bắt đầu từ |
 |---|---|
-| Tên tài liệu | Đặc tả hệ thống Kho BK (SampleFlow) |
-| Phiên bản | 1.4 |
-| Ngày cập nhật | 15/12/2026 |
-| Người soạn | BA dự án Kho BK |
-| Người duyệt | (chờ điền) |
-| Trạng thái | Bản nháp chờ duyệt |
+| Người mới, muốn hiểu hệ thống | [Bản tóm tắt](docs/01_Ban_tom_tat_He_thong_Kho_BK.md), đọc khoảng 20 phút |
+| Người dùng hằng ngày ở kho | [Hướng dẫn sử dụng](docs/huong-dan/README.md), mỗi tab một bài có ảnh |
+| Lập trình viên, người duyệt nghiệp vụ | [Bản chi tiết](docs/02_Ban_chi_tiet_He_thong_Kho_BK.md), mỗi yêu cầu có mã và tiêu chí nghiệm thu |
+| Người kiểm thử | [Kịch bản kiểm thử](docs/kiem-thu/README.md) và [kết quả mới nhất](docs/kiem-thu/ket-qua/moi-nhat.md) |
+| Người chốt nghiệp vụ | [Danh sách vấn đề mở](issues/van-de-mo.md) |
 
-**Lịch sử thay đổi**
+## Tóm tắt nhanh
 
-| Phiên bản | Ngày | Thay đổi |
-|---|---|---|
-| 1.0 | 01/12/2026 | Bản tóm tắt 7 trang, tổng hợp từ tài liệu dự án |
-| 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
-| 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
-| 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
-| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33 |
+Kho BK là kho **hàng mẫu (sample)** do các brand gửi để phục vụ livestream, sự kiện, minigame và cho KOL mượn. Mỗi món hàng thật được dán **một tem RFID riêng** (sản phẩm lớn hoặc nhóm hàng nhỏ dùng **một thẻ chung**, các món con bên trong có mã con do hệ thống tự sinh) để hệ thống biết chính xác món đó đang ở đâu, ai đang giữ, đang được dùng cho việc gì và còn hạn sử dụng bao lâu.
+
+- Có **3 kho**: LUCKY và MIN ở Lầu 6, MIT ở Lầu G. Hàng từ brand về tầng Trệt trước. Có **3 phòng live** là ST2, ST3, ST5.
+- **Phân quyền theo Shop ID**: mỗi shop thuộc một kho; người của kho nào chỉ thấy dữ liệu của kho đó.
+- **Super Admin** nhập danh sách shop, người phụ trách và deal list cho từng phiên live. **PIC phụ** nhận hàng, dán tem, nhập thông tin. **PIC chính** duyệt xuất kho. **Phiếu mượn thì tài khoản nào cũng duyệt được.** **Quản kho** theo dõi cả 3 kho. **KOL** tự gửi yêu cầu mượn qua một đường link riêng.
+- Hệ thống tự **cảnh báo** hàng sắp hết hạn (còn 90 ngày trở xuống) và hàng lưu kho lâu: từ 3 tháng cần xử lý (cam), từ 9 tháng cần thanh lý (đỏ), từ 1 năm tiếp tục nhắc thanh lý, để PIC chính quyết định trả brand; hàng không cần trả brand thì PIC chính hoặc PIC phụ tự quyết thanh lý.
+- **Quà minigame không nhập kho BK.** Hàng trả brand và hàng event nhập tay, không dán tem, để tiết kiệm tem.
 
 ## Cách đọc bộ tài liệu
 
-- **Người mới** đọc **Bản tóm tắt** để hiểu hệ thống trong khoảng 20 phút.
-- **Đội phát triển, kiểm thử, người duyệt nghiệp vụ** đọc **Bản chi tiết**: mỗi yêu cầu có mã, mức ưu tiên và tiêu chí nghiệm thu.
-- Muốn đọc liền một mạch, mỗi bản có một file gộp tất cả các chương (ghép tự động bằng `tools/build_reports.py`, không sửa tay):
-  - [01_Ban_tom_tat_He_thong_Kho_BK.md](docs/01_Ban_tom_tat_He_thong_Kho_BK.md)
-  - [02_Ban_chi_tiet_He_thong_Kho_BK.md](docs/02_Ban_chi_tiet_He_thong_Kho_BK.md)
+Mỗi bản có nhiều chương nhỏ, và một file gộp để đọc liền một mạch. File gộp do `tools/build_reports.py` ghép tự động, không sửa tay.
 
-## Bản tóm tắt
+<details>
+<summary><b>Bản tóm tắt: 7 chương</b></summary>
+
+<br>
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
@@ -46,7 +110,12 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 | 6 | [Trạng thái, cảnh báo và lịch sử](docs/tom-tat/06-trang-thai-canh-bao-lich-su.md) | Trạng thái của món hàng, ngưỡng cảnh báo, nhật ký thay đổi |
 | 7 | [Các điểm còn chờ chốt](docs/tom-tat/07-diem-can-chot.md) | Những câu hỏi nghiệp vụ chưa có câu trả lời cuối cùng |
 
-## Bản chi tiết
+</details>
+
+<details>
+<summary><b>Bản chi tiết: 9 chương và danh sách vấn đề mở</b></summary>
+
+<br>
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
@@ -61,11 +130,24 @@ Bộ tài liệu này chỉ mô tả hệ thống **như hiện tại**. Các ph
 | 9 | [Ma trận truy vết](docs/chi-tiet/09-ma-tran-truy-vet.md) | UC ↔ FR ↔ BR ↔ màn hình ↔ vấn đề mở |
 | 10 | [Danh sách vấn đề mở](issues/van-de-mo.md) | ISS-01 → ISS-21, người chốt, hạn, trạng thái |
 
-## Báo cáo phân tích
+</details>
+
+<details>
+<summary><b>Báo cáo phân tích từng trang</b></summary>
+
+<br>
 
 - [Trang Gắn thẻ: Thẻ riêng, Thẻ chung, Không thẻ](docs/phan-tich/gan-the-3-truong-hop.md) (16/12/2026)
 - [Trang Sản phẩm và Chi tiết sản phẩm](docs/phan-tich/san-pham.md) (16/12/2026)
 - [Trang Đơn vị và Chi tiết đơn vị](docs/phan-tich/don-vi.md) (16/12/2026)
+
+</details>
+
+## Sơ đồ
+
+- [ERD_Kho_BK.drawio](diagrams/ERD_Kho_BK.drawio): sơ đồ quan hệ dữ liệu đầy đủ (mở bằng diagrams.net).
+- [User_flow_Kho_BK.drawio](diagrams/User_flow_Kho_BK.drawio): luồng người dùng.
+- [Tu_dien_du_lieu_ERD_Kho_BK.docx](diagrams/Tu_dien_du_lieu_ERD_Kho_BK.docx): từ điển dữ liệu dạng Word.
 
 ## Kịch bản kiểm thử
 
@@ -81,31 +163,47 @@ Kịch bản test hệ thống thử nghiệm BK HUB, mỗi tài khoản một k
 - **UAT · nghiệm thu người dùng** cho 4 tài khoản, có bản đồ lịch sử lưu ở đâu / hiển thị ở đâu: [docs/kiem-thu/uat](docs/kiem-thu/uat/README.md).
 - **Kết quả test tự động trên staging** (mới nhất): [docs/kiem-thu/ket-qua/moi-nhat.md](docs/kiem-thu/ket-qua/moi-nhat.md).
 
-## Harness tự động đồng bộ
+## Harness tự động
 
-Mỗi khi prototype hoặc tài liệu thay đổi, `tools/sync.py` tự tìm file đã đổi, test tự động (chỉ file đã đổi) và đạt thì mới đẩy lên GitHub.
-Giải thích chi tiết cho người mới, kèm sơ đồ: [docs/harness/README.md](docs/harness/README.md).
+Harness ở đây là các script Python chạy trên máy, không gọi AI:
 
-Harness thứ hai test tự động hệ thống staging BK HUB (`tools/staging/`): [docs/harness/staging.md](docs/harness/staging.md).
+- **Đồng bộ:** khi prototype hoặc tài liệu thay đổi, `tools/sync.py` test các file đã đổi, đạt thì mới đẩy lên GitHub. Xem [docs/harness/README.md](docs/harness/README.md).
+- **Test staging:** khi hệ thống thử nghiệm có bản mới, `tools/staging/` tự bấm thử các luồng và ghi kết quả. Xem [docs/harness/staging.md](docs/harness/staging.md).
 
-## Sơ đồ
+## Trong repo có gì
 
-- [ERD_Kho_BK.drawio](diagrams/ERD_Kho_BK.drawio): sơ đồ quan hệ dữ liệu đầy đủ (mở bằng diagrams.net).
-- [User_flow_Kho_BK.drawio](diagrams/User_flow_Kho_BK.drawio): luồng người dùng.
-- [Tu_dien_du_lieu_ERD_Kho_BK.docx](diagrams/Tu_dien_du_lieu_ERD_Kho_BK.docx): từ điển dữ liệu dạng Word.
+```text
+Kho-BK-HUB/
+├── docs/
+│   ├── tom-tat/       7 chương bản tóm tắt
+│   ├── chi-tiet/      9 chương bản chi tiết
+│   ├── huong-dan/     hướng dẫn sử dụng từng tab, có ảnh và PDF
+│   ├── kiem-thu/      kịch bản test, UAT và kết quả
+│   ├── phan-tich/     báo cáo phân tích từng trang
+│   └── harness/       giải thích các script tự động
+├── issues/            các vấn đề còn chờ chốt
+├── diagrams/          ERD, user flow, từ điển dữ liệu
+├── prototype/         prototype HTML, mở index.html để xem
+└── tools/             script ghép tài liệu, đồng bộ, test staging
+```
 
-## Prototype
+## Kiểm soát tài liệu
 
-- **Xem trực tiếp:** https://anhdao22520204.github.io/kho-bk-prototype/ (bản prototype SampleFlow dạng HTML bấm được, gồm đăng nhập, tổng quan (toàn bộ và theo từng kho), sản phẩm, brand, thẻ RFID, gắn thẻ bản web và bản mobile, tra thẻ mobile, tồn kho, xuất studio, vận chuyển, báo cáo phân tích, trang admin). Mở `index.html` để xem mục lục đầy đủ các màn và trạng thái.
-- Mã nguồn của trang trên nằm ở repo công khai [kho-bk-prototype](https://github.com/AnhDao22520204/kho-bk-prototype). Bản sao trong repo này: [prototype/index.html](prototype/index.html), tải về máy rồi mở bằng trình duyệt.
-- Dữ liệu trong prototype là dữ liệu mẫu để minh họa.
+| Mục | Nội dung |
+|---|---|
+| Tên tài liệu | Đặc tả hệ thống Kho BK (SampleFlow) |
+| Phiên bản | 1.4 |
+| Ngày cập nhật | 16/12/2026 |
+| Người soạn | BA dự án Kho BK |
+| Người duyệt | (chờ điền) |
+| Trạng thái | Bản nháp chờ duyệt |
 
-## Tóm tắt nhanh
+**Lịch sử thay đổi**
 
-Kho BK là kho **hàng mẫu (sample)** do các brand gửi để phục vụ livestream, sự kiện, minigame và cho KOL mượn. Mỗi món hàng thật được dán **một tem RFID riêng** (sản phẩm lớn hoặc nhóm hàng nhỏ dùng **một thẻ chung**, các món con bên trong có mã con do hệ thống tự sinh) để hệ thống biết chính xác món đó đang ở đâu, ai đang giữ, đang được dùng cho việc gì và còn hạn sử dụng bao lâu.
-
-- Có **3 kho**: LUCKY và MIN ở Lầu 6, MIT ở Lầu G. Hàng từ brand về tầng Trệt trước. Có **3 phòng live** là ST2, ST3, ST5.
-- **Phân quyền theo Shop ID**: mỗi shop thuộc một kho; người của kho nào chỉ thấy dữ liệu của kho đó.
-- **Super Admin** nhập danh sách shop, người phụ trách và deal list cho từng phiên live. **PIC phụ** nhận hàng, dán tem, nhập thông tin. **PIC chính** duyệt xuất kho. **Phiếu mượn thì tài khoản nào cũng duyệt được.** **Quản kho** theo dõi cả 3 kho. **KOL** tự gửi yêu cầu mượn qua một đường link riêng.
-- Hệ thống tự **cảnh báo** hàng sắp hết hạn (còn 90 ngày trở xuống) và hàng lưu kho lâu: từ 3 tháng cần xử lý (cam), từ 9 tháng cần thanh lý (đỏ), từ 1 năm tiếp tục nhắc thanh lý, để PIC chính quyết định trả brand; hàng không cần trả brand thì PIC chính hoặc PIC phụ tự quyết thanh lý.
-- **Quà minigame không nhập kho BK.** Hàng trả brand và hàng event nhập tay, không dán tem, để tiết kiệm tem.
+| Phiên bản | Ngày | Thay đổi |
+|---|---|---|
+| 1.0 | 01/12/2026 | Bản tóm tắt 7 trang, tổng hợp từ tài liệu dự án |
+| 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
+| 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
+| 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
+| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33. Ngày 16/12 chốt thêm: xét trùng sản phẩm chỉ theo mã canonical, dòng thiếu mã thì báo lỗi; PIC phụ quản lý chung mọi shop của PIC chính |

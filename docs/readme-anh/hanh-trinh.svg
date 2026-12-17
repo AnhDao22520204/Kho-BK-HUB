@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 372" role="img">
+<title>Hành trình của một món hàng</title>
+<desc>Brand gửi hàng về tầng Trệt, nhận hàng và dán tem, vào kho. Từ kho đi phòng live hoặc cho KOL mượn rồi quay về, hoặc đi event, trả brand, thanh lý.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#77756E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>
+.g{fill:#F4F2EC;stroke:#B4B2A9}
+.m{fill:#F9D65C;stroke:#8A6D00}
+.l{stroke:#77756E;stroke-width:1.5;fill:none}
+.h{font:500 15px sans-serif;fill:#1F1F1D}
+.s{font:12.5px sans-serif;fill:#5F5E5A}
+.m+.h{fill:#1F1F1D} .m+.h+.s{fill:#1F1F1D}
+</style>
+<rect width="900" height="372" rx="12" fill="#FFFFFF"/>
+<rect class="g" x="24" y="120" width="150" height="64" rx="10"/><text class="h" x="99.0" y="147.0" text-anchor="middle">Brand gửi hàng</text><text class="s" x="99.0" y="167.0" text-anchor="middle">Về tầng Trệt</text>
+<rect class="g" x="224" y="120" width="160" height="64" rx="10"/><text class="h" x="304.0" y="147.0" text-anchor="middle">Nhận hàng</text><text class="s" x="304.0" y="167.0" text-anchor="middle">Dán tem RFID, quét</text>
+<rect class="m" x="444" y="120" width="160" height="64" rx="10"/><text class="h" x="524.0" y="147.0" text-anchor="middle">Trong kho</text><text class="s" x="524.0" y="167.0" text-anchor="middle">LUCKY, MIN, MIT</text>
+<path class="l" d="M174 152 L222 152" marker-end="url(#arrow)"/>
+<path class="l" d="M384 152 L442 152" marker-end="url(#arrow)"/>
+<rect class="g" x="684" y="24" width="192" height="64" rx="10"/><text class="h" x="780.0" y="51.0" text-anchor="middle">Phòng live</text><text class="s" x="780.0" y="71.0" text-anchor="middle">ST2, ST3, ST5</text>
+<rect class="g" x="684" y="120" width="192" height="64" rx="10"/><text class="h" x="780.0" y="147.0" text-anchor="middle">KOL mượn</text><text class="s" x="780.0" y="167.0" text-anchor="middle">Ký nhận, có hạn trả</text>
+<rect class="g" x="684" y="216" width="192" height="64" rx="10"/><text class="h" x="780.0" y="243.0" text-anchor="middle">Event</text><text class="s" x="780.0" y="263.0" text-anchor="middle">Rời kho hẳn</text>
+<path class="l" d="M606 138 L644 138 L644 56 L682 56" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path class="l" d="M606 152 L682 152" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path class="l" d="M604 166 L644 166 L644 248 L682 248" marker-end="url(#arrow)"/>
+<rect class="g" x="434" y="250" width="180" height="64" rx="10"/><text class="h" x="524.0" y="277.0" text-anchor="middle">Trả brand, thanh lý</text><text class="s" x="524.0" y="297.0" text-anchor="middle">Cận date, lưu kho lâu</text>
+<path class="l" d="M524 184 L524 248" marker-end="url(#arrow)"/>
+<text class="s" x="450" y="350" text-anchor="middle">Mũi tên hai chiều: hàng quay về kho. Mũi tên một chiều: hàng đi luôn.</text>
+
+</svg>

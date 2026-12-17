@@ -85,7 +85,10 @@ def build(name, title, files):
         parts.append('- [Tóm tắt nhanh](#tóm-tắt-nhanh)')
     parts += [f'- [{first_heading(md)}](#{chapter_anchor[f]})' for f, md in chapters]
 
-    intro = readme.split('## Cách đọc bộ tài liệu')[0].split('\n', 1)[1]
+    # README có ảnh bìa và nhãn nên chỉ lấy phần Kiểm soát tài liệu, phần mở đầu viết sẵn ở đây
+    control = readme.split('## Kiểm soát tài liệu')[1].split('\n## ')[0]
+    intro = ('Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng dụng **SampleFlow**) theo thiết kế đang được '
+             'chốt hiện tại. Các phương án cũ đã được thay thế không được đưa vào đây.\n\n## Kiểm soát tài liệu' + control)
     intro = re.sub(r'^## ', '### ', intro, flags=re.M)
     parts += ['', '# Giới thiệu', '', rewrite_links(intro.strip(), REPO / 'README.md', chapter_anchor)]
     if 'tom-tat' in name:
