@@ -192,6 +192,19 @@ def rebuild_reports(hub_changed):
 
 
 # ------------------------------------------------- bước 4: commit và đẩy
+def chua_day(repo):
+    """Số commit đã có trên máy nhưng chưa lên GitHub (lần trước mất mạng giữa chừng)."""
+    return int(run(['git', 'rev-list', '--count', 'origin/main..HEAD'], cwd=repo).strip() or 0)
+
+
+def push(repo):
+    # mạng đứng quá 30 giây thì git tự báo lỗi, không treo mãi
+    q = ['git', '-c', 'http.lowSpeedLimit=1', '-c', 'http.lowSpeedTime=30']
+    run(q + ['pull', '-q', '--rebase', 'origin', 'main'], cwd=repo)
+    run(q + ['push', '-q', 'origin', 'main'], cwd=repo)
+    return run(['git', 'log', '--oneline', '-1'], cwd=repo).strip()
+
+
 def commit_push(repo, files):
     if not git_changed(repo):
         return None
@@ -199,9 +212,7 @@ def commit_push(repo, files):
     short = ', '.join(files[:6]) + (f' và {len(files) - 6} file khác' if len(files) > 6 else '')
     msg = f'Tự đồng bộ: {short}\n\nHarness tools/sync.py đã test đạt trước khi đẩy.\n\n{TRAILER}'
     run(['git', 'commit', '-q', '-m', msg], cwd=repo)
-    run(['git', 'pull', '-q', '--rebase', 'origin', 'main'], cwd=repo)
-    run(['git', 'push', '-q', 'origin', 'main'], cwd=repo)
-    return run(['git', 'log', '--oneline', '-1'], cwd=repo).strip()
+    return push(repo)
 
 
 # ------------------------------------------------------------- điều phối
@@ -244,6 +255,8 @@ def work(a, hook_input):
     proto_changed = [f[len('prototype/'):] for f in hub_changed if f.startswith('prototype/')]
     doc_changed = [f for f in hub_changed if not f.startswith('prototype/')]
     md_changed = [f for f in hub_changed if f.endswith('.md')]
+    if not hub_changed and not a.check and chua_day(HUB):
+        return finish(a, hook_input, 'ok', f'Đẩy nốt lần trước còn dở: Kho-BK-HUB {push(HUB)}')
     if not hub_changed:
         return finish(a, hook_input, 'clean', 'Không có thay đổi nào cần đồng bộ.')
 
