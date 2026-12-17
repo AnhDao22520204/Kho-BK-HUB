@@ -62,4 +62,37 @@ Với lô này, Thẻ chung bớt được 19 thẻ và 3 lần điền form. Đ
 - **Điểm yếu:** không quét được, nên khi xuất, trả hay kiểm kho đều phải tìm và đếm bằng tay.
 - Tên phân loại **không bắt buộc**, khác với Thẻ chung.
 
+## 4. Vì sao 1 sản phẩm có thể có nhiều thẻ
+
+"Sản phẩm" là tên mặt hàng, ví dụ Son Dove, không phải một cây son cụ thể. Mỗi thẻ chỉ dán được lên một chỗ, nên sản phẩm có nhiều món hoặc nhiều hộp thì cần nhiều thẻ.
+
+### 4.1. Khi nào có nhiều thẻ
+
+| Trường hợp | Ví dụ | Số thẻ |
+|---|---|---|
+| Gắn thẻ riêng | 5 đôi giày Skechers cùng mẫu | 5 |
+| Nhiều hộp | 40 cây son không vừa 1 hộp, chia 2 hộp | 2 |
+| Để nhiều nơi | 1 hộp ở Kho Lucky, 1 hộp ở Kho Min; quét mới biết hộp nào ở đâu | 2 |
+| Nhập nhiều đợt, muốn để riêng | Tháng 1 nhập 1 hộp, tháng 3 nhập thêm 1 hộp hạn dùng khác | 2 |
+
+Cả 4 trường hợp vẫn chỉ là **1 sản phẩm**.
+
+Không bắt buộc phải nhiều thẻ. Nếu cả sản phẩm để trong 1 hộp thì 1 thẻ là đủ. Nhập thêm mà bỏ chung vào hộp đó thì quét lại thẻ cũ để nhập bổ sung.
+
+### 4.2. Ba loại mã, đừng gộp làm một
+
+| Mã | Trả lời câu hỏi | Ví dụ |
+|---|---|---|
+| Mã sản phẩm | Đây là gì? | Son Dove, mọi hộp dùng chung |
+| ID thẻ | Hộp nào, đang ở đâu? | Thẻ B001 là hộp ở Kho Lucky, thẻ B002 là hộp ở Kho Min |
+| Mã sản phẩm con | Loại nào? | Son đỏ là `SP-0301-02`, ở hộp nào cũng cùng mã |
+
+### 4.3. Vì sao không gắn 1 thẻ cho cả loại sản phẩm
+
+Ví dụ có 30 cây Son Dove chia 3 hộp: 1 hộp ở Kho Lucky, 1 hộp ở Kho Min, 1 hộp mang ra studio.
+
+- **Nếu 1 thẻ cho cả loại:** thẻ chỉ dán được lên 1 hộp. Quét ra chỉ biết "đây là Son Dove, tổng 30 cây", không biết đang cầm hộp nào. Việc này mã sản phẩm đã làm được rồi.
+- **Nếu 1 thẻ cho mỗi hộp:** quét là biết hộp nào, còn mấy cây, hạn dùng nào, đang ở đâu. Tổng 30 cây thì hệ thống tự cộng.
+- **Nếu cho ID thẻ bằng mã sản phẩm:** nhập thêm hộp thứ hai thì không có ID cho thẻ mới; thẻ hỏng phải thay thì mã sản phẩm cũng phải đổi theo.
+
 **Tài liệu liên quan:** [Yêu cầu chức năng FR-18 đến FR-21](../chi-tiet/02-yeu-cau-chuc-nang.md) · [Quy tắc BR-13, BR-16, BR-29, BR-33](../chi-tiet/03-quy-tac-nghiep-vu.md) · [Đặc tả màn hình SCR-S03](../chi-tiet/06-man-hinh.md)
