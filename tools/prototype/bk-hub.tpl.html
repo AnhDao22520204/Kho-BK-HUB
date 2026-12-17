@@ -507,6 +507,7 @@ function menuApp(m,goc){const [t,v]=TEN_VAI[vai],L={'Tra thẻ':'Tra cứu'};
  m.innerHTML=`<div class="nen"></div><aside class="app" aria-label="Menu"><header class="md-hd"><b>SampleFlow</b><button type="button" class="md-x" aria-label="Đóng menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="md-acc"><span class="md-av">${t[0]}</span><span><b>${t}</b><small>${v}</small></span></div>${MENU_APP}<footer class="md-ft">v0.0.8-dev · BK HUB</footer></aside>`;
  $$('.md-nav a',m).forEach(a=>{const k=chu(a),n=L[k]||k,g=goc&&$$('a[href]',goc).find(x=>chu(x)===n);if(a.getAttribute('href').includes('.html'))return;if(g)a.setAttribute('href',g.getAttribute('href'));else if(k!=='Gắn thẻ')a.dataset.chua=k;
   if(MAY&&(k==='Gắn thẻ'||k==='Tra thẻ')){a.setAttribute('href',k==='Gắn thẻ'?'form-gan-the-rfid-mobile.html':'tra-the-mobile.html');delete a.dataset.chua}});
+ ganVai(m);
  if(!laForm()){const nay=sangMenu.hon,c=$$('.md-nav a',m);c.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===nay))}}
 function menuMobile(on){const m=$('#mm');if(!on){m.innerHTML='';return}
  if(laForm()||MAY){const x=document.createElement('div');if(R.menuMobile!=null)x.innerHTML=doc(R.menuMobile);menuApp(m,$('aside nav',root)||x);return}
@@ -519,7 +520,9 @@ const COT_MAY={samples:['Số đơn vị','Tồn kho','Tên shop'],units:['Trạ
 let LOC_MO='';
 // thanh dưới: sáng mục của trang đang mở, kể cả trang chi tiết và form của mục đó
 const GOC_VAI={admin:'/panel','quan-kho':'/head','pic-chinh':'/staff/mine','pic-phu':'/staff/mine'};
-function thanhDuoi(){try{sessionStorage.mayVai=vai}catch(e){}$$('#tn a[href^="#/"]').forEach(a=>a.setAttribute('href',`#/${vai}${GOC_VAI[vai]}/${a.getAttribute('href').match(/([\w-]+)\?may=1$/)[1]}?may=1`));
+// link sang màn riêng của máy quét mang theo vai đang xem
+const ganVai=g=>$$('a[href*="-mobile."]',g).forEach(a=>{const h=a.getAttribute('href').replace(/[?&]vai=[\w-]+/,'');a.setAttribute('href',h+(h.includes('?')?'&':'?')+'vai='+vai)});
+function thanhDuoi(){try{sessionStorage.mayVai=vai}catch(e){}ganVai($('#tn'));$$('#tn a[href^="#/"]').forEach(a=>a.setAttribute('href',`#/${vai}${GOC_VAI[vai]}/${a.getAttribute('href').match(/([\w-]+)\?may=1$/)[1]}?may=1`));
  // Admin: khung hệ thống để đầu trang màu sáng và chữ "BK HUB"; máy quét dùng một kiểu đầu trang cho mọi vai
  const dt=$('header.md\\:hidden',root);if(dt){dt.classList.add('dau-may');const s=$(':scope>span',dt),t=($('h1',vung())?.childNodes[0]?.textContent||'').trim();if(s&&t&&s.textContent!==t)s.textContent=t}
  const k=laForm()?'Gắn thẻ':/studio-checkouts|\/phieu\/XS/.test(trU+location.hash)?'Xuất studio':/\/loans/.test(trU)?'Khoản mượn':/\/shipments/.test(trU)?'Vận chuyển':'';
