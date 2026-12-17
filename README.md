@@ -147,6 +147,7 @@ Mỗi bản có nhiều chương nhỏ, và một file gộp để đọc liền
 
 - [ERD_Kho_BK.drawio](diagrams/ERD_Kho_BK.drawio): sơ đồ quan hệ dữ liệu đầy đủ (mở bằng diagrams.net).
 - [User_flow_Kho_BK.drawio](diagrams/User_flow_Kho_BK.drawio): luồng người dùng.
+- Ảnh quy trình dễ đọc, gửi được ngay: [Tổng quan](diagrams/flow/0-tong-quan.png) · [Nhập kho](diagrams/flow/1-nhap-kho.png) · [Xuất live và nhận lại](diagrams/flow/2-xuat-live.png) · [Cho KOL mượn](diagrams/flow/3-cho-muon.png) · [Cận date và trả brand](diagrams/flow/4-can-date-tra-brand.png).
 - [Tu_dien_du_lieu_ERD_Kho_BK.docx](diagrams/Tu_dien_du_lieu_ERD_Kho_BK.docx): từ điển dữ liệu dạng Word.
 
 ## Kịch bản kiểm thử
