@@ -15,8 +15,10 @@ from pathlib import Path
 
 # ----------------------------------------------------------------- cấu hình
 HUB = Path(__file__).resolve().parent.parent                       # repo Kho-BK-HUB (tài liệu + prototype)
+HD = HUB / 'docs' / 'huong-dan'                                     # hướng dẫn sử dụng (bài .md là bản gốc, PDF dựng từ bài)
 PROTO = HUB / 'prototype'                                           # nơi lưu prototype trong repo
 SRC = Path(os.environ.get('KHOBK_SRC', r'D:/Downloads/DLH/Kho BK'))  # thư mục đang sửa prototype
+HD_SRC = SRC / 'Huong-dan-su-dung'                                  # bản PDF để gửi Zalo / in, đặt cạnh prototype
 TRAILER = 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 # Menu trái bản desktop phải có đủ các mục này (trang nào có mục Tồn kho thì là menu desktop)
 MENU_CORE = ['brand.html', 'san-pham-chi-tiet.html', 'the-rfid-chi-tiet.html',
@@ -61,6 +63,32 @@ def copy_prototype():
         if not dst.exists() or same_text(f, dst) is False:
             shutil.copy2(f, dst); copied.add(f.name)
     return sorted(copied)
+
+
+def sync_guides():
+    """Hướng dẫn sử dụng: bài .md hoặc ảnh đổi thì dựng lại PDF; hai thư mục PDF luôn giống nhau.
+    PDF mới hoặc được sửa sau trong Huong-dan-su-dung thì chép vào repo. Không xoá file nào."""
+    if not HD_SRC.exists():
+        return
+    changed = git_changed(HUB)
+    anh = [f.rsplit('/', 1)[1] for f in changed if f.startswith('docs/huong-dan/anh/')]
+    bai = [m for m in sorted(HD.glob('*.md')) if m.name != 'README.md' and (
+           f'docs/huong-dan/{m.name}' in changed or any(a in m.read_text(encoding='utf-8') for a in anh))]
+    dung = [m for m in bai if not m.with_suffix('.pdf').exists() or m.with_suffix('.pdf').stat().st_mtime < m.stat().st_mtime
+            or any((HD / 'anh' / a).exists() and (HD / 'anh' / a).stat().st_mtime > m.with_suffix('.pdf').stat().st_mtime
+                   and a in m.read_text(encoding='utf-8') for a in anh)]
+    if dung:
+        run([sys.executable, str(HUB / 'tools' / 'huong-dan' / 'pdf.py'), *map(str, dung)])
+    vua_dung = {m.stem + '.pdf' for m in dung}
+    for f in sorted(HD_SRC.glob('*.pdf')):
+        dst = HD / f.name
+        if f.name in vua_dung or (dst.exists() and f.read_bytes() == dst.read_bytes()):
+            continue
+        if not dst.exists() or f.stat().st_mtime > dst.stat().st_mtime:
+            shutil.copy2(f, dst)
+    for f in sorted(HD.glob('*.pdf')):
+        if f.name in vua_dung or not (HD_SRC / f.name).exists():
+            shutil.copy2(f, HD_SRC / f.name)
 
 
 # ----------------------------------------------------- bước 2: các bài test
@@ -209,6 +237,7 @@ def main():
 def work(a, hook_input):
     t0 = time.time()
     copy_prototype()
+    sync_guides()
     hub_changed = git_changed(HUB)
     if rebuild_reports(hub_changed):           # ghép trước khi test để kiểm cả link trong bản gộp
         hub_changed = git_changed(HUB)

@@ -1,6 +1,6 @@
 # Hệ thống Kho BK – Bản chi tiết
 
-Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.4 · cập nhật 16/12/2026
+Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.4 · cập nhật 17/12/2026
 
 - [Giới thiệu](#giới-thiệu)
 - [1. Giới thiệu và phạm vi](#1-giới-thiệu-và-phạm-vi)
@@ -24,7 +24,7 @@ Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng d
 |---|---|
 | Tên tài liệu | Đặc tả hệ thống Kho BK (SampleFlow) |
 | Phiên bản | 1.4 |
-| Ngày cập nhật | 16/12/2026 |
+| Ngày cập nhật | 17/12/2026 |
 | Người soạn | BA dự án Kho BK |
 | Người duyệt | (chờ điền) |
 | Trạng thái | Bản nháp chờ duyệt |
@@ -37,7 +37,7 @@ Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng d
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
 | 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
 | 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
-| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33. Ngày 16/12 chốt thêm: xét trùng sản phẩm chỉ theo mã canonical, dòng thiếu mã thì báo lỗi; PIC phụ quản lý chung mọi shop của PIC chính |
+| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33. Ngày 16/12 chốt thêm: xét trùng sản phẩm chỉ theo mã canonical, dòng thiếu mã thì báo lỗi; PIC phụ quản lý chung mọi shop của PIC chính. Ngày 17/12 rà lại ma trận truy vết và ca sử dụng cho khớp các quy tắc đã chốt |
 
 Bản này dành cho đội phát triển, kiểm thử và người duyệt nghiệp vụ. Người mới nên đọc **Bản tóm tắt** ([01_Ban_tom_tat_He_thong_Kho_BK.md](01_Ban_tom_tat_He_thong_Kho_BK.md)) trước.
 
@@ -558,7 +558,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 - Khi không có sản phẩm nào, trang ghi rõ lý do (ví dụ "Hiện chưa có hàng sẵn sàng cho mượn") thay vì để trống.
 - Người mượn chọn sản phẩm, số lượng, mục đích, ngày trả (mặc định theo cấu hình).
 - Khi vượt tồn kho hoặc vượt giới hạn số món / số ngày, hệ thống báo và không cho gửi.
-- Yêu cầu tự gửi tới PIC chính của shop chứa sản phẩm.
+- Yêu cầu tự gửi tới kho của shop chứa sản phẩm (BR-24).
 - Tab "Phiếu của tôi" hiện các yêu cầu và trạng thái; huỷ được yêu cầu chưa bàn giao.
 
 ### FR-30 · Duyệt yêu cầu mượn (Must)
@@ -783,7 +783,7 @@ Sơ đồ dưới mỗi ca sử dụng được vẽ bằng Mermaid, hiển th�
 
 ## UC-01 · Thiết lập ban đầu
 
-**Tác nhân:** Super Admin · **Yêu cầu liên quan:** FR-04 → FR-09 · **Quy tắc:** BR-03 → BR-07
+**Tác nhân:** Super Admin · **Yêu cầu liên quan:** FR-04 → FR-09 · **Quy tắc:** BR-03 → BR-07, BR-17 → BR-19, BR-21, BR-27
 
 **Điều kiện trước:** Super Admin đã có tài khoản và đăng nhập trang ADMIN.
 
@@ -807,7 +807,7 @@ Sơ đồ dưới mỗi ca sử dụng được vẽ bằng Mermaid, hiển th�
 
 ## UC-02 · Nhập file shop + PIC + deal list
 
-**Tác nhân:** Super Admin · **Yêu cầu liên quan:** FR-10 → FR-15 · **Quy tắc:** BR-08 → BR-11, BR-27, BR-28
+**Tác nhân:** Super Admin · **Yêu cầu liên quan:** FR-10 → FR-16 · **Quy tắc:** BR-01, BR-04, BR-08 → BR-12, BR-21, BR-27, BR-28
 
 **Điều kiện trước:** đã hoàn tất UC-01; có file của phiên live theo mẫu.
 
@@ -848,7 +848,7 @@ flowchart TD
 
 ## UC-03 · Nhận hàng và nhập kho
 
-**Tác nhân:** PIC phụ (hoặc PIC chính, Quản kho), máy quét · **Yêu cầu liên quan:** FR-17 → FR-21 · **Quy tắc:** BR-13 → BR-16
+**Tác nhân:** PIC phụ (hoặc PIC chính, Quản kho), máy quét · **Yêu cầu liên quan:** FR-17 → FR-21 · **Quy tắc:** BR-07, BR-13 → BR-16, BR-29, BR-32, BR-33
 
 **Điều kiện trước:** sản phẩm của phiên live đã được nhập (UC-02); kho có máy quét.
 
@@ -892,7 +892,7 @@ flowchart TD
 
 ## UC-04 · Xuất hàng đi Live Mega và xử lý sau live
 
-**Tác nhân:** PIC phụ (tạo, soạn, xuất, nhận lại), PIC chính (duyệt) · **Yêu cầu liên quan:** FR-22 → FR-25, FR-34 · **Quy tắc:** BR-20, BR-22, BR-23, BR-26
+**Tác nhân:** PIC phụ (tạo, soạn, xuất, nhận lại), PIC chính (duyệt) · **Yêu cầu liên quan:** FR-22 → FR-25, FR-34 · **Quy tắc:** BR-05, BR-13, BR-20, BR-22, BR-23, BR-26, BR-29, BR-30, BR-33
 
 **Điều kiện trước:** hàng của phiên live đã ở trạng thái Trong kho.
 
@@ -934,7 +934,7 @@ flowchart TD
 
 ## UC-05 · Xuất hàng đi Live Daily và chuyển studio
 
-**Tác nhân:** PIC phụ, PIC chính · **Yêu cầu liên quan:** FR-22 → FR-26 · **Quy tắc:** BR-20, BR-22
+**Tác nhân:** PIC phụ, PIC chính · **Yêu cầu liên quan:** FR-22 → FR-26 · **Quy tắc:** BR-05, BR-13, BR-20, BR-22
 
 **Luồng chính:** bước 1–5 giống UC-04, mục đích là Live Daily (thường ở ST2, ST3).
 
@@ -951,7 +951,7 @@ flowchart TD
 
 ## UC-06 · Xuất hàng cho Event / Minigame
 
-**Tác nhân:** PIC phụ, PIC chính, team Diệp Lê (nhận) · **Yêu cầu liên quan:** FR-27, FR-34 · **Quy tắc:** BR-20, BR-23, BR-25
+**Tác nhân:** PIC phụ, PIC chính, team Diệp Lê (nhận) · **Yêu cầu liên quan:** FR-27, FR-34 · **Quy tắc:** BR-20, BR-23, BR-25, BR-31
 
 **Điều kiện trước:** hàng event / minigame (gift box, quà) đã được nhận và nhập kho theo UC-03.
 
@@ -969,21 +969,21 @@ flowchart TD
 - **E1 – Thiếu mã vận đơn:** không cho chuyển phiếu sang "Đã gửi".
 - **E2 – Giao thất bại / hoàn về:** phiếu chuyển "Thất bại" hoặc "Hoàn về"; khi nhận lại, quét tem để món về Trong kho.
 
-**Điều kiện sau:** món hàng rời kho, có mã vận đơn và lịch sử. *Ranh giới với kho riêng của team Diệp Lê chờ chốt (ISS-10).*
+**Điều kiện sau:** món hàng rời kho, có mã vận đơn và lịch sử. Quà minigame không nhập kho BK (BR-31, chốt ISS-10 ngày 04/12/2026).
 
 ---
 
 ## UC-07 · Cho KOL mượn hàng
 
-**Tác nhân:** người mượn (KOL / KOC / host / team social), bất kỳ tài khoản nội bộ nào duyệt (Super Admin, Quản kho, PIC chính, PIC phụ) · **Yêu cầu liên quan:** FR-28 → FR-33 · **Quy tắc:** BR-18, BR-19, BR-23, BR-24
+**Tác nhân:** người mượn (KOL / KOC / host / team social), bất kỳ tài khoản nội bộ nào duyệt (Super Admin, Quản kho, PIC chính, PIC phụ) · **Yêu cầu liên quan:** FR-28 → FR-33 · **Quy tắc:** BR-02, BR-18, BR-19, BR-23, BR-24
 
 **Điều kiện trước:** người mượn đã có trong danh sách người mượn và nhận được link riêng.
 
 **Luồng chính:**
 1. Người mượn mở link trên điện thoại.
 2. Người mượn chọn sản phẩm (chỉ hàng đang có trong kho), số lượng, mục đích, ngày trả.
-3. Hệ thống kiểm tra tồn và giới hạn; gửi yêu cầu tới PIC chính của shop.
-4. PIC chính duyệt.
+3. Hệ thống kiểm tra tồn và giới hạn; gửi yêu cầu tới kho của shop chứa sản phẩm.
+4. Một tài khoản nội bộ xem được kho đó duyệt: Super Admin, Quản kho, PIC chính hoặc PIC phụ (BR-24).
 5. PIC phụ soạn hàng, quét tem, bàn giao; người mượn ký nhận trên link; chụp ảnh / biên bản.
 6. Hệ thống ghi khoản mượn "Đang mượn", hạn trả; nhắc trước hạn qua điện thoại / Zalo.
 7. Người mượn trả hàng; PIC phụ quét tem, ghi tình trạng, ảnh / biên bản lúc trả.
@@ -1009,7 +1009,7 @@ flowchart TD
   A[KOL mở link] --> B[Chọn sản phẩm, số lượng, ngày trả]
   B --> C{Trong tồn kho và giới hạn?}
   C -- Không --> B
-  C -- Có --> D[Gửi PIC chính của shop]
+  C -- Có --> D[Gửi tới kho của shop]
   D --> E{Duyệt?}
   E -- Từ chối --> F[KOL thấy lý do]
   E -- Duyệt --> G[Soạn, quét, bàn giao, ký nhận]
@@ -1040,7 +1040,7 @@ flowchart TD
 
 ## UC-09 · Xử lý hàng cận date và lưu kho quá hạn
 
-**Tác nhân:** Hệ thống, Quản kho, PIC chính, PIC phụ · **Yêu cầu liên quan:** FR-35 → FR-37 · **Quy tắc:** BR-12, BR-17
+**Tác nhân:** Hệ thống, Quản kho, PIC chính, PIC phụ · **Yêu cầu liên quan:** FR-35 → FR-37 · **Quy tắc:** BR-01, BR-12, BR-17
 
 **Luồng chính:**
 1. Mỗi ngày, hệ thống tìm hàng cận date (HSD còn ≤ 90 ngày) và hàng lưu kho quá 3 tháng.
@@ -1060,7 +1060,7 @@ flowchart TD
 
 ## UC-10 · Kiểm kê (Could)
 
-**Tác nhân:** PIC chính, PIC phụ, Quản kho · **Yêu cầu liên quan:** FR-43
+**Tác nhân:** PIC chính, PIC phụ, Quản kho · **Yêu cầu liên quan:** FR-43 · **Quy tắc:** BR-22
 
 **Luồng chính:**
 1. Mở đợt kiểm kê cho một kho.
@@ -1820,17 +1820,17 @@ Ma trận giúp kiểm tra: mỗi ca sử dụng được hiện thực bằng y
 
 | Ca sử dụng | Yêu cầu chức năng | Quy tắc nghiệp vụ | Màn hình | Điểm chờ chốt |
 |---|---|---|---|---|
-| UC-01 Thiết lập ban đầu | FR-04, FR-05, FR-06, FR-07, FR-08, FR-09 | BR-03, BR-04, BR-05, BR-06, BR-07 | SCR-A02, SCR-A03, SCR-A04 | ISS-14 |
-| UC-02 Nhập file shop + PIC + deal list | FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16 | BR-08, BR-09, BR-10, BR-11, BR-27, BR-28 | SCR-A05, SCR-A06, SCR-A07, SCR-A08 | ISS-01, ISS-02, ISS-05 |
-| UC-03 Nhận hàng và nhập kho | FR-17, FR-18, FR-19, FR-20, FR-21 | BR-13, BR-14, BR-15, BR-16, BR-29, BR-32, BR-33 | SCR-S02, SCR-S03, SCR-S06 | ISS-03, ISS-04, ISS-20 |
-| UC-04 Xuất đi Live Mega, xử lý sau live | FR-22, FR-23, FR-24, FR-25, FR-34 | BR-20, BR-22, BR-23, BR-26, BR-29, BR-30, BR-33 | SCR-S07, SCR-S08, SCR-S10, SCR-S14 | ISS-06, ISS-07, ISS-08, ISS-09 |
-| UC-05 Xuất đi Live Daily, chuyển studio | FR-22, FR-23, FR-24, FR-25, FR-26 | BR-20, BR-22 | SCR-S07, SCR-S08 | ISS-07, ISS-08 |
+| UC-01 Thiết lập ban đầu | FR-04, FR-05, FR-06, FR-07, FR-08, FR-09 | BR-03, BR-04, BR-05, BR-06, BR-07, BR-17, BR-18, BR-19, BR-21, BR-27 | SCR-A02, SCR-A03, SCR-A04 | ISS-14 (đã chốt) |
+| UC-02 Nhập file shop + PIC + deal list | FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16 | BR-01, BR-04, BR-08, BR-09, BR-10, BR-11, BR-12, BR-21, BR-27, BR-28 | SCR-A05, SCR-A06, SCR-A07, SCR-A08, SCR-S05 | ISS-01 (đã chốt), ISS-02, ISS-05 |
+| UC-03 Nhận hàng và nhập kho | FR-17, FR-18, FR-19, FR-20, FR-21 | BR-07, BR-13, BR-14, BR-15, BR-16, BR-29, BR-32, BR-33 | SCR-S02, SCR-S03, SCR-S06 | ISS-03, ISS-04, ISS-20 |
+| UC-04 Xuất đi Live Mega, xử lý sau live | FR-22, FR-23, FR-24, FR-25, FR-34 | BR-05, BR-13, BR-20, BR-22, BR-23, BR-26, BR-29, BR-30, BR-33 | SCR-S07, SCR-S08, SCR-S10, SCR-S14 | ISS-06, ISS-07, ISS-08, ISS-09 |
+| UC-05 Xuất đi Live Daily, chuyển studio | FR-22, FR-23, FR-24, FR-25, FR-26 | BR-05, BR-13, BR-20, BR-22 | SCR-S07, SCR-S08 | ISS-07, ISS-08 |
 | UC-06 Xuất cho Event / Minigame | FR-27, FR-34 | BR-20, BR-23, BR-25, BR-31 | SCR-S07, SCR-S10, SCR-S14 | ISS-10 (đã chốt), ISS-18 |
-| UC-07 Cho KOL mượn hàng | FR-28, FR-29, FR-30, FR-31, FR-32, FR-33 | BR-18, BR-19, BR-23, BR-24 | SCR-S09, SCR-S11, SCR-K01, SCR-K02 | ISS-11, ISS-12 |
+| UC-07 Cho KOL mượn hàng | FR-28, FR-29, FR-30, FR-31, FR-32, FR-33 | BR-02, BR-18, BR-19, BR-23, BR-24 | SCR-S09, SCR-S11, SCR-K01, SCR-K02 | ISS-11, ISS-12, ISS-17 |
 | UC-08 Trả hàng về brand | FR-34, FR-37 | BR-12, BR-23, BR-25 | SCR-S10, SCR-S14 | ISS-06, ISS-18, ISS-19, ISS-21 |
-| UC-09 Hàng cận date, lưu kho quá hạn | FR-35, FR-36, FR-37 | BR-12, BR-17 | SCR-S01, SCR-A01 | ISS-14, ISS-15 |
+| UC-09 Hàng cận date, lưu kho quá hạn | FR-35, FR-36, FR-37 | BR-01, BR-12, BR-17 | SCR-S01, SCR-A01 | ISS-14 (đã chốt), ISS-15 |
 | UC-10 Kiểm kê | FR-43 | BR-22 | SCR-S12 | ISS-16 |
-| Dùng chung (mọi ca) | FR-01, FR-02, FR-03, FR-38, FR-39, FR-40, FR-41, FR-42, FR-44, FR-45 | BR-01, BR-02, BR-21, BR-30 | SCR-01, SCR-A09, SCR-A10, SCR-S04, SCR-S13 | ISS-13 |
+| Dùng chung (mọi ca) | FR-01, FR-02, FR-03, FR-38, FR-39, FR-40, FR-41, FR-42, FR-44, FR-45 | BR-01, BR-02, BR-21, BR-22, BR-30, BR-33 | SCR-01, SCR-A01, SCR-A09, SCR-A10, SCR-S01, SCR-S04, SCR-S13 | ISS-13 |
 
 ## 9.2. Yêu cầu → Báo cáo, thông báo, phi chức năng
 
@@ -1839,7 +1839,7 @@ Ma trận giúp kiểm tra: mỗi ca sử dụng được hiện thực bằng y
 | FR-01 → FR-04 (đăng nhập, tài khoản) | | | NFR-01, NFR-02, NFR-03 |
 | FR-10 → FR-13 (nhập file) | RPT-06 | NOTI-10 | NFR-05, NFR-07 |
 | FR-17 → FR-19 (gán thẻ, nhận hàng) | RPT-01 | | NFR-05, NFR-08, NFR-09, NFR-13 |
-| FR-21 (tồn kho lưu trữ) | RPT-01 | NOTI-09 | |
+| FR-21 (tồn kho lưu trữ) | RPT-01 | | |
 | FR-22 → FR-26 (xuất live) | RPT-05, RPT-06 | NOTI-04, NOTI-06, NOTI-11 | NFR-08 |
 | FR-28 → FR-33 (cho mượn) | RPT-04 | NOTI-05, NOTI-06, NOTI-07, NOTI-08 | NFR-04, NFR-10, NFR-14 |
 | FR-34, FR-37 (gửi hàng, trả brand) | RPT-03 | | |
@@ -1852,7 +1852,7 @@ Ma trận giúp kiểm tra: mỗi ca sử dụng được hiện thực bằng y
 ## 9.3. Kiểm tra độ phủ
 
 - 45 / 45 yêu cầu chức năng có ít nhất một ca sử dụng hoặc nhóm "Dùng chung".
-- 32 / 32 quy tắc nghiệp vụ được gắn với ít nhất một ca sử dụng.
+- 33 / 33 quy tắc nghiệp vụ được gắn với ít nhất một ca sử dụng.
 - Mọi màn hình trong mục 6 đều xuất hiện trong ma trận.
 
 

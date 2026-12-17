@@ -138,6 +138,9 @@ sequenceDiagram
 - Sau đó hỏi git: "so với commit gần nhất, file nào thật sự khác nội dung?". Khác biệt chỉ do
   kiểu xuống dòng (Windows CRLF và LF) bị bỏ qua, nên không có "thay đổi giả".
 - Tài liệu (`.md`) sửa trực tiếp trong repo `Kho-BK-HUB` cũng được git phát hiện như vậy.
+- **Hướng dẫn sử dụng** cũng tự đồng bộ: bài `.md` hoặc ảnh trong `docs/huong-dan/` đổi thì PDF được dựng lại và
+  chép sang thư mục `Huong-dan-su-dung` trên máy. Ngược lại, PDF mới hoặc mới sửa trong `Huong-dan-su-dung` được chép vào repo.
+  Nội dung nên sửa ở bài `.md`, vì lần dựng sau sẽ ghi đè PDF. Script không tự xoá file nào.
 - Không có gì đổi thì dừng ngay, mất khoảng 3 giây.
 
 ### Bước 2. Test (chi tiết ở [mục 5](#5-test-những-gì))

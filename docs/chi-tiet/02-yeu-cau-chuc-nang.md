@@ -373,7 +373,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 - Khi không có sản phẩm nào, trang ghi rõ lý do (ví dụ "Hiện chưa có hàng sẵn sàng cho mượn") thay vì để trống.
 - Người mượn chọn sản phẩm, số lượng, mục đích, ngày trả (mặc định theo cấu hình).
 - Khi vượt tồn kho hoặc vượt giới hạn số món / số ngày, hệ thống báo và không cho gửi.
-- Yêu cầu tự gửi tới PIC chính của shop chứa sản phẩm.
+- Yêu cầu tự gửi tới kho của shop chứa sản phẩm (BR-24).
 - Tab "Phiếu của tôi" hiện các yêu cầu và trạng thái; huỷ được yêu cầu chưa bàn giao.
 
 ### FR-30 · Duyệt yêu cầu mượn (Must)
