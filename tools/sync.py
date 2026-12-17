@@ -10,14 +10,13 @@ Cách chạy:
 Xem giải thích đầy đủ ở docs/harness/README.md.
 """
 import argparse, datetime, functools, http.server, json, os, re, shutil
-import socket, subprocess, sys, threading, time, urllib.request
+import socket, subprocess, sys, threading, time
 from pathlib import Path
 
 # ----------------------------------------------------------------- cấu hình
-HUB = Path(__file__).resolve().parent.parent                       # repo Kho-BK-HUB (tài liệu + bản sao prototype)
-PROTO = HUB.parent / 'kho-bk-prototype'                             # repo công khai, chạy GitHub Pages
+HUB = Path(__file__).resolve().parent.parent                       # repo Kho-BK-HUB (tài liệu + prototype)
+PROTO = HUB / 'prototype'                                           # nơi lưu prototype trong repo
 SRC = Path(os.environ.get('KHOBK_SRC', r'D:/Downloads/DLH/Kho BK'))  # thư mục đang sửa prototype
-PAGES_URL = 'https://anhdao22520204.github.io/kho-bk-prototype/'
 TRAILER = 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 # Menu trái bản desktop phải có đủ các mục này (trang nào có mục Tồn kho thì là menu desktop)
 MENU_CORE = ['brand.html', 'san-pham-chi-tiet.html', 'the-rfid-chi-tiet.html',
@@ -55,13 +54,12 @@ def same_text(a, b):
 
 
 def copy_prototype():
-    """Chép file prototype nào khác bản trong 2 repo. Trả về danh sách tên file đã chép."""
+    """Chép file prototype nào khác bản trong repo. Trả về danh sách tên file đã chép."""
     copied = set()
     for f in proto_files():
-        for dst_dir in (PROTO, HUB / 'prototype'):
-            dst = dst_dir / f.name
-            if not dst.exists() or same_text(f, dst) is False:
-                shutil.copy2(f, dst); copied.add(f.name)
+        dst = PROTO / f.name
+        if not dst.exists() or same_text(f, dst) is False:
+            shutil.copy2(f, dst); copied.add(f.name)
     return sorted(copied)
 
 
@@ -178,30 +176,12 @@ def commit_push(repo, files):
     return run(['git', 'log', '--oneline', '-1'], cwd=repo).strip()
 
 
-def verify_pages(files, wait=180):
-    """Đợi GitHub Pages phục vụ đúng bản mới của các file vừa đẩy."""
-    pending = {f for f in files if f.endswith('.html')}
-    deadline = time.time() + wait
-    while pending and time.time() < deadline:
-        for f in sorted(pending):
-            try:
-                url = f'{PAGES_URL}{f}?v={int(time.time())}'
-                body = urllib.request.urlopen(urllib.request.Request(url, headers={'Cache-Control': 'no-cache'}), timeout=20).read()
-                if body.replace(b'\r\n', b'\n') == (SRC / f).read_bytes().replace(b'\r\n', b'\n'):
-                    pending.discard(f)
-            except Exception:
-                pass
-        if pending:
-            time.sleep(15)
-    return sorted(pending)
-
-
 # ------------------------------------------------------------- điều phối
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--hook', action='store_true')
     ap.add_argument('--check', action='store_true', help='chỉ test, không đẩy')
-    ap.add_argument('--no-pages', action='store_true', help='không đợi GitHub Pages')
+    ap.add_argument('--no-pages', action='store_true', help=argparse.SUPPRESS)   # cờ cũ, staging/run.py còn truyền; không làm gì
     ap.add_argument('--no-staging', action='store_true', help='không gọi harness test staging sau khi đẩy')
     a = ap.parse_args()
 
@@ -229,12 +209,13 @@ def main():
 def work(a, hook_input):
     t0 = time.time()
     copy_prototype()
-    proto_changed = [f for f in git_changed(PROTO)]
     hub_changed = git_changed(HUB)
     if rebuild_reports(hub_changed):           # ghép trước khi test để kiểm cả link trong bản gộp
         hub_changed = git_changed(HUB)
+    proto_changed = [f[len('prototype/'):] for f in hub_changed if f.startswith('prototype/')]
+    doc_changed = [f for f in hub_changed if not f.startswith('prototype/')]
     md_changed = [f for f in hub_changed if f.endswith('.md')]
-    if not proto_changed and not hub_changed:
+    if not hub_changed:
         return finish(a, hook_input, 'clean', 'Không có thay đổi nào cần đồng bộ.')
 
     # Chỉ test trang đã đổi. Nếu file dùng chung (xlsx-mini.js) đổi thì test các trang dùng nó.
@@ -256,7 +237,7 @@ def work(a, hook_input):
     errs += test_markdown(md_changed)
 
     report = [f'Đã đổi trong prototype: {", ".join(proto_changed) or "không"}',
-              f'Đã đổi trong tài liệu: {", ".join(hub_changed) or "không"}',
+              f'Đã đổi trong tài liệu: {", ".join(doc_changed) or "không"}',
               f'Đã test {len(pages)} trang: {", ".join(pages) or "không có"}'
               + (f'; {len(md_changed)} file tài liệu' if md_changed else '')]
     if errs:
@@ -266,20 +247,13 @@ def work(a, hook_input):
         report.append('ĐẠT. Chế độ --check nên không đẩy.')
         return finish(a, hook_input, 'ok', '\n'.join(report))
 
-    hub_files = git_changed(HUB)
-    c1 = commit_push(PROTO, proto_changed)
-    c2 = commit_push(HUB, hub_files)
-    report.append('Đã đẩy: ' + '; '.join(x for x in [c1 and f'kho-bk-prototype {c1}', c2 and f'Kho-BK-HUB {c2}'] if x))
+    report.append(f'Đã đẩy: Kho-BK-HUB {commit_push(HUB, proto_changed + doc_changed)}')
 
     if proto_changed:
         build = SRC / 'artifact-build' / 'build_artifact.py'
         if build.exists():
             run([sys.executable, str(build), str(SRC)], check=False)
             report.append('Đã dựng lại bản Artifact trên máy (bản công khai chưa cập nhật: Claude đăng luôn, không cần hỏi).')
-        if not a.no_pages and c1:
-            late = verify_pages(proto_changed)
-            report.append('GitHub Pages đã có bản mới.' if not late else
-                          f'GitHub Pages chưa cập nhật sau 3 phút: {", ".join(late)} (thường tự lên sau ít phút).')
     report.append(f'Xong trong {time.time() - t0:.0f} giây.')
     return finish(a, hook_input, 'ok', '\n'.join(report))
 

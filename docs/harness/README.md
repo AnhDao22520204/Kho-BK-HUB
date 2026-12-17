@@ -48,13 +48,12 @@ giống hệt nhau mỗi lần, không cần ai nhắc.
 
 ## 2. Vì sao dự án cần harness
 
-Trước khi có harness, mỗi lần sửa prototype hoặc tài liệu, phải làm tay 5 việc:
+Trước khi có harness, mỗi lần sửa prototype hoặc tài liệu, phải làm tay 4 việc:
 
-1. Chép file đã sửa sang 2 repo GitHub (`kho-bk-prototype` và `Kho-BK-HUB`).
+1. Chép file đã sửa sang repo GitHub `Kho-BK-HUB`.
 2. Mở từng trang xem có hỏng không.
 3. Ghép lại 2 bản tài liệu gộp nếu tài liệu đổi.
 4. Commit và push.
-5. Mở GitHub Pages xem bản mới đã lên chưa.
 
 Làm tay thì dễ quên bước (đã từng có lúc GitHub chậm 5 ngày so với bản đang sửa), dễ đẩy nhầm
 trang lỗi, và nếu nhờ Claude tự mở từng trang ra xem thì **tốn nhiều token**.
@@ -81,26 +80,20 @@ flowchart TD
     G --> H[Claude đọc lỗi, sửa,<br/>rồi harness chạy lại]
     H --> C
     F -- Có --> I[Bước 3: Ghép lại bản gộp<br/>nếu tài liệu đổi]
-    I --> J[Bước 4: Commit + push<br/>2 repo GitHub]
-    J --> K[Bước 5: Đợi GitHub Pages<br/>có bản mới]
-    K --> L[Dựng lại Artifact trên máy<br/>bản công khai: Claude đăng luôn]
+    I --> J[Bước 4: Commit + push<br/>repo Kho-BK-HUB]
+    J --> L[Bước 5: Dựng lại Artifact trên máy<br/>bản công khai: Claude đăng luôn]
     L --> M[Báo kết quả ĐẠT]
 ```
 
-Ba nơi chứa file và đường đi của chúng:
+Hai nơi chứa file và đường đi của chúng:
 
 ```mermaid
 flowchart LR
     SRC["Thư mục làm việc<br/>D:/Downloads/DLH/Kho BK<br/>(nơi Claude sửa prototype)"]
-    PROTO["Repo kho-bk-prototype<br/>(công khai, có GitHub Pages)"]
-    HUB["Repo Kho-BK-HUB<br/>(tài liệu + bản sao prototype<br/>+ chính harness)"]
+    HUB["Repo Kho-BK-HUB<br/>(tài liệu + prototype<br/>+ chính harness)"]
     GH[(GitHub)]
-    PAGES["GitHub Pages<br/>anhdao22520204.github.io/kho-bk-prototype"]
-    SRC -- "chép file .html, .js đã đổi" --> PROTO
-    SRC -- "chép vào thư mục prototype/" --> HUB
-    PROTO -- push --> GH
+    SRC -- "chép file .html, .js đã đổi<br/>vào thư mục prototype/" --> HUB
     HUB -- push --> GH
-    GH --> PAGES
 ```
 
 ## 4. Quy trình từng bước
@@ -127,7 +120,7 @@ sequenceDiagram
     CC->>H: Hook Stop: chạy sync.py --hook
     H->>H: Tìm file đổi, test
     alt Test đạt
-        H->>G: Commit + push 2 repo
+        H->>G: Commit + push
         H-->>CC: Thông báo "ĐẠT" (hiện cho bạn)
     else Test lỗi
         H-->>CC: Mã thoát 2 + danh sách lỗi
@@ -140,7 +133,7 @@ sequenceDiagram
 
 ### Bước 1. Tìm file đã đổi
 
-- Script so từng file `.html` và `xlsx-mini.js` trong thư mục làm việc với bản trong 2 repo.
+- Script so từng file `.html` và `xlsx-mini.js` trong thư mục làm việc với bản trong thư mục `prototype/` của repo.
   File nào khác thì chép sang.
 - Sau đó hỏi git: "so với commit gần nhất, file nào thật sự khác nội dung?". Khác biệt chỉ do
   kiểu xuống dòng (Windows CRLF và LF) bị bỏ qua, nên không có "thay đổi giả".
@@ -161,14 +154,12 @@ link trong bản gộp cũng được kiểm. Không sửa tay 2 file gộp: l�
 
 ### Bước 4. Commit và push
 
-Mỗi repo có thay đổi được commit với lời nhắn `Tự đồng bộ: <danh sách file>` rồi push lên nhánh
+Thay đổi được commit với lời nhắn `Tự đồng bộ: <danh sách file>` rồi push lên nhánh
 `main`. Trước khi push, script lấy bản mới nhất từ GitHub về (`pull --rebase`) để không đè lên
 thay đổi của người khác.
 
-### Bước 5. Kiểm tra GitHub Pages và Artifact
+### Bước 5. Dựng lại Artifact
 
-- Script tải lại từng trang vừa đẩy từ GitHub Pages, so với bản trên máy, đợi tối đa 3 phút.
-  Pages chậm hơn thì chỉ cảnh báo, không tính là lỗi.
 - Bản Artifact trên máy được dựng lại. Sau đó Claude đăng luôn lên **bản Artifact công khai**
   và cập nhật Syncore Hub, không hỏi lại (bạn đã đồng ý từ 15/12/2026). Xoá, đóng hoặc huỷ việc trên Hub thì vẫn hỏi.
 
@@ -291,9 +282,8 @@ Có 3 trường hợp. Các ví dụ dưới đây lấy từ lần chạy thử
 Đồng bộ GitHub: ĐẠT
 Đã đổi trong prototype: van-chuyen.html
 Đã test 2 trang: index.html, van-chuyen.html
-Đã đẩy: kho-bk-prototype 1a2b3c4 Tự đồng bộ: van-chuyen.html; Kho-BK-HUB 5d6e7f8 ...
+Đã đẩy: Kho-BK-HUB 5d6e7f8 Tự đồng bộ: van-chuyen.html
 Đã dựng lại bản Artifact trên máy (bản công khai chưa cập nhật: Claude đăng luôn, không cần hỏi).
-GitHub Pages đã có bản mới.
 ```
 
 **c) Không đạt** – không có gì lên GitHub. Claude nhận danh sách lỗi và phải sửa trước khi kết
@@ -323,8 +313,7 @@ python "D:/Downloads/DLH/Kho-BK-HUB/tools/sync.py" --check
 | Lệnh | Làm gì |
 |---|---|
 | `sync.py --check` | Chỉ tìm thay đổi và test, **không đẩy** |
-| `sync.py` | Test, đạt thì đẩy, đợi GitHub Pages |
-| `sync.py --no-pages` | Như trên nhưng không đợi GitHub Pages |
+| `sync.py` | Test, đạt thì đẩy |
 | `sync.py --hook` | Chế độ dành cho hook, bạn không cần dùng |
 
 Muốn **tạm tắt** tự đồng bộ: mở `D:/Downloads/DLH/Kho BK/.claude/settings.json`, xoá khối
@@ -351,7 +340,6 @@ GitHub không bao giờ có nửa bản tốt nửa bản lỗi.
 | Lỗi `push` bị từ chối | Mất mạng, hoặc hết phiên đăng nhập GitHub | Kiểm tra mạng; đăng nhập lại GitHub trên máy |
 | Lỗi mở trình duyệt | Thiếu Microsoft Edge hoặc thư viện Playwright | `pip install playwright` |
 | Hook không chạy | Claude Code chưa nạp cấu hình mới | Mở một phiên Claude Code mới trong thư mục dự án |
-| GitHub Pages "chưa cập nhật sau 3 phút" | GitHub Pages đôi khi chậm | Chỉ là cảnh báo, đợi thêm vài phút |
 
 ## 12. Thuật ngữ
 
@@ -365,7 +353,6 @@ GitHub không bao giờ có nửa bản tốt nửa bản lỗi.
 | Repo | Kho lưu mã nguồn trên GitHub, có lưu lịch sử mọi thay đổi |
 | Commit | Một lần lưu thay đổi vào repo, kèm lời nhắn |
 | Push | Gửi các commit từ máy lên GitHub |
-| GitHub Pages | Dịch vụ của GitHub biến repo thành trang web xem được |
 | Headless browser | Trình duyệt chạy ngầm, không hiện cửa sổ, do script điều khiển |
 | Token | Đơn vị tính chi phí khi Claude đọc, viết |
 | Artifact | Trang web do Claude đăng trên claude.ai để chia sẻ |
