@@ -12,7 +12,8 @@ GOC = Path(__file__).resolve().parents[2]
 MD = GOC / 'docs' / 'phan-tich'
 BAI = [('gan-the-3-truong-hop.md', 'bao-cao-gan-the.html', 'Phân tích trang Gắn thẻ'),
        ('san-pham.md', 'phan-tich-san-pham.html', 'Phân tích trang Sản phẩm và Chi tiết sản phẩm'),
-       ('don-vi.md', 'phan-tich-don-vi.html', 'Phân tích trang Đơn vị và Chi tiết đơn vị')]
+       ('don-vi.md', 'phan-tich-don-vi.html', 'Phân tích trang Đơn vị và Chi tiết đơn vị'),
+       ('lay-hang-tu-nhom.md', 'phan-tich-lay-hang.html', 'Phân tích lấy hàng từ nhóm')]
 SRC = GOC.parent / 'Kho BK'
 
 
@@ -34,7 +35,7 @@ def dung(md, ra, ten):
     h = re.sub(r'<p>(<figure>.*?</figure>)</p>', r'\1', h, flags=re.S)
     h = re.sub(r'(</h1>\s*)<p>', r'\1<p class="by">', h, count=1)
     css = re.search(r'<style>.*?</style>', (SRC / 'bao-cao-phan-tich.html').read_text(encoding='utf-8'), re.S).group(0)
-    css = css.replace('</style>', 'h3{font-size:15.5px;margin:24px 0 8px}figure{padding:8px}figure img{width:100%;height:auto;display:block;border-radius:10px}'
+    css = css.replace('</style>', 'h3{font-size:15.5px;margin:24px 0 8px}figure{padding:8px}figure img{max-width:100%;width:auto;height:auto;display:block;margin:0 auto;border-radius:10px}'
                       'table{min-width:620px}td:first-child{font-weight:500}\n</style>')
     (SRC / ra).write_text('<!DOCTYPE html>\n<html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>\n'
                   f'<title>{ten}</title>\n'

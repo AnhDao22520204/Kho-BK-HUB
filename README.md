@@ -140,6 +140,7 @@ Mỗi bản có nhiều chương nhỏ, và một file gộp để đọc liền
 - [Trang Gắn thẻ: Thẻ riêng, Thẻ chung, Không thẻ](docs/phan-tich/gan-the-3-truong-hop.md) (16/12/2026)
 - [Trang Sản phẩm và Chi tiết sản phẩm](docs/phan-tich/san-pham.md) (16/12/2026)
 - [Trang Đơn vị và Chi tiết đơn vị](docs/phan-tich/don-vi.md) (16/12/2026)
+- [Lấy hàng từ nhóm: xuất studio, chuyển và trả, mượn, vận chuyển, xuất kho](docs/phan-tich/lay-hang-tu-nhom.md) (17/12/2026)
 
 </details>
 
