@@ -45,6 +45,8 @@ Ngoài ra, mỗi kho có **một máy quét RFID cầm tay**. Máy gửi các m�
 
 ## 1.4. Vòng đời của một món hàng
 
+![Quy trình tổng quan kho BK](../../diagrams/flow/0-tong-quan.png)
+
 Một món hàng đi qua các bước chính sau:
 
 1. **Super Admin nhập danh sách** shop, người phụ trách và deal list của phiên live vào hệ thống.

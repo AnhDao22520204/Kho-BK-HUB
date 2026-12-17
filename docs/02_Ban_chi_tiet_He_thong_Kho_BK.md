@@ -766,6 +766,8 @@ Mỗi ca sử dụng mô tả một quy trình từ đầu đến cuối, gồm:
 
 Sơ đồ dưới mỗi ca sử dụng được vẽ bằng Mermaid, hiển thị trực tiếp trên GitHub. Sơ đồ đầy đủ theo từng vai trò nằm trong [diagrams/User_flow_Kho_BK.drawio](../diagrams/User_flow_Kho_BK.drawio) (mở bằng diagrams.net).
 
+![Quy trình tổng quan kho BK](../diagrams/flow/0-tong-quan.png)
+
 | Mã | Ca sử dụng | Tác nhân chính |
 |---|---|---|
 | UC-01 | Thiết lập ban đầu | Super Admin |
@@ -848,6 +850,8 @@ flowchart TD
 
 ## UC-03 · Nhận hàng và nhập kho
 
+![Flow 1: nhận hàng và nhập kho](../diagrams/flow/1-nhap-kho.png)
+
 **Tác nhân:** PIC phụ (hoặc PIC chính, Quản kho), máy quét · **Yêu cầu liên quan:** FR-17 → FR-21 · **Quy tắc:** BR-07, BR-13 → BR-16, BR-29, BR-32, BR-33
 
 **Điều kiện trước:** sản phẩm của phiên live đã được nhập (UC-02); kho có máy quét.
@@ -892,6 +896,8 @@ flowchart TD
 
 ## UC-04 · Xuất hàng đi Live Mega và xử lý sau live
 
+![Flow 2: xuất live và nhận lại](../diagrams/flow/2-xuat-live.png)
+
 **Tác nhân:** PIC phụ (tạo, soạn, xuất, nhận lại), PIC chính (duyệt) · **Yêu cầu liên quan:** FR-22 → FR-25, FR-34 · **Quy tắc:** BR-05, BR-13, BR-20, BR-22, BR-23, BR-26, BR-29, BR-30, BR-33
 
 **Điều kiện trước:** hàng của phiên live đã ở trạng thái Trong kho.
@@ -934,6 +940,8 @@ flowchart TD
 
 ## UC-05 · Xuất hàng đi Live Daily và chuyển studio
 
+Sơ đồ chung với Live Mega, xem UC-04.
+
 **Tác nhân:** PIC phụ, PIC chính · **Yêu cầu liên quan:** FR-22 → FR-26 · **Quy tắc:** BR-05, BR-13, BR-20, BR-22
 
 **Luồng chính:** bước 1–5 giống UC-04, mục đích là Live Daily (thường ở ST2, ST3).
@@ -974,6 +982,8 @@ flowchart TD
 ---
 
 ## UC-07 · Cho KOL mượn hàng
+
+![Flow 3: cho KOL mượn hàng](../diagrams/flow/3-cho-muon.png)
 
 **Tác nhân:** người mượn (KOL / KOC / host / team social), bất kỳ tài khoản nội bộ nào duyệt (Super Admin, Quản kho, PIC chính, PIC phụ) · **Yêu cầu liên quan:** FR-28 → FR-33 · **Quy tắc:** BR-02, BR-18, BR-19, BR-23, BR-24
 
@@ -1022,6 +1032,8 @@ flowchart TD
 
 ## UC-08 · Trả hàng về brand
 
+Sơ đồ chung với hàng cận date, xem UC-09.
+
 **Tác nhân:** PIC chính (quyết định), PIC phụ hoặc Quản kho (thực hiện) · **Yêu cầu liên quan:** FR-34, FR-37 · **Quy tắc:** BR-12, BR-23, BR-25
 
 **Luồng chính:**
@@ -1039,6 +1051,8 @@ flowchart TD
 ---
 
 ## UC-09 · Xử lý hàng cận date và lưu kho quá hạn
+
+![Flow 4: hàng cận date và trả brand](../diagrams/flow/4-can-date-tra-brand.png)
 
 **Tác nhân:** Hệ thống, Quản kho, PIC chính, PIC phụ · **Yêu cầu liên quan:** FR-35 → FR-37 · **Quy tắc:** BR-01, BR-12, BR-17
 

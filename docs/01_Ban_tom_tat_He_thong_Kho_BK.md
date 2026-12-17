@@ -86,6 +86,8 @@ Ngoài ra, mỗi kho có **một máy quét RFID cầm tay**. Máy gửi các m�
 
 ## 1.4. Vòng đời của một món hàng
 
+![Quy trình tổng quan kho BK](../diagrams/flow/0-tong-quan.png)
+
 Một món hàng đi qua các bước chính sau:
 
 1. **Super Admin nhập danh sách** shop, người phụ trách và deal list của phiên live vào hệ thống.
@@ -374,6 +376,8 @@ Kết quả: shop và sản phẩm hiện ra trên SampleFlow, đúng kho phụ 
 
 ## 5.3. Nhận hàng từ brand và nhập kho
 
+![Flow 1: nhận hàng và nhập kho](../diagrams/flow/1-nhap-kho.png)
+
 **Người thực hiện:** PIC phụ (hoặc PIC chính, Quản kho) của kho phụ trách shop.
 
 1. **Brand giao hàng** về tầng Trệt theo danh sách của phiên live.
@@ -398,6 +402,8 @@ Hệ thống ghi lại: người nhận, thời gian, ảnh, các thông tin đ�
 
 ## 5.4. Xuất hàng đi Live Mega
 
+![Flow 2: xuất live và nhận lại](../diagrams/flow/2-xuat-live.png)
+
 **Live Mega** là các phiên live lớn vào các ngày đôi (11.11, 12.12…), ngày đầu tháng, cuối tháng và ngày 15.
 
 **Người thực hiện:** PIC chính duyệt; PIC phụ hoặc Quản kho soạn và xuất hàng.
@@ -421,6 +427,8 @@ Quy định:
 ---
 
 ## 5.5. Xuất hàng đi Live Daily
+
+Sơ đồ chung với Live Mega, xem mục 5.4.
 
 **Live Daily** là các phiên live hằng ngày, thường ở ST2 và ST3.
 
@@ -453,7 +461,9 @@ Hàng cho event và minigame chủ yếu là **gift box** và **quà minigame** 
 
 ## 5.7. Cho KOL mượn hàng
 
-**Người thực hiện:** KOL (tạo yêu cầu); PIC chính của shop (duyệt); PIC phụ hoặc Quản kho (soạn, giao, nhận lại, đòi hàng).
+![Flow 3: cho KOL mượn hàng](../diagrams/flow/3-cho-muon.png)
+
+**Người thực hiện:** KOL (tạo yêu cầu); người của kho chứa sản phẩm, vai trò nào cũng được (duyệt); PIC phụ hoặc Quản kho (soạn, giao, nhận lại, đòi hàng).
 
 1. **KOL mở đường link mượn riêng** trên điện thoại. Link do kho gửi qua Zalo hoặc mã QR; không cần tài khoản.
 2. KOL **chọn sản phẩm, số lượng, mục đích** (ví dụ quay video TikTok) và **ngày trả**.
@@ -468,6 +478,8 @@ Hàng cho event và minigame chủ yếu là **gift box** và **quà minigame** 
 
 ## 5.8. Trả hàng về brand
 
+Sơ đồ chung với hàng cận date, xem mục 5.9.
+
 **Người thực hiện:** PIC chính quyết định; PIC phụ hoặc Quản kho soạn và gửi.
 
 1. Có lý do trả brand: brand yêu cầu nhận lại sau live, hoặc hàng cận date / lưu quá hạn mà sản phẩm được đánh dấu **cần trả brand** (xem 5.9).
@@ -479,6 +491,8 @@ Hàng cho event và minigame chủ yếu là **gift box** và **quà minigame** 
 ---
 
 ## 5.9. Xử lý hàng cận date và hàng lưu kho quá hạn
+
+![Flow 4: hàng cận date và trả brand](../diagrams/flow/4-can-date-tra-brand.png)
 
 **Người thực hiện:** Hệ thống (cảnh báo); Quản kho (báo PIC chính); PIC chính (quyết định).
 
