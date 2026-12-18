@@ -1,0 +1,162 @@
+# UAT cho app BK HUB trên điện thoại (bản nháp, chờ duyệt)
+
+[← Về bộ kịch bản kiểm thử](../README.md)
+
+**Trạng thái:** bản nháp ngày 18/12/2026. Chưa chạy bước nào. Duyệt xong mới bắt đầu test.
+
+**App thử:** bản 0.0.9-dev, nối vào web thử nghiệm (staging).
+**Người dùng:** Khang, PIC phụ Kho Lucky.
+
+## Vì sao không dùng luôn UAT của web
+
+Kết quả mong đợi thì giống, nên phần nghiệp vụ lấy lại từ web. Nhưng app có những chuyện mà web không có: quét nhiều thẻ một lúc, kho yếu sóng, tắt app giữa chừng. Vì vậy app có bộ riêng, ngắn hơn: 30 bước thay vì 133.
+
+## Ai test bước nào
+
+- **[Máy ảo]**: Claude tự làm trên điện thoại ảo, gõ mã thẻ bằng tay thay cho quét.
+- **[Chainway]**: cần người cầm máy quét thật, vì điện thoại ảo không có đầu đọc thẻ.
+
+Có 20 bước máy ảo và 10 bước cần máy Chainway.
+
+## Các màn đã xem
+
+Ngày 18/12 đã mở các màn chính bằng tài khoản Khang, chỉ xem, chưa lưu gì. App không bị thoát lần nào.
+
+![Sáu màn: Gắn thẻ, Tra thẻ, Xuất studio, Khoản mượn, Vận chuyển, Quét vào trang web](anh/cac-man.png)
+
+Đường đi để xuất studio trên app: **Tra thẻ → nhập hoặc quét mã → nhấn giữ để chọn món → ⋮ → Xuất · Mang ra studio**.
+
+![Form mang ra studio](anh/form-mang-ra-studio.png)
+
+---
+
+## Phần A. Việc kho hằng ngày (lấy lại từ UAT web)
+
+### A1. Nhận hàng, gắn thẻ
+
+**APP-01 [Máy ảo]** Vào Gắn thẻ, gõ 2 mã thẻ mới, chọn sản phẩm thử, bấm Gửi.
+Phải thấy: danh sách đủ 2 mã. Đăng ký xong, tồn kho tăng đúng 2.
+
+**APP-02 [Máy ảo]** Gõ một mã đã gắn cho món khác.
+Phải thấy: app báo thẻ này đã gắn với món nào, và không lưu đè.
+
+**APP-03 [Máy ảo]** Không chọn sản phẩm, xem app xử lý ra sao.
+Phải thấy: app nói rõ các thẻ đang chờ và cần làm gì tiếp, không báo là đã nhập kho.
+
+### A2. Tra thẻ
+
+**APP-04 [Máy ảo]** Gõ 1 mã đang trong kho và 1 mã lạ.
+Phải thấy: món trong kho hiện tên, trạng thái, PIC, shop. Mã lạ báo "Chưa gắn với sản phẩm nào".
+
+**APP-05 [Máy ảo]** Gõ mã của một món thuộc kho khác.
+Phải thấy: Khang không thao tác được trên món đó.
+
+### A3. Mang ra studio và mang về
+
+**APP-06 [Máy ảo]** Chọn 2 món, mang ra Stu 3.
+Phải thấy: tồn kho giảm 2, hai món nằm ở tab "Đang ở studio".
+
+**APP-07 [Máy ảo]** Không chọn vị trí studio mà bấm "Gửi ra studio".
+Phải thấy: app bắt chọn vị trí, không gửi.
+
+**APP-08 [Máy ảo]** Chọn 2 món, trong đó 1 món đang giữ cho phiếu mượn.
+Phải thấy: app chỉ rõ món nào bị giữ **trước khi** bấm gửi. Món còn lại vẫn gửi được.
+(Trên web, một món bị giữ làm cả lượt không gửi được, và bấm gửi xong mới báo.)
+
+**APP-09 [Máy ảo]** Chuyển 1 món từ Stu 3 sang Stu 1.
+Phải thấy: món hiện ở Stu 1, tồn kho không đổi.
+
+**APP-10 [Máy ảo]** Mang cả 2 món về kho.
+Phải thấy: tồn kho trở lại như trước APP-06.
+
+### A4. Cho mượn và nhận trả
+
+**APP-11 [Máy ảo]** Tạo lượt mượn cho người mượn thử, 1 món, hạn trả 3 ngày sau.
+Phải thấy: phiếu "Chờ duyệt".
+
+**APP-12 [Máy ảo]** Khang duyệt rồi bàn giao đúng món đó.
+Phải thấy: phiếu "Đang mượn", tồn kho giảm 1.
+
+**APP-13 [Máy ảo]** Nhận trả.
+Phải thấy: phiếu "Đã trả", tồn kho tăng lại 1.
+
+---
+
+## Phần B. Chuyện chỉ app mới có
+
+### B1. Quét thẻ thật
+
+**APP-14 [Chainway]** Để 20 món có thẻ lên bàn, quét liên tục một lượt.
+Phải thấy: đủ 20 mã. Thiếu 1 mã cũng là không đạt.
+
+**APP-15 [Chainway]** Quét lại đúng 20 món đó lần nữa.
+Phải thấy: vẫn 20 thẻ, không thành 40. Chỉ số "Lần đọc" tăng.
+
+**APP-16 [Chainway]** Để thêm 5 món khác cách khoảng 2 mét rồi quét 20 món trên bàn.
+Phải thấy: biết được máy có đọc nhầm món ở xa không, và người dùng bỏ món nhầm ra dễ không.
+
+**APP-17 [Chainway]** Dùng màn Tìm để tìm 1 món giấu trong kệ.
+Phải thấy: càng lại gần tín hiệu càng mạnh, tìm ra món.
+
+**APP-18 [Chainway]** Quét 1 thẻ lạ lẫn trong 10 món của kho.
+Phải thấy: thẻ lạ hiện riêng, 10 món kia vẫn dùng được bình thường.
+
+**APP-19 [Chainway]** Từ màn Xuất kho trên web, dùng "Quét vào trang web" để quét 5 món.
+Phải thấy: đủ 5 mã hiện trên web, đúng ô, không mất ký tự.
+
+### B2. Mất mạng và tắt app
+
+**APP-20 [Máy ảo]** Nhập 3 mã ở Gắn thẻ, tắt mạng, bấm Gửi.
+Phải thấy: app báo chưa gửi được. 3 mã vẫn còn.
+
+**APP-21 [Máy ảo]** Bật mạng lại.
+Phải thấy: gửi được đủ 3 mã, không bị gửi hai lần.
+
+**APP-22 [Máy ảo]** Đang nhập dở ở Gắn thẻ thì tắt hẳn app rồi mở lại.
+Phải thấy: vẫn đăng nhập, phần đang làm còn nguyên.
+
+**APP-23 [Chainway]** Quét ở góc kho sóng yếu nhất, rồi đi về chỗ có sóng.
+Phải thấy: các lần quét tự gửi lên, màn Quét báo "đã gửi tất cả lần quét".
+
+### B3. Tốc độ
+
+**APP-24 [Chainway]** Bấm giờ: lấy 10 món, quét, mang ra studio xong.
+Phải thấy: dưới 1 phút. Đây là mức đề xuất, cần bạn chốt.
+
+**APP-25 [Chainway]** Bấm giờ: quét và nhận về 10 món từ studio.
+Phải thấy: dưới 1 phút. Đây là mức đề xuất, cần bạn chốt.
+
+**APP-26 [Chainway]** Cho Khang dùng lần đầu, không ai chỉ, nhờ mang 3 món ra studio.
+Phải thấy: Khang tự làm được, không phải hỏi. Ghi lại chỗ bị khựng.
+
+---
+
+## Phần C. App và web phải khớp nhau
+
+**APP-27 [Máy ảo]** Sau APP-06, mở web xem tồn kho và trang Xuất studio.
+Phải thấy: web cũng giảm 2 và hiện đúng 2 món ở Stu 3.
+
+**APP-28 [Máy ảo]** Mở lịch sử của một món vừa mang ra bằng app.
+Phải thấy: ghi đúng người Khang, đúng giờ, đúng vị trí.
+
+**APP-29 [Máy ảo]** Mang 1 món về bằng web, rồi bấm tải lại trên app.
+Phải thấy: app không còn hiện món đó ở studio.
+
+**APP-30 [Máy ảo]** Trên app đang mở sẵn một món "Trong kho". Web mang món đó ra studio trước. App bấm mang ra tiếp.
+Phải thấy: app báo món đã ở studio, không ghi hai lần.
+
+---
+
+## Chỗ cần bạn cho ý kiến
+
+1. **PIC phụ có nên thấy mục "Vô hiệu hóa thẻ" không?** Mục này ở màn Công cụ, làm hỏng thẻ vĩnh viễn. Khang đang thấy nó. Chưa bấm vào nên chưa biết app có chặn theo quyền không. Bộ UAT này không test mục đó.
+2. **Mức 1 phút cho 10 món** ở APP-24 và APP-25 đã hợp lý chưa?
+3. **Tên app đang có hai kiểu:** biểu tượng ghi "BK HUB", menu và màn đăng nhập ghi "SampleFlow". Nên dùng một tên.
+
+## Dữ liệu sẽ ghi lên web thử nghiệm khi chạy
+
+- Chỉ dùng hàng và người mượn có tên bắt đầu bằng `TEST-AUTO`.
+- APP-01 và APP-21 tạo thêm 5 món thử, sẽ còn lại trên web.
+- Món mang ra studio hoặc cho mượn đều được mang về, trả lại.
+- Không gửi link cho người mượn, không tạo phiếu quá hạn, không tiêu hủy, không xuất kho.
+- Chạy xong có danh sách mọi thứ đã ghi để bạn xem lại.
