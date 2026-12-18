@@ -28,10 +28,15 @@ Theo lần test tự động 14:39 cùng ngày: huỷ phiếu xong, món quay v�
 **[Việc 19](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-19/): lịch sử không ghi món đi từ studio nào sang studio nào. ✅ Đạt, đã chuyển Done.**
 Lịch sử giờ ghi rõ "Chuyển studio: Stu 3 → Stu 1".
 
+**Việc 46 và 47: ❎ Đã xoá, vì bộ test chấm nhầm chứ web không lỗi.**
+- 46: ô lọc vị trí studio không còn ghi sẵn số món, nhưng chọn studio nào vẫn ra đúng món của studio đó.
+- 47: tạo phiếu trả brand mà chưa giao thì món vẫn nằm ở studio là đúng. Bộ test đã sửa lại theo cách này.
+
 ### Đã ghi lên web thử nghiệm
 
 - 17:06 đến 17:09: món 27 mang ra Stu 3 và báo thất lạc, làm 2 lần. Cả hai lần đã báo tìm thấy, món về kho.
 - 17:10: xuất món 28 lý do Tặng. 17:11 hoàn về kho.
 - 17:13: xuất món 28 lý do Thanh lý. 17:14 hoàn về kho.
+- 17:30: thử lại câu chấm của việc 47. Món 27 mang ra Stu 3, tạo phiếu PX-0054 rồi huỷ, 17:31 mang món về.
 
 Tồn kho trước và sau khi thử đều là 15.

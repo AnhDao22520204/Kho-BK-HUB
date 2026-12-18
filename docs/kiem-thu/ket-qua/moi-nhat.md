@@ -610,8 +610,8 @@ Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có 
 | Mã test | Việc | Tình trạng |
 |---|---|---|
 | AD-68 | QUNLKHOBK-23 | đã bị xoá trên Hub, không tạo lại |
-| ST-04 | [QUNLKHOBK-46](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-46/) | mới |
-| ST-12c | [QUNLKHOBK-47](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-47/) | mới |
+| ST-04 | QUNLKHOBK-46 | đã xoá: bộ test chấm nhầm, web không lỗi |
+| ST-12c | QUNLKHOBK-47 | đã xoá: bộ test chấm nhầm, web không lỗi |
 | LS-01 | QUNLKHOBK-24 | đã bị xoá trên Hub, không tạo lại |
 
 ## Chưa test

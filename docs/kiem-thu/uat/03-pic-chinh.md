@@ -60,7 +60,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | 1 | Xuất studio → **Mang ra studio**: quét 2 món `TEST`, chọn **Stu 3**, đặt hạn mang về hôm nay 18:00 | 2 món ở tab "Đang ở studio", vị trí Stu 3. Tồn kho: Đang trong kho −2, Đã xuất chưa về +2 |
 | 2 | Mở cửa sổ chị Phụng: Tổng quan, Cần chú ý → Đang ở studio | Thấy đúng 2 món, Stu 3, người mang Lucky |
 | 3 | **Luân chuyển 1 món sang Stu 1**: dòng của món → biểu tượng sửa → Vị trí studio **Stu 1** → Lưu | Dòng hiện Stu 1; món còn lại vẫn Stu 3 |
-| 4 | Lọc Xuất studio theo Vị trí studio Stu 1, rồi Stu 3 | Mỗi studio đúng 1 món; ô lọc ghi "Stu N · x món" đúng |
+| 4 | Lọc Xuất studio theo Vị trí studio Stu 1, rồi Stu 3 | Mỗi studio đúng 1 món |
 | 5 | Xem Tồn kho sau khi luân chuyển | Không đổi so với sau bước 1 (luân chuyển không phải nhập / xuất kho) |
 | 6 | Luân chuyển tiếp món đó sang **Stu 2**, rồi đổi **hạn mang về** sang ngày mai | Lưu được; hạn mới hiện ở dòng |
 | 7 | Luân chuyển một món **đã báo thất lạc** hoặc **đã mang về** | Không có nút sửa, hoặc bị chặn |

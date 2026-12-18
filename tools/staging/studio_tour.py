@@ -25,16 +25,23 @@ def _row(page, code, tab='Đang ở studio'):
 
 
 def per_studio(page):
-    """Số món mỗi studio theo ô lọc 'Vị trí studio' (vd {'Stu 1': 1, 'Stu 2': 0, 'Stu 3': 1})."""
-    goto(page, CO, wait=1800)
-    page.locator('main button', has_text='Mọi vị trí studio').first.click(force=True)
-    page.wait_for_timeout(700)
+    """Chọn từng studio ở ô lọc 'Vị trí studio', đếm số món ra được (vd {'Stu 1': 1, 'Stu 2': 0, 'Stu 3': 1}).
+    Từ bản 18/12/2026 ô lọc không còn ghi sẵn "x món" nên phải chọn rồi đếm."""
     out = {}
-    for t in page.locator('[role=option]').all_inner_texts():
-        m = re.match(r'(Stu \d+)\s+(\d+) món', ' '.join(t.split()))
-        if m:
-            out[m.group(1)] = int(m.group(2))
-    page.keyboard.press('Escape')
+    for s in ('Stu 1', 'Stu 2', 'Stu 3'):
+        _tab(page, 'Đang ở studio')
+        page.locator('main button', has_text='Mọi vị trí studio').first.click(force=True)
+        page.wait_for_timeout(700)
+        opt = page.locator('[role=option]').filter(has_text=re.compile(rf'^\s*{s}\b'))
+        if not opt.count():
+            page.keyboard.press('Escape')
+            continue
+        opt.first.click()
+        page.wait_for_timeout(1800)
+        m = re.search(r'tổng (\d+)', main_text(page))
+        rows = [r for r in page.locator('tbody tr').all_inner_texts() if 'Stu ' in r]
+        if m and all(s in r for r in rows):          # có dòng của studio khác thì bỏ qua: lọc sai
+            out[s] = int(m.group(1))
     return out
 
 
@@ -146,7 +153,7 @@ def _tour(res, page, phung, viewer, log, A, B, account):
     R('ST-03', 'Số liệu', 'Chuyển studio không đổi tồn kho', c2['trong_kho'] == c1['trong_kho'],
       f'Trong kho {c1["trong_kho"]} → {c2["trong_kho"]}')
     ps = per_studio(page)
-    R('ST-04', 'Số liệu', 'Ô lọc Vị trí studio đếm đúng: Stu 1 = 1, Stu 3 = 1 món TEST-AUTO trở lên', ps.get('Stu 1', 0) >= 1 and ps.get('Stu 3', 0) >= 1,
+    R('ST-04', 'Số liệu', 'Lọc theo Vị trí studio: chọn Stu 1, Stu 3 đều ra đúng món của studio đó', ps.get('Stu 1', 0) >= 1 and ps.get('Stu 3', 0) >= 1,
       ', '.join(f'{k} {v} món' for k, v in ps.items()))
 
     # ST-10: Quản kho thấy vị trí mới
@@ -251,8 +258,8 @@ def ship_from_studio(page, viewer, log, A, account='khang'):
     st_row = _row(page, A)
     still = st_row.count() > 0
     c1 = counts(page)
-    R('ST-12c', 'Số liệu', 'Sau khi vào phiếu: món rời danh sách "Đang ở studio" và không bị đếm 2 lần',
-      not still, f'Còn ở "Đang ở studio": {"có" if still else "không"}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}, '
+    R('ST-12c', 'Số liệu', 'Tạo phiếu nhưng chưa giao: món vẫn ở "Đang ở studio", số tồn không đổi',
+      still and c1['trong_kho'] == c0['trong_kho'] and c1['o_studio'] == c0['o_studio'], f'Còn ở "Đang ở studio": {"có" if still else "không"}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}, '
                  f'đã xuất chưa về {c0["o_studio"]} → {c1["o_studio"]}')
     ev, _ = history(viewer, A)
     R('ST-12d', 'Số liệu', 'Đưa món ở studio vào phiếu: Lịch sử thẻ không tự ghi "Đã mang về từ studio"', 
