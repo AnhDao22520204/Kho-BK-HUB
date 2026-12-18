@@ -9,7 +9,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 
 ## Kết quả UAT
 
-Đã rà hết **133** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **90** · Không đạt **13** · Cần xem **19** · Chưa làm **11**.
+Đã rà hết **133** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **91** · Không đạt **12** · Cần xem **19** · Chưa làm **11**.
 
 Đây là phần máy chạy thử trước. Người nghiệm thu của từng vai vẫn phải tự làm và ký. "Cần xem" là chỗ cần nhóm chốt hoặc cần người xem bằng mắt. "Chưa làm" có ghi lý do.
 
@@ -17,7 +17,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 |---|---|---|---|---|---|
 | Admin | 26 | 14 | 4 | 6 | 2 |
 | Quản kho | 27 | 17 | 1 | 8 | 1 |
-| PIC chính | 53 | 39 | 7 | 4 | 3 |
+| PIC chính | 53 | 40 | 6 | 4 | 3 |
 | PIC phụ | 27 | 20 | 1 | 1 | 5 |
 
 ### UAT Admin
@@ -130,7 +130,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | PC-03.14 | (Phiếu khác) Tạo rồi huỷ phiếu | ✅ Đạt | Sau khi huỷ, món ở studio | ST-13 (18/12 14:39) |
 | **[PC-04](../uat/03-pic-chinh.md)** | **Báo thất lạc ở studio và tìm thấy lại** | | | |
 | PC-04.1 | Mang 1 món `TEST` ra Stu 2 | ✅ Đạt | Món …00001E ở Stu 2 | UAT 15/12 15:51 |
-| PC-04.2 | Dòng của món → **Báo thất lạc**, ghi lý do | ❌ Không đạt | Món sang tab Thất lạc, số liệu đúng (Thất lạc 0 → 1, chưa về 3 → 2). Nhưng lý do gõ ở ô Ghi chú không được lưu: tab Thất lạc và trang của món đều không có<br>**Cách test:** Xuất studio, bấm sửa ở món đang ở Stu 2, gõ lý do vào ô Ghi chú, bấm Báo thất lạc › Xác nhận thất lạc. Mở tab Thất lạc và trang của món.<br>**Đúng ra:** Lý do được lưu và xem lại được. **Ví dụ:** gõ "quên ở bàn live" thì dòng Thất lạc phải hiện câu đó. | UAT 15/12 15:52 |
+| PC-04.2 | Dòng của món → **Báo thất lạc**, ghi lý do | ❌ Không đạt | Nút Báo thất lạc đã ra khỏi hộp sửa, hộp xác nhận mới không có ô ghi lý do. Muốn có lý do phải sửa Ghi chú, bấm Lưu rồi mới báo: khi đó tab Thất lạc hiện đúng ghi chú, nhưng trang của món vẫn không có<br>**Cách test:** Xuất studio, bấm sửa ở món đang ở Stu 2, gõ lý do vào ô Ghi chú, bấm Báo thất lạc › Xác nhận thất lạc. Mở tab Thất lạc và trang của món.<br>**Đúng ra:** Lý do được lưu và xem lại được. **Ví dụ:** gõ "quên ở bàn live" thì dòng Thất lạc phải hiện câu đó. | UAT 18/12 17:09 |
 | PC-04.3 | Chị Phụng xem Cần chú ý | ❌ Không đạt | Quản kho thấy món ở Cần chú ý, trạng thái Thất lạc. Nhưng dòng đó không ghi vị trí cuối Stu 2, không ghi ai báo; phải mở món ra xem Lịch sử thẻ mới biết<br>**Cách test:** Báo thất lạc một món đang ở Stu 2. Quản kho mở Cần chú ý › Đang mượn / thất lạc.<br>**Đúng ra:** Dòng đó ghi vị trí cuối là Stu 2 và tên người báo, để biết đi tìm ở đâu, hỏi ai. | UAT 15/12 15:52 |
 | PC-04.4 | Tra cứu EPC món đó → **Báo đã tìm thấy** | ✅ Đạt | Tìm thấy xong món ở trạng thái "Trong kho"; lịch sử: Đã tìm thấy → Kho Lucky / Đã báo thất lạc → Stu 2. Cần chốt: về kho hay về lại studio | UAT 15/12 15:53 |
 | **[PC-05](../uat/03-pic-chinh.md)** | **Cho mượn trọn vòng: yêu cầu → duyệt → bàn giao → trả** | | | |
@@ -152,7 +152,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | PC-07.1 | Chọn 1 món `TEST` sắp hết hạn → **Tiêu hủy**, ghi lý do | ✅ Đạt | Nút Xác nhận khoá | RK-03a, RK-03c (15/12 14:14) |
 | PC-07.2 | PIC phụ thử tiêu hủy | ✅ Đạt | Tiêu hủy được: trạng thái Đã tiêu hủy, trong kho 9 → 8 | RK-03b (15/12 14:14) |
 | PC-07.3 | Tìm lại món đã tiêu hủy | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness MÃ TẠO 534600000000000000000020 Event Đã rời kho · Thanh lý Kho Lucky LUCKY Khang – | RK-07, RK-08 (18/12 14:39) |
-| PC-07.4 | **Xuất kho** lý do Tặng / tiêu hao, rồi lý do Thanh lý | ❌ Không đạt | Đã tặng / tiêu hao (giao qua vận chuyển) — món xuất thẳng tại kho nhưng lịch sử ghi "giao qua vận chuyển"; Đã xuất kho (khác) — trạng thái đơn vị ghi "Thanh lý" nhưng lịch sử thẻ chỉ ghi "khác" | RK-01, RK-01b, RK-06, RK-06b (15/12 14:14) |
+| PC-07.4 | **Xuất kho** lý do Tặng / tiêu hao, rồi lý do Thanh lý | ✅ Đạt | Tặng: lịch sử ghi "Đã tặng / tiêu hao tại kho". Thanh lý: ghi "Đã xuất kho: Thanh lý". Cả hai lần tồn kho giảm 1, món rời kho | UAT 18/12 17:13 |
 | PC-07.5 | Xuất với lý do cần ghi chú mà để trống | ✅ Đạt | Khoá khi thiếu ghi chú: Xuất kho (lý do khác) | RK-02 (15/12 14:14) |
 | PC-07.6 | Món xuất nhầm: **Trả về kho** | ✅ Đạt | Món …000022: bấm Hoàn về kho, trạng thái Trong kho, tồn 7 → 8, lịch sử có dòng "Hoàn về kho → Kho Lucky". Chạy riêng lúc 14:15 | RK-04 (15/12 14:14) |
 | **[PC-08](../uat/03-pic-chinh.md)** | **Tồn kho, cảnh báo, kiểm kê cuối ngày** | | | |
@@ -333,6 +333,10 @@ Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại
 | 15/12 16:27:15 | khang | Sửa dòng xuất studio | Món 00001F: hạn mang về → 15/12/2026 | Mang về kho ở bước sau |
 | 15/12 16:27:46 | khang | Mang về từ studio | Món 00001F | (đây là bước hoàn tác) |
 | 15:16:00 | admin | Tạo link mượn | TEST-AUTO Người mượn kiểm thử (lúc dò màn hình, không gửi cho ai) | Đã thu hồi 16:11 |
+| 18/12 17:06 | lucky | Mang ra studio, báo thất lạc | Món 000027, Stu 3 | Đã báo tìm thấy 17:09 |
+| 18/12 17:09 | lucky | Mang ra studio, lưu ghi chú, báo thất lạc | Món 000027, Stu 3 | Đã báo tìm thấy ngay sau đó |
+| 18/12 17:10 | lucky | Xuất kho lý do Tặng / tiêu hao | Món 000028 | Đã hoàn về kho 17:11 |
+| 18/12 17:13 | lucky | Xuất kho lý do Thanh lý | Món 000028 | Đã hoàn về kho 17:14 |
 
 ## So với lần chạy trước
 

@@ -52,8 +52,8 @@
   },
   "PC-04.2": {
    "ok": false,
-   "note": "Món sang tab Thất lạc, số liệu đúng (Thất lạc 0 → 1, chưa về 3 → 2). Nhưng lý do gõ ở ô Ghi chú không được lưu: tab Thất lạc và trang của món đều không có",
-   "luc": "15/12 15:52"
+   "note": "Nút Báo thất lạc đã ra khỏi hộp sửa, hộp xác nhận mới không có ô ghi lý do. Muốn có lý do phải sửa Ghi chú, bấm Lưu rồi mới báo: khi đó tab Thất lạc hiện đúng ghi chú, nhưng trang của món vẫn không có",
+   "luc": "18/12 17:09"
   },
   "PC-03.7": {
    "ok": true,
@@ -234,6 +234,11 @@
    "ok": true,
    "note": "Món đang dùng mục này, sau khi đổi tên hiện: \"TEST-AUTO Mục đích đổi tên\"",
    "luc": "15/12 16:24"
+  },
+  "PC-07.4": {
+   "ok": true,
+   "note": "Tặng: lịch sử ghi \"Đã tặng / tiêu hao tại kho\". Thanh lý: ghi \"Đã xuất kho: Thanh lý\". Cả hai lần tồn kho giảm 1, món rời kho",
+   "luc": "18/12 17:13"
   }
  },
  "ghi": [
@@ -1111,6 +1116,34 @@
    "Tạo link mượn",
    "TEST-AUTO Người mượn kiểm thử (lúc dò màn hình, không gửi cho ai)",
    "Đã thu hồi 16:11"
+  ],
+  [
+   "18/12 17:06",
+   "lucky",
+   "Mang ra studio, báo thất lạc",
+   "Món 000027, Stu 3",
+   "Đã báo tìm thấy 17:09"
+  ],
+  [
+   "18/12 17:09",
+   "lucky",
+   "Mang ra studio, lưu ghi chú, báo thất lạc",
+   "Món 000027, Stu 3",
+   "Đã báo tìm thấy ngay sau đó"
+  ],
+  [
+   "18/12 17:10",
+   "lucky",
+   "Xuất kho lý do Tặng / tiêu hao",
+   "Món 000028",
+   "Đã hoàn về kho 17:11"
+  ],
+  [
+   "18/12 17:13",
+   "lucky",
+   "Xuất kho lý do Thanh lý",
+   "Món 000028",
+   "Đã hoàn về kho 17:14"
   ]
  ]
 }

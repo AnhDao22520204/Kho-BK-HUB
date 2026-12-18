@@ -16,6 +16,7 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 **Thêm:**
 - [UAT · nghiệm thu người dùng](uat/README.md): kịch bản nghiệp vụ trọn vẹn cho 4 tài khoản, có bản đồ **lịch sử lưu ở đâu, hiển thị ở đâu** và bảng ký nghiệm thu.
 - [UAT cho app trên điện thoại](app/README.md): 30 bước riêng cho app. [Kết quả 18/12/2026](app/ket-qua-2026-12-18.md): 15 đạt, 4 không đạt, 1 cần xem lại, 10 bước chưa làm.
+- [Kiểm lại các việc trên Hub](kiem-lai-viec-hub.md): dev sửa xong thì thử lại, đạt mới chuyển Done.
 - [Kết quả test tự động mới nhất](ket-qua/moi-nhat.md): do harness `tools/staging/run.py` chạy trên staging ([cách hoạt động](../harness/staging.md)).
 - Luân chuyển giữa các studio: mục [3b trong kịch bản PIC chính](03-pic-chinh.md#3b-luân-chuyển-giữa-các-studio) (ST-01 → ST-11).
 
