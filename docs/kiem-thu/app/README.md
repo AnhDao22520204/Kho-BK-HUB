@@ -1,8 +1,8 @@
-# UAT cho app BK HUB trên điện thoại (bản nháp, chờ duyệt)
+# UAT cho app BK HUB trên điện thoại
 
 [← Về bộ kịch bản kiểm thử](../README.md)
 
-**Trạng thái:** bản nháp ngày 18/12/2026. Chưa chạy bước nào. Duyệt xong mới bắt đầu test.
+**Trạng thái:** ngày 18/12/2026 đã chạy 20 bước máy ảo: 15 đạt, 4 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-18.md).
 
 **App thử:** bản 0.0.9-dev, nối vào web thử nghiệm (staging).
 **Người dùng:** Khang, PIC phụ Kho Lucky.
