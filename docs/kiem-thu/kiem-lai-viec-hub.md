@@ -19,8 +19,14 @@ Admin và Lucky mở trang đều không còn dòng này. Biểu đồ và bản
 - Còn thiếu: hộp "Báo 1 đơn vị thất lạc?" không có ô để ghi lý do.
 - Cách đang dùng được: bấm sửa, gõ "quên ở bàn live", bấm Lưu, rồi mới báo thất lạc. Tab Thất lạc hiện đúng câu đó, nhưng trang của món thì không.
 
-**[Việc 27](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-27/): thanh lý hàng, lịch sử chỉ ghi "khác". ✅ Đạt khi thử kèm.**
-Lịch sử giờ ghi "Đã xuất kho: Thanh lý". Trạng thái trên Hub chưa đổi.
+**[Việc 27](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-27/): thanh lý hàng, lịch sử chỉ ghi "khác". ✅ Đạt, đã chuyển Done.**
+Lịch sử giờ ghi "Đã xuất kho: Thanh lý".
+
+**[Việc 13](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-13/): huỷ phiếu trả brand thì món ở studio bị tính nhầm là đã về kho. ✅ Đạt, đã chuyển Done.**
+Theo lần test tự động 14:39 cùng ngày: huỷ phiếu xong, món quay về đúng Stu 3.
+
+**[Việc 19](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-19/): lịch sử không ghi món đi từ studio nào sang studio nào. ✅ Đạt, đã chuyển Done.**
+Lịch sử giờ ghi rõ "Chuyển studio: Stu 3 → Stu 1".
 
 ### Đã ghi lên web thử nghiệm
 
