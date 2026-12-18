@@ -14,7 +14,7 @@ Xuất món 28 với lý do Tặng / tiêu hao. Lịch sử thẻ ghi "Đã tặ
 **[Việc 30](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-30/): bỏ dòng "Trong 30 ngày qua" ở Chi tiết tồn kho. ✅ Đạt, đã chuyển Done.**
 Admin và Lucky mở trang đều không còn dòng này. Biểu đồ và bảng đối soát bên dưới vẫn đủ.
 
-**[Việc 35](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-35/): báo thất lạc bị mất lý do. ⚠️ Mới đạt một phần, vẫn để In Progress.**
+**[Việc 35](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-35/): báo thất lạc bị mất lý do. ⚠️ Đạt một phần. Trên Hub đã được chuyển Done.**
 - Đã đổi: nút Báo thất lạc không còn nằm trong hộp sửa, nên không còn chuyện gõ lý do rồi bị mất.
 - Còn thiếu: hộp "Báo 1 đơn vị thất lạc?" không có ô để ghi lý do.
 - Cách đang dùng được: bấm sửa, gõ "quên ở bàn live", bấm Lưu, rồi mới báo thất lạc. Tab Thất lạc hiện đúng câu đó, nhưng trang của món thì không.
