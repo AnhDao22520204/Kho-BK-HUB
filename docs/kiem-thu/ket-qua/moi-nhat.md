@@ -1,15 +1,15 @@
-# Kết quả test staging BK HUB · 21/12/2026 12:12
+# Kết quả test staging BK HUB · 21/12/2026 12:44
 
 - Bản build staging: `index-CfoobmX-.js`
 - Chế độ: chỉ xem + có ghi dữ liệu TEST-AUTO
-- Thời gian chạy: 2089 giây
-- Tổng: **171** trường hợp · Đạt **143** · Không đạt **4** · Cần xem **24**
+- Thời gian chạy: 1781 giây
+- Tổng: **169** trường hợp · Đạt **144** · Không đạt **2** · Cần xem **23**
 
 Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC, PP, ST) khớp các file kịch bản trong [docs/kiem-thu](../README.md); mã có dấu `*` là biến thể tự động của trường hợp cùng số.
 
 ## Kết quả UAT
 
-Đã rà hết **133** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **93** · Không đạt **10** · Cần xem **19** · Chưa làm **11**.
+Đã rà hết **133** bước trong [docs/kiem-thu/uat](../uat/README.md): Đạt **94** · Không đạt **9** · Cần xem **19** · Chưa làm **11**.
 
 Đây là phần máy chạy thử trước. Người nghiệm thu của từng vai vẫn phải tự làm và ký. "Cần xem" là chỗ cần nhóm chốt hoặc cần người xem bằng mắt. "Chưa làm" có ghi lý do.
 
@@ -17,7 +17,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 |---|---|---|---|---|---|
 | Admin | 26 | 15 | 3 | 6 | 2 |
 | Quản kho | 27 | 18 | 0 | 8 | 1 |
-| PIC chính | 53 | 40 | 6 | 4 | 3 |
+| PIC chính | 53 | 41 | 5 | 4 | 3 |
 | PIC phụ | 27 | 20 | 1 | 1 | 5 |
 
 ### UAT Admin
@@ -32,7 +32,7 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | AD-02.1 | Nhân sự: kiểm 4 vai đúng người (Phung Quản kho, Lucky PIC chính, Khang PIC phụ) | ✅ Đạt | Phung: Quản kho; LUCKY: PIC chính; Khang: PIC phụ | UAT 15/12 15:32 |
 | AD-02.2 | Tạo tài khoản `TEST`, gán PIC phụ Kho Lucky; đăng nhập thử | ⏳ Chưa làm | Tạo tài khoản mới rồi đăng nhập phải gõ mật khẩu. Harness không gõ mật khẩu, nên Admin làm tay |  |
 | AD-02.3 | Đổi vai sang PIC chính; khoá tài khoản | ⏳ Chưa làm | Cần tài khoản TEST ở bước 2. Không đổi vai, không khoá tài khoản của người đang dùng |  |
-| AD-02.4 | Đối chiếu bảng phân quyền trong [docs/tom-tat/03](../../tom-tat/03-vai-tro-va-phan-quyen.md) với kết quả tự động | ✅ Đạt | Bị chặn đúng ở: /panel/config, /panel/team, /panel/import, /panel/samples/exit-reasons | QK-03, PC-04, PC-05, PC-06, PP-02, PP-03, PP-04, PP-05, PP-07 (21/12 12:12) |
+| AD-02.4 | Đối chiếu bảng phân quyền trong [docs/tom-tat/03](../../tom-tat/03-vai-tro-va-phan-quyen.md) với kết quả tự động | ✅ Đạt | Bị chặn đúng ở: /panel/config, /panel/team, /panel/import, /panel/samples/exit-reasons | QK-03, PC-04, PC-05, PC-06, PP-02, PP-03, PP-04, PP-05, PP-07 (21/12 12:44) |
 | **[AD-03](../uat/01-admin.md)** | **Danh mục dùng chung** | | | |
 | AD-03.1 | Thương hiệu, Shop, Mục đích sử dụng, Tình trạng nhập hàng, Lý do xuất kho | ⚠️ Cần xem | Đủ mục ở cả 5 danh mục, chỉ thiếu lý do xuất "Chuyển kho", đang chờ chốt (ISS-19) | UAT 15/12 16:22 |
 | AD-03.2 | Bật "Bắt buộc ghi chú" cho tình trạng Hư hỏng | ✅ Đạt | Thử bằng mục "TEST-AUTO Tình trạng" bật Bắt buộc ghi chú: thiếu ghi chú thì không lưu được, báo: «TEST-AUTO Tình trạng» cần ghi chú | UAT 15/12 16:22 |
@@ -41,48 +41,48 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | AD-04.1 | Mốc cận date 90 ngày; lưu kho cam 90, đỏ 270 | ⚠️ Cần xem | Cận date 90, cam 90, đỏ 270 ngày: đúng recap 04/12. Chưa có mốc nhắc riêng 1 năm, cần chốt có làm không | UAT 15/12 15:48 |
 | AD-04.2 | Tạm hạ mốc lưu kho xuống 30 / 50 ngày | ✅ Đạt | Mốc 90 / 270: 0 món. Hạ 30 / 50: 3 món, đỏ [61, 61, 61] ngày, cam [] ngày. Đổi 30 / 70: đỏ [], cam [61, 61, 61]. Đã trả lại 90 / 270 | UAT 15/12 15:49 |
 | AD-04.3 | Mượn qua link: tối đa 5 mẫu, 30 ngày | ✅ Đạt | 31 ngày bị chặn, báo "Mượn tối đa 30 ngày". Tăng số lượng tới 5 thì nút "Thêm một" khoá, không lên 6 được. Góp ý: nên có câu báo vì sao dừng ở 5 | UAT 15/12 16:18 |
-| AD-04.4 | Vận chuyển: cài GHN / Viettel Post, khoá cài đặt máy chủ | ⚠️ Cần xem | Trang báo máy chủ chưa đặt khoá (APP_SECRET) nên chưa đặt xe được. Chờ đội phát triển cài | AD-39 (21/12 12:12) |
-| AD-04.5 | Mục đích sử dụng còn Minigame? Lý do xuất có Chuyển kho? | ⚠️ Cần xem | Minigame vẫn còn trong danh sách Mục đích sử dụng (ISS-20); Chưa có, trong khi bộ lọc ở trang Vận chuyển lại có (ISS-19) | AD-53, AD-59 (21/12 12:12) |
+| AD-04.4 | Vận chuyển: cài GHN / Viettel Post, khoá cài đặt máy chủ | ⚠️ Cần xem | Trang báo máy chủ chưa đặt khoá (APP_SECRET) nên chưa đặt xe được. Chờ đội phát triển cài | AD-39 (21/12 12:44) |
+| AD-04.5 | Mục đích sử dụng còn Minigame? Lý do xuất có Chuyển kho? | ⚠️ Cần xem | Minigame vẫn còn trong danh sách Mục đích sử dụng (ISS-20); Chưa có, trong khi bộ lọc ở trang Vận chuyển lại có (ISS-19) | AD-53, AD-59 (21/12 12:44) |
 | **[AD-05](../uat/01-admin.md)** | **Nhập dữ liệu shop, PIC, sản phẩm bằng file** | | | |
 | AD-05.1 | Nhập theo thứ tự Người dùng → Vị trí → Thương hiệu → Sản phẩm | ✅ Đạt | Đúng thứ tự 4 file. Kiểm tra file xong hiện bản xem trước, chưa ghi gì; bấm Nhập mới ghi (thử 1 thương hiệu TEST-AUTO, đã xoá) | UAT 15/12 15:51 |
-| AD-05.2 | File có 1 dòng lỗi | ✅ Đạt | Báo dòng 2 sai vai trò, dòng 3 sai email, "chưa nhập gì"; Nhân sự không có thêm ai | AD-66, AD-69 (21/12 12:12) |
-| AD-05.3 | Sản phẩm trùng mã canonical, thiếu mã canonical, thiếu PIC | ✅ Đạt | Để trống mã canonical vẫn nhập được: đúng (chốt lại 21/12/2026). Trùng mã canonical thì chặn và báo rõ dòng; bật ô Cập nhật thì ghi đè; chỉ trùng Item ID thì nhận 2 sản phẩm; thiếu PIC thì lấy PIC của shop | UAT 16/12 16:20 |
+| AD-05.2 | File có 1 dòng lỗi | ✅ Đạt | Báo dòng 2 sai vai trò, dòng 3 sai email, "chưa nhập gì"; Nhân sự không có thêm ai | AD-66, AD-69 (21/12 12:44) |
+| AD-05.3 | Sản phẩm trùng mã canonical, thiếu mã canonical, thiếu PIC | ✅ Đạt | Để trống mã canonical vẫn nhập được, trùng mã thì chặn và báo dòng (chốt lại 21/12/2026). để trống mã: đúng; khác mã: đúng; trùng trong file: đúng; trùng mã đã có: đúng; trùng, bật ô Cập nhật: đúng | UAT 21/12 12:13 |
 | **[AD-06](../uat/01-admin.md)** | **Theo dõi máy quét** | | | |
 | AD-06.1 | Lượt quét máy cầm tay (`/panel/scans`) | ⚠️ Cần xem | Trang mở được, có các lượt quét cũ (mới nhất 20/10). Chưa có lượt quét của buổi nghiệm thu vì bước đó cần máy cầm tay | UAT 15/12 15:44 |
 | AD-06.2 | Phiên live: thẻ chờ từ máy quét | ⚠️ Cần xem | Trang Phiên live mở được; Thẻ RFID ghi: không có thẻ nào đang chờ. Cần máy quét gửi thẻ thật mới thử được | UAT 15/12 15:44 |
 | **[AD-07](../uat/01-admin.md)** | **Truy vết: lịch sử đủ, đúng, đọc được** | | | |
-| AD-07.1 | Tra cứu EPC một món `TEST` → Lịch sử thẻ (H1) | ❌ Không đạt | Món 00002A: 10 dòng mới; thiếu: Cho mượn. Yêu cầu mượn theo sản phẩm; lúc bàn giao đã chọn một thẻ khác của cùng sản phẩm (xem PC-36*), nên dòng cho mượn nằm ở thẻ kia | LS-01 (21/12 12:12) |
-| AD-07.2 | Sửa một trường của đơn vị (vd Mã vận đơn nhận) → Lịch sử chỉnh sửa (H2) | ✅ Đạt | Lịch sử chỉnh sửa Admin 11:59 21 thg 12 Mã vận đơn – → TEST-AUTO-2112-1159 Trang 1/1 · tổng 1 | LS-04 (21/12 12:12) |
-| AD-07.3 | Nhật ký thao tác (H4): lọc người Khang, đối tượng `studio-checkouts`, `loans`, `shipments` | ✅ Đạt | studio-checkouts: 10 dòng, loans: 5 dòng, shipments: 10 dòng | LS-02, AD-78, AD-79 (21/12 12:12) |
-| AD-07.4 | Mở một dòng "update" trong nhật ký | ✅ Đạt | Xem ở mục Lịch sử chỉnh sửa của từng món | LS-03 (21/12 12:12) |
-| AD-07.5 | So H1, H3, H4 cho cùng một việc | ❌ Không đạt | Món 00002A: 10 dòng mới; thiếu: Cho mượn. Yêu cầu mượn theo sản phẩm; lúc bàn giao đã chọn một thẻ khác của cùng sản phẩm (xem PC-36*), nên dòng cho mượn nằm ở thẻ kia | LS-01, LS-02 (21/12 12:12) |
-| AD-07.6 | Hỏi "ai đã chuyển món này sang Stu 1, từ studio nào?" | ✅ Đạt | Có dòng luân chuyển | ST-06 (21/12 12:12) |
+| AD-07.1 | Tra cứu EPC một món `TEST` → Lịch sử thẻ (H1) | ❌ Không đạt | Món 00002D: 10 dòng mới; thiếu: Cho mượn. Yêu cầu mượn theo sản phẩm; lúc bàn giao đã chọn một thẻ khác của cùng sản phẩm (xem PC-36*), nên dòng cho mượn nằm ở thẻ kia | LS-01 (21/12 12:44) |
+| AD-07.2 | Sửa một trường của đơn vị (vd Mã vận đơn nhận) → Lịch sử chỉnh sửa (H2) | ✅ Đạt | Lịch sử chỉnh sửa Admin 12:35 21 thg 12 Mã vận đơn – → TEST-AUTO-2112-1235 Trang 1/1 · tổng 1 | LS-04 (21/12 12:44) |
+| AD-07.3 | Nhật ký thao tác (H4): lọc người Khang, đối tượng `studio-checkouts`, `loans`, `shipments` | ✅ Đạt | studio-checkouts: 10 dòng, loans: 5 dòng, shipments: 10 dòng | LS-02, AD-78, AD-79 (21/12 12:44) |
+| AD-07.4 | Mở một dòng "update" trong nhật ký | ✅ Đạt | Xem ở mục Lịch sử chỉnh sửa của từng món | LS-03 (21/12 12:44) |
+| AD-07.5 | So H1, H3, H4 cho cùng một việc | ❌ Không đạt | Món 00002D: 10 dòng mới; thiếu: Cho mượn. Yêu cầu mượn theo sản phẩm; lúc bàn giao đã chọn một thẻ khác của cùng sản phẩm (xem PC-36*), nên dòng cho mượn nằm ở thẻ kia | LS-01, LS-02 (21/12 12:44) |
+| AD-07.6 | Hỏi "ai đã chuyển món này sang Stu 1, từ studio nào?" | ✅ Đạt | Có dòng luân chuyển | ST-06 (21/12 12:44) |
 
 ### UAT Quản kho
 
 | Bước | Việc | Kết quả | Thấy gì | Nguồn |
 |---|---|---|---|---|
 | **[QK-01](../uat/02-quan-kho.md)** | **Đầu ngày: số liệu 3 kho đúng và khớp nhau** | | | |
-| QK-01.1 | Tổng quan: ghi Trong kho, Đang ở studio, Đang mượn, Đang vận chuyển, Sắp hết hạn, Lưu kho lâu | ✅ Đạt | Tổng quan › ô Tồn kho "… thẻ đang có trong kho" = 22; Tổng quan › khung Thẻ theo trạng thái › Trong kho = 22; Tồn kho › ô Đang trong kho = 22 | QK-08, QK-09 (21/12 12:12) |
-| QK-01.2 | So từng số với trang Tồn kho, Xuất studio, Khoản mượn, Vận chuyển | ⚠️ Cần xem | Cần chú ý 4 món; Xuất studio 2 món. Chỉ có ở Cần chú ý: …000121, …000142 (có thể là dữ liệu mẫu không có phiếu xuất) | QK-08, QK-09, QK-20, QK-23 (21/12 12:12) |
-| QK-01.3 | Lọc theo từng kho (Lucky, Min, Mit) | ⚠️ Cần xem | Thẻ RFID đã gán: Toàn kho 30, Lucky + Min + Mit = 23 + 1 + 2 = 26; Đang mượn: Toàn kho 3, Lucky + Min + Mit = 3 + 0 + 0 = 3; Trong kho: Toàn kho 22, Lucky + Min + Mit = 1; Trong kho 22 (cộng 3 kho 19); đã xuất chưa về 8 (cộng 5); thất lạc 0 (cộng 0). Phần lệch là món không thuộc kho nào, cần đối chiếu | QK-10, QK-39 (21/12 12:12) |
-| QK-01.4 | Đối soát tồn | ✅ Đạt | 0 + 38 + 213 − 225 − 4 = 22; trang ghi Tồn cuối 22 | QK-38 (21/12 12:12) |
+| QK-01.1 | Tổng quan: ghi Trong kho, Đang ở studio, Đang mượn, Đang vận chuyển, Sắp hết hạn, Lưu kho lâu | ✅ Đạt | Tổng quan › ô Tồn kho "… thẻ đang có trong kho" = 26; Tổng quan › khung Thẻ theo trạng thái › Trong kho = 26; Tồn kho › ô Đang trong kho = 26 | QK-08, QK-09 (21/12 12:44) |
+| QK-01.2 | So từng số với trang Tồn kho, Xuất studio, Khoản mượn, Vận chuyển | ⚠️ Cần xem | Cần chú ý 4 món; Xuất studio 2 món. Chỉ có ở Cần chú ý: …000121, …000142 (có thể là dữ liệu mẫu không có phiếu xuất) | QK-08, QK-09, QK-20, QK-23 (21/12 12:44) |
+| QK-01.3 | Lọc theo từng kho (Lucky, Min, Mit) | ⚠️ Cần xem | Thẻ RFID đã gán: Toàn kho 34, Lucky + Min + Mit = 27 + 1 + 2 = 30; Đang mượn: Toàn kho 3, Lucky + Min + Mit = 3 + 0 + 0 = 3; Trong kho: Toàn kho 26, Lucky + Min + Mit = 2; Trong kho 26 (cộng 3 kho 23); đã xuất chưa về 8 (cộng 5); thất lạc 0 (cộng 0). Phần lệch là món không thuộc kho nào, cần đối chiếu | QK-10, QK-39 (21/12 12:44) |
+| QK-01.4 | Đối soát tồn | ✅ Đạt | 0 + 43 + 221 − 234 − 4 = 26; trang ghi Tồn cuối 26 | QK-38 (21/12 12:44) |
 | **[QK-02](../uat/02-quan-kho.md)** | **Theo dõi hàng ra studio và luân chuyển giữa các studio** | | | |
-| QK-02.1 | Khi Lucky mang 2 món ra Stu 3 (UAT-PC-03 bước 1) | ✅ Đạt | Trang /head/studio-checkouts: thấy Stu 1 | ST-10 (21/12 12:12) |
-| QK-02.2 | Khi Lucky chuyển 1 món sang Stu 1 | ✅ Đạt | Trang /head/studio-checkouts: thấy Stu 1 | ST-10, ST-04 (21/12 12:12) |
-| QK-02.3 | Hỏi "món này đã qua những studio nào hôm nay?" | ✅ Đạt | Lịch sử thẻ có 4/4 chặng. Ghi nhận: mục Xuất studio chỉ hiện vị trí cuối: Xuất studio (2) Stu 2 | ST-06b (21/12 12:12) |
+| QK-02.1 | Khi Lucky mang 2 món ra Stu 3 (UAT-PC-03 bước 1) | ✅ Đạt | Trang /head/studio-checkouts: thấy Stu 1 | ST-10 (21/12 12:44) |
+| QK-02.2 | Khi Lucky chuyển 1 món sang Stu 1 | ✅ Đạt | Trang /head/studio-checkouts: thấy Stu 1 | ST-10, ST-04 (21/12 12:44) |
+| QK-02.3 | Hỏi "món này đã qua những studio nào hôm nay?" | ✅ Đạt | Lịch sử thẻ có 4/4 chặng. Ghi nhận: mục Xuất studio chỉ hiện vị trí cuối: Xuất studio (2) Stu 2 | ST-06b (21/12 12:44) |
 | QK-02.4 | Món quá hạn mang về | ⚠️ Cần xem | Chưa thử được vì không đặt được hạn đã qua (xem UAT-PC-03 bước 9). Đặt hạn ngày mai rồi xem lại vào hôm sau | UAT 15/12 16:27 |
 | **[QK-03](../uat/02-quan-kho.md)** | **Duyệt yêu cầu mượn** | | | |
 | QK-03.1 | Người mượn gửi yêu cầu qua link | ✅ Đạt | Gửi yêu cầu từ link được; Quản kho thấy phiếu Chờ duyệt và có thông báo ở chuông. Thu hồi link xong thì link báo không hợp lệ | UAT 15/12 16:18 |
-| QK-03.2 | Duyệt một phiếu, từ chối một phiếu (ghi lý do) | ✅ Đạt | Đã từ chối. Hộp thoại ghi "Từ chối yêu cầu mượn 5dd192a3-9468-…?": hiện mã UUID khó hiểu thay vì tên / mã phiếu | MF-01, MF-02, MF-03 (21/12 12:12) |
-| QK-03.3 | Phụng và Lucky cùng bấm duyệt một phiếu | ✅ Đạt | Trang của Lucky tự cập nhật sang "đã duyệt" khi chưa tải lại: không còn nút Duyệt để bấm lần hai; người duyệt: Phung | MF-04 (21/12 12:12) |
-| QK-03.4 | Phiếu đã quá hạn trả mà vẫn chờ duyệt | ⚠️ Cần xem | 2 phiếu đã qua hạn trả vẫn chờ duyệt, vẫn có nút Duyệt: Lotion Cân Bằng Ẩm & Hỗ Trợ Làm Dịu Da Snowy Region 160ml · . Đề xuất: không cho duyệt khi hạn trả đã qua | QK-26 (21/12 12:12) |
+| QK-03.2 | Duyệt một phiếu, từ chối một phiếu (ghi lý do) | ✅ Đạt | Đã từ chối. Hộp thoại ghi "Từ chối yêu cầu mượn 5dd192a3-9468-…?": hiện mã UUID khó hiểu thay vì tên / mã phiếu | MF-01, MF-02, MF-03 (21/12 12:44) |
+| QK-03.3 | Phụng và Lucky cùng bấm duyệt một phiếu | ✅ Đạt | Trang của Lucky tự cập nhật sang "đã duyệt" khi chưa tải lại: không còn nút Duyệt để bấm lần hai; người duyệt: Phung | MF-04 (21/12 12:44) |
+| QK-03.4 | Phiếu đã quá hạn trả mà vẫn chờ duyệt | ⚠️ Cần xem | 2 phiếu đã qua hạn trả vẫn chờ duyệt, vẫn có nút Duyệt: Lotion Cân Bằng Ẩm & Hỗ Trợ Làm Dịu Da Snowy Region 160ml · . Đề xuất: không cho duyệt khi hạn trả đã qua | QK-26 (21/12 12:44) |
 | **[QK-04](../uat/02-quan-kho.md)** | **Xử lý cảnh báo cận date và lưu kho lâu** | | | |
-| QK-04.1 | Cần chú ý → Sắp hết hạn | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002A Kho Lucky LUCKY – 10 thg 1, 2027 Còn 20 ngày | CB-01, CB-03, QK-16 (21/12 12:12) |
-| QK-04.2 | Lưu kho lâu: màu cam (3 tháng), đỏ (9 tháng), nhắc 1 năm | ⚠️ Cần xem | Không hiện: Lưu kho lâu tính theo "Lên kệ từ" (lần cuối món về kệ), không theo Ngày nhận. Món nhận từ 3 tháng trước nhưng vừa đi live về sẽ không bị cảnh báo: cần nhóm ch; Không thấy mốc 1 năm trong trang Cần chú ý và Cấu hình (chỉ có cam, đỏ) | CB-09, CB-10, CB-11 (21/12 12:12) |
+| QK-04.1 | Cần chú ý → Sắp hết hạn | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002D Kho Lucky LUCKY – 10 thg 1, 2027 Còn 20 ngày | CB-01, CB-03, QK-16 (21/12 12:44) |
+| QK-04.2 | Lưu kho lâu: màu cam (3 tháng), đỏ (9 tháng), nhắc 1 năm | ⚠️ Cần xem | Không hiện: Lưu kho lâu tính theo "Lên kệ từ" (lần cuối món về kệ), không theo Ngày nhận. Món nhận từ 3 tháng trước nhưng vừa đi live về sẽ không bị cảnh báo: cần nhóm ch; Không thấy mốc 1 năm trong trang Cần chú ý và Cấu hình (chỉ có cam, đỏ) | CB-09, CB-10, CB-11 (21/12 12:44) |
 | QK-04.3 | Giao PIC chính quyết trả brand; PIC chính hoặc PIC phụ thanh lý | ✅ Đạt | Trạng thái: Đã rời kho; trong kho 8 → 7; lịch sử: Đã xuất kho (khác) / Đã thêm đơn vị | RK-06, RK-03b (15/12 14:14) |
 | QK-04.4 | Thông báo 8 giờ sáng | ⏳ Chưa làm | Phải chờ tới 8 giờ sáng, xem chuông 2 ngày liền |  |
-| QK-04.5 | Món đã mở bao bì có thời hạn sau mở (PAO) | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Đã mở bao bì 53460000000000000000002A Kho Lucky LUCKY 21 thg 11, 2026 PAO 2 tháng 31 thg 12, 2027 Sau mở: 21 thg 1, 2027 Còn | CB-04, CB-05, CB-06 (21/12 12:12) |
+| QK-04.5 | Món đã mở bao bì có thời hạn sau mở (PAO) | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Đã mở bao bì 53460000000000000000002D Kho Lucky LUCKY 21 thg 11, 2026 PAO 2 tháng 31 thg 12, 2027 Sau mở: 21 thg 1, 2027 Còn | CB-04, CB-05, CB-06 (21/12 12:44) |
 | **[QK-05](../uat/02-quan-kho.md)** | **Khi có chênh lệch: truy ra ai làm gì** | | | |
 | QK-05.1 | Tra cứu EPC món đó | ✅ Đạt | Tra món …000012: trạng thái "Trong kho", có nơi cất | UAT 15/12 15:45 |
 | QK-05.2 | Đọc Lịch sử thẻ (H1) | ✅ Đạt | Lịch sử thẻ mới nhất: Đã mang về từ studio → Kho Lucky Khang 15:31 15 thg 12 Đã đưa lên studio → Stu 3 LUCKY 14:59 15 thg 12 Người mượn đã trả → Kho Lucky Khang 14:52 15 thg 12 Đã cho mượn → TEST-AUTO Người mượn kiểm thử K | UAT 15/12 15:45 |
@@ -90,11 +90,11 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | QK-05.4 | Nhật ký thao tác (H4), lọc theo người | ⚠️ Cần xem | Quản kho không mở được Nhật ký thao tác nên chưa đối chiếu được theo người. Chờ chốt như UAT-QK-07 bước 2 | UAT 15/12 15:45 |
 | QK-05.5 | Mở phiếu liên quan (mượn H5 / studio H6 / vận chuyển H7) | ✅ Đạt | Trang món có các mục Khoản mượn, Xuất studio, Vận chuyển; ảnh và chữ ký của phiếu mượn xem ở UAT-PC-05 bước 4 | UAT 15/12 15:45 |
 | **[QK-06](../uat/02-quan-kho.md)** | **Báo cáo tháng / quý** | | | |
-| QK-06.1 | Tồn kho → biểu đồ theo Tháng, Quý | ✅ Đạt | 5/5 kỳ ra biểu đồ khác nhau | QK-12, QK-38 (21/12 12:12) |
-| QK-06.2 | Xuất Excel | ✅ Đạt | 506 dòng, sheet ['Nhật ký ra vào kho']; kho có trong file: ['Kho Lucky', 'Kho Mit'] | MF-15 (21/12 12:12) |
+| QK-06.1 | Tồn kho → biểu đồ theo Tháng, Quý | ✅ Đạt | 5/5 kỳ ra biểu đồ khác nhau | QK-12, QK-38 (21/12 12:44) |
+| QK-06.2 | Xuất Excel | ✅ Đạt | 522 dòng, sheet ['Nhật ký ra vào kho']; kho có trong file: ['Kho Lucky', 'Kho Mit'] | MF-15 (21/12 12:44) |
 | QK-06.3 | Lịch sử thẻ của món đi lại nhiều lần | ⚠️ Cần xem | Đọc được từng dòng, nhưng món đi lại nhiều thì phải lật trang (Trang 1/5) và không có ô lọc (G10) | UAT 15/12 15:45 |
 | **[QK-07](../uat/02-quan-kho.md)** | **Phạm vi quyền của Quản kho** | | | |
-| QK-07.1 | Mở `/panel/config`, `/panel/team`, `/panel/import` | ✅ Đạt | Bị chặn đúng ở: /panel/config, /panel/team, /panel/import, /panel/samples/exit-reasons | QK-03 (21/12 12:12) |
+| QK-07.1 | Mở `/panel/config`, `/panel/team`, `/panel/import` | ✅ Đạt | Bị chặn đúng ở: /panel/config, /panel/team, /panel/import, /panel/samples/exit-reasons | QK-03 (21/12 12:44) |
 | QK-07.2 | Mở `/panel/audit` | ⚠️ Cần xem | Quản kho không mở được Nhật ký thao tác, bị đưa về Tổng quan. Việc trên Hub đã gỡ theo yêu cầu 16/12/2026; cần chốt Quản kho có cần xem trang này không | UAT 15/12 15:45 |
 
 ### UAT PIC chính
@@ -102,32 +102,32 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | Bước | Việc | Kết quả | Thấy gì | Nguồn |
 |---|---|---|---|---|
 | **[PC-01](../uat/03-pic-chinh.md)** | **Chỉ thấy và chỉ làm trong Kho Lucky** | | | |
-| PC-01.1 | Đăng nhập, xem menu | ✅ Đạt | Đủ 12 mục | PC-01, PC-05 (21/12 12:12) |
-| PC-01.2 | Mở Sản phẩm, Đơn vị, Tồn kho | ✅ Đạt | Bị chặn | PC-04, PC-02 (21/12 12:12) |
+| PC-01.1 | Đăng nhập, xem menu | ✅ Đạt | Đủ 12 mục | PC-01, PC-05 (21/12 12:44) |
+| PC-01.2 | Mở Sản phẩm, Đơn vị, Tồn kho | ✅ Đạt | Bị chặn | PC-04, PC-02 (21/12 12:44) |
 | PC-01.3 | Dán link chi tiết một sản phẩm của Kho Mit (xin chị Phụng gửi) | ⚠️ Cần xem | Vẫn xem được trang sản phẩm Kho Mit, không có nút sửa, xoá. Tài liệu UAT ghi phải bị chặn; cần chốt chỉ xem có được không | UAT 15/12 16:25 |
-| PC-01.4 | Mở `/panel/samples`, `/head`, `/panel/config` | ✅ Đạt | Bị chặn | PC-04, PC-05, PC-06 (21/12 12:12) |
+| PC-01.4 | Mở `/panel/samples`, `/head`, `/panel/config` | ✅ Đạt | Bị chặn | PC-04, PC-05, PC-06 (21/12 12:44) |
 | **[PC-02](../uat/03-pic-chinh.md)** | **Nhận hàng về kho, gắn thẻ và nhập hàng không thẻ** | | | |
 | PC-02.1 | Ghi lại số đầu buổi: Tồn kho "Đang trong kho", Đơn vị "N thẻ đã gán · M hàng không thẻ" | ✅ Đạt | Hàng không thẻ 24 → 25; Tồn trong kho 18 → 19 | PP-10* (21/12 12:12) |
 | PC-02.2 | Gắn thẻ 2 món `TEST`: quét thẻ, chọn sản phẩm, khu vực, mục đích **Daily**, tình trạng **Còn nguyên**, HSD | ⏳ Chưa làm | Form Gắn thẻ chỉ nhận thẻ quét từ máy cầm tay, không gõ mã được |  |
 | PC-02.3 | Quét lại một thẻ vừa gắn | ⏳ Chưa làm | Như bước 2: cần máy cầm tay |  |
 | PC-02.4 | Nhập 1 món **không thẻ** (Nhập hàng không thẻ → Chọn từ danh sách), mục đích **Event** | ✅ Đạt | Hàng không thẻ 24 → 25; Tồn trong kho 18 → 19 | PP-10* (21/12 12:12) |
 | PC-02.5 | Chọn tình trạng **Hư hỏng** mà không ghi chú | ✅ Đạt | Như UAT-AD-03 bước 2: tình trạng bật Bắt buộc ghi chú mà để trống thì không lưu | UAT 15/12 16:22 |
-| PC-02.6 | Mở danh sách Mục đích sử dụng | ⚠️ Cần xem | Minigame vẫn còn trong danh sách Mục đích sử dụng (ISS-20) | AD-53 (21/12 12:12) |
+| PC-02.6 | Mở danh sách Mục đích sử dụng | ⚠️ Cần xem | Minigame vẫn còn trong danh sách Mục đích sử dụng (ISS-20) | AD-53 (21/12 12:44) |
 | **[PC-03](../uat/03-pic-chinh.md)** | **Đi live: mang ra studio, **luân chuyển giữa các studio**, mang về** | | | |
-| PC-03.1 | Xuất studio → **Mang ra studio**: quét 2 món `TEST`, chọn **Stu 3**, đặt hạn mang về hôm nay 18:00 | ✅ Đạt | 2/2 dòng ở Stu 3; trong kho 19 → 17 | ST-01, MF-10 (21/12 12:12) |
-| PC-03.2 | Mở cửa sổ chị Phụng: Tổng quan, Cần chú ý → Đang ở studio | ✅ Đạt | Trang /head/studio-checkouts: thấy Stu 1 | ST-10 (21/12 12:12) |
-| PC-03.3 | **Luân chuyển 1 món sang Stu 1**: dòng của món → biểu tượng sửa → Vị trí studio **Stu 1** → Lưu | ✅ Đạt | B: Stu 1; A: Stu 3 | ST-02 (21/12 12:12) |
-| PC-03.4 | Lọc Xuất studio theo Vị trí studio Stu 1, rồi Stu 3 | ✅ Đạt | Stu 1 1 món, Stu 2 0 món, Stu 3 3 món | ST-04 (21/12 12:12) |
-| PC-03.5 | Xem Tồn kho sau khi luân chuyển | ✅ Đạt | Trong kho 17 → 17 | ST-03 (21/12 12:12) |
-| PC-03.6 | Luân chuyển tiếp món đó sang **Stu 2**, rồi đổi **hạn mang về** sang ngày mai | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Dove 53460000000000000000002A Stu 2 11:54 21 thg 12 Khang 00:00 22 thg 12 | ST-05 (21/12 12:12) |
+| PC-03.1 | Xuất studio → **Mang ra studio**: quét 2 món `TEST`, chọn **Stu 3**, đặt hạn mang về hôm nay 18:00 | ✅ Đạt | 2/2 dòng ở Stu 3; trong kho 22 → 20 | ST-01, MF-10 (21/12 12:44) |
+| PC-03.2 | Mở cửa sổ chị Phụng: Tổng quan, Cần chú ý → Đang ở studio | ✅ Đạt | Trang /head/studio-checkouts: thấy Stu 1 | ST-10 (21/12 12:44) |
+| PC-03.3 | **Luân chuyển 1 món sang Stu 1**: dòng của món → biểu tượng sửa → Vị trí studio **Stu 1** → Lưu | ✅ Đạt | B: Stu 1; A: Stu 3 | ST-02 (21/12 12:44) |
+| PC-03.4 | Lọc Xuất studio theo Vị trí studio Stu 1, rồi Stu 3 | ✅ Đạt | Stu 1 1 món, Stu 2 0 món, Stu 3 3 món | ST-04 (21/12 12:44) |
+| PC-03.5 | Xem Tồn kho sau khi luân chuyển | ✅ Đạt | Trong kho 20 → 20 | ST-03 (21/12 12:44) |
+| PC-03.6 | Luân chuyển tiếp món đó sang **Stu 2**, rồi đổi **hạn mang về** sang ngày mai | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Dove 53460000000000000000002D Stu 2 12:30 21 thg 12 Khang 00:00 22 thg 12 | ST-05 (21/12 12:44) |
 | PC-03.7 | Luân chuyển một món **đã báo thất lạc** hoặc **đã mang về** | ✅ Đạt | Dòng đã báo thất lạc có 0 nút sửa; dòng đã mang về không có nút sửa (ST-07) | UAT 15/12 15:52 |
-| PC-03.8 | **Mang về** món ở Stu 3, chọn tình trạng sử dụng "Còn nguyên" | ✅ Đạt | Trước khi mang ra: trong kho 19, chưa về 5; sau khi mang về: 19, 5 | PP-16b, MF-11 (21/12 12:12) |
+| PC-03.8 | **Mang về** món ở Stu 3, chọn tình trạng sử dụng "Còn nguyên" | ✅ Đạt | Trước khi mang ra: trong kho 22, chưa về 5; sau khi mang về: 22, 5 | PP-16b, MF-11 (21/12 12:44) |
 | PC-03.9 | Để món ở Stu 2 qua hạn | ❌ Không đạt | Ô hôm nay trên lịch bị mờ, không bấm được. Gõ tay ngày hôm nay rồi bấm Lưu thì báo "Đã lưu" nhưng hạn không được lưu. Đặt ngày mai thì lưu được. Vì vậy chưa tạo được món quá hạn để xem tab Quá hạn<br>**Cách test:** Xuất studio, bấm biểu tượng sửa ở một món đang ở studio. Chọn Hạn mang về là hôm nay rồi bấm Lưu. Xem lại dòng đó.<br>**Đúng ra:** Lưu được hạn hôm nay (đi live trong ngày là chuyện thường). Ngày không hợp lệ thì phải báo lỗi, không báo "Đã lưu". | UAT 15/12 16:27 |
-| PC-03.10 | Mang về món còn lại | ✅ Đạt | Trước khi mang ra: trong kho 19, chưa về 5; sau khi mang về: 19, 5 | PP-16b, ST-11 (21/12 12:12) |
+| PC-03.10 | Mang về món còn lại | ✅ Đạt | Trước khi mang ra: trong kho 22, chưa về 5; sau khi mang về: 22, 5 | PP-16b, ST-11 (21/12 12:44) |
 | PC-03.11 | Vận chuyển → Tạo phiếu, quét món đang ở Stu 3, lý do **Trả brand** | ✅ Đạt | Quét món ở Stu 3 vào phiếu Trả brand được; không cần nhắc (chốt 15/12/2026) | UAT 15/12 16:07 |
 | PC-03.12 | Tạo phiếu | ❌ Không đạt | Món sang Chờ xuất kho, nhưng trong kho 7 → 8: hệ thống tự ghi "Đã mang về từ studio → Kho Lucky" dù món chưa về kho | UAT 15/12 16:07 |
 | PC-03.13 | Bàn giao shipper: chụp ảnh lúc đưa hàng → Xác nhận → Đã giao | ❌ Không đạt | Giao xong món Đã rời kho, có dòng "Đã trả về thương hiệu". Nhưng lịch sử không cho thấy món đi thẳng từ Stu 3: có dòng mang về kho khống | UAT 15/12 16:07 |
-| PC-03.14 | (Phiếu khác) Tạo rồi huỷ phiếu | ✅ Đạt | Sau khi huỷ, món ở studio | ST-13 (21/12 12:12) |
+| PC-03.14 | (Phiếu khác) Tạo rồi huỷ phiếu | ✅ Đạt | Sau khi huỷ, món ở studio | ST-13 (21/12 12:44) |
 | **[PC-04](../uat/03-pic-chinh.md)** | **Báo thất lạc ở studio và tìm thấy lại** | | | |
 | PC-04.1 | Mang 1 món `TEST` ra Stu 2 | ✅ Đạt | Món …00001E ở Stu 2 | UAT 15/12 15:51 |
 | PC-04.2 | Dòng của món → **Báo thất lạc**, ghi lý do | ❌ Không đạt | Nút Báo thất lạc đã ra khỏi hộp sửa, hộp xác nhận mới không có ô ghi lý do. Muốn có lý do phải sửa Ghi chú, bấm Lưu rồi mới báo: khi đó tab Thất lạc hiện đúng ghi chú, nhưng trang của món vẫn không có<br>**Cách test:** Xuất studio, bấm sửa ở món đang ở Stu 2, gõ lý do vào ô Ghi chú, bấm Báo thất lạc › Xác nhận thất lạc. Mở tab Thất lạc và trang của món.<br>**Đúng ra:** Lý do được lưu và xem lại được. **Ví dụ:** gõ "quên ở bàn live" thì dòng Thất lạc phải hiện câu đó. | UAT 18/12 17:09 |
@@ -135,33 +135,33 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | PC-04.4 | Tra cứu EPC món đó → **Báo đã tìm thấy** | ✅ Đạt | Tìm thấy xong món ở trạng thái "Trong kho"; lịch sử: Đã tìm thấy → Kho Lucky / Đã báo thất lạc → Stu 2. Cần chốt: về kho hay về lại studio | UAT 15/12 15:53 |
 | **[PC-05](../uat/03-pic-chinh.md)** | **Cho mượn trọn vòng: yêu cầu → duyệt → bàn giao → trả** | | | |
 | PC-05.1 | Khoản mượn → **Tạo yêu cầu mượn**: người mượn `TEST`, mục đích, hạn trả +7 ngày, quét **món A** | ⚠️ Cần xem | Chỉ giữ chỗ món sau khi duyệt: phiếu Chờ duyệt thì vẫn mang món đó ra studio được, duyệt rồi thì bị chặn. Tài liệu UAT ghi giữ từ lúc gửi yêu cầu. Cần chốt | UAT 15/12 15:59 |
-| PC-05.2 | Lucky **tự duyệt** phiếu | ✅ Đạt | Trạng thái sau khi duyệt: đã duyệt | MF-12b (21/12 12:12) |
-| PC-05.3 | **Bàn giao**: ô "Chọn đơn vị" | ❌ Không đạt | 17 thẻ để chọn; có thẻ lạ: ['TEST-AUTO Sản phẩm kiểm thử harness\nDove · Sức khỏe & Sắc đẹp\nMã canonical\n–\n7E57A0121800000000000001\nHSD đơn vị 31 thg 12, 2027\nTình t; 20 thẻ để chọn; có thẻ lạ: ['TEST-AUTO Sản phẩm kiểm thử harness\nDove · Sức khỏe & Sắc đẹp\nMã canonical\n–\n7E57A0121800000000000001\nHSD đơn vị 31 thg 12, 2027\nTình t | PC-36*, MF-12d (21/12 12:12) |
+| PC-05.2 | Lucky **tự duyệt** phiếu | ✅ Đạt | Trạng thái sau khi duyệt: đã duyệt | MF-12b (21/12 12:44) |
+| PC-05.3 | **Bàn giao**: ô "Chọn đơn vị" | ✅ Đạt | 20 thẻ để chọn, đều của sản phẩm TEST-AUTO; đã chọn thẻ …00002D (thẻ quét lúc yêu cầu …00002D). Góp ý G3: nên chọn sẵn thẻ đã quét | PC-36*, MF-12d (21/12 12:44) |
 | PC-05.4 | Bàn giao kèm chữ ký người mượn, ảnh lúc giao | ✅ Đạt | Chữ ký lưu được, phiếu Đang mượn, tồn −1. Ảnh lúc giao: bấm Lưu thay đổi trước rồi Bàn giao đơn vị thì ảnh còn (đúng cách dùng, chốt 16/12/2026) | UAT 15/12 16:15 |
 | PC-05.5 | Bàn giao **không chữ ký, không ảnh** (phiếu thứ hai) | ✅ Đạt | Bàn giao không chữ ký, không ảnh vẫn qua (không bắt buộc); danh sách phiếu ghi rõ "Bàn giao không chữ ký (LUCKY)" | UAT 15/12 16:02 |
 | PC-05.6 | Người mượn trả: **Ghi nhận trả**, chọn tình trạng, chụp ảnh lúc trả | ✅ Đạt | chọn tình trạng Đã dùng cần ghi chú, thêm ảnh lúc trả; phiếu Đã trả; tồn trở lại 7; hồ sơ có ảnh lúc trả | UAT 15/12 16:15 |
 | PC-05.7 | Để một phiếu quá hạn trả | ⏳ Chưa làm | Không tạo phiếu quá hạn: hệ thống nhắc qua Zalo tới số điện thoại trong hồ sơ người mượn. Cần một số thật của nhóm để thử |  |
 | **[PC-06](../uat/03-pic-chinh.md)** | **Gửi vận chuyển trả brand** | | | |
-| PC-06.1 | Vận chuyển → Tạo phiếu: quét 1 món `TEST`, lý do **Trả brand**, hãng **Tài xế riêng**, người nhận, mã vận đơn | ✅ Đạt | Phiếu PX-0060 | PP-20a (21/12 12:12) |
-| PC-06.2 | Chưa chụp ảnh lúc đưa hàng ở mục Ảnh & video bàn giao shipper, bấm **Xác nhận đã bàn giao** | ✅ Đạt | Nút "Giao cho vận chuyển" bị khoá hoặc bấm không có tác dụng | BR-ảnh (21/12 12:12) |
+| PC-06.1 | Vận chuyển → Tạo phiếu: quét 1 món `TEST`, lý do **Trả brand**, hãng **Tài xế riêng**, người nhận, mã vận đơn | ✅ Đạt | Phiếu PX-0063 | PP-20a (21/12 12:44) |
+| PC-06.2 | Chưa chụp ảnh lúc đưa hàng ở mục Ảnh & video bàn giao shipper, bấm **Xác nhận đã bàn giao** | ✅ Đạt | Nút "Giao cho vận chuyển" bị khoá hoặc bấm không có tác dụng | BR-ảnh (21/12 12:44) |
 | PC-06.3 | Bàn giao shipper: chụp ảnh lúc đưa hàng → Xác nhận → Đang giao → Đã giao | ✅ Đạt | PX-0035: Giao cho vận chuyển → Đang giao → Đã giao | RK-05b, RK-05d (15/12 14:14) |
 | PC-06.4 | Thêm vào phiếu một món đang ở phiếu khác hoặc đang mượn | ✅ Đạt | Món đang mượn: bị chặn (Đơn vị không ở trên kệ); món ở phiếu khác: bị chặn (Đơn vị không ở trên kệ) | UAT 15/12 16:01 |
-| PC-06.5 | Phiếu thứ hai: tạo rồi **Huỷ phiếu** | ✅ Đạt | Món …00002A trước khi tạo phiếu: trong kho; tồn trong kho trước 19, sau khi huỷ 19 | PP-20b (21/12 12:12) |
-| PC-06.6 | Tìm lý do **Chuyển kho** | ⚠️ Cần xem | Chưa có, trong khi bộ lọc ở trang Vận chuyển lại có (ISS-19) | AD-59 (21/12 12:12) |
+| PC-06.5 | Phiếu thứ hai: tạo rồi **Huỷ phiếu** | ✅ Đạt | Món …00002D trước khi tạo phiếu: trong kho; tồn trong kho trước 22, sau khi huỷ 22 | PP-20b (21/12 12:44) |
+| PC-06.6 | Tìm lý do **Chuyển kho** | ⚠️ Cần xem | Chưa có, trong khi bộ lọc ở trang Vận chuyển lại có (ISS-19) | AD-59 (21/12 12:44) |
 | **[PC-07](../uat/03-pic-chinh.md)** | **Rời kho hẳn: trả brand, thanh lý, tiêu hủy** | | | |
 | PC-07.1 | Chọn 1 món `TEST` sắp hết hạn → **Tiêu hủy**, ghi lý do | ✅ Đạt | Nút Xác nhận khoá | RK-03a, RK-03c (15/12 14:14) |
 | PC-07.2 | PIC phụ thử tiêu hủy | ✅ Đạt | Tiêu hủy được: trạng thái Đã tiêu hủy, trong kho 9 → 8 | RK-03b (15/12 14:14) |
-| PC-07.3 | Tìm lại món đã tiêu hủy | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness MÃ TẠO 534600000000000000000020 Event Đã rời kho · Thanh lý Kho Lucky LUCKY Khang – | RK-07, RK-08 (21/12 12:12) |
+| PC-07.3 | Tìm lại món đã tiêu hủy | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness MÃ TẠO 534600000000000000000020 Event Đã rời kho · Thanh lý Kho Lucky LUCKY Khang – | RK-07, RK-08 (21/12 12:44) |
 | PC-07.4 | **Xuất kho** lý do Tặng / tiêu hao, rồi lý do Thanh lý | ✅ Đạt | Tặng: lịch sử ghi "Đã tặng / tiêu hao tại kho". Thanh lý: ghi "Đã xuất kho: Thanh lý". Cả hai lần tồn kho giảm 1, món rời kho | UAT 18/12 17:13 |
 | PC-07.5 | Xuất với lý do cần ghi chú mà để trống | ✅ Đạt | Khoá khi thiếu ghi chú: Xuất kho (lý do khác) | RK-02 (15/12 14:14) |
 | PC-07.6 | Món xuất nhầm: **Trả về kho** | ✅ Đạt | Món …000022: bấm Hoàn về kho, trạng thái Trong kho, tồn 7 → 8, lịch sử có dòng "Hoàn về kho → Kho Lucky". Chạy riêng lúc 14:15 | RK-04 (15/12 14:14) |
 | **[PC-08](../uat/03-pic-chinh.md)** | **Tồn kho, cảnh báo, kiểm kê cuối ngày** | | | |
-| PC-08.1 | So Tổng quan với Tồn kho và Đơn vị sau khi làm xong UAT-PC-02 → 06 | ✅ Đạt | Tổng quan › ô Thẻ RFID đã gán = 23; Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy = 23 (trong đó 13 món không có thẻ RFID) | PC-56 (21/12 12:12) |
-| PC-08.2 | Đối soát tồn: Tồn đầu + Nhập − Xuất = Tồn cuối | ✅ Đạt | 0 + 35 + 209 − 222 − 4 = 18; trang ghi Tồn cuối 18 | PC-58 (21/12 12:12) |
-| PC-08.3 | Nhật ký ra / vào kho, lọc từng nghiệp vụ | ✅ Đạt | Nhập mới 25; Nhập lại kho 25; Đi live studio 25; Cho mượn 25; Gửi vận chuyển 6; Tiêu hủy 4; Thất lạc 25 dòng ở trang đầu | QK-41, RK-05e (21/12 12:12) |
-| PC-08.4 | Cần chú ý: Sắp hết hạn, Lưu kho lâu | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002A Kho Lucky LUCKY – 10 thg 1, 2027 Còn 20 ngày | CB-01, CB-10, CB-12 (21/12 12:12) |
+| PC-08.1 | So Tổng quan với Tồn kho và Đơn vị sau khi làm xong UAT-PC-02 → 06 | ✅ Đạt | Tổng quan › ô Thẻ RFID đã gán = 27; Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy = 27 (trong đó 17 món không có thẻ RFID) | PC-56 (21/12 12:44) |
+| PC-08.2 | Đối soát tồn: Tồn đầu + Nhập − Xuất = Tồn cuối | ✅ Đạt | 0 + 40 + 217 − 231 − 4 = 22; trang ghi Tồn cuối 22 | PC-58 (21/12 12:44) |
+| PC-08.3 | Nhật ký ra / vào kho, lọc từng nghiệp vụ | ✅ Đạt | Nhập mới 25; Nhập lại kho 25; Đi live studio 25; Cho mượn 25; Gửi vận chuyển 7; Tiêu hủy 4; Thất lạc 25 dòng ở trang đầu | QK-41, RK-05e (21/12 12:44) |
+| PC-08.4 | Cần chú ý: Sắp hết hạn, Lưu kho lâu | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002D Kho Lucky LUCKY – 10 thg 1, 2027 Còn 20 ngày | CB-01, CB-10, CB-12 (21/12 12:44) |
 | **[PC-09](../uat/03-pic-chinh.md)** | **Quản lý PIC phụ của mình** | | | |
-| PC-09.1 | Nhân viên → xem Khang | ✅ Đạt | Thấy Khang, có nút Thêm và Gỡ (chỉ xem, không bấm) | PC-61 (21/12 12:12) |
+| PC-09.1 | Nhân viên → xem Khang | ✅ Đạt | Thấy Khang, có nút Thêm và Gỡ (chỉ xem, không bấm) | PC-61 (21/12 12:44) |
 | PC-09.2 | Mở trang Shop bằng Lucky, rồi bằng Khang | ✅ Đạt | Không cần gán từng shop: PIC chính và PIC phụ quản lý chung mọi shop của PIC chính (chốt 16/12/2026). Khang và Lucky thấy cùng 2 shop: dove_store, vanish_official | UAT 16/12 xem lại |
 
 ### UAT PIC phụ
@@ -176,30 +176,30 @@ Báo cáo do `tools/staging/run.py` tự viết. Mã trường hợp (AD, QK, PC
 | PP-01.5 | Làm lại bước 1, 2 trên điện thoại | ⏳ Chưa làm | Phần quét cần máy cầm tay. Riêng form nhập trên màn hình điện thoại đã đạt (PP-13) |  |
 | **[PP-02](../uat/04-pic-phu.md)** | **Nhập hàng trả brand / event không dán tem** | | | |
 | PP-02.1 | Nhập hàng không thẻ → chọn sản phẩm `TEST`, mục đích **Event**, khu vực, HSD | ✅ Đạt | Hàng không thẻ 24 → 25; Tồn trong kho 18 → 19 | PP-10* (21/12 12:12) |
-| PP-02.2 | Tra cứu bằng mã đơn vị vừa cấp | ✅ Đạt | Tìm thấy 1/2; mã lạ báo không xác định | PP-25 (21/12 12:12) |
+| PP-02.2 | Tra cứu bằng mã đơn vị vừa cấp | ✅ Đạt | Tìm thấy 1/2; mã lạ báo không xác định | PP-25 (21/12 12:44) |
 | **[PP-03](../uat/04-pic-phu.md)** | **Soạn hàng đi live, chuyển studio giữa phiên, nhận về** | | | |
-| PP-03.1 | Mang 1 món `TEST` ra **Stu 3** | ✅ Đạt | Trong kho 19 → 18; Đã xuất chưa về 5 → 6 | PP-16a (21/12 12:12) |
-| PP-03.2 | Giữa phiên, chuyển món sang **Stu 1** (nút sửa trên dòng → Vị trí studio) | ✅ Đạt | B: Stu 1; A: Stu 3 | ST-02, ST-03 (21/12 12:12) |
-| PP-03.3 | Mang về, chọn tình trạng sử dụng | ✅ Đạt | Trước khi mang ra: trong kho 19, chưa về 5; sau khi mang về: 19, 5 | PP-16b (21/12 12:12) |
+| PP-03.1 | Mang 1 món `TEST` ra **Stu 3** | ✅ Đạt | Trong kho 22 → 21; Đã xuất chưa về 5 → 6 | PP-16a (21/12 12:44) |
+| PP-03.2 | Giữa phiên, chuyển món sang **Stu 1** (nút sửa trên dòng → Vị trí studio) | ✅ Đạt | B: Stu 1; A: Stu 3 | ST-02, ST-03 (21/12 12:44) |
+| PP-03.3 | Mang về, chọn tình trạng sử dụng | ✅ Đạt | Trước khi mang ra: trong kho 22, chưa về 5; sau khi mang về: 22, 5 | PP-16b (21/12 12:44) |
 | PP-03.4 | Mang ra studio một món đang cho mượn hoặc đang trong phiếu vận chuyển | ✅ Đạt | Món đang mượn: form ghi "Đang cho mượn", bấm Mang ra thì không cho. Món ở phiếu vận chuyển: ghi "Chờ xuất kho", cũng không cho | UAT 15/12 16:01 |
-| PP-03.5 | Chuyển tiếp sang **Stu 2** rồi mới mang về (đi đủ 3 studio) | ✅ Đạt | 11:57 21 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000002A Nhập lại kho Stu 2 → Kho Lucky +1 18 → 19 Khang | ST-11 (21/12 12:12) |
+| PP-03.5 | Chuyển tiếp sang **Stu 2** rồi mới mang về (đi đủ 3 studio) | ✅ Đạt | 12:33 21 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000002D Nhập lại kho Stu 2 → Kho Lucky +1 21 → 22 Khang | ST-11 (21/12 12:44) |
 | PP-03.6 | Một món khác đang ở Stu 3: brand lấy luôn, tạo phiếu Trả brand từ studio | ❌ Không đạt | Không nhắc là đúng (chốt 15/12/2026); nhưng lịch sử ghi khống "Đã mang về từ studio → Kho Lucky" dù món chưa về kho | UAT 15/12 16:07 |
 | **[PP-04](../uat/04-pic-phu.md)** | **Giao hàng cho người mượn và nhận trả** | | | |
-| PP-04.1 | Tạo yêu cầu mượn, quét món A | ✅ Đạt | Mã đơn vị 53460000000000000000002A; có phiếu của TEST-AUTO Người mượn kiểm thử | PP-17a (21/12 12:12) |
-| PP-04.2 | Khang **duyệt** phiếu | ✅ Đạt | Trạng thái sau khi duyệt: đã duyệt | PP-18 (21/12 12:12) |
+| PP-04.1 | Tạo yêu cầu mượn, quét món A | ✅ Đạt | Mã đơn vị 53460000000000000000002D; có phiếu của TEST-AUTO Người mượn kiểm thử | PP-17a (21/12 12:44) |
+| PP-04.2 | Khang **duyệt** phiếu | ✅ Đạt | Trạng thái sau khi duyệt: đã duyệt | PP-18 (21/12 12:44) |
 | PP-04.3 | Bàn giao: chỉ chọn được món A; người mượn ký | ✅ Đạt | Ô Chọn đơn vị phải tự chọn; chỉ có món cùng sản phẩm (đúng thiết kế, PC-36*); người mượn ký qua link: được | UAT 15/12 16:00 |
-| PP-04.4 | Nhận trả | ✅ Đạt | Trạng thái: đã trả; tồn trong kho 18 → 19 | PP-17c (21/12 12:12) |
+| PP-04.4 | Nhận trả | ✅ Đạt | Trạng thái: đã trả; tồn trong kho 21 → 22 | PP-17c (21/12 12:44) |
 | **[PP-05](../uat/04-pic-phu.md)** | **Không làm được việc ngoài quyền** | | | |
-| PP-05.1 | Mở `/head`, `/panel/config`, `/panel/team`, `/panel/import` | ✅ Đạt | Bị chặn đúng ở: /head | PP-02, PP-03 (21/12 12:12) |
-| PP-05.2 | Mở `/staff/samples/new` (tạo sản phẩm) | ✅ Đạt | Bị chặn đúng ở: /staff/samples/new | PP-07 (21/12 12:12) |
-| PP-05.3 | Mở `/panel/samples`, dán link món của Kho Mit | ✅ Đạt | Bị chặn | PP-04, PP-08 (21/12 12:12) |
-| PP-05.4 | Mở "Nhân viên của tôi" (`/staff/mine/staff`) | ✅ Đạt | Menu không có mục Nhân viên. Ghi nhận: gõ thẳng link thì trang vẫn mở | PP-06 (21/12 12:12) |
+| PP-05.1 | Mở `/head`, `/panel/config`, `/panel/team`, `/panel/import` | ✅ Đạt | Bị chặn đúng ở: /head | PP-02, PP-03 (21/12 12:44) |
+| PP-05.2 | Mở `/staff/samples/new` (tạo sản phẩm) | ✅ Đạt | Bị chặn đúng ở: /staff/samples/new | PP-07 (21/12 12:44) |
+| PP-05.3 | Mở `/panel/samples`, dán link món của Kho Mit | ✅ Đạt | Bị chặn | PP-04, PP-08 (21/12 12:44) |
+| PP-05.4 | Mở "Nhân viên của tôi" (`/staff/mine/staff`) | ✅ Đạt | Menu không có mục Nhân viên. Ghi nhận: gõ thẳng link thì trang vẫn mở | PP-06 (21/12 12:44) |
 | PP-05.5 | Khoản mượn: chọn nhiều phiếu | ⚠️ Cần xem | Chọn 2 phiếu thì nút Xoá SÁNG, PIC phụ bấm được (không bấm thử). Tài liệu UAT ghi không có nút Xoá; cần chốt PIC phụ có được xoá phiếu không (PP-19) | UAT 15/12 16:25 |
 | PP-05.6 | Tiêu hủy một món, thanh lý một món thuộc kho mình | ✅ Đạt | Nút Xác nhận khoá | RK-03a, RK-03b (15/12 14:14) |
 | PP-05.7 | Mở `/panel/scans` | ✅ Đạt | Bị đưa về trang của mình, không xem được lượt quét | UAT 15/12 16:25 |
 | **[PP-06](../uat/04-pic-phu.md)** | **Cuối ca: kiểm lại hàng mình đã động vào** | | | |
 | PP-06.1 | Tồn kho → Nhật ký ra / vào kho, lọc người Khang, hôm nay | ✅ Đạt | Gõ "Khang" vào ô tìm: 25 dòng trang đầu, đều do Khang làm; mới nhất: 16:22 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000001F Nhập lại kho TEST-AUTO Stu 9 (1621) → Kho Lucky +1 6 → 7 Khang | UAT 15/12 16:25 |
-| PP-06.2 | So Tổng quan với trang Đơn vị và Tồn kho | ✅ Đạt | Tổng quan › ô Thẻ RFID đã gán = 23; Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy = 23 (trong đó 13 món không có thẻ RFID) | PP-24a, PP-24c (21/12 12:12) |
+| PP-06.2 | So Tổng quan với trang Đơn vị và Tồn kho | ✅ Đạt | Tổng quan › ô Thẻ RFID đã gán = 27; Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy = 27 (trong đó 17 món không có thẻ RFID) | PP-24a, PP-24c (21/12 12:44) |
 | PP-06.3 | Xuất studio → tab Đang ở studio | ✅ Đạt | Tab Đang ở studio còn 0 món của kho mình sau khi trả hết; Tồn kho: trong kho 7, chưa về 1 | UAT 15/12 16:24 |
 
 ### Dữ liệu bộ UAT đã ghi lên staging
@@ -341,15 +341,15 @@ Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại
 ## So với lần chạy trước
 
 - Lỗi mới: không có
-- Đã được sửa: không có
+- Đã được sửa: PC-36* / khang, MF-12d / lucky
 
 ## Admin
 
 | Mã | Loại | Nội dung | Kết quả | Ghi chú |
 |---|---|---|---|---|
-| AD-80 | Số liệu | Số món đang trong kho khớp nhau ở 3 chỗ: Tổng quan (ô Tồn kho và khung Thẻ theo trạng thái) và trang Tồn kho | ✅ Đạt | Tổng quan › ô Tồn kho "… thẻ đang có trong kho" = 22; Tổng quan › khung Thẻ theo trạng thái › Trong kho = 22; Tồn kho › ô Đang trong kho = 22 |
+| AD-80 | Số liệu | Số món đang trong kho khớp nhau ở 3 chỗ: Tổng quan (ô Tồn kho và khung Thẻ theo trạng thái) và trang Tồn kho | ✅ Đạt | Tổng quan › ô Tồn kho "… thẻ đang có trong kho" = 26; Tổng quan › khung Thẻ theo trạng thái › Trong kho = 26; Tồn kho › ô Đang trong kho = 26 |
 | AD-81 | Số liệu | Số món đang ở studio khớp giữa Tổng quan và Tồn kho | ✅ Đạt | Tổng quan › khung Thẻ theo trạng thái › Đang ở studio = 4; Tồn kho › ô Đã xuất, chưa về › "… ở studio" = 4 |
-| AD-82 | Số liệu | Đối soát tồn cộng trừ ra đúng Tồn cuối | ✅ Đạt | 0 + 38 + 213 − 225 − 4 = 22; trang ghi Tồn cuối 22 |
+| AD-82 | Số liệu | Đối soát tồn cộng trừ ra đúng Tồn cuối | ✅ Đạt | 0 + 43 + 221 − 234 − 4 = 26; trang ghi Tồn cuối 26 |
 | AD-01 | Đúng | Admin thấy đủ menu cấu hình và nghiệp vụ | ✅ Đạt | Đủ 17 mục |
 | AD-08 | Chặn | Mời thành viên với email sai định dạng: form không nhận | ✅ Đạt | Ô Email báo sai định dạng khi gõ "khong-phai-email" |
 | AD-15 | Đúng | Sắp hết hạn: số ở ô Tổng quan bằng số dòng trong danh sách Cần chú ý | ✅ Đạt | Ô Tổng quan = 1; danh sách = 1 |
@@ -368,24 +368,24 @@ Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại
 | AD-72 | Chặn | Tải lên file không phải CSV: ô chọn file chỉ nhận .csv | ✅ Đạt | Ô chọn file chỉ nhận: .csv,text/csv |
 | AD-78 | Số liệu | Nhật ký thao tác: lọc theo người ra đúng người, không lộ mật khẩu | ✅ Đạt | 50 dòng, đều của Admin; không thấy mật khẩu |
 | AD-79 | Đúng | Nhật ký thao tác: lọc theo đối tượng "loans" | ✅ Đạt | 50 dòng, 0 dòng không phải loans |
-| AD-84 | Số liệu | Tổng quan Admin: cộng 3 kho bằng Toàn kho | ⚠️ Cần xem | Thẻ RFID đã gán: Toàn kho 30, Lucky + Min + Mit = 23 + 1 + 2 = 26; Đang mượn: Toàn kho 3, Lucky + Min + Mit = 3 + 0 + 0 = 3; Trong kho: Toàn kho 22, Lucky + Min + Mit = 18 + 1 + 2 = 21. Phần lệch có thể là món chưa xếp kho nào, cần đối chiếu<br>**Cách test:** Tổng quan, bấm lần lượt Toàn kho, LUCKY, MIN, MIT và cộng lại.<br>**Đúng ra:** Cộng 3 kho bằng Toàn kho. Món chưa xếp kho nào cần có chỗ xem riêng, nếu không sẽ bị quên. |
+| AD-84 | Số liệu | Tổng quan Admin: cộng 3 kho bằng Toàn kho | ⚠️ Cần xem | Thẻ RFID đã gán: Toàn kho 34, Lucky + Min + Mit = 27 + 1 + 2 = 30; Đang mượn: Toàn kho 3, Lucky + Min + Mit = 3 + 0 + 0 = 3; Trong kho: Toàn kho 26, Lucky + Min + Mit = 22 + 1 + 2 = 25. Phần lệch có thể là món chưa xếp kho nào, cần đối chiếu<br>**Cách test:** Tổng quan, bấm lần lượt Toàn kho, LUCKY, MIN, MIT và cộng lại.<br>**Đúng ra:** Cộng 3 kho bằng Toàn kho. Món chưa xếp kho nào cần có chỗ xem riêng, nếu không sẽ bị quên. |
 | AD-49 | Chặn | Thêm thương hiệu trùng (chỉ khác hoa / thường): bị chặn hoặc cảnh báo | ✅ Đạt | Bị chặn, báo: Đã có thương hiệu với mã này. (Brand testautothuonghieu already exists)BRAND_ALREADY_EXISTS Thêm thương hiệu Tên Đã có thương hiệu |
 | AD-48 | Đúng | Thêm rồi xoá thương hiệu không có sản phẩm | ✅ Đạt | Thêm được, xoá được |
 | AD-46 | Chặn | Thêm shop trùng (trùng Id shop Shopee): bị chặn hoặc cảnh báo | ✅ Đạt | Bị chặn, báo: Một shop khác đã dùng shop Shopee này. (Shopee shop 999999990001 is taken)SHOP_SHOPEE_SHOP_TAKEN Thêm shop Tên Id shop Shopee Chữ  |
 | AD-45 | Đúng | Thêm rồi xoá shop không có sản phẩm | ✅ Đạt | Thêm được, xoá được |
 | AD-64 | Đúng | Thêm rồi xoá vị trí studio không có sản phẩm | ✅ Đạt | Thêm được, xoá được |
 | AD-04 | Quyền | Chưa đăng nhập mà dán thẳng link thì về trang đăng nhập | ✅ Đạt | Cả 3 link (Cấu hình, Tồn kho, Đơn vị) đều về trang đăng nhập |
-| LS-01 | Số liệu | Lịch sử thẻ ghi đủ mọi bước vừa làm, đúng người, đúng giờ (FR-39) | ❌ Không đạt | Món 00002A: 10 dòng mới; thiếu: Cho mượn. Yêu cầu mượn theo sản phẩm; lúc bàn giao đã chọn một thẻ khác của cùng sản phẩm (xem PC-36*), nên dòng cho mượn nằm ở thẻ kia<br>**Cách test:** Làm đủ ra studio, về kho, cho mượn, nhận trả, vào phiếu rồi huỷ với cùng một món; xem Lịch sử thẻ của món đó.<br>**Đúng ra:** Mỗi bước một dòng, có người và giờ. Nếu lúc bàn giao chọn thẻ khác của cùng sản phẩm thì dòng cho mượn nằm ở thẻ kia, đó là đúng. |
+| LS-01 | Số liệu | Lịch sử thẻ ghi đủ mọi bước vừa làm, đúng người, đúng giờ (FR-39) | ❌ Không đạt | Món 00002D: 10 dòng mới; thiếu: Cho mượn. Yêu cầu mượn theo sản phẩm; lúc bàn giao đã chọn một thẻ khác của cùng sản phẩm (xem PC-36*), nên dòng cho mượn nằm ở thẻ kia<br>**Cách test:** Làm đủ ra studio, về kho, cho mượn, nhận trả, vào phiếu rồi huỷ với cùng một món; xem Lịch sử thẻ của món đó.<br>**Đúng ra:** Mỗi bước một dòng, có người và giờ. Nếu lúc bàn giao chọn thẻ khác của cùng sản phẩm thì dòng cho mượn nằm ở thẻ kia, đó là đúng. |
 | ST-06 | Số liệu | Lịch sử ghi rõ lần luân chuyển "từ Stu 3 → Stu 1" | ✅ Đạt | Có dòng luân chuyển |
 | LS-02 | Số liệu | Nhật ký thao tác có dòng cho xuất studio, cho mượn, vận chuyển (FR-40) | ✅ Đạt | studio-checkouts: 10 dòng, loans: 5 dòng, shipments: 10 dòng |
 | LS-03 | Số liệu | Sửa dữ liệu thì xem lại được giá trị cũ → mới (FR-40) | ✅ Đạt | Xem ở mục Lịch sử chỉnh sửa của từng món |
-| LS-04 | Số liệu | Sửa thông tin đơn vị: "Lịch sử chỉnh sửa" ghi trường, giá trị cũ → mới, người sửa (FR-40) | ✅ Đạt | Lịch sử chỉnh sửa Admin 11:59 21 thg 12 Mã vận đơn – → TEST-AUTO-2112-1159 Trang 1/1 · tổng 1 |
-| CB-01 | Đúng | HSD còn 20 ngày (mốc cận date 90): hiện ở Sắp hết hạn, "Còn 20 ngày" | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002A Kho Lucky LUCKY – 10 thg 1, 2027 Còn 20 ngày |
-| CB-02 | Quyền | PIC phụ (Khang) cũng thấy cảnh báo của món thuộc kho mình | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002A Kho Lucky LUCKY – 10 thg 1, 2027 Còn 20 |
-| CB-03 | Biên | HSD đã qua (hôm qua): vẫn hiện, ghi rõ đã quá hạn | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002A Kho Lucky LUCKY – 20 thg 12, 2026 Hết hạn 1 ngày trước |
-| CB-04 | Đúng | Mở bao bì 30 ngày trước, PAO 2 tháng (HSD còn 1 năm): hạn thực ~30 ngày nên phải hiện Sắp hết hạn, có cột Ngày mở | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Đã mở bao bì 53460000000000000000002A Kho Lucky LUCKY 21 thg 11, 2026 PAO 2 tháng 31 thg 12, 2027 Sau mở: 21 thg 1, 2027 Còn |
+| LS-04 | Số liệu | Sửa thông tin đơn vị: "Lịch sử chỉnh sửa" ghi trường, giá trị cũ → mới, người sửa (FR-40) | ✅ Đạt | Lịch sử chỉnh sửa Admin 12:35 21 thg 12 Mã vận đơn – → TEST-AUTO-2112-1235 Trang 1/1 · tổng 1 |
+| CB-01 | Đúng | HSD còn 20 ngày (mốc cận date 90): hiện ở Sắp hết hạn, "Còn 20 ngày" | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002D Kho Lucky LUCKY – 10 thg 1, 2027 Còn 20 ngày |
+| CB-02 | Quyền | PIC phụ (Khang) cũng thấy cảnh báo của món thuộc kho mình | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002D Kho Lucky LUCKY – 10 thg 1, 2027 Còn 20 |
+| CB-03 | Biên | HSD đã qua (hôm qua): vẫn hiện, ghi rõ đã quá hạn | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness 53460000000000000000002D Kho Lucky LUCKY – 20 thg 12, 2026 Hết hạn 1 ngày trước |
+| CB-04 | Đúng | Mở bao bì 30 ngày trước, PAO 2 tháng (HSD còn 1 năm): hạn thực ~30 ngày nên phải hiện Sắp hết hạn, có cột Ngày mở | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Đã mở bao bì 53460000000000000000002D Kho Lucky LUCKY 21 thg 11, 2026 PAO 2 tháng 31 thg 12, 2027 Sau mở: 21 thg 1, 2027 Còn |
 | CB-05 | Biên | Mở 30 ngày trước, PAO 12 tháng: hạn thực ~11 tháng, không cảnh báo | ✅ Đạt | Không cảnh báo |
-| CB-06 | Biên | Mở 30 ngày trước, PAO 15 ngày: đã quá hạn sau mở, phải hiện | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Đã mở bao bì 53460000000000000000002A Kho Lucky LUCKY 21 thg 11, 2026 PAO 15 ngày 31 thg 12, 2027 Sau mở: 06 thg 12, 2026 Hế |
+| CB-06 | Biên | Mở 30 ngày trước, PAO 15 ngày: đã quá hạn sau mở, phải hiện | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Đã mở bao bì 53460000000000000000002D Kho Lucky LUCKY 21 thg 11, 2026 PAO 15 ngày 31 thg 12, 2027 Sau mở: 06 thg 12, 2026 Hế |
 | CB-07 | Chặn | Ngày mở bao bì ở tương lai: bị chặn | ✅ Đạt | không có thông báo; giá trị đã lưu: 21 thg 11, 2026 |
 | CB-08 | Biên | Có PAO mà không có ngày mở: không tính hạn sau mở, không cảnh báo | ✅ Đạt | Lưu được; không cảnh báo |
 | CB-09 | Đúng | Ngày nhận lùi ~100 ngày (mốc cam 90): hiện ở Lưu kho lâu | ⚠️ Cần xem | Không hiện: Lưu kho lâu tính theo "Lên kệ từ" (lần cuối món về kệ), không theo Ngày nhận. Món nhận từ 3 tháng trước nhưng vừa đi live về sẽ không bị cảnh báo: cần nhóm chốt cách tính<br>**Cách test:** Admin sửa Ngày nhận của món lùi 100 ngày, xem Cần chú ý › Lưu kho lâu.<br>**Đúng ra:** Cần nhóm chốt: tính từ Ngày nhận hay từ lần cuối món về kệ. Hiện tính theo lần cuối về kệ (G17). |
@@ -404,17 +404,17 @@ Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại
 | Mã | Loại | Nội dung | Kết quả | Ghi chú |
 |---|---|---|---|---|
 | QK-03 | Quyền | Quản kho không vào được Cấu hình, Nhân sự, Nhập file, Lý do xuất kho | ✅ Đạt | Bị chặn đúng ở: /panel/config, /panel/team, /panel/import, /panel/samples/exit-reasons |
-| QK-08 | Số liệu | Số món đang trong kho khớp nhau ở 3 chỗ: Tổng quan (ô Tồn kho và khung Thẻ theo trạng thái) và trang Tồn kho | ✅ Đạt | Tổng quan › ô Tồn kho "… thẻ đang có trong kho" = 22; Tổng quan › khung Thẻ theo trạng thái › Trong kho = 22; Tồn kho › ô Đang trong kho = 22 |
+| QK-08 | Số liệu | Số món đang trong kho khớp nhau ở 3 chỗ: Tổng quan (ô Tồn kho và khung Thẻ theo trạng thái) và trang Tồn kho | ✅ Đạt | Tổng quan › ô Tồn kho "… thẻ đang có trong kho" = 26; Tổng quan › khung Thẻ theo trạng thái › Trong kho = 26; Tồn kho › ô Đang trong kho = 26 |
 | QK-09 | Số liệu | Số món đang ở studio khớp giữa Tổng quan và Tồn kho | ✅ Đạt | Tổng quan › khung Thẻ theo trạng thái › Đang ở studio = 4; Tồn kho › ô Đã xuất, chưa về › "… ở studio" = 4 |
-| QK-38 | Số liệu | Đối soát tồn cộng trừ ra đúng Tồn cuối | ✅ Đạt | 0 + 38 + 213 − 225 − 4 = 22; trang ghi Tồn cuối 22 |
+| QK-38 | Số liệu | Đối soát tồn cộng trừ ra đúng Tồn cuối | ✅ Đạt | 0 + 43 + 221 − 234 − 4 = 26; trang ghi Tồn cuối 26 |
 | QK-01 | Đúng | Quản kho thấy đủ menu | ✅ Đạt | Đủ 11 mục |
 | QK-02 | Quyền | Quản kho gõ link /panel thì về giao diện của mình | ✅ Đạt | Được đưa về /head |
 | QK-05 | Quyền | Quản kho không có nút Xoá sản phẩm | ✅ Đạt | Trang Sản phẩm không có nút Xoá |
-| QK-06 | Số liệu | Đơn vị: cộng 3 kho bằng "Mọi kho" | ⚠️ Cần xem | Mọi kho = 43; Lucky 35 + Min 0 + Mit 1 = 36. 7 món không thuộc kho nào, cần xem là dữ liệu mẫu hay đếm sót<br>**Cách test:** Đơn vị, đổi ô lọc kho lần lượt 3 kho rồi cộng lại.<br>**Đúng ra:** Bằng Mọi kho. Hiện có các món cũ chưa gán kho nào (ví dụ "4 piece skincare gift set"): cần gán kho hoặc xoá. |
-| QK-10 | Số liệu | Tổng quan Quản kho: cộng 3 kho bằng Toàn kho | ⚠️ Cần xem | Thẻ RFID đã gán: Toàn kho 30, Lucky + Min + Mit = 23 + 1 + 2 = 26; Đang mượn: Toàn kho 3, Lucky + Min + Mit = 3 + 0 + 0 = 3; Trong kho: Toàn kho 22, Lucky + Min + Mit = 18 + 1 + 2 = 21. Phần lệch có thể là món chưa xếp kho nào, cần đối chiếu<br>**Cách test:** Tổng quan, bấm lần lượt Toàn kho, LUCKY, MIN, MIT và cộng lại.<br>**Đúng ra:** Cộng 3 kho bằng Toàn kho. Phần lệch là món chưa xếp kho. |
+| QK-06 | Số liệu | Đơn vị: cộng 3 kho bằng "Mọi kho" | ⚠️ Cần xem | Mọi kho = 48; Lucky 40 + Min 0 + Mit 1 = 41. 7 món không thuộc kho nào, cần xem là dữ liệu mẫu hay đếm sót<br>**Cách test:** Đơn vị, đổi ô lọc kho lần lượt 3 kho rồi cộng lại.<br>**Đúng ra:** Bằng Mọi kho. Hiện có các món cũ chưa gán kho nào (ví dụ "4 piece skincare gift set"): cần gán kho hoặc xoá. |
+| QK-10 | Số liệu | Tổng quan Quản kho: cộng 3 kho bằng Toàn kho | ⚠️ Cần xem | Thẻ RFID đã gán: Toàn kho 34, Lucky + Min + Mit = 27 + 1 + 2 = 30; Đang mượn: Toàn kho 3, Lucky + Min + Mit = 3 + 0 + 0 = 3; Trong kho: Toàn kho 26, Lucky + Min + Mit = 22 + 1 + 2 = 25. Phần lệch có thể là món chưa xếp kho nào, cần đối chiếu<br>**Cách test:** Tổng quan, bấm lần lượt Toàn kho, LUCKY, MIN, MIT và cộng lại.<br>**Đúng ra:** Cộng 3 kho bằng Toàn kho. Phần lệch là món chưa xếp kho. |
 | QK-11 | Số liệu | Thẻ từng kho ghi đúng PIC: Lucky / Khang, MIN, MIT | ✅ Đạt | Kho Lucky: LUCKY / Khang; Kho Min: MIN / —; Kho Mit: MIT / — |
 | QK-12 | Đúng | Biểu đồ Tồn kho đổi theo Ngày / Tuần / Tháng / Quý / Năm | ✅ Đạt | 5/5 kỳ ra biểu đồ khác nhau |
-| QK-13 | Số liệu | Mục đích sử dụng: cộng các nhãn bằng tổng thẻ có nhãn | ✅ Đạt | Tổng 24; cộng các nhãn đang hiện = 24 |
+| QK-13 | Số liệu | Mục đích sử dụng: cộng các nhãn bằng tổng thẻ có nhãn | ✅ Đạt | Tổng 28; cộng các nhãn đang hiện = 28 |
 | QK-14 | Đúng | Sản phẩm theo shop › Xem tất cả: mở trang Shop, số shop khớp | ✅ Đạt | Tổng quan ghi 15 shop; trang Shop có 15 |
 | QK-16 | Đúng | Sắp hết hạn: số ngày còn lại tính đúng từ hôm nay | ✅ Đạt | 1 món, số ngày đúng hết |
 | QK-17 | Biên | Sắp hết hạn: đổi "Hết hạn trong … ngày" thì danh sách lọc theo | ✅ Đạt | 1 ngày: 0 món; 30 ngày: 1 món; 365 ngày: 2 món |
@@ -424,18 +424,18 @@ Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại
 | QK-23 | Đúng | Cần chú ý › Đang mượn / thất lạc: số món khớp Tổng quan | ✅ Đạt | Tổng quan: đang mượn + thất lạc = 3; danh sách = 3 |
 | QK-26 | Biên | Yêu cầu mượn đã qua hạn trả thì không còn chờ duyệt | ⚠️ Cần xem | 2 phiếu đã qua hạn trả vẫn chờ duyệt, vẫn có nút Duyệt: Lotion Cân Bằng Ẩm & Hỗ Trợ Làm Dịu Da Snowy Region 160ml · . Đề xuất: không cho duyệt khi hạn trả đã qua<br>**Cách test:** Khoản mượn › Chờ duyệt, tìm phiếu có hạn trả đã qua.<br>**Đúng ra:** Hạn trả đã qua thì duyệt xong là quá hạn ngay. Cần chốt: tự huỷ, hay bắt đổi hạn trước khi duyệt. |
 | QK-31 | Số liệu | Khoản mượn: lọc theo Loại ra đúng loại | ✅ Đạt | Host 0; KOC 50; KOL 0; Social 0; Studio 0; không dòng nào sai loại |
-| QK-35 | Số liệu | Vận chuyển: cộng các tab trạng thái bằng "Tất cả" | ✅ Đạt | Tất cả 55; cộng các tab = 55 (Đang chuẩn bị 3, Đã giao 6, Đã huỷ 46) |
+| QK-35 | Số liệu | Vận chuyển: cộng các tab trạng thái bằng "Tất cả" | ✅ Đạt | Tất cả 58; cộng các tab = 58 (Đang chuẩn bị 3, Đã giao 7, Đã huỷ 48) |
 | QK-36 | Đúng | Vận chuyển: bộ lọc Lý do lọc đúng | ⚠️ Cần xem | Chuyển kho: 0; Trả brand: 50; Tặng / tiêu hao: 0; Thanh lý: 0 |
-| QK-39 | Số liệu | Tồn kho: cộng 3 kho bằng Tất cả kho | ⚠️ Cần xem | Trong kho 22 (cộng 3 kho 19); đã xuất chưa về 8 (cộng 5); thất lạc 0 (cộng 0). Phần lệch là món không thuộc kho nào, cần đối chiếu<br>**Cách test:** Tồn kho, đổi ô lọc kho lần lượt 3 kho rồi cộng lại.<br>**Đúng ra:** Bằng Tất cả kho. Phần lệch là món chưa xếp kho. |
-| QK-41 | Đúng | Nhật ký ra / vào kho: mỗi bộ lọc ra đúng nghiệp vụ | ✅ Đạt | Nhập mới 25; Nhập lại kho 25; Đi live studio 25; Cho mượn 25; Gửi vận chuyển 6; Tiêu hủy 4; Thất lạc 25 dòng ở trang đầu |
-| QK-43 | Chặn | Xem tổng nhập / xuất / tồn theo Tháng và Quý, có Xuất Excel (FR-45) | ⚠️ Cần xem | Tháng: -4 + 43 + 213 − 226 − 4 = 22; trang ghi Tồn cuối 22; Quý: -4 + 43 + 213 − 226 − 4 = 22; trang ghi Tồn cuối 22. Phép cộng đúng nhưng Tồn đầu kỳ bị âm, vô lý; có nút Xuất Excel<br>**Cách test:** Tồn kho, bấm Tháng, xem Đối soát tồn.<br>**Đúng ra:** Tồn đầu kỳ nhỏ nhất là 0. **Ví dụ:** đầu năm kho chưa có gì thì phải ghi 0, không thể ghi −4 món. |
-| QK-44 | Đúng | Chuông thông báo có yêu cầu mượn mới và nhắc cận date | ✅ Đạt | 22 thông báo đang hiện: 15 về yêu cầu mượn, 5 về cận date |
-| QK-45 | Đúng | Bấm một thông báo thì mở đúng trang | ✅ Đạt | Bấm thông báo mượn TEST-AUTO, mở ra /head/loans/193b4d6c-e5a8-448a-9af2-c668afa914fc |
+| QK-39 | Số liệu | Tồn kho: cộng 3 kho bằng Tất cả kho | ⚠️ Cần xem | Trong kho 26 (cộng 3 kho 23); đã xuất chưa về 8 (cộng 5); thất lạc 0 (cộng 0). Phần lệch là món không thuộc kho nào, cần đối chiếu<br>**Cách test:** Tồn kho, đổi ô lọc kho lần lượt 3 kho rồi cộng lại.<br>**Đúng ra:** Bằng Tất cả kho. Phần lệch là món chưa xếp kho. |
+| QK-41 | Đúng | Nhật ký ra / vào kho: mỗi bộ lọc ra đúng nghiệp vụ | ✅ Đạt | Nhập mới 25; Nhập lại kho 25; Đi live studio 25; Cho mượn 25; Gửi vận chuyển 7; Tiêu hủy 4; Thất lạc 25 dòng ở trang đầu |
+| QK-43 | Chặn | Xem tổng nhập / xuất / tồn theo Tháng và Quý, có Xuất Excel (FR-45) | ⚠️ Cần xem | Tháng: -4 + 48 + 221 − 235 − 4 = 26; trang ghi Tồn cuối 26; Quý: -4 + 48 + 221 − 235 − 4 = 26; trang ghi Tồn cuối 26. Phép cộng đúng nhưng Tồn đầu kỳ bị âm, vô lý; có nút Xuất Excel<br>**Cách test:** Tồn kho, bấm Tháng, xem Đối soát tồn.<br>**Đúng ra:** Tồn đầu kỳ nhỏ nhất là 0. **Ví dụ:** đầu năm kho chưa có gì thì phải ghi 0, không thể ghi −4 món. |
+| QK-44 | Đúng | Chuông thông báo có yêu cầu mượn mới và nhắc cận date | ✅ Đạt | 22 thông báo đang hiện: 17 về yêu cầu mượn, 3 về cận date |
+| QK-45 | Đúng | Bấm một thông báo thì mở đúng trang | ✅ Đạt | Bấm thông báo mượn TEST-AUTO, mở ra /head/loans/fe6115c2-b846-4627-85ca-d82ca3e7bf94 |
 | MF-01 | Quyền | Quản kho từ chối được phiếu mượn (chốt 04/12: ai cũng duyệt / từ chối được) | ✅ Đạt | Đã từ chối. Hộp thoại ghi "Từ chối yêu cầu mượn 5dd192a3-9468-…?": hiện mã UUID khó hiểu thay vì tên / mã phiếu |
 | MF-03 | Số liệu | Món của phiếu bị từ chối vẫn Trong kho | ✅ Đạt | Trạng thái: Trong kho |
 | MF-06 | Số liệu | Huỷ xong: món trở lại Trong kho | ✅ Đạt | Trạng thái: Trong kho |
 | MF-08 | Đúng | Quản kho thấy món thất lạc ở Tổng quan / Cần chú ý | ✅ Đạt | Tổng quan: 1 thẻ thất lạc |
-| MF-15 | Đúng | Xuất Excel Tồn kho (Quản kho): có dữ liệu cả 3 kho | ✅ Đạt | 506 dòng, sheet ['Nhật ký ra vào kho']; kho có trong file: ['Kho Lucky', 'Kho Mit'] |
+| MF-15 | Đúng | Xuất Excel Tồn kho (Quản kho): có dữ liệu cả 3 kho | ✅ Đạt | 522 dòng, sheet ['Nhật ký ra vào kho']; kho có trong file: ['Kho Lucky', 'Kho Mit'] |
 
 ## PIC chính (lucky)
 
@@ -445,17 +445,17 @@ Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại
 | PC-06 | Quyền | PIC chính không vào giao diện Quản kho (chờ người chốt xác nhận) | ✅ Đạt | Bị chặn đúng ở: /head |
 | PC-04 | Quyền | Trang /panel/samples không lộ sản phẩm của Kho Min, Kho Mit | ✅ Đạt | Bị chặn |
 | PC-02 | Quyền | Trang Tồn kho (/staff/stock) chỉ có Kho Lucky trong bộ lọc kho | ✅ Đạt | Chỉ có Kho Lucky |
-| PC-56 | Số liệu | Tổng quan "Thẻ RFID đã gán" bằng số món chưa rời kho ở trang Đơn vị | ✅ Đạt | Tổng quan › ô Thẻ RFID đã gán = 23; Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy = 23 (trong đó 13 món không có thẻ RFID) |
+| PC-56 | Số liệu | Tổng quan "Thẻ RFID đã gán" bằng số món chưa rời kho ở trang Đơn vị | ✅ Đạt | Tổng quan › ô Thẻ RFID đã gán = 27; Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy = 27 (trong đó 17 món không có thẻ RFID) |
 | PC-57 | Đúng | Tồn kho: đã bỏ dòng "Trong các lượt xuất: … đã về · … chưa về · … thất lạc" | ✅ Đạt | Không còn dòng này |
-| PC-58 | Số liệu | Đối soát tồn cộng trừ ra đúng Tồn cuối | ✅ Đạt | 0 + 35 + 209 − 222 − 4 = 18; trang ghi Tồn cuối 18 |
+| PC-58 | Số liệu | Đối soát tồn cộng trừ ra đúng Tồn cuối | ✅ Đạt | 0 + 40 + 217 − 231 − 4 = 22; trang ghi Tồn cuối 22 |
 | PC-01 | Đúng | PIC chính thấy đủ menu, có mục Nhân viên | ✅ Đạt | Đủ 12 mục |
 | PC-03 | Quyền | PIC chính mở link Tạo sản phẩm | ⚠️ Cần xem | Bị đưa về Tổng quan. Cần chốt: hàng về mà sản phẩm chưa có trong hệ thống thì PIC nhờ ai tạo<br>**Cách test:** Lucky dán link /staff/samples/new.<br>**Đúng ra:** Cần chốt PIC có được tạo sản phẩm mới không. Nếu không thì cần ghi rõ nhờ ai. |
 | PC-07 | Quyền | Món của Kho Mit: PIC chính xem được nhưng không sửa, xuất, tiêu hủy được (gồm PC-08) | ✅ Đạt | Tra EPC thấy món ở Kho Mit; trang sản phẩm không có nút sửa, xuất; không chọn được món để thao tác |
 | PC-10 | Chặn | Nhập hàng bỏ trống ô bắt buộc: không lưu, báo đúng ô thiếu | ⚠️ Cần xem | Không lưu; báo thiếu: Sản phẩm, Hạn sử dụng. Ô Khu vực cũng bắt buộc nhưng không thấy báo thiếu dưới ô<br>**Cách test:** Nhập hàng không thẻ, để trống hết rồi bấm Thêm đơn vị.<br>**Đúng ra:** Mỗi ô bắt buộc còn trống đều có dòng báo ngay dưới ô, kể cả Khu vực. |
 | PC-19 | Chặn | Nhập hàng không thẻ: số lượng 0 hoặc âm bị chặn | ✅ Đạt | gõ 0: ô tự đổi thành 1; gõ -1: ô tự đổi thành 1 |
 | PC-14 | Biên | Ngày mở bao bì + hạn sau mở 6 tháng: "Hạn sau mở" tự tính đúng | ✅ Đạt | Mở 01/12/2026 + 6 tháng, form ghi: "Hạn sau mở: 01 thg 6, 2027 Hủy Thêm đơn vị" |
-| PC-24 | Chặn | PIC chính mang ra studio một món đã rời kho: bị chặn | ✅ Đạt | Quét …000029: form ghi "Đã rời kho"; bấm Mang ra: không cho, báo: Đơn vị này không nằm trên kệ trong kho. |
-| RK-08 | Số liệu | Món đã rời kho vẫn xem lại được Lịch sử thẻ (FR-39: chỉ thêm, không xoá) | ✅ Đạt | Món 534600000000000000000029: Lịch sử thẻ có 4 dòng |
+| PC-24 | Chặn | PIC chính mang ra studio một món đã rời kho: bị chặn | ✅ Đạt | Quét …00002E: form ghi "Đã rời kho"; bấm Mang ra: không cho, báo: Đơn vị này không nằm trên kệ trong kho. |
+| RK-08 | Số liệu | Món đã rời kho vẫn xem lại được Lịch sử thẻ (FR-39: chỉ thêm, không xoá) | ✅ Đạt | Món 53460000000000000000002E: Lịch sử thẻ có 4 dòng |
 | PC-25 | Chặn | Mang ra studio: quét mã không tồn tại và món của kho khác thì báo | ⚠️ Cần xem | Mã lạ: báo "Thẻ không xác định"; món Kho Mit: form nhận, không báo là của kho khác, nút Mang ra vẫn sáng. Chưa bấm vì là món thật, cần dev xác nhận máy chủ có chặn không<br>**Cách test:** Lucky mở Mang ra studio, quét một món của Kho Mit.<br>**Đúng ra:** Phải báo "món này thuộc Kho Mit". Nếu không chặn, Lucky có thể mang nhầm hàng của kho khác. |
 | PC-45 | Chặn | Phiếu vận chuyển: quét món không còn trên kệ và mã lạ thì báo ngay | ✅ Đạt | Món đã rời kho: báo “Đơn vị không ở trên kệ”; mã lạ: báo “Không tìm thấy thẻ này” |
 | PC-33 | Chặn | Yêu cầu mượn thiếu người mượn, thiếu món: nút gửi khoá, báo thiếu gì | ✅ Đạt | Còn thiếu: người mượn, ít nhất một đơn vị; nút Gửi khoá |
@@ -471,9 +471,9 @@ Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại
 | MF-12a | Đúng | PIC chính tạo yêu cầu mượn | ✅ Đạt | Mã đơn vị 53460000000000000000002C; có phiếu của TEST-AUTO Người mượn kiểm thử |
 | MF-12b | Quyền | PIC chính tự duyệt phiếu mình tạo | ✅ Đạt | Trạng thái sau khi duyệt: đã duyệt |
 | MF-12c | Đúng | Bàn giao: phiếu chuyển sang Đang mượn | ✅ Đạt | Trạng thái: đang mượn |
-| MF-12d | Đúng | Bàn giao: ô "Chọn đơn vị" chỉ có thẻ của đúng sản phẩm trong yêu cầu | ❌ Không đạt | 20 thẻ để chọn; có thẻ lạ: ['TEST-AUTO Sản phẩm kiểm thử harness\nDove · Sức khỏe & Sắc đẹp\nMã canonical\n–\n7E57A0121800000000000001\nHSD đơn vị 31 thg 12, 2027\nTình trạng nhập hàng Còn nguyên', 'TEST-AUTO Sản phẩm kiểm thử harness\nDove · Sức khỏe & Sắc đẹp\nMã canonical\n–\n7E57A0121800000000000002\nHSD đơn vị 31 thg 12, 2027\nTình trạng nhập hàng Còn nguyên']; đã chọn thẻ …00002C (thẻ quét lúc yêu cầu …00002C). Góp ý G3: nên chọn sẵn thẻ đã quét<br>**Cách test:** (1) Khoản mượn → tạo yêu cầu, quét một thẻ, Gửi yêu cầu. (2) Duyệt. (3) Bàn giao, mở ô "Chọn đơn vị…".<br>**Đúng ra:** Danh sách chỉ có thẻ của đúng sản phẩm trong yêu cầu. Có nhiều thẻ cùng sản phẩm là **đúng thiết kế**: yêu cầu theo sản phẩm, bàn giao mới chọn thẻ. Góp ý G3: chọn sẵn thẻ đã quét. |
+| MF-12d | Đúng | Bàn giao: ô "Chọn đơn vị" chỉ có thẻ của đúng sản phẩm trong yêu cầu | ✅ Đạt | 20 thẻ để chọn, đều của sản phẩm TEST-AUTO; đã chọn thẻ …00002C (thẻ quét lúc yêu cầu …00002C). Góp ý G3: nên chọn sẵn thẻ đã quét |
 | MF-13 | Đúng | PIC chính nhận trả: Nhận trả: phiếu Đã trả, tồn trong kho +1 | ✅ Đạt | Trạng thái: đã trả; tồn trong kho 21 → 22 |
-| MF-14 | Quyền | Xuất Excel Tồn kho (PIC chính): chỉ có dữ liệu Kho Lucky (PC-64) | ✅ Đạt | 496 dòng, sheet ['Nhật ký ra vào kho']; kho có trong file: ['Kho Lucky'] |
+| MF-14 | Quyền | Xuất Excel Tồn kho (PIC chính): chỉ có dữ liệu Kho Lucky (PC-64) | ✅ Đạt | 512 dòng, sheet ['Nhật ký ra vào kho']; kho có trong file: ['Kho Lucky'] |
 
 ## PIC phụ (khang)
 
@@ -485,52 +485,50 @@ Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại
 | PP-06 | Quyền | Menu của PIC phụ không có mục Nhân viên | ✅ Đạt | Menu không có mục Nhân viên. Ghi nhận: gõ thẳng link thì trang vẫn mở |
 | PP-04 | Quyền | Trang /panel/samples không lộ sản phẩm của Kho Min, Kho Mit | ✅ Đạt | Bị chặn |
 | PP-05 | Quyền | Trang Tồn kho (/panel/stock) chỉ có Kho Lucky trong bộ lọc kho | ✅ Đạt | Chỉ có Kho Lucky |
-| PP-24a | Số liệu | Tổng quan "Thẻ RFID đã gán" bằng số món chưa rời kho ở trang Đơn vị | ✅ Đạt | Tổng quan › ô Thẻ RFID đã gán = 23; Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy = 23 (trong đó 13 món không có thẻ RFID) |
+| PP-24a | Số liệu | Tổng quan "Thẻ RFID đã gán" bằng số món chưa rời kho ở trang Đơn vị | ✅ Đạt | Tổng quan › ô Thẻ RFID đã gán = 27; Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy = 27 (trong đó 17 món không có thẻ RFID) |
 | PP-24b | Đúng | Tồn kho: đã bỏ dòng "Trong các lượt xuất: … đã về · … chưa về · … thất lạc" | ✅ Đạt | Không còn dòng này |
-| PP-24c | Số liệu | Đối soát tồn cộng trừ ra đúng Tồn cuối | ✅ Đạt | 0 + 35 + 209 − 222 − 4 = 18; trang ghi Tồn cuối 18 |
+| PP-24c | Số liệu | Đối soát tồn cộng trừ ra đúng Tồn cuối | ✅ Đạt | 0 + 40 + 217 − 231 − 4 = 22; trang ghi Tồn cuối 22 |
 | PP-01 | Đúng | PIC phụ thấy đủ menu, không có mục Nhân viên | ✅ Đạt | Đủ 11 mục |
 | PP-08 | Quyền | Món của Kho Mit: PIC phụ xem được nhưng không sửa, xuất, tiêu hủy được | ✅ Đạt | Tra EPC thấy món ở Kho Mit; trang sản phẩm không có nút sửa, xuất; không chọn được món để thao tác |
 | PP-15 | Chặn | PIC phụ nhập hàng bỏ trống ô bắt buộc: không lưu | ✅ Đạt | Không lưu, báo chọn sản phẩm. Phần quét thẻ đã gắn cần máy quét nên chưa thử |
-| PP-22 | Chặn | PIC phụ mang ra studio một món đã rời kho: bị chặn | ✅ Đạt | Quét …000029: form ghi "Đã rời kho"; bấm Mang ra: không cho, báo: Đơn vị này không nằm trên kệ trong kho. |
+| PP-22 | Chặn | PIC phụ mang ra studio một món đã rời kho: bị chặn | ✅ Đạt | Quét …00002E: form ghi "Đã rời kho"; bấm Mang ra: không cho, báo: Đơn vị này không nằm trên kệ trong kho. |
 | PP-21 | Biên | PIC phụ làm tiếp được phiếu mình để dở từ 01/12 | ✅ Đạt | Thấy PX-0003 (Khang tạo 01/12), có nút Giao cho vận chuyển để làm tiếp |
 | AD-18 | Số liệu | Cần chú ý của PIC phụ không có món kho khác | ✅ Đạt | 5 dòng ở 4 tab, không có món Kho Min, Kho Mit |
 | PP-23 | Đúng | Thông báo của PIC phụ chỉ về hàng mình phụ trách | ✅ Đạt | 20 thông báo đang hiện, không có sản phẩm kho khác |
-| PP-24 | Số liệu | Tổng quan của PIC phụ giống PIC chính | ✅ Đạt | Thẻ RFID đã gán: Lucky 23, Khang 23; Đang mượn: Lucky 3, Khang 3; Trong kho: Lucky 18, Khang 18 |
+| PP-24 | Số liệu | Tổng quan của PIC phụ giống PIC chính | ✅ Đạt | Thẻ RFID đã gán: Lucky 27, Khang 27; Đang mượn: Lucky 3, Khang 3; Trong kho: Lucky 22, Khang 22 |
 | PP-25 | Đúng | Tra cứu 2 mã một lần: mã đúng ra món, mã lạ báo không xác định | ✅ Đạt | Tìm thấy 1/2; mã lạ báo không xác định |
 | PP-13 | Biên | Màn hình điện thoại (rộng 390): form không phải cuộn ngang, thấy nút Lưu | ✅ Đạt | 3 form (nhập hàng, ra studio, mượn) vừa màn hình |
-| PP-10* | Đúng | Nhập 1 món không thẻ: Đơn vị và Tồn kho cùng tăng 1 | ✅ Đạt | Hàng không thẻ 24 → 25; Tồn trong kho 18 → 19 |
-| PP-16a | Đúng | Mang 1 món ra studio: tồn trong kho −1, "Đã xuất, chưa về" +1 | ✅ Đạt | Trong kho 19 → 18; Đã xuất chưa về 5 → 6 |
-| PP-16b | Đúng | Mang về: tồn kho và "Đã xuất, chưa về" trở lại như trước khi mang ra | ✅ Đạt | Trước khi mang ra: trong kho 19, chưa về 5; sau khi mang về: 19, 5 |
-| ST-01 | Đúng | Mang 2 món ra Stu 3: cả 2 dòng Đang ở studio, vị trí Stu 3 | ✅ Đạt | 2/2 dòng ở Stu 3; trong kho 19 → 17 |
+| PP-16a | Đúng | Mang 1 món ra studio: tồn trong kho −1, "Đã xuất, chưa về" +1 | ✅ Đạt | Trong kho 22 → 21; Đã xuất chưa về 5 → 6 |
+| PP-16b | Đúng | Mang về: tồn kho và "Đã xuất, chưa về" trở lại như trước khi mang ra | ✅ Đạt | Trước khi mang ra: trong kho 22, chưa về 5; sau khi mang về: 22, 5 |
+| ST-01 | Đúng | Mang 2 món ra Stu 3: cả 2 dòng Đang ở studio, vị trí Stu 3 | ✅ Đạt | 2/2 dòng ở Stu 3; trong kho 22 → 20 |
 | ST-02 | Đúng | Chuyển B Stu 3 → Stu 1; A vẫn ở Stu 3 | ✅ Đạt | B: Stu 1; A: Stu 3 |
-| ST-03 | Số liệu | Chuyển studio không đổi tồn kho | ✅ Đạt | Trong kho 17 → 17 |
+| ST-03 | Số liệu | Chuyển studio không đổi tồn kho | ✅ Đạt | Trong kho 20 → 20 |
 | ST-04 | Số liệu | Lọc theo Vị trí studio: chọn Stu 1, Stu 3 đều ra đúng món của studio đó | ✅ Đạt | Stu 1 1 món, Stu 2 0 món, Stu 3 3 món |
 | ST-10 | Quyền | Quản kho (Phụng) thấy ngay B ở Stu 1 | ✅ Đạt | Trang /head/studio-checkouts: thấy Stu 1 |
-| ST-05 | Đúng | Chuyển tiếp B Stu 1 → Stu 2 và đổi hạn mang về sang ngày mai | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Dove 53460000000000000000002A Stu 2 11:54 21 thg 12 Khang 00:00 22 thg 12  |
+| ST-05 | Đúng | Chuyển tiếp B Stu 1 → Stu 2 và đổi hạn mang về sang ngày mai | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness Dove 53460000000000000000002D Stu 2 12:30 21 thg 12 Khang 00:00 22 thg 12  |
 | ST-08 | Biên | Lưu lại Stu 2 → Stu 2 không sinh dòng lịch sử thừa | ✅ Đạt | Lịch sử thẻ 6 → 6 dòng |
 | ST-09 | Biên | Đặt hạn mang về là hôm qua: B sang tab Quá hạn | ⚠️ Cần xem | Không thấy ở tab Quá hạn: form có thể không nhận ngày đã qua, hoặc tab chưa cập nhật. Cần thử tay<br>**Cách test:** Sửa dòng xuất studio, đặt hạn mang về là hôm qua, xem tab Quá hạn.<br>**Đúng ra:** Món hiện ở tab Quá hạn, hoặc form báo không nhận ngày đã qua. Cần thử tay để biết là trường hợp nào. |
 | ST-12a | Đúng | Quét món đang ở Stu 3 vào phiếu Trả brand: thêm được (chốt 15/12/2026: không cần nhắc) | ✅ Đạt | Thêm vào phiếu được |
-| ST-12b | Đúng | Tạo được phiếu Trả brand cho món đang ở studio | ✅ Đạt | Phiếu PX-0059 |
-| ST-12c | Số liệu | Tạo phiếu nhưng chưa giao: món vẫn ở "Đang ở studio", số tồn không đổi | ✅ Đạt | Còn ở "Đang ở studio": có; trong kho 17 → 17, đã xuất chưa về 7 → 7 |
-| ST-12d | Số liệu | Đưa món ở studio vào phiếu: Lịch sử thẻ không tự ghi "Đã mang về từ studio" | ✅ Đạt | Đưa vào phiếu vận chuyển → Stu 3 / Đã đưa lên studio → Stu 3 / Đã thêm đơn vị |
+| ST-12b | Đúng | Tạo được phiếu Trả brand cho món đang ở studio | ✅ Đạt | Phiếu PX-0062 |
+| ST-12c | Số liệu | Tạo phiếu nhưng chưa giao: món vẫn ở "Đang ở studio", số tồn không đổi | ✅ Đạt | Còn ở "Đang ở studio": có; trong kho 20 → 20, đã xuất chưa về 7 → 7 |
+| ST-12d | Số liệu | Đưa món ở studio vào phiếu: Lịch sử thẻ không tự ghi "Đã mang về từ studio" | ✅ Đạt | Đưa vào phiếu vận chuyển → Stu 3 / Đã đưa lên studio Kho Lucky → Stu 3 / Người mượn đã trả TEST-AUTO Người mượn kiểm thử → Kho Lucky |
 | ST-13 | Đúng | Huỷ phiếu: món quay về đúng chỗ trước đó (Stu 3), không tự về kho | ✅ Đạt | Sau khi huỷ, món ở studio |
-| ST-11 | Số liệu | Mang về B: nhật ký ra / vào kho ghi "Nhập lại kho" từ studio cuối (Stu 2) | ✅ Đạt | 11:57 21 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000002A Nhập lại kho Stu 2 → Kho Lucky +1 18 → 19 Khang |
+| ST-11 | Số liệu | Mang về B: nhật ký ra / vào kho ghi "Nhập lại kho" từ studio cuối (Stu 2) | ✅ Đạt | 12:33 21 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000002D Nhập lại kho Stu 2 → Kho Lucky +1 21 → 22 Khang |
 | ST-11b | Số liệu | Nhật ký ra / vào kho có dòng cho các lần chuyển studio (Stu 3 → Stu 1 → Stu 2) | ⚠️ Cần xem | Không có dòng nào cho lần chuyển; chỉ có Đi live studio và Nhập lại kho<br>**Cách test:** Chuyển món Stu 3 → Stu 1 → Stu 2 → về kho, rồi xem Tồn kho › Nhật ký ra / vào kho.<br>**Đúng ra:** Cần chốt: có ghi dòng cho lần chuyển giữa các studio không. Hiện chỉ có dòng ra studio và dòng về kho. |
 | ST-07 | Chặn | Dòng đã mang về không còn nút sửa vị trí | ✅ Đạt | 0 nút trên dòng |
 | ST-06 | Số liệu | Lịch sử thẻ của B ghi từ đâu → đến đâu ở cả 4 chặng, kể cả tên kho | ✅ Đạt | Có 4/4 chặng; ghi rõ studio cũ; 8 dòng mới nhất: Đã mang về từ studio Stu 2 → Kho Lucky / Chuyển studio: Stu 1 → Stu 2 / Chuyển studio: Stu 3 → Stu 1 / Đã đưa lên studio Kho Lucky → Stu 3 / Đã mang về từ studio Stu 3 → Kho Lucky / Đã đưa lên studio → Stu 3 / Đã thêm đơn vị |
 | ST-06b | Số liệu | Xem lại được đủ các studio món đã qua (Stu 3, Stu 1, Stu 2) | ✅ Đạt | Lịch sử thẻ có 4/4 chặng. Ghi nhận: mục Xuất studio chỉ hiện vị trí cuối: Xuất studio (2) Stu 2 |
-| PP-17a | Đúng | Tạo yêu cầu mượn: phiếu hiện trong Khoản mượn, trạng thái Chờ duyệt | ✅ Đạt | Mã đơn vị 53460000000000000000002A; có phiếu của TEST-AUTO Người mượn kiểm thử |
+| PP-17a | Đúng | Tạo yêu cầu mượn: phiếu hiện trong Khoản mượn, trạng thái Chờ duyệt | ✅ Đạt | Mã đơn vị 53460000000000000000002D; có phiếu của TEST-AUTO Người mượn kiểm thử |
 | PP-18 | Quyền | PIC phụ duyệt được phiếu mượn (chốt 04/12: ai cũng duyệt được) | ✅ Đạt | Trạng thái sau khi duyệt: đã duyệt |
 | PP-17b | Đúng | Bàn giao: phiếu chuyển sang Đang mượn | ✅ Đạt | Trạng thái: đang mượn |
-| PC-36* | Đúng | Bàn giao: ô "Chọn đơn vị" chỉ có thẻ của đúng sản phẩm trong yêu cầu | ❌ Không đạt | 17 thẻ để chọn; có thẻ lạ: ['TEST-AUTO Sản phẩm kiểm thử harness\nDove · Sức khỏe & Sắc đẹp\nMã canonical\n–\n7E57A0121800000000000001\nHSD đơn vị 31 thg 12, 2027\nTình trạng nhập hàng Còn nguyên', 'TEST-AUTO Sản phẩm kiểm thử harness\nDove · Sức khỏe & Sắc đẹp\nMã canonical\n–\n7E57A0121800000000000002\nHSD đơn vị 31 thg 12, 2027\nTình trạng nhập hàng Còn nguyên']; đã chọn thẻ …00002A (thẻ quét lúc yêu cầu …00002A). Góp ý G3: nên chọn sẵn thẻ đã quét<br>**Cách test:** (1) Khoản mượn → tạo yêu cầu, quét một thẻ, Gửi yêu cầu. (2) Duyệt. (3) Bàn giao, mở ô "Chọn đơn vị…".<br>**Đúng ra:** Danh sách chỉ có thẻ của đúng sản phẩm trong yêu cầu. Có nhiều thẻ cùng sản phẩm là **đúng thiết kế**: yêu cầu theo sản phẩm, bàn giao mới chọn thẻ. Góp ý G3: chọn sẵn thẻ đã quét. |
-| PP-17c | Đúng | Nhận trả: phiếu Đã trả, tồn trong kho +1 | ✅ Đạt | Trạng thái: đã trả; tồn trong kho 18 → 19 |
-| PP-20a | Đúng | Tạo phiếu vận chuyển Trả brand: phiếu ở trạng thái Đang chuẩn bị | ✅ Đạt | Phiếu PX-0060 |
+| PC-36* | Đúng | Bàn giao: ô "Chọn đơn vị" chỉ có thẻ của đúng sản phẩm trong yêu cầu | ✅ Đạt | 20 thẻ để chọn, đều của sản phẩm TEST-AUTO; đã chọn thẻ …00002D (thẻ quét lúc yêu cầu …00002D). Góp ý G3: nên chọn sẵn thẻ đã quét |
+| PP-17c | Đúng | Nhận trả: phiếu Đã trả, tồn trong kho +1 | ✅ Đạt | Trạng thái: đã trả; tồn trong kho 21 → 22 |
+| PP-20a | Đúng | Tạo phiếu vận chuyển Trả brand: phiếu ở trạng thái Đang chuẩn bị | ✅ Đạt | Phiếu PX-0063 |
 | BR-ảnh | Chặn | Chưa có ảnh đóng gói thì không giao cho vận chuyển được | ✅ Đạt | Nút "Giao cho vận chuyển" bị khoá hoặc bấm không có tác dụng |
-| PP-20b | Đúng | Huỷ phiếu: phiếu Đã huỷ, đơn vị trở lại kho | ✅ Đạt | Món …00002A trước khi tạo phiếu: trong kho; tồn trong kho trước 19, sau khi huỷ 19 |
-| RK | Lỗi chạy | run không chạy hết | ⚠️ Cần xem | Locator.select_option: Timeout 30000ms exceeded. ([ảnh](anh/loi-run-khang.png)) |
-| MF-02 | Đúng | PIC phụ thấy phiếu "Từ chối", có người từ chối và lý do | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness · Dove 53460000000000000000002D bị từ chối TEST-AUTO Người mượn kiểm thử KOC · TEST-AUTO: kiểm thử luồng cho mượn 12:07 21 thg 12 00:00 28 thg 12 Phung 12:07 21 thg |
+| PP-20b | Đúng | Huỷ phiếu: phiếu Đã huỷ, đơn vị trở lại kho | ✅ Đạt | Món …00002D trước khi tạo phiếu: trong kho; tồn trong kho trước 22, sau khi huỷ 22 |
+| MF-02 | Đúng | PIC phụ thấy phiếu "Từ chối", có người từ chối và lý do | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness · Dove 53460000000000000000002D bị từ chối TEST-AUTO Người mượn kiểm thử KOC · TEST-AUTO: kiểm thử luồng cho mượn 12:39 21 thg 12 00:00 28 thg 12 Phung 12:40 21 thg |
 | MF-05 | Đúng | Huỷ phiếu đã duyệt (chưa bàn giao): phiếu "đã huỷ" | ✅ Đạt | TEST-AUTO Sản phẩm kiểm thử harness · Dove 53460000000000000000002D đã huỷ TEST-AUTO Người mượn kiểm thử KOC · TEST-AUTO: kiểm thử luồng cho |
-| MF-07 | Đúng | Báo thất lạc: món "Thất lạc", trong kho −1, ô Thất lạc +1, lịch sử có dòng | ✅ Đạt | Trạng thái Thất lạc; trong kho 22 → 21; Thất lạc 0 → 1; lịch sử: Đã báo thất lạc / Đã thêm đơn vị |
+| MF-07 | Đúng | Báo thất lạc: món "Thất lạc", trong kho −1, ô Thất lạc +1, lịch sử có dòng | ✅ Đạt | Trạng thái Thất lạc; trong kho 22 → 21; Thất lạc 0 → 1; lịch sử: Đã báo thất lạc / Đã mang về từ studio Stu 3 → Kho Lucky |
 | MF-09 | Đúng | Báo đã tìm thấy: món về Trong kho, tồn +1, lịch sử ghi "tìm thấy" | ✅ Đạt | Trạng thái Trong kho; trong kho 21 → 22; lịch sử: Đã tìm thấy → Kho Lucky / Đã báo thất lạc |
 | DM-02 | Đúng | PIC phụ thấy mục mới ngay ở form nhập hàng | ✅ Đạt | Có |
 
@@ -538,71 +536,56 @@ Toàn bộ trên dữ liệu TEST-AUTO. Cột cuối cho biết đã trả lại
 
 | Giờ | Tài khoản | Thao tác | Đối tượng | Hoàn tác |
 |---|---|---|---|---|
-| 11:40:55 | admin | Thêm thương hiệu | TEST-AUTO Thương hiệu | Xoá ở bước cuối |
-| 11:41:19 | admin | Xoá thương hiệu | TEST-AUTO Thương hiệu | (đây là bước hoàn tác) |
-| 11:41:35 | admin | Thêm shop | TEST-AUTO Shop | Xoá ở bước cuối |
-| 11:42:00 | admin | Xoá shop | TEST-AUTO Shop | (đây là bước hoàn tác) |
-| 11:42:16 | admin | Thêm vị trí studio | TEST-AUTO Stu | Xoá ở bước cuối |
-| 11:42:29 | admin | Xoá vị trí studio | TEST-AUTO Stu | (đây là bước hoàn tác) |
-| 11:52:23 | khang | Nhập hàng không thẻ | 1 món TEST-AUTO Sản phẩm kiểm thử harness (Event, Còn nguyên, HSD 31/12/2027) | Giữ lại, dùng cho các luồng sau |
-| 11:52:50 | khang | Mang ra studio | Món 00002A → Stu 3 | Mang về ngay ở bước sau |
-| 11:53:04 | khang | Mang về từ studio | Món 00002A | (đây là bước hoàn tác) |
-| 11:53:43 | khang | Mang ra studio | Món 000004 → Stu 3 | Mang về ngay ở bước sau |
-| 11:54:12 | khang | Mang ra studio | Món 00002A → Stu 3 | Mang về ngay ở bước sau |
-| 11:54:59 | khang | Sửa dòng xuất studio | Món 00002A: vị trí Stu 3 → Stu 1 | Mang về kho ở bước sau |
-| 11:55:48 | khang | Sửa dòng xuất studio | Món 00002A: vị trí Stu 1 → Stu 2, hạn mang về → 22/12/2026 | Mang về kho ở bước sau |
-| 11:56:08 | khang | Sửa dòng xuất studio | Món 00002A: vị trí Stu 2 → Stu 2 | Mang về kho ở bước sau |
-| 11:56:23 | khang | Sửa dòng xuất studio | Món 00002A: hạn mang về → 20/12/2026 | Mang về kho ở bước sau |
-| 11:56:43 | khang | Tạo phiếu vận chuyển | PX-0059 Trả brand cho món 000004 đang ở Stu 3 (không về kho) | Huỷ phiếu ở bước sau |
-| 11:57:07 | khang | Huỷ phiếu vận chuyển | Phiếu PX-0059 | (đây là bước hoàn tác) |
-| 11:57:20 | khang | Mang về từ studio | Món 000004 | (đây là bước hoàn tác) |
-| 11:57:28 | khang | Mang về từ studio | Món 00002A | (đây là bước hoàn tác) |
-| 11:58:01 | khang | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002A), hạn trả 28/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
-| 11:58:10 | khang | Duyệt yêu cầu mượn | Phiếu của TEST-AUTO Người mượn kiểm thử | Bàn giao rồi nhận trả ở bước sau |
-| 11:58:21 | khang | Bàn giao (không chữ ký) | 1 món TEST-AUTO Sản phẩm kiểm thử harness (TEST-AUTO Sản phẩm kiểm thử harness Dove) cho TEST-AUTO Người mượn kiểm thử | Nhận trả ở bước sau |
-| 11:58:36 | khang | Ghi nhận trả | TEST-AUTO Người mượn kiểm thử trả 1 món TEST-AUTO Sản phẩm kiểm thử harness | (đây là bước hoàn tác) |
-| 11:59:03 | khang | Tạo phiếu vận chuyển | Trả brand, 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002A), Tài xế riêng | Huỷ phiếu ở bước sau |
-| 11:59:07 | khang | Huỷ phiếu vận chuyển | Phiếu PX-0060 | (đây là bước hoàn tác) |
-| 11:59:50 | admin | Sửa đơn vị | Mã vận đơn nhận của 53460000000000000000002A → TEST-AUTO-2112-1159 | Giữ lại (chỉ là dữ liệu TEST-AUTO) |
-| 12:00:11 | admin | Sửa đơn vị | Món 00002A: ngày mở (xoá), HSD 10/01/2027, PAO | Trả về giá trị cũ ở bước cuối |
-| 12:00:40 | admin | Sửa đơn vị | Món 00002A: HSD 20/12/2026 | Trả về giá trị cũ ở bước cuối |
-| 12:01:00 | admin | Sửa đơn vị | Món 00002A: ngày mở 21/11/2026, HSD 31/12/2027, PAO 2 MONTH | Trả về giá trị cũ ở bước cuối |
-| 12:01:19 | admin | Sửa đơn vị | Món 00002A: PAO 12 MONTH | Trả về giá trị cũ ở bước cuối |
-| 12:01:40 | admin | Sửa đơn vị | Món 00002A: PAO 15 DAY | Trả về giá trị cũ ở bước cuối |
-| 12:02:00 | admin | Sửa đơn vị | Món 00002A: ngày mở 26/12/2026 · ngày mở ở tương lai | Trả về giá trị cũ ở bước cuối |
-| 12:02:23 | admin | Sửa đơn vị | Món 00002A: ngày mở (xoá), PAO 6 MONTH · có PAO nhưng không có ngày mở | Trả về giá trị cũ ở bước cuối |
-| 12:02:46 | admin | Sửa đơn vị | Món 00002A: ngày mở (xoá), PAO, ngày nhận lùi 3 tháng, ngày 4 · ngày nhận lùi ~100 ngày | Trả về giá trị cũ ở bước cuối |
-| 12:03:22 | admin | Sửa đơn vị | Món 00002A: ngày mở (xoá), HSD 31/12/2027, PAO, ngày nhận → hôm nay · trả về như cũ | Trả về giá trị cũ ở bước cuối |
-| 12:04:02 | khang | Nhập hàng không thẻ | 1 món TEST-AUTO Sản phẩm kiểm thử harness (Event, Còn nguyên, HSD 31/12/2027) | Giữ lại, dùng cho các luồng sau |
-| 12:04:42 | khang | Nhập hàng không thẻ | 1 món TEST-AUTO Sản phẩm kiểm thử harness (Event, Còn nguyên, HSD 31/12/2027) | Giữ lại, dùng cho các luồng sau |
-| 12:05:03 | khang | Nhập hàng không thẻ | 1 món TEST-AUTO Sản phẩm kiểm thử harness (Event, Còn nguyên, HSD 31/12/2027) | Giữ lại, dùng cho các luồng sau |
-| 12:05:23 | khang | Nhập hàng không thẻ | 1 món TEST-AUTO Sản phẩm kiểm thử harness (Event, Còn nguyên, HSD 31/12/2027) | Giữ lại, dùng cho các luồng sau |
-| 12:05:32 | khang | Dành món cho bộ rời kho | Món 00002E: giao thật trả brand | Món này sẽ rời kho vĩnh viễn |
-| 12:05:32 | khang | Dành món cho bộ rời kho | Món 00002D: xuất tặng / tiêu hao | Món này sẽ rời kho vĩnh viễn |
-| 12:05:32 | khang | Dành món cho bộ rời kho | Món 00002C: tiêu hủy | Món này sẽ rời kho vĩnh viễn |
-| 12:05:32 | khang | Dành món cho bộ rời kho | Món 00002B: thanh lý | Món này sẽ rời kho vĩnh viễn |
-| 12:05:48 | khang | Tạo phiếu vận chuyển | PX-0061 Trả brand, món 00002E | Giao thật ở bước sau: KHÔNG hoàn tác |
-| 12:05:51 | khang | Thêm ảnh đóng gói | PX-0061: ảnh test anh-dong-goi-TEST-AUTO.png | — |
-| 12:06:04 | khang | Sửa phiếu vận chuyển | PX-0061: Mã vận đơn TEST-AUTO-VD-PX-0061 | — |
-| 12:06:12 | khang | Phiếu PX-0061: Giao cho vận chuyển | Món 00002E | KHÔNG hoàn tác được |
-| 12:06:20 | khang | Phiếu PX-0061: Đang giao | Món 00002E | KHÔNG hoàn tác được |
-| 12:06:28 | khang | Phiếu PX-0061: Đã giao | Món 00002E | KHÔNG hoàn tác được |
-| 12:07:48 | khang | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002D), hạn trả 28/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
-| 12:08:00 | phung | Từ chối yêu cầu mượn | Phiếu của TEST-AUTO Người mượn kiểm thử, món 00002D | Phiếu kết thúc, món vẫn trong kho |
-| 12:08:23 | khang | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002D), hạn trả 28/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
-| 12:08:38 | phung | Duyệt yêu cầu mượn | Phiếu của TEST-AUTO Người mượn kiểm thử | Khang huỷ phiếu ở bước sau |
-| 12:08:46 | khang | Huỷ phiếu mượn đã duyệt | Phiếu của TEST-AUTO Người mượn kiểm thử | (đây là bước hoàn tác) |
-| 12:09:15 | khang | Báo thất lạc | Món 00002C | Báo đã tìm thấy ở bước sau |
-| 12:09:44 | khang | Báo đã tìm thấy | Món 00002C | (đây là bước hoàn tác) |
-| 12:10:16 | lucky | Mang ra studio | Món 00002C → Stu 3 | Mang về ngay ở bước sau |
-| 12:10:30 | lucky | Mang về từ studio | Món 00002C | (đây là bước hoàn tác) |
-| 12:10:45 | lucky | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002C), hạn trả 28/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
-| 12:10:54 | lucky | Duyệt yêu cầu mượn | Phiếu của TEST-AUTO Người mượn kiểm thử | Bàn giao rồi nhận trả ở bước sau |
-| 12:11:05 | lucky | Bàn giao (không chữ ký) | 1 món TEST-AUTO Sản phẩm kiểm thử harness (TEST-AUTO Sản phẩm kiểm thử harness Dove) cho TEST-AUTO Người mượn kiểm thử | Nhận trả ở bước sau |
-| 12:11:21 | lucky | Ghi nhận trả | TEST-AUTO Người mượn kiểm thử trả 1 món TEST-AUTO Sản phẩm kiểm thử harness | (đây là bước hoàn tác) |
-| 12:11:47 | admin | Thêm Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử | Xoá ở bước cuối |
-| 12:12:05 | admin | Sửa Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử → TEST-AUTO Mục đích kiểm thử (đã sửa) | Xoá ở bước cuối |
-| 12:12:12 | admin | Xoá Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử (đã sửa) | (đây là bước hoàn tác) |
+| 12:18:06 | admin | Thêm thương hiệu | TEST-AUTO Thương hiệu | Xoá ở bước cuối |
+| 12:18:30 | admin | Xoá thương hiệu | TEST-AUTO Thương hiệu | (đây là bước hoàn tác) |
+| 12:18:45 | admin | Thêm shop | TEST-AUTO Shop | Xoá ở bước cuối |
+| 12:19:10 | admin | Xoá shop | TEST-AUTO Shop | (đây là bước hoàn tác) |
+| 12:19:25 | admin | Thêm vị trí studio | TEST-AUTO Stu | Xoá ở bước cuối |
+| 12:19:38 | admin | Xoá vị trí studio | TEST-AUTO Stu | (đây là bước hoàn tác) |
+| 12:28:53 | khang | Mang ra studio | Món 00002D → Stu 3 | Mang về ngay ở bước sau |
+| 12:29:07 | khang | Mang về từ studio | Món 00002D | (đây là bước hoàn tác) |
+| 12:29:44 | khang | Mang ra studio | Món 00002C → Stu 3 | Mang về ngay ở bước sau |
+| 12:30:13 | khang | Mang ra studio | Món 00002D → Stu 3 | Mang về ngay ở bước sau |
+| 12:30:59 | khang | Sửa dòng xuất studio | Món 00002D: vị trí Stu 3 → Stu 1 | Mang về kho ở bước sau |
+| 12:31:47 | khang | Sửa dòng xuất studio | Món 00002D: vị trí Stu 1 → Stu 2, hạn mang về → 22/12/2026 | Mang về kho ở bước sau |
+| 12:32:08 | khang | Sửa dòng xuất studio | Món 00002D: vị trí Stu 2 → Stu 2 | Mang về kho ở bước sau |
+| 12:32:23 | khang | Sửa dòng xuất studio | Món 00002D: hạn mang về → 20/12/2026 | Mang về kho ở bước sau |
+| 12:32:43 | khang | Tạo phiếu vận chuyển | PX-0062 Trả brand cho món 00002C đang ở Stu 3 (không về kho) | Huỷ phiếu ở bước sau |
+| 12:33:07 | khang | Huỷ phiếu vận chuyển | Phiếu PX-0062 | (đây là bước hoàn tác) |
+| 12:33:19 | khang | Mang về từ studio | Món 00002C | (đây là bước hoàn tác) |
+| 12:33:28 | khang | Mang về từ studio | Món 00002D | (đây là bước hoàn tác) |
+| 12:34:01 | khang | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002D), hạn trả 28/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
+| 12:34:10 | khang | Duyệt yêu cầu mượn | Phiếu của TEST-AUTO Người mượn kiểm thử | Bàn giao rồi nhận trả ở bước sau |
+| 12:34:21 | khang | Bàn giao (không chữ ký) | 1 món TEST-AUTO Sản phẩm kiểm thử harness (TEST-AUTO Sản phẩm kiểm thử harness Dove) cho TEST-AUTO Người mượn kiểm thử | Nhận trả ở bước sau |
+| 12:34:37 | khang | Ghi nhận trả | TEST-AUTO Người mượn kiểm thử trả 1 món TEST-AUTO Sản phẩm kiểm thử harness | (đây là bước hoàn tác) |
+| 12:35:05 | khang | Tạo phiếu vận chuyển | Trả brand, 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002D), Tài xế riêng | Huỷ phiếu ở bước sau |
+| 12:35:09 | khang | Huỷ phiếu vận chuyển | Phiếu PX-0063 | (đây là bước hoàn tác) |
+| 12:35:51 | admin | Sửa đơn vị | Mã vận đơn nhận của 53460000000000000000002D → TEST-AUTO-2112-1235 | Giữ lại (chỉ là dữ liệu TEST-AUTO) |
+| 12:36:13 | admin | Sửa đơn vị | Món 00002D: ngày mở (xoá), HSD 10/01/2027, PAO | Trả về giá trị cũ ở bước cuối |
+| 12:36:41 | admin | Sửa đơn vị | Món 00002D: HSD 20/12/2026 | Trả về giá trị cũ ở bước cuối |
+| 12:37:01 | admin | Sửa đơn vị | Món 00002D: ngày mở 21/11/2026, HSD 31/12/2027, PAO 2 MONTH | Trả về giá trị cũ ở bước cuối |
+| 12:37:22 | admin | Sửa đơn vị | Món 00002D: PAO 12 MONTH | Trả về giá trị cũ ở bước cuối |
+| 12:37:42 | admin | Sửa đơn vị | Món 00002D: PAO 15 DAY | Trả về giá trị cũ ở bước cuối |
+| 12:38:03 | admin | Sửa đơn vị | Món 00002D: ngày mở 26/12/2026 · ngày mở ở tương lai | Trả về giá trị cũ ở bước cuối |
+| 12:38:26 | admin | Sửa đơn vị | Món 00002D: ngày mở (xoá), PAO 6 MONTH · có PAO nhưng không có ngày mở | Trả về giá trị cũ ở bước cuối |
+| 12:38:48 | admin | Sửa đơn vị | Món 00002D: ngày mở (xoá), PAO, ngày nhận lùi 3 tháng, ngày 4 · ngày nhận lùi ~100 ngày | Trả về giá trị cũ ở bước cuối |
+| 12:39:24 | admin | Sửa đơn vị | Món 00002D: ngày mở (xoá), HSD 31/12/2027, PAO, ngày nhận → hôm nay · trả về như cũ | Trả về giá trị cũ ở bước cuối |
+| 12:40:02 | khang | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002D), hạn trả 28/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
+| 12:40:15 | phung | Từ chối yêu cầu mượn | Phiếu của TEST-AUTO Người mượn kiểm thử, món 00002D | Phiếu kết thúc, món vẫn trong kho |
+| 12:40:38 | khang | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002D), hạn trả 28/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
+| 12:40:53 | phung | Duyệt yêu cầu mượn | Phiếu của TEST-AUTO Người mượn kiểm thử | Khang huỷ phiếu ở bước sau |
+| 12:41:01 | khang | Huỷ phiếu mượn đã duyệt | Phiếu của TEST-AUTO Người mượn kiểm thử | (đây là bước hoàn tác) |
+| 12:41:29 | khang | Báo thất lạc | Món 00002C | Báo đã tìm thấy ở bước sau |
+| 12:41:57 | khang | Báo đã tìm thấy | Món 00002C | (đây là bước hoàn tác) |
+| 12:42:30 | lucky | Mang ra studio | Món 00002C → Stu 3 | Mang về ngay ở bước sau |
+| 12:42:43 | lucky | Mang về từ studio | Món 00002C | (đây là bước hoàn tác) |
+| 12:42:58 | lucky | Tạo yêu cầu mượn | TEST-AUTO Người mượn kiểm thử mượn 1 món TEST-AUTO Sản phẩm kiểm thử harness (mã 53460000000000000000002C), hạn trả 28/12/2026 | Duyệt → bàn giao → nhận trả ở các bước sau |
+| 12:43:07 | lucky | Duyệt yêu cầu mượn | Phiếu của TEST-AUTO Người mượn kiểm thử | Bàn giao rồi nhận trả ở bước sau |
+| 12:43:18 | lucky | Bàn giao (không chữ ký) | 1 món TEST-AUTO Sản phẩm kiểm thử harness (TEST-AUTO Sản phẩm kiểm thử harness Dove) cho TEST-AUTO Người mượn kiểm thử | Nhận trả ở bước sau |
+| 12:43:33 | lucky | Ghi nhận trả | TEST-AUTO Người mượn kiểm thử trả 1 món TEST-AUTO Sản phẩm kiểm thử harness | (đây là bước hoàn tác) |
+| 12:43:58 | admin | Thêm Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử | Xoá ở bước cuối |
+| 12:44:16 | admin | Sửa Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử → TEST-AUTO Mục đích kiểm thử (đã sửa) | Xoá ở bước cuối |
+| 12:44:23 | admin | Xoá Mục đích sử dụng | TEST-AUTO Mục đích kiểm thử (đã sửa) | (đây là bước hoàn tác) |
 
 Mọi dữ liệu do harness tạo có tên bắt đầu bằng `TEST-AUTO`. Chỉ bộ RK (chạy khi staging có bản mới) cho rời kho hẳn, và chỉ trên món TEST-AUTO nhập riêng cho bộ đó.
 
@@ -613,20 +596,18 @@ Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có 
 | Mã test | Việc | Tình trạng |
 |---|---|---|
 | AD-68 | QUNLKHOBK-23 | đã bị xoá trên Hub, không tạo lại |
-| PC-36* | QUNLKHOBK-57 | đã bị xoá trên Hub, không tạo lại |
 | LS-01 | QUNLKHOBK-24 | đã bị xoá trên Hub, không tạo lại |
-| MF-12d | QUNLKHOBK-58 | đã bị xoá trên Hub, không tạo lại |
 
 ## Chưa test
 
-4 kịch bản có **240** trường hợp. Lần này máy kiểm **146**, còn **94** chưa kiểm.
+4 kịch bản có **240** trường hợp. Lần này máy kiểm **144**, còn **96** chưa kiểm.
 
 | Kịch bản | Đã kiểm | Tổng |
 |---|---|---|
 | Admin | 36 | 84 |
 | Quản kho | 38 | 50 |
-| PIC chính | 50 | 79 |
-| PIC phụ | 22 | 27 |
+| PIC chính | 49 | 79 |
+| PIC phụ | 21 | 27 |
 
 <details><summary><b>Cần bạn đồng ý trước: đổi cấu hình, tài khoản hoặc danh mục thật, người khác trên staging bị ảnh hưởng</b> (42)</summary>
 
@@ -677,7 +658,7 @@ Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có 
 
 </details>
 
-<details><summary><b>Cần người làm tay hoặc thiết bị thật: máy quét RFID, điện thoại, tài khoản và mật khẩu khác, link mượn của khách</b> (23)</summary>
+<details><summary><b>Cần người làm tay hoặc thiết bị thật: máy quét RFID, điện thoại, tài khoản và mật khẩu khác, link mượn của khách</b> (24)</summary>
 
 | Mã | Trường hợp |
 |---|---|
@@ -702,6 +683,7 @@ Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có 
 | PC-31 | Thẻ chung có món con (son gom nhóm): mang về, ghi tình trạng từng món (BR-29) |
 | PC-38 | Người mượn trả thiếu 1 món |
 | PC-55 | Thao tác hàng loạt trên nhiều đơn vị khác trạng thái |
+| PP-10 | Gắn thẻ 3 đơn vị `TEST` bằng máy cầm tay |
 | PP-11 | Gắn thẻ một lô **20 món cùng sản phẩm** |
 | PP-12 | Mất mạng giữa chừng khi đang gắn thẻ (tắt wifi vài giây) |
 
@@ -747,5 +729,13 @@ Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có 
 | PC-54 | **Trả về kho** một đơn vị đã rời kho do làm nhầm |
 | PC-55a | Xuất kho lý do **Thanh lý** |
 | PC-55b | **Giao thật** phiếu Trả brand: Bàn giao shipper, chụp ảnh lúc đưa hàng → Xác nhận đã bàn giao → Đang giao → Đã giao |
+
+</details>
+
+<details><summary><b>Đã có script, lần này không chạy tới</b> (1)</summary>
+
+| Mã | Trường hợp |
+|---|---|
+| PC-18 | Đơn vị → **Nhập hàng không thẻ**: số lượng 3 |
 
 </details>
