@@ -160,7 +160,7 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 
 **Tiêu chí chấp nhận:**
 - Hệ thống nhận file .xlsx và .csv.
-- Có nút tải file mẫu, ghi rõ cột bắt buộc: Shop ID, Tên shop, Kho, Item ID, Mã canonical, Tên sản phẩm, Thương hiệu. Cột tuỳ chọn: phân loại, Model ID, giá gốc, giá deal, đơn vị tính, ngành và danh mục, link, ảnh, cần trả brand.
+- Có nút tải file mẫu, ghi rõ cột bắt buộc: Shop ID, Tên shop, Kho, Item ID, Tên sản phẩm, Thương hiệu. Cột tuỳ chọn: mã canonical, phân loại, Model ID, giá gốc, giá deal, đơn vị tính, ngành và danh mục, link, ảnh, cần trả brand.
 - Mọi cột trong file mẫu đều được đọc và lưu (không bỏ qua cột phân loại).
 - Chỉ tài khoản Super Admin thấy và dùng được chức năng này.
 
@@ -170,7 +170,7 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 **Tiêu chí chấp nhận:**
 - Sau khi tải file, hệ thống hiện số dòng **Tạo mới / Ghi đè / Không đổi / Lỗi** trước khi ghi.
 - Dòng ghi đè hiện rõ trường nào đổi, giá trị cũ → mới.
-- Dòng lỗi ghi rõ dòng số mấy, cột nào, lý do (thiếu Shop ID, thiếu Item ID, thiếu mã canonical, kho không tồn tại, sai định dạng).
+- Dòng lỗi ghi rõ dòng số mấy, cột nào, lý do (thiếu Shop ID, thiếu Item ID, trùng mã canonical, kho không tồn tại, sai định dạng).
 - Chưa ghi gì vào hệ thống cho đến khi Super Admin bấm xác nhận.
 - Khi file có dòng lỗi, hệ thống không cho xác nhận; Super Admin sửa file và tải lại.
 
@@ -180,7 +180,7 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 **Tiêu chí chấp nhận:**
 - Khi một dòng có cùng mã canonical với sản phẩm đã có nhưng khác thông tin, thì hệ thống ghi đè bằng dữ liệu của file mới và ghi giá trị cũ vào nhật ký.
 - Chỉ xét trùng theo mã canonical (chốt 16/12/2026). Hai dòng cùng Shop ID + Item ID nhưng khác mã canonical thì ra 2 sản phẩm, không báo lỗi.
-- Khi một dòng không có mã canonical, thì hệ thống báo lỗi dòng đó, ví dụ "Dòng 5: thiếu mã canonical", và không cho nhập file (chốt 16/12/2026).
+- Khi một dòng để trống mã canonical, thì vẫn nhập được, không báo lỗi. Chỉ cảnh báo khi trùng mã (chốt lại 21/12/2026).
 - Khi PIC chính của một shop trong file khác với hiện tại, thì hệ thống cập nhật theo file; PIC phụ đi theo PIC chính, không gán riêng từng shop.
 - Mọi file gốc đều được lưu; có danh sách lịch sử nhập gồm tên file, người tải, thời gian, số tạo mới / ghi đè / không đổi / lỗi, và nút tải lại file gốc.
 

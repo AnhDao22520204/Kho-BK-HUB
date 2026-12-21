@@ -231,7 +231,7 @@ Mỗi loại sản phẩm (chưa phải từng món), gắn với một shop. Ng
 | shop_id | varchar(20) | FK | Có | Shop, tham chiếu shops.shop_id. Quyết định kho và PIC phụ trách. |
 | item_id | varchar(20) |  | Không | Item ID trên Shopee. Không dùng để xét trùng khi import; được phép trùng nếu khác mã canonical. |
 | model_id | varchar(20) |  | Không | Model ID (biến thể). Cần chốt: 1 mẫu = 1 Item hay 1 Model. |
-| canonical_uid | varchar(64) | UQ | Không | Mã gốc canonical, khoá duy nhất để xét trùng khi import. Bắt buộc khi nhập bằng file (chốt 16/12/2026); tạo tay thì được để trống. |
+| canonical_uid | varchar(64) | UQ | Không | Mã gốc canonical, khoá duy nhất để xét trùng khi import. Được để trống, cả khi nhập bằng file lẫn tạo tay (chốt lại 21/12/2026). |
 | name | varchar(500) |  | Có | Tên sản phẩm. |
 | brand_id | bigint | FK | Không | Brand, tham chiếu brands.id. |
 | category_id | bigint | FK | Không | Danh mục cấp 2, tham chiếu categories.id. |
@@ -282,7 +282,7 @@ Từng dòng của mỗi file và kết quả xử lý: tạo mới, ghi đè (d
 | raw_json | jsonb |  | Có | Dữ liệu gốc. |
 | product_id | bigint | FK | Không | Sản phẩm được tạo / ghi đè, tham chiếu products.id. |
 | action | varchar(20) |  | Có | created (tạo mới) / overwritten (ghi đè) / unchanged (không đổi) / error (lỗi). |
-| errors | jsonb |  | Không | Lỗi: thiếu shop_id, thiếu item_id, thiếu canonical_uid, sai định dạng… |
+| errors | jsonb |  | Không | Lỗi: thiếu shop_id, thiếu item_id, trùng canonical_uid, sai định dạng… |
 
 ### Nhóm 4. Tồn kho và RFID
 

@@ -20,6 +20,12 @@ Phiếu của món 7E57…04: app ghi hạn 25/12, web cũng ghi 25/12. Chỉ xe
 **[Việc 54](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-54/): món đã ở studio thì báo lỗi bằng tiếng Anh. ✅ Đạt, đã chuyển Done.**
 App báo "Món …000024 đang ở Stu 3 rồi. Chưa món nào được gửi."
 
+**Việc 44: ❎ Đã xoá, vì đổi quy tắc.**
+Nhập file sản phẩm mà để trống mã canonical thì vẫn cho nhập. Chỉ cần cảnh báo khi trùng mã, và web đã làm đúng phần này.
+
+**Việc 57 và 58: ❎ Đã xoá, vì bộ test chấm nhầm chứ web không lỗi.**
+Bộ test chỉ nhận ra thẻ thử có mã đầu 5346, nên báo "thẻ lạ" với các thẻ thử đầu 7E57A0. Các thẻ này đúng là của sản phẩm TEST-AUTO.
+
 ### Đã ghi lên web thử nghiệm
 
 - 11:23 đến 11:27: món 24 mang ra Stu 3 rồi mang về, làm 2 lần. Món đã về kho.

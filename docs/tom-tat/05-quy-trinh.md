@@ -32,7 +32,7 @@ Thứ tự này là bắt buộc: phải có kho thì mới gắn được ngư�
    - **Tạo mới:** shop hoặc sản phẩm chưa có.
    - **Ghi đè:** sản phẩm có cùng mã canonical nhưng khác dữ liệu, lấy theo file mới.
    - **Không đổi:** trùng hoàn toàn với dữ liệu đã có.
-   - **Lỗi:** thiếu Shop ID, Item ID hoặc mã canonical, sai định dạng, kho không tồn tại.
+   - **Lỗi:** thiếu Shop ID hoặc Item ID, sai định dạng, kho không tồn tại. Để trống mã canonical thì vẫn nhập được.
 4. Nếu có dòng lỗi, Super Admin sửa file rồi tải lại.
 5. Super Admin xác nhận. Hệ thống ghi dữ liệu, gắn PIC theo Shop ID và ghi các thay đổi vào nhật ký.
 6. Sau khi nhập, Super Admin kiểm tra lại danh sách shop (shop nào chưa có PIC chính) và danh sách sản phẩm (sản phẩm nào thiếu thông tin), đánh dấu **sản phẩm cần trả brand**.
