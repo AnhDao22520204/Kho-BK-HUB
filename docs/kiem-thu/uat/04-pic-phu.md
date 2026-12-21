@@ -92,7 +92,7 @@
 | 3 | Mở `/panel/samples`, dán link món của Kho Mit | Không thấy hàng kho khác |
 | 4 | Mở "Nhân viên của tôi" (`/staff/mine/staff`) | Không vào được hoặc không có nút Thêm |
 | 5 | Khoản mượn: chọn nhiều phiếu | Không có nút Xoá |
-| 6 | Tiêu hủy một món, thanh lý một món thuộc kho mình | Đều làm được, không cần duyệt; tiêu hủy bắt buộc ghi lý do (chốt 15/12/2026) |
+| 6 | Tiêu hủy một món, thanh lý một món thuộc kho mình | Đều làm được, không cần duyệt; tiêu hủy không bắt buộc ghi lý do (chốt lại 21/12/2026) |
 | 7 | Mở `/panel/scans` | Cần chốt: PIC phụ có được xem lượt quét không |
 
 **Kết quả 14/12/2026 (tự động):** Bước 1, 2 đạt. Bước 3 không đạt (18 dòng kho khác, G1). Bước 4 đạt (chốt 15/12/2026: menu không có mục Nhân viên là đủ). Bước 6 đạt: Khang tiêu hủy được 1 món TEST-AUTO, đúng như chốt 15/12/2026 (RK-03b). Bước 7: vào được.

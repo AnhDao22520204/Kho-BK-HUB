@@ -248,7 +248,7 @@ def run_rest(khang, lucky, admin, log, Y, Z, W):
     if has:
         d = khang.locator('[role=dialog],[role=alertdialog]').last
         blank_blocked = d.get_by_role('button', name='Xác nhận').is_disabled()
-        R('RK-03a', 'khang', 'Chặn', 'Tiêu hủy khi chưa ghi lý do: bị chặn', blank_blocked,
+        R('RK-03a', 'khang', 'Đúng', 'Tiêu hủy khi để trống lý do: vẫn bấm được (chốt lại 21/12/2026)', not blank_blocked,
           'Nút Xác nhận khoá' if blank_blocked else 'Bấm được khi chưa có lý do')
         c0 = counts(khang)
         _menu(khang, Z, 'Tiêu hủy')

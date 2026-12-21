@@ -156,16 +156,16 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
-| 1 | Chọn 1 món `TEST` sắp hết hạn → **Tiêu hủy**, ghi lý do | Hỏi xác nhận; món "Đã tiêu hủy"; Tồn kho −1 |
+| 1 | Chọn 1 món `TEST` sắp hết hạn → **Tiêu hủy**, lý do ghi hay để trống đều được | Hỏi xác nhận; món "Đã tiêu hủy"; Tồn kho −1 |
 | 2 | PIC phụ thử tiêu hủy | Làm được, không cần duyệt (chốt 15/12/2026) |
 | 3 | Tìm lại món đã tiêu hủy | Vẫn tra cứu được, không dùng lại được |
 | 4 | **Xuất kho** lý do Tặng / tiêu hao, rồi lý do Thanh lý | Món "Đã rời kho" đúng lý do; tồn −1; lịch sử ghi đúng lý do |
 | 5 | Xuất với lý do cần ghi chú mà để trống | Bị chặn |
 | 6 | Món xuất nhầm: **Trả về kho** | Đưa về được, lịch sử ghi rõ |
 
-**Kết quả 14/12/2026 (tự động):** Bước 1 đạt (bắt buộc lý do; tồn −1; lịch sử, nhật ký đủ). Bước 2 đạt: Khang tiêu hủy được, đúng như chốt 15/12/2026. Bước 3 đạt. Bước 4 đạt một phần: lịch sử ghi sai cách rời kho (G13). Bước 5: chỉ "lý do khác" bắt buộc ghi chú. Bước 6 **đạt** từ bản 15/12/2026: có Hoàn về kho (G15).
+**Kết quả 14/12/2026 (tự động):** Bước 1 đạt (tồn −1; lịch sử, nhật ký đủ). Bước 2 đạt: Khang tiêu hủy được, đúng như chốt 15/12/2026. Bước 3 đạt. Bước 4 đạt một phần: lịch sử ghi sai cách rời kho (G13). Bước 5: chỉ "lý do khác" bắt buộc ghi chú. Bước 6 **đạt** từ bản 15/12/2026: có Hoàn về kho (G15).
 
-**Lịch sử phải thấy:** H1 "Tiêu hủy" kèm người và lý do · H3 Tiêu hủy −1 · H4 có dòng.
+**Lịch sử phải thấy:** H1 "Tiêu hủy" kèm người (và lý do nếu có ghi) · H3 Tiêu hủy −1 · H4 có dòng.
 
 ---
 
