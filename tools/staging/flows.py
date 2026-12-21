@@ -275,8 +275,8 @@ def loan_handover(page, log, account='khang', code=None):
                   'Trạng thái: ' + ('đang mượn' if ok else st[:120].replace('\n', ' ')))]
     if code:
         # Thiết kế: yêu cầu mượn theo sản phẩm, bàn giao mới chọn thẻ. Kiểm: chỉ có thẻ của đúng sản phẩm TEST-AUTO
-        # (mã hệ thống 5346…), và đã chọn đúng thẻ đã quét.
-        foreign = [n for n in names if not re.search(r'5346\d{6,}|…0{3,}\d+', n)]
+        # (so theo tên sản phẩm, vì thẻ thử có nhiều đầu mã: 5346…, 7E57A0…), và đã chọn đúng thẻ đã quét.
+        foreign = [n for n in names if PRODUCT not in n]
         res.append(Result('PC-36*', account, 'Đúng', 'Bàn giao: ô "Chọn đơn vị" chỉ có thẻ của đúng sản phẩm trong yêu cầu', not foreign,
                           f'{len(names)} thẻ để chọn' + (f'; có thẻ lạ: {foreign[:2]}' if foreign else ', đều của sản phẩm TEST-AUTO') +
                           f'; đã chọn thẻ …{(re.findall(r"[0-9A-F]{6}(?![0-9A-F])", chosen_txt) or ["?"])[-1]} (thẻ quét lúc yêu cầu …{code[-6:]}). Góp ý G3: nên chọn sẵn thẻ đã quét'))

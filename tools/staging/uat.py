@@ -729,7 +729,7 @@ def files():
 
 
 def canon():
-    """AD-05 bước 3: chỉ xét trùng theo mã canonical, thiếu mã thì báo lỗi (chốt 16/12/2026). Chỉ bấm Kiểm tra tệp (dryRun), không ghi gì."""
+    """AD-05 bước 3: chỉ xét trùng theo mã canonical, để trống mã vẫn nhập được (chốt lại 21/12/2026). Chỉ bấm Kiểm tra tệp (dryRun), không ghi gì."""
     import csv, tempfile, uuid
     a, tmp = P['admin'], Path(tempfile.mkdtemp())
     a.route('**/api/v1/samples/import', lambda r: r.continue_() if re.search(r'name="dryRun"\s+true', r.request.post_data or '') else r.abort())
@@ -752,10 +752,11 @@ def canon():
     a.unroute('**/api/v1/samples/import')
     for k, (on, t) in res.items():
         print('CANON', k, '| nhập được:', on, '|', t[:420])
-    ok = {'thiếu mã': not res['thiếu mã'][0], 'khác mã': res['khác mã'][0], 'trùng trong file': not res['trùng trong file'][0],
+    ok = {'để trống mã': res['thiếu mã'][0], 'khác mã': res['khác mã'][0], 'trùng trong file': not res['trùng trong file'][0],
           'trùng mã đã có': not res['trùng mã đã có'][0], 'trùng, bật ô Cập nhật': res['trùng, bật ô Cập nhật'][0]}
-    R('AD-05.3', all(ok.values()), ('Dòng thiếu mã canonical vẫn ghi "sẵn sàng để nhập", đúng ra phải báo lỗi. ' if not ok['thiếu mã'] else 'Thiếu mã canonical: báo lỗi. ')
-      + 'Các trường hợp còn lại: ' + '; '.join(f'{k}: {"đúng" if v else "SAI"}' for k, v in ok.items() if k != 'thiếu mã'))
+    R('AD-05.3', all(ok.values()), 'Để trống mã canonical vẫn nhập được, trùng mã thì chặn và báo dòng (chốt lại 21/12/2026). '
+      + '; '.join(f'{k}: {"đúng" if v else "SAI"}' for k, v in ok.items()))
+
 
 def trace():
     """AD-06, QK-05, QK-06 bước 3, PC-08 bước 3: lần theo một món đã đi lại nhiều."""

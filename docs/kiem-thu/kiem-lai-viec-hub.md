@@ -24,7 +24,7 @@ App báo "Món …000024 đang ở Stu 3 rồi. Chưa món nào được gửi."
 Nhập file sản phẩm mà để trống mã canonical thì vẫn cho nhập. Chỉ cần cảnh báo khi trùng mã, và web đã làm đúng phần này.
 
 **Việc 57 và 58: ❎ Đã xoá, vì bộ test chấm nhầm chứ web không lỗi.**
-Bộ test chỉ nhận ra thẻ thử có mã đầu 5346, nên báo "thẻ lạ" với các thẻ thử đầu 7E57A0. Các thẻ này đúng là của sản phẩm TEST-AUTO.
+Bộ test chỉ nhận ra thẻ thử có mã đầu 5346, nên báo "thẻ lạ" với các thẻ thử đầu 7E57A0. Các thẻ này đúng là của sản phẩm TEST-AUTO. Bộ test đã sửa để so theo tên sản phẩm. Thử lại lúc 12:13: 20 thẻ để chọn, đều đúng sản phẩm.
 
 ### Đã ghi lên web thử nghiệm
 
@@ -34,6 +34,8 @@ Bộ test chỉ nhận ra thẻ thử có mã đầu 5346, nên báo "thẻ lạ
 - 11:36: đăng ký 2 thẻ thử 7E57A01221…03 và …04, để lại trong kho.
 
 Tồn kho từ 14 thành 18, đúng bằng 4 thẻ thử vừa thêm.
+
+- 12:13 đến 12:14: cho mượn thử món 7E57A01218…05 để kiểm lại câu chấm của việc 57, 58. Món đã trả, tồn kho giữ nguyên 22.
 
 ## 18/12/2026
 

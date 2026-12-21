@@ -54,13 +54,6 @@ VIEC = {
          'Đổi câu báo sang tiếng Việt, ví dụ "Studio này đã có lịch sử nên không xoá được, hãy chọn Ngừng dùng".'],
         ['Admin vào Vị trí studio, thêm "TEST Stu 9".', 'Mang 1 món ra TEST Stu 9, rồi mang về kho.',
          'Quay lại Vị trí studio, bấm nút ba chấm ở dòng TEST Stu 9.', 'Chọn Ngừng dùng (hoặc Xóa), rồi thử mang hàng ra studio: không còn thấy TEST Stu 9.']),
-    'UAT-AD-05.3b': ('Nhập file sản phẩm: dòng thiếu mã canonical không báo lỗi',
-        'Hệ thống nhận ra sản phẩm trùng bằng mã canonical. Nhưng dòng nào để trống mã này thì vẫn cho nhập, không báo lỗi.',
-        'File có dòng "Serum A", ô mã canonical để trống. Bấm Kiểm tra tệp, hệ thống ghi "1 sản phẩm sẵn sàng để nhập".',
-        'Không có mã thì không biết Serum A đã có trong kho hay chưa. Nhập 2 lần là ra 2 sản phẩm Serum A.',
-        'Báo lỗi dòng đó, ví dụ "Dòng 2: thiếu mã canonical", và không cho nhập file, giống như khi trùng mã.',
-        ['Admin vào Nhập dữ liệu › Sản phẩm.', 'Chọn file có 1 dòng để trống cột canonical_id.',
-         'Bấm Kiểm tra tệp: phải báo lỗi đúng dòng đó và không có nút Nhập.']),
     'UAT-PC-03.9': ('Không đặt được hạn mang về là hôm nay',
         'Ở form sửa của trang Xuất studio, ô hôm nay trên lịch bị mờ, không bấm được, sớm nhất là ngày mai. Nếu gõ tay ngày hôm nay rồi bấm Lưu thì hệ thống báo "Đã lưu", nhưng hạn không được lưu.',
         'Sáng 16/12 mang 1 món ra Stu 2 để live, chiều phải trả. Mở lịch thì số 16 bị mờ. Gõ tay 16/12/2026, thấy "Đã lưu", nhưng dòng đó vẫn ghi "Không hạn".',
@@ -84,7 +77,7 @@ VIEC = {
         ['Dùng tài khoản PIC, báo thất lạc 1 món đang ở Stu 2.', 'Đăng nhập Quản kho, vào Tổng quan › Cần chú ý › Đang mượn / thất lạc.',
          'Dòng của món phải có Stu 2 và tên người báo.']),
 }
-TAI_KHOAN = {'ST-13': 'khang', 'ST-06': 'khang', 'UAT-AD-01.3': 'admin', 'UAT-AD-05.3b': 'admin'}
+TAI_KHOAN = {'ST-13': 'khang', 'ST-06': 'khang', 'UAT-AD-01.3': 'admin'}
 
 
 def _p(v):
