@@ -4,6 +4,24 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 21/12/2026: chạy lại nhóm xuất kho và cấu hình mượn qua link
+
+Hai phần này trước đó dừng giữa chừng vì bộ test tìm chữ cũ, web không hỏng. Đã sửa bộ test và chạy lại.
+
+- **Cấu hình mượn qua link (AD-30): ✅ Đạt.** Đang đặt 5 đơn vị, 30 ngày. Web đã đổi tên ô thành "Số đơn vị cùng lúc".
+- **Nhóm xuất kho (RK): 14 đạt, 1 không đạt, 1 cần chốt.** Trả brand, tặng, thanh lý, hoàn về kho đều đúng.
+- **❌ Không đạt:** tiêu hủy mà để trống lý do vẫn được. Đã báo [việc 59](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-59/).
+- **⚠️ Cần chốt:** web đã bỏ lý do "Xuất kho (lý do khác)". Ba lý do còn lại đều không bắt ghi chú.
+
+### Đã ghi lên web thử nghiệm (đều là món TEST-AUTO)
+
+- 13:09 đến 13:10: món 2A, phiếu PX-0064 trả brand, đã giao.
+- 13:11 đến 13:12: món 2D xuất tặng, hoàn về kho, rồi xuất lại.
+- 13:12: món 2C tiêu hủy. 13:13: món 2B thanh lý.
+- Sau đó: món 28 tiêu hủy, để trống lý do, để kiểm lỗi của việc 59.
+
+Tồn kho từ 22 còn 17. Các món này không đưa lại kho.
+
 ## 21/12/2026: app điện thoại bản mới
 
 File app: `BKHUB_v0.0.9-dev (1).apk`, nhận 21/12 lúc 11:08. Thử trên điện thoại ảo, tài khoản Khang (PIC phụ), đối chiếu với web thử nghiệm. App vẫn ghi số bản 0.0.9-dev như file cũ.

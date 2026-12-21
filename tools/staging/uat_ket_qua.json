@@ -239,6 +239,21 @@
    "ok": true,
    "note": "Tặng: lịch sử ghi \"Đã tặng / tiêu hao tại kho\". Thanh lý: ghi \"Đã xuất kho: Thanh lý\". Cả hai lần tồn kho giảm 1, món rời kho",
    "luc": "18/12 17:13"
+  },
+  "PC-07.1": {
+   "ok": false,
+   "note": "Để trống lý do vẫn bấm Xác nhận được, món bị tiêu hủy, tồn 18 → 17. Có lý do thì tiêu hủy đúng: tồn −1, lịch sử và nhật ký có dòng Tiêu hủy",
+   "luc": "21/12 13:20"
+  },
+  "PP-05.6": {
+   "ok": false,
+   "note": "PIC phụ tiêu hủy và PIC chính thanh lý đều được, nhưng tiêu hủy không bắt ghi lý do",
+   "luc": "21/12 13:20"
+  },
+  "PC-07.5": {
+   "ok": null,
+   "note": "Web đã bỏ lý do \"Xuất kho (lý do khác)\". Ba lý do còn lại (Trả brand, Tặng / tiêu hao, Thanh lý) đều không bắt ghi chú. Cần chốt có lý do nào phải ghi chú không",
+   "luc": "21/12 13:20"
   }
  },
  "ghi": [

@@ -180,8 +180,8 @@ def filter_days(p, label, days, order):
 @case('AD-30', 'admin', 'Đúng', 'Cấu hình mượn qua link: tối đa 5 mẫu, 30 ngày')
 def _(p):
     goto(p, '/panel/config')
-    a, b = p.get_by_label('Số mẫu cùng lúc').input_value(), p.get_by_label('Số ngày').first.input_value()
-    return (True if (a, b) == ('5', '30') else None), f'Đang đặt {a} mẫu, {b} ngày'
+    a, b = p.get_by_label(re.compile('Số (mẫu|đơn vị) cùng lúc')).input_value(), p.get_by_label('Số ngày').first.input_value()
+    return (True if (a, b) == ('5', '30') else None), f'Đang đặt {a} đơn vị, {b} ngày'
 
 
 @case('AD-39', 'admin', 'Chặn', 'Đặt xe vận chuyển: máy chủ đã có khoá cài đặt')

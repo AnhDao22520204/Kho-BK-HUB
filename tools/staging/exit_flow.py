@@ -188,12 +188,13 @@ def run(khang, lucky, admin, log, codes=None):
     _menu(lucky, Y, 'Xuất kho')
     sel = lucky.locator('main select').first
     needs = {}
-    for reason in ('Tặng / tiêu hao', 'Xuất kho (lý do khác)', 'Thanh lý', 'Trả brand'):
+    # lấy lý do đang có trên web (bản 18/12/2026 đã bỏ "Xuất kho (lý do khác)")
+    for reason in [o.strip() for o in sel.locator('option').all_inner_texts() if o.strip() and o.strip() != 'Chọn lý do']:
         sel.select_option(label=reason)
         lucky.wait_for_timeout(300)
         needs[reason] = lucky.get_by_role('button', name=re.compile(r'^Xuất 1 đơn vị')).is_disabled()
     R('RK-02', 'lucky', 'Chặn', 'Xuất kho: lý do bắt buộc ghi chú thì không xuất được khi thiếu ghi chú (PC-52)',
-      any(needs.values()) or None, 'Khoá khi thiếu ghi chú: ' + (', '.join(k for k, v in needs.items() if v) or 'không lý do nào'))
+      any(needs.values()) or None, 'Khoá khi thiếu ghi chú: ' + (', '.join(k for k, v in needs.items() if v) or 'không lý do nào') + '. Lý do đang có: ' + ', '.join(needs))
     c0 = counts(lucky)
     quick_export(lucky, log, Y, 'Tặng / tiêu hao', f'{TAG}: tặng KOL (kiểm thử)', 'lucky')
     c1 = counts(lucky)

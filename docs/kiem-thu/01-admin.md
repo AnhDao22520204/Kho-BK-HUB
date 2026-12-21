@@ -128,7 +128,7 @@ Chỉ thêm / sửa / xoá trên mục `TEST` tự tạo.
 | AD-55 | Đúng | **Tình trạng nhập hàng:** tick "Bắt buộc ghi chú" cho **Hư hỏng** | Ở form gắn thẻ, chọn Hư hỏng mà không ghi chú thì không lưu được | |
 | AD-56 | Số liệu | Đổi tên hoặc xoá một tình trạng nhập hàng `TEST` đã dùng | Sản phẩm đã chọn tình trạng đó vẫn giữ tên cũ (trang ghi rõ như vậy) | |
 | AD-57 | Đúng | **Tình trạng sử dụng:** thêm `TEST đã dùng 1 lần`, tick bắt buộc ghi chú | Khi mang hàng về kho, chọn tình trạng này mà không ghi chú thì bị chặn | |
-| AD-58 | Đúng | **Lý do xuất kho:** xem danh sách | Hiện có: Trả brand, Tặng / tiêu hao, Xuất kho (lý do khác), Thanh lý; tất cả bắt buộc ghi chú | |
+| AD-58 | Đúng | **Lý do xuất kho:** xem danh sách | Hiện có: Trả brand, Tặng / tiêu hao, Thanh lý. Không còn "Xuất kho (lý do khác)" (xem 21/12/2026) | |
 | AD-59 | Chặn | Tìm lý do **Chuyển kho** | Chưa có (bộ lọc ở danh sách vận chuyển lại có). Ghi **Cần xem** vì ISS-19 chưa chốt | |
 | AD-60 | Đúng | Tắt một lý do xuất kho `TEST` | Không còn được đề xuất ở phiếu mới; phiếu và đơn vị đã dùng vẫn giữ | |
 | AD-61 | Chặn | **Danh sách địa chỉ:** xoá một tỉnh / phường đang có đơn vận chuyển dùng | Bị chặn | |
