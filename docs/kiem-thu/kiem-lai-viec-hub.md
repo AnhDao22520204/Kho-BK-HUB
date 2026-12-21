@@ -4,6 +4,31 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 21/12/2026: app điện thoại bản mới
+
+File app: `BKHUB_v0.0.9-dev (1).apk`, nhận 21/12 lúc 11:08. Thử trên điện thoại ảo, tài khoản Khang (PIC phụ), đối chiếu với web thử nghiệm. App vẫn ghi số bản 0.0.9-dev như file cũ.
+
+**[Việc 48](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-48/): nhập hàng thẳng trên app không lưu được. ✅ Đạt, đã chuyển Done.**
+Nhập 2 thẻ, bấm Thêm đơn vị rồi Gán. App báo "Đã gắn 2 thẻ", web tăng từ 14 lên 16 món trong kho, giờ nhận đúng 11:33.
+
+**[Việc 50](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-50/): gửi thẻ lên web thì phải chọn lại sản phẩm và khu vực. ✅ Đạt, đã chuyển Done.**
+Chọn sản phẩm trên app (khu vực app để sẵn Kho Lucky) rồi bấm Gửi. Mở form trên web đã điền sẵn đúng cả hai.
+
+**[Việc 52](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-52/): danh sách Khoản mượn ghi hạn trả sớm 1 ngày. ✅ Đạt, đã chuyển Done.**
+Phiếu của món 7E57…04: app ghi hạn 25/12, web cũng ghi 25/12. Chỉ xem phiếu có sẵn, không tạo phiếu mới.
+
+**[Việc 54](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-54/): món đã ở studio thì báo lỗi bằng tiếng Anh. ✅ Đạt, đã chuyển Done.**
+App báo "Món …000024 đang ở Stu 3 rồi. Chưa món nào được gửi."
+
+### Đã ghi lên web thử nghiệm
+
+- 11:23 đến 11:27: món 24 mang ra Stu 3 rồi mang về, làm 2 lần. Món đã về kho.
+- 11:31: gỡ 2 thẻ thật (…4321 và …A893) khỏi màn Gắn thẻ, đã hỏi trước. Hai thẻ này quét bằng máy Chainway chiều 18/12, chưa gắn với hàng nào. Sau lần bấm Gửi lúc 11:35 chúng không còn trong danh sách chờ trên web, cần dùng thì quét lại.
+- 11:33: gắn 2 thẻ thử 7E57A01221…01 và …02, để lại trong kho.
+- 11:36: đăng ký 2 thẻ thử 7E57A01221…03 và …04, để lại trong kho.
+
+Tồn kho từ 14 thành 18, đúng bằng 4 thẻ thử vừa thêm.
+
 ## 18/12/2026
 
 Bản web: `index-DpXuC596.js`. Tài khoản: Lucky, PIC chính. Trang Chi tiết tồn kho xem thêm bằng Admin.
