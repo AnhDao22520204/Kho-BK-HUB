@@ -1,7 +1,7 @@
 # Kho BK HUB
 
 <p align="center">
-  <a href="prototype/index.html"><img src="docs/readme-anh/bia.png" alt="Kho BK HUB: trang Tổng quan trên máy tính và trang Gắn thẻ trên điện thoại" width="900"></a>
+  <a href="https://claude.ai/artifact/CYww8QimdoLhdzDwQvEkiC"><img src="docs/readme-anh/bia.png" alt="Kho BK HUB: trang Tổng quan trên máy tính và trang Gắn thẻ trên điện thoại" width="900"></a>
 </p>
 
 <p align="center">
@@ -19,10 +19,10 @@
 </p>
 
 <p align="center">
-  <a href="prototype/index.html"><b>Xem prototype</b></a> &nbsp;&middot;&nbsp;
+  <a href="https://claude.ai/artifact/CYww8QimdoLhdzDwQvEkiC"><b>Xem prototype</b></a> &nbsp;&middot;&nbsp;
   <a href="docs/01_Ban_tom_tat_He_thong_Kho_BK.md"><b>Bản tóm tắt</b></a> &nbsp;&middot;&nbsp;
   <a href="docs/02_Ban_chi_tiet_He_thong_Kho_BK.md"><b>Bản chi tiết</b></a> &nbsp;&middot;&nbsp;
-  <a href="docs/huong-dan/README.md"><b>Hướng dẫn sử dụng</b></a> &nbsp;&middot;&nbsp;
+  <a href="docs/huong-dan/so-tay-flow.md"><b>Hướng dẫn sử dụng</b></a> &nbsp;&middot;&nbsp;
   <a href="docs/kiem-thu/README.md"><b>Kiểm thử</b></a>
 </p>
 
@@ -53,7 +53,7 @@ Ví dụ với một thỏi son:
 
 ## Giao diện
 
-Ảnh chụp từ prototype, số liệu là dữ liệu mẫu. Muốn bấm thử thì tải repo về máy rồi mở [prototype/index.html](prototype/index.html) bằng trình duyệt.
+Ảnh chụp từ prototype, số liệu là dữ liệu mẫu. Muốn bấm thử thì mở [bản prototype trực tuyến](https://claude.ai/artifact/CYww8QimdoLhdzDwQvEkiC), không cần đăng nhập. Hoặc tải repo về máy rồi mở [prototype/index.html](prototype/index.html) bằng trình duyệt.
 
 **Tổng quan.** Mở đầu ngày để xem kho có bao nhiêu món, món nào sắp hết hạn, món nào đang cho mượn.
 
