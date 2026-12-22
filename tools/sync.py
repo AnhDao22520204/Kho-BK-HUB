@@ -19,6 +19,7 @@ HD = HUB / 'docs' / 'huong-dan'                                     # hướng d
 PROTO = HUB / 'prototype'                                           # nơi lưu prototype trong repo
 SRC = Path(os.environ.get('KHOBK_SRC', r'D:/Downloads/DLH/Kho BK'))  # thư mục đang sửa prototype
 HD_SRC = SRC / 'Huong-dan-su-dung'                                  # bản PDF để gửi Zalo / in, đặt cạnh prototype
+PDF_BAI = {'so-tay-flow.md'}                                        # chỉ cuốn theo flow có PDF (bỏ PDF từng tab ngày 22/12/2026)
 TRAILER = 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 # Menu trái bản desktop phải có đủ các mục này (trang nào có mục Tồn kho thì là menu desktop)
 MENU_CORE = ['brand.html', 'san-pham-chi-tiet.html', 'the-rfid-chi-tiet.html',
@@ -72,7 +73,7 @@ def sync_guides():
         return
     changed = git_changed(HUB)
     anh = [f.rsplit('/', 1)[1] for f in changed if f.startswith('docs/huong-dan/anh/')]
-    bai = [m for m in sorted(HD.glob('*.md')) if m.name != 'README.md' and (
+    bai = [m for m in sorted(HD.glob('*.md')) if m.name in PDF_BAI and (
            f'docs/huong-dan/{m.name}' in changed or any(a in m.read_text(encoding='utf-8') for a in anh))]
     dung = [m for m in bai if not m.with_suffix('.pdf').exists() or m.with_suffix('.pdf').stat().st_mtime < m.stat().st_mtime
             or any((HD / 'anh' / a).exists() and (HD / 'anh' / a).stat().st_mtime > m.with_suffix('.pdf').stat().st_mtime

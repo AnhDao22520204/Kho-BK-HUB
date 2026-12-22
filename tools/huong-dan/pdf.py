@@ -27,6 +27,7 @@ for arg in sys.argv[1:]:
     src = pathlib.Path(arg).resolve()
     body = markdown.markdown(re.sub(r'\[([^\]]+)\]\([\w-]+\.md\)', r'\1', src.read_text(encoding='utf-8')),   # link sang bài khác không dùng được trong PDF
                               extensions=['tables', 'sane_lists'])
+    body = re.sub(r'(?:<p>)?<a id="([\w-]+)"></a>(?:</p>)?\s*<h(\d)>', r'<h\2 id="\1">', body)   # mốc rỗng dễ nằm cuối trang trước: gắn id vào tiêu đề
     tmp = src.with_suffix('.tmp.html')                       # để cạnh file md cho đúng đường dẫn ảnh
     out = src.with_suffix('.pdf')
     co_ml = '<!-- toc -->' in body
