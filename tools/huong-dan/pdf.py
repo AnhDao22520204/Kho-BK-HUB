@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Dựng PDF từ bài hướng dẫn: python tools/huong-dan/pdf.py docs/huong-dan/xuat-studio.md"""
+"""Dựng PDF từ bài hướng dẫn: python tools/huong-dan/pdf.py docs/huong-dan/so-tay-flow.md"""
 import pathlib, re, sys
 import markdown
 sys.path.insert(0, str(pathlib.Path(__file__).parent))

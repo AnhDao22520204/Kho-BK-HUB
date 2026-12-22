@@ -109,4 +109,4 @@ Form chỉ liệt kê món đang trong kho. Nhóm nhập nhiều đợt thì kh�
 | Lọc theo trạng thái thì nhóm hiện khi nào | Hiện nếu có ít nhất 1 món ở trạng thái đó |
 | Dòng có 3 cây mà chỉ 1 cây bị móp thì sửa thế nào | Cho tách dòng: 2 cây còn nguyên, 1 cây móp, tổng vẫn 3. Hiện form chỉ sửa được cả dòng |
 
-**Tài liệu liên quan:** [Quy tắc BR-13, BR-29, BR-33](../chi-tiet/03-quy-tac-nghiep-vu.md) · [Hướng dẫn Đơn vị](../huong-dan/don-vi.md)
+**Tài liệu liên quan:** [Quy tắc BR-13, BR-29, BR-33](../chi-tiet/03-quy-tac-nghiep-vu.md) · [Hướng dẫn nhập kho](../huong-dan/so-tay-flow.md#phan-2)

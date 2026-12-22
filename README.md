@@ -76,7 +76,7 @@ Ví dụ với một thỏi son:
 | Bạn là | Bắt đầu từ |
 |---|---|
 | Người mới, muốn hiểu hệ thống | [Bản tóm tắt](docs/01_Ban_tom_tat_He_thong_Kho_BK.md), đọc khoảng 20 phút |
-| Người dùng hằng ngày ở kho | [Hướng dẫn theo flow](docs/huong-dan/so-tay-flow.md), một cuốn đi từ thiết lập đến theo dõi. [Hướng dẫn từng tab](docs/huong-dan/README.md), mỗi tab một bài có ảnh |
+| Người dùng hằng ngày ở kho | [Hướng dẫn theo flow](docs/huong-dan/so-tay-flow.md), một cuốn đi từ thiết lập đến theo dõi. |
 | Lập trình viên, người duyệt nghiệp vụ | [Bản chi tiết](docs/02_Ban_chi_tiet_He_thong_Kho_BK.md), mỗi yêu cầu có mã và tiêu chí nghiệm thu |
 | Người kiểm thử | [Kịch bản kiểm thử](docs/kiem-thu/README.md) và [kết quả mới nhất](docs/kiem-thu/ket-qua/moi-nhat.md) |
 | Người chốt nghiệp vụ | [Danh sách vấn đề mở](issues/van-de-mo.md) |
@@ -181,7 +181,7 @@ Kho-BK-HUB/
 ├── docs/
 │   ├── tom-tat/       7 chương bản tóm tắt
 │   ├── chi-tiet/      9 chương bản chi tiết
-│   ├── huong-dan/     hướng dẫn sử dụng từng tab, có ảnh và PDF
+│   ├── huong-dan/     hướng dẫn sử dụng theo flow, có ảnh và PDF
 │   ├── kiem-thu/      kịch bản test, UAT và kết quả
 │   ├── phan-tich/     báo cáo phân tích từng trang
 │   └── harness/       giải thích các script tự động

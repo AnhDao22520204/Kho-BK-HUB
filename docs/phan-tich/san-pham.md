@@ -32,4 +32,4 @@ Ví dụ: sản phẩm có thêm 1 nhóm 16 cây son. 10 cây trong kho, 4 cây 
 | Số đơn vị | 7 | 21 | Thêm 14 cây: 10 trong kho, 4 ở ngoài |
 | Số thẻ EPC | 18 | 19 | Cả nhóm chỉ có 1 thẻ |
 
-**Tài liệu liên quan:** [Quy tắc BR-29, BR-33](../chi-tiet/03-quy-tac-nghiep-vu.md) · [Hướng dẫn Sản phẩm](../huong-dan/san-pham.md)
+**Tài liệu liên quan:** [Quy tắc BR-29, BR-33](../chi-tiet/03-quy-tac-nghiep-vu.md) · [Hướng dẫn đưa sản phẩm vào](../huong-dan/so-tay-flow.md#1-5)
