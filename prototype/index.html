@@ -71,7 +71,9 @@ body.dark .dots i{background:#3A3C42}
 .wbar .sc{font-size:11px;color:var(--mut);min-width:40px;text-align:right}
 .view{flex:1;min-height:0;position:relative;overflow:hidden;background:#fff}
 .view iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
-body.mview .win{max-width:400px}body.mview .url{display:none}
+/* xem bản điện thoại: khung như một chiếc điện thoại 375 x 812, thu nhỏ cho vừa màn hình */
+body.mview .stage{align-items:center}body.mview .win{flex:none;width:auto;height:auto;max-width:none;padding:11px;border:1px solid #34363c;border-radius:46px;background:#101113;box-shadow:0 0 0 2px #1d1f23,0 24px 60px -20px rgba(0,0,0,.5)}
+body.mview .wbar{display:none}body.mview .view{flex:none;border-radius:36px}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:#9CA3AF;font-size:12px;background:#fff;pointer-events:none;transition:opacity .2s}
 .load.off{opacity:0}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1C1D21;color:#fff;padding:10px 16px;border-radius:10px;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:9}
@@ -315,7 +317,9 @@ fr.addEventListener('load',()=>{$('load').classList.add('off');fit();syncFromFra
  try{fr.contentWindow.addEventListener('hashchange',syncFromFrame)}catch(e){}});
 
 // thu nhỏ màn hình 1440px cho vừa khung; trạng thái đánh dấu 'm' xem ở khung điện thoại 375px
-function fit(){const m=cur.st[si][2]==='m';document.body.classList.toggle('mview',m);const BASE=m?375:1440;const v=$('view'),W=v.clientWidth,H=v.clientHeight,k=Math.min(1,W/BASE);
+function fit(){const m=cur.st[si][2]==='m';document.body.classList.toggle('mview',m);const vw=$('view');vw.style.width=vw.style.height='';
+ if(m){const s=document.querySelector('.stage'),c=getComputedStyle(s),aw=s.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-24,ah=s.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)-24,k=Math.min(1,aw/375,ah/812);
+  vw.style.width=375*k+'px';vw.style.height=812*k+'px';fr.style.width='375px';fr.style.height='812px';fr.style.transform=`scale(${k})`;$('sc').textContent=Math.round(k*100)+'%';return}const BASE=m?375:1440;const v=$('view'),W=v.clientWidth,H=v.clientHeight,k=Math.min(1,W/BASE);
  fr.style.width=(W/k)+'px';fr.style.height=(H/k)+'px';fr.style.transform=`scale(${k})`;
  $('sc').textContent=Math.round(k*100)+'%'}
 addEventListener('resize',fit);

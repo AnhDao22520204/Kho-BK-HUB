@@ -872,6 +872,12 @@ if(MOB){
 <script src="bk-hub-ro.js"></script>
 <style>
 #kieuThe{margin:0}
+/* 3 cách gán thẻ: 1 hàng gọn như nút chuyển tab */
+#kieuThe{display:flex!important;gap:4px!important;padding:4px;margin:0;background:#ebe9e3;border-radius:12px}
+#kieuThe button{flex:1 1 0!important;min-width:0;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:38px;padding:6px 4px!important;border:0!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;color:#59616a}
+#kieuThe button .kt small,#kieuThe button .kr{display:none!important}#kieuThe button .kt{display:block;min-width:0}#kieuThe button .kt b{font-size:13.5px;font-weight:500;white-space:nowrap}
+#kieuThe button .ki{display:flex;width:20px!important;height:20px!important;padding:0!important;background:none!important;color:inherit}#kieuThe button .ki svg{width:18px;height:18px}
+#kieuThe button.on{background:#fff!important;color:#15181b;box-shadow:0 1px 2px rgba(0,0,0,.1)!important}#kieuThe button.on .kt b{font-weight:600}#kieuThe button.on .ki{color:#15181b}
 .roql{padding:0 10px 10px;display:grid;gap:6px}.roql:empty{display:none}.roql .btn{width:100%;justify-content:center}
 #roBao:empty{display:none}
 body:is(.chung,.nt) :is(#boxTt,#boxHd,#plMotW,#plc),body.nt #fSl button{display:none!important}body:is(.chung,.nt) #fPl>label{display:none}
