@@ -10,12 +10,16 @@ Cuốn này chỉ tả **những gì hệ thống đang có**. Thẻ chung (1 nh
 
 ## Mục lục
 
-1. [Thiết lập và nhập dữ liệu](#phan-1): tạo kho, danh mục, người dùng, shop, sản phẩm, người mượn, cấu hình. **Đã viết.**
+1. [Thiết lập và nhập dữ liệu](#phan-1): tạo kho, danh mục, người dùng, shop, sản phẩm, người mượn, cấu hình.
     - [1.0 Thứ tự làm](#1-0) · [1.1 Kho và studio](#1-1) · [1.2 Danh mục](#1-2) · [1.3 Người dùng](#1-3) · [1.4 Shop, thương hiệu](#1-4) · [1.5 Sản phẩm](#1-5) · [1.6 Người mượn](#1-6) · [1.7 Cấu hình](#1-7) · [1.8 Hay gặp](#1-8)
-2. [Nhập kho](#phan-2): gắn thẻ, nhập hàng không thẻ. *Đang viết.*
-3. [Xuất và nhập lại](#phan-3): xuất studio, cho mượn, vận chuyển, xuất kho. *Đang viết.*
-4. [Xử lý món có vấn đề](#phan-4): thất lạc, tìm thấy, tiêu hủy, hoàn về kho. *Đang viết.*
-5. [Theo dõi](#phan-5): tổng quan, cảnh báo, tồn kho, tra cứu, nhật ký. *Đang viết.*
+2. [Nhập kho](#phan-2): gắn thẻ, nhập hàng không thẻ, sửa món nhập nhầm.
+    - [2.0 Chọn cách nhập](#2-0) · [2.1 Gắn thẻ](#2-1) · [2.2 Các ô cần điền](#2-2) · [2.3 Không thẻ](#2-3) · [2.4 Hạn dùng](#2-4) · [2.5 Kiểm lại, sửa](#2-5) · [2.6 Hay gặp](#2-6)
+3. [Xuất và nhập lại](#phan-3): xuất studio, cho mượn, vận chuyển, xuất kho.
+    - [3.0 Chọn cách xuất](#3-0) · [3.1 Xuất studio](#3-1) · [3.2 Cho mượn](#3-2) · [3.3 Vận chuyển](#3-3) · [3.4 Xuất kho](#3-4) · [3.5 Hay gặp](#3-5)
+4. [Xử lý món có vấn đề](#phan-4): thất lạc, tìm thấy, tiêu hủy, gỡ, trả về kho.
+    - [4.0 Chọn đúng nút](#4-0) · [4.1 Thất lạc](#4-1) · [4.2 Tìm thấy](#4-2) · [4.3 Tiêu hủy](#4-3) · [4.4 Gỡ](#4-4) · [4.5 Trả về kho](#4-5) · [4.6 Hay gặp](#4-6)
+5. [Theo dõi](#phan-5): tổng quan, cảnh báo, tồn kho, tra cứu, nhật ký.
+    - [5.1 Tổng quan](#5-1) · [5.2 Cảnh báo](#5-2) · [5.3 Tồn kho](#5-3) · [5.4 Tra cứu](#5-4) · [5.5 Nhật ký](#5-5) · [5.6 Hay gặp](#5-6)
 
 **Bốn vai trong hệ thống**
 
@@ -305,7 +309,184 @@ Các mốc này dùng cho khung Cần chú ý và thông báo 8 giờ sáng, xem
 
 ## 2. Nhập kho
 
-*Đang viết.* Gồm: gắn thẻ RFID cho món có thẻ riêng, nhập hàng không thẻ theo số lượng.
+Phần này làm **mỗi khi nhận hàng** từ brand. Nhập xong, mỗi món hàng thật thành một **đơn vị** trong kho.
+
+> **Sản phẩm** là mẫu hàng, **đơn vị** là một món thật. Ví dụ: nhận 3 cây son giống nhau là 1 sản phẩm, 3 đơn vị.
+
+<a id="2-0"></a>
+
+### 2.0. Chọn cách nhập
+
+Hệ thống có 2 cách. Cả hai đều mở từ menu **Đơn vị**, hai nút ở góc trên bên phải.
+
+![Hai nút nhập hàng ở trang Đơn vị](anh/don-vi-1.png)
+
+| | Gắn thẻ (2) | Nhập hàng không thẻ (1) |
+|---|---|---|
+| Dùng khi | Món có dán thẻ RFID | Món không dán thẻ: hàng event, hàng trả brand, hàng không có trong deal list |
+| Cần máy quét | Có | Không |
+| Mã của món | Mã đọc từ thẻ, nhãn **EPC** | Hệ thống tự cấp, nhãn **MÃ TẠO** |
+| Một lần nhập được | Nhiều thẻ, cùng một sản phẩm | Nhiều món giống nhau, gõ số lượng |
+| Khi xuất, trả | Quét thẻ là xong | Tìm và chọn tay trong danh sách |
+
+**Các bước chung:**
+
+1. Nhận hàng, kiểm xem mẫu hàng **đã có trong hệ thống** chưa: vào **Sản phẩm**, gõ tên.
+2. Chưa có thì nhờ Quản kho tạo trước ([mục 1.5](#1-5)). Không tạo sản phẩm mới ngay trong form nhập hàng.
+3. Có thẻ thì làm [mục 2.1](#2-1). Không có thẻ thì làm [mục 2.3](#2-3).
+4. Kiểm lại món vừa nhập ([mục 2.5](#2-5)).
+
+<a id="2-1"></a>
+
+### 2.1. Gắn thẻ: nhập hàng có thẻ RFID
+
+**Ai làm:** PIC phụ, PIC chính, Quản kho, Admin.
+
+**Bước 1. Trên máy cầm tay**
+
+1. Dán thẻ lên món hàng.
+2. Quét thẻ.
+3. Chọn **Đăng ký trên web**, bấm **Gửi**.
+
+**Bước 2. Trên máy tính**
+
+1. Vào **Đơn vị**, bấm **Gắn thẻ**. Thẻ vừa quét hiện sẵn ở đầu form.
+
+![Form Gắn thẻ](anh/don-vi-8-gan-the.png)
+
+2. Xem mã thẻ (2) có đúng không. Sai thì bấm **Chọn lại thẻ**, hoặc bấm **×** cạnh mã để bỏ thẻ đó.
+3. Chọn sản phẩm ở ô **Sản phẩm đã có trong hệ thống?** (3). Tên, thương hiệu, shop, giá, PIC tự điền.
+4. Điền thông tin nhận hàng, tình trạng và hạn dùng. Các ô giống hệt [mục 2.2](#2-2).
+5. Bấm **Thêm đơn vị** ở góc dưới bên phải.
+
+**Làm đúng thì thấy:** món mới ở đầu danh sách Đơn vị, nhãn **EPC**, trạng thái **Trong kho**.
+
+**Cần nhớ:**
+
+- Quét nhiều thẻ một lần được, nhưng **các thẻ phải cùng một sản phẩm** và cùng thông tin. Ví dụ 3 cây son cùng màu, cùng hạn thì gắn chung một lần. Khác màu hoặc khác hạn thì gắn riêng từng lần.
+- **Tự lưu** (1) đang bật thì form tự lưu nháp. Đang điền mà phải đi thì quay lại vẫn còn.
+
+**Admin còn có trang Thẻ RFID.** Trang này hiện mọi thẻ máy quét đã gửi lên mà chưa ai gắn.
+
+![Trang Thẻ RFID: thẻ đang chờ từ máy quét](anh/the-rfid-1.png)
+
+- Bấm **Đăng ký** (7) để gắn thẻ đó vào sản phẩm, điền như trên.
+- Bấm **Không đăng ký** (6) để bỏ qua thẻ. **Nút này chạy ngay, không hỏi lại.** Thẻ biến mất, muốn có lại phải quét lại.
+
+<a id="2-2"></a>
+
+### 2.2. Các ô cần điền khi nhập
+
+Hai cách nhập dùng cùng các ô này. Ảnh dưới là form Nhập hàng không thẻ, số trên ảnh khớp với bảng.
+
+![Form Nhập hàng không thẻ](anh/don-vi-3-nhap-khong-the.png)
+
+| Số | Ô | Bắt buộc | Ghi chú |
+|---|---|---|---|
+| 1 | **Số lượng** | Có | Chỉ có ở Nhập hàng không thẻ |
+| 2 | **Sản phẩm** | Có | Chọn từ danh sách. Thông tin bên trái tự hiện |
+| 3 | **Ảnh** | Không | Chụp, tải lên hoặc dán link. Tối đa 12 ảnh |
+| 4 | **Phân loại** | Không | Size, màu, ví dụ 30ml, Đỏ 03 |
+| 5 | **Ngày nhận** | Có | Điền sẵn giờ hiện tại. Nhận hôm khác thì sửa |
+| 6 | **Mã vận đơn nhận** | Không | Mã của gói hàng brand gửi |
+| 7 | **Khu vực** | Có | Chỗ cất hàng |
+| 8 | **Mục đích sử dụng** | Không | Ví dụ Event, Mega đầu tháng, Trả brand. Chọn nhiều được |
+| 9 | **Tình trạng nhận** | Không | Ví dụ Còn nguyên, Móp / xước vỏ hộp. Mục có hình bút chì thì phải viết ghi chú |
+| 10 | **Hạn sử dụng** | Có | |
+| 11 | **Ngày mở bao bì** | Không | Chỉ điền nếu hàng đã mở |
+| 12 | **Thời hạn sau mở (PAO)** | Không | Số ngày, tháng hoặc năm dùng được sau khi mở |
+| 13 | **Thêm đơn vị** | | Lưu |
+
+<a id="2-3"></a>
+
+### 2.3. Nhập hàng không thẻ
+
+**Ai làm:** PIC phụ, PIC chính, Quản kho, Admin.
+
+1. Vào **Đơn vị**, bấm **Nhập hàng không thẻ**.
+2. Gõ **Số lượng** (1): số món **giống hệt nhau**.
+3. Chọn sản phẩm (2).
+4. Điền các ô như [mục 2.2](#2-2).
+5. Bấm **Thêm đơn vị** (13).
+
+**Làm đúng thì thấy:** các món mới ở đầu danh sách, nhãn **MÃ TẠO**, trạng thái **Trong kho**.
+
+**Ví dụ:** nhận 6 cây son, 4 cây màu Đỏ 03 còn nguyên, 2 cây màu Hồng 01 móp hộp.
+
+| Lần nhập | Số lượng | Phân loại | Tình trạng | Tồn kho tăng |
+|---|---|---|---|---|
+| 1 | 4 | Đỏ 03 | Còn nguyên | 4 |
+| 2 | 2 | Hồng 01 | Móp / xước vỏ hộp, ghi "móp góc hộp" | 2 |
+
+Món khác phân loại, tình trạng hoặc hạn dùng thì nhập **lần riêng**.
+
+**Mũi tên cạnh nút Thêm đơn vị** có thêm **Lưu nháp**: cất form để làm tiếp sau, chưa nhập món nào.
+
+<a id="2-4"></a>
+
+### 2.4. Hạn dùng được tính thế nào
+
+Hàng có 2 loại hạn: hạn in trên bao bì, và hạn sau khi mở (ngày mở + PAO). **Hệ thống lấy hạn nào đến trước.**
+
+**Ví dụ:** hộp kem hạn in là 31/12/2027. Đã mở ngày 01/12/2026, PAO 6 tháng.
+
+| | Ngày |
+|---|---|
+| Hạn in trên bao bì | 31/12/2027 |
+| Hạn sau mở: 01/12/2026 + 6 tháng | 01/06/2027 |
+| **Hệ thống dùng** | **01/06/2027** |
+
+Hạn này dùng để cảnh báo cận date, xem [Phần 5](#phan-5).
+
+<a id="2-5"></a>
+
+### 2.5. Kiểm lại và sửa món vừa nhập
+
+**Xem một món:** vào **Đơn vị**, bấm vào tên món.
+
+![Trang chi tiết một món](anh/don-vi-4-chi-tiet.png)
+
+| Số | Phần | Xem gì |
+|---|---|---|
+| 1 | **Sửa thông tin** | Mở form sửa |
+| 2 | Định danh | Mã, shop, thương hiệu, phân loại |
+| 3 | Ngành hàng & bán | Ngành, link, giá |
+| 4 | Phụ trách, lưu kho & tình trạng | PIC, khu vực, hạn dùng, tình trạng |
+| 5 | Lịch sử thẻ | Món đã đi đâu, ai làm, lúc nào |
+| 6 | Các thẻ cùng sản phẩm | Những món khác cùng mẫu |
+
+**Nhập sai thông tin:** bấm **Sửa thông tin** (1). Sửa được ảnh, phân loại, ngày nhận, mã vận đơn, mục đích, khu vực, tình trạng, hạn dùng. Bấm **Lưu**. Tên, thương hiệu, shop là thông tin của sản phẩm, không sửa ở đây.
+
+**Ngày mở bao bì đã lưu thì không xóa được**, chỉ đổi sang ngày khác. Nhập cẩn thận.
+
+**Nhập nhầm món, hoặc thẻ hỏng:** dùng nút **Gỡ**.
+
+1. Ở trang Đơn vị, đánh dấu ô vuông đầu dòng món đó.
+2. Bấm **Gỡ**, đọc lại rồi bấm **Gỡ**.
+
+Món rời khỏi kho, mã thẻ dùng lại được. Chỉ gỡ được món đang **Trong kho**.
+
+| Chuyện xảy ra | Dùng nút |
+|---|---|
+| Gõ sai hạn, sai khu vực | **Sửa thông tin** |
+| Quét nhầm thẻ, thẻ hỏng, nhập nhầm món | **Gỡ** |
+| Tìm không ra món | **Báo thất lạc**, xem [Phần 4](#phan-4) |
+| Hàng hỏng, hết hạn | **Tiêu hủy**, xem [Phần 4](#phan-4) |
+
+**Admin xem lại các lượt quét:** menu **Lượt quét máy cầm tay**. Mỗi dòng cho biết ai quét, máy nào, đọc được bao nhiêu thẻ, bao nhiêu thẻ hệ thống nhận ra. Ví dụ "3 thẻ: 1 khớp, 2 không xác định" là có 2 thẻ chưa gắn với món nào.
+
+<a id="2-6"></a>
+
+### 2.6. Hay gặp khi nhập kho
+
+| Bạn thấy | Vì sao | Cách làm |
+|---|---|---|
+| Không thấy sản phẩm cần chọn | Mẫu chưa có, hoặc thuộc shop của PIC khác | Nhờ Quản kho tạo hoặc kiểm PIC của shop ([1.4](#1-4), [1.5](#1-5)) |
+| Bấm Thêm đơn vị mà không lưu | Thiếu ô có dấu * | Điền Sản phẩm, Ngày nhận, Khu vực, Hạn sử dụng |
+| Không lưu được dù đã điền đủ | Chọn tình trạng có bút chì mà chưa ghi chú | Viết ghi chú tình trạng |
+| Bấm Gắn thẻ mà không có thẻ nào | Máy chưa gửi, hoặc máy mất mạng | Trên máy bấm **Gửi** lại, kiểm mạng |
+| Quét nhiều thẻ nhưng các món khác màu | Một lần gắn chỉ một loại thông tin | Bỏ bớt thẻ (bấm ×), gắn thành nhiều lần |
+| Món đã nhập không thẻ, giờ muốn dán thẻ | Hệ thống chưa có cách chuyển | Đang chờ đội phát triển chốt |
 
 [↑ Về mục lục](#muc-luc)
 
@@ -313,22 +494,445 @@ Các mốc này dùng cho khung Cần chú ý và thông báo 8 giờ sáng, xem
 
 ## 3. Xuất và nhập lại
 
-*Đang viết.* Gồm: xuất studio và mang về, cho mượn (link mượn, yêu cầu mượn, khoản mượn), vận chuyển, xuất kho.
+Phần này làm **mỗi khi hàng rời kệ**. Có 4 cách. Cách đầu tiên cần nhớ: hàng có **quay về kho** không.
+
+<a id="3-0"></a>
+
+### 3.0. Chọn cách xuất
+
+| Cách | Dùng khi | Menu | Hàng có về không | Tồn kho giảm lúc nào |
+|---|---|---|---|---|
+| **Xuất studio** | Đi live | Xuất studio | Có | Ngay khi bấm Mang ra |
+| **Cho mượn** | KOC, KOL, host, team social mượn | Khoản mượn | Có | Khi bàn giao, không phải khi duyệt |
+| **Vận chuyển** | Gửi qua người giao: trả brand, tặng, thanh lý | Vận chuyển | Không | Khi giao cho bên vận chuyển |
+| **Xuất kho** | Hàng đi luôn, không cần giao: tặng tại chỗ, thanh lý | Đơn vị › Xuất › Xuất kho | Không | Ngay khi bấm Xuất |
+
+Ba cách sau cũng mở được từ trang **Đơn vị**: đánh dấu món, bấm **Xuất**, chọn cách.
+
+![Menu Xuất ở trang Đơn vị](anh/don-vi-2-xuat.png)
+
+**Ví dụ:** kho có 10 cây son.
+
+| Việc | Còn trong kho |
+|---|---|
+| Mang 2 cây đi live | 8 |
+| Duyệt cho KOC mượn 1 cây (chưa giao) | 8 |
+| Bàn giao cây đó cho KOC | 7 |
+| 2 cây live mang về | 9 |
+| Tạo phiếu trả brand 1 cây, đang chuẩn bị | 9 |
+| Giao phiếu đó cho bên vận chuyển | 8 |
+
+<a id="3-1"></a>
+
+### 3.1. Xuất studio: mang hàng đi live
+
+**Ai làm:** cả 4 vai.
+
+**Mang ra:**
+
+1. Vào **Xuất studio**, bấm **Mang ra studio**.
+
+![Form Mang ra studio](anh/xuat-studio-2-mang-ra.png)
+
+2. Chọn **Vị trí studio** (1), ví dụ Stu 3.
+3. Bấm vào ô **EPC** (2) rồi quét thẻ từng món. Món không thẻ thì chọn ở ô **Hoặc chọn theo sản phẩm** (4).
+4. Xem lại danh sách (5). Thêm nhầm thì bấm **×**.
+5. Đặt **Hạn mang về** (6) và **Ghi chú** (7) nếu cần, ví dụ "Live tối".
+6. Bấm **Mang ra** (8). Số trên nút phải đúng số món bạn cầm.
+
+**Làm đúng thì thấy:** món nằm ở tab **Đang ở studio**, tồn kho giảm.
+
+**Đổi sang studio khác:** ở tab Đang ở studio, bấm **bút chì** cuối dòng, chọn studio mới, bấm **Lưu**. Không cần mang về rồi mang ra lại. Tồn kho không đổi.
+
+**Mang về:**
+
+1. Ở tab **Đang ở studio**, đánh dấu các món mang về.
+2. Bấm **Mang về**.
+3. Chọn **Tình trạng sử dụng** và ghi đã dùng bao nhiêu nếu cần, ví dụ "còn nửa cây".
+4. Bấm **Mang về**.
+
+![Hộp Mang về](anh/xuat-studio-4-mang-ve.png)
+
+**Làm đúng thì thấy:** món sang tab **Đã mang về**, tồn kho tăng lại.
+
+**Các tab:** Đang ở studio, **Quá hạn** (qua hạn mang về mà chưa về), Đã mang về, Thất lạc.
+
+<a id="3-2"></a>
+
+### 3.2. Cho mượn
+
+**Ai làm:** cả 4 vai. Vai nào cũng duyệt được.
+
+**Một lượt mượn đi qua 4 bước:**
+
+| Bước | Làm gì | Trạng thái | Trong kho |
+|---|---|---|---|
+| 1 | Tạo yêu cầu | Chờ duyệt | Chưa đổi |
+| 2 | Duyệt | Đã duyệt | Chưa đổi, hệ thống giữ chỗ món đó |
+| 3 | Bàn giao | Đang mượn | Giảm |
+| 4 | Ghi nhận trả | Đã trả | Tăng lại |
+
+**Có 3 chỗ tạo yêu cầu:**
+
+| Chỗ tạo | Ai tạo | Ghi chú |
+|---|---|---|
+| **Khoản mượn › Tạo yêu cầu mượn** | Cả 4 vai | Cách hay dùng nhất |
+| **Yêu cầu mượn** | Chỉ Admin | Xin nhiều món một lần cho một người. Xem lại ở **Yêu cầu của tôi** |
+| **Link mượn riêng** | Người mượn tự gửi, không cần tài khoản | Hiện chưa dùng được: trang link báo không có sản phẩm nào cho mượn |
+
+Người mượn phải có tên trong danh sách trước, xem [mục 1.6](#1-6).
+
+**Bước 1. Tạo yêu cầu**
+
+1. Vào **Khoản mượn**, bấm **Tạo yêu cầu mượn**.
+
+![Form tạo yêu cầu mượn](anh/khoan-muon-2-tao.png)
+
+2. Chọn **Người mượn** (1), ghi **Mục đích** (2), xem lại **Hạn trả** (3). Hệ thống điền sẵn 3 ngày sau.
+3. Quét thẻ (4) hoặc chọn theo sản phẩm (5). Tối đa 200 món.
+4. Bấm **Gửi yêu cầu** (7).
+
+**Bước 2. Duyệt**
+
+1. Vào tab **Chờ duyệt**, đánh dấu phiếu.
+2. Bấm **Duyệt**. Không cho mượn thì bấm **Từ chối** và ghi lý do, người mượn đọc được lý do này. Người mượn đổi ý thì bấm **Huỷ**.
+
+**Bước 3. Bàn giao** (khi người mượn tới lấy)
+
+1. Ở tab **Đã duyệt**, bấm **Bàn giao** cuối dòng.
+
+![Hộp Bàn giao](anh/khoan-muon-6-ban-giao.png)
+
+2. **Chọn đơn vị** (1) hoặc quét thẻ (2): đúng món bạn đang cầm. **Dù đã quét lúc tạo yêu cầu, vẫn phải chọn lại ở đây.**
+3. Chụp ảnh món lúc giao (3) để sau so khi trả.
+4. Cho người mượn ký: quét **mã QR** (5) hoặc gửi link qua Zalo. Mã dùng được 15 phút, hết giờ bấm **Tạo mã mới**.
+5. Bấm **Bàn giao đơn vị** (7).
+
+**Bước 4. Nhận trả**
+
+1. Ở tab **Đang mượn** hoặc **Quá hạn**, đánh dấu phiếu, bấm **Ghi nhận trả**.
+2. Chọn tình trạng, ghi đã dùng bao nhiêu. Hàng hỏng thì chụp ảnh.
+3. Bấm **Ghi nhận trả**.
+
+**Làm đúng thì thấy:** phiếu sang tab **Đã trả**, tồn kho tăng lại.
+
+<a id="3-3"></a>
+
+### 3.3. Vận chuyển: gửi hàng qua người giao
+
+**Ai làm:** cả 4 vai. **Trả brand thì PIC chính quyết định trả món nào.**
+
+**Một phiếu đi qua 4 bước:**
+
+| Bước | Trạng thái | Hàng ở đâu | Món ghi là |
+|---|---|---|---|
+| 1 | Đang chuẩn bị | Vẫn trong kho, đang đóng gói | Chờ xuất kho, vẫn tính tồn |
+| 2 | Đã gửi | Đã đưa cho bên vận chuyển | Hết tính tồn |
+| 3 | Đang giao | Trên đường | |
+| 4 | Đã giao | Người nhận đã có hàng | Đã rời kho |
+
+**Tạo phiếu:**
+
+1. Vào **Vận chuyển**, bấm **Tạo phiếu vận chuyển**.
+2. Quét thẻ từng món, hoặc **Chọn theo sản phẩm**. Bấm **Tạo phiếu vận chuyển**.
+
+![Trang quét hàng vào phiếu](anh/van-chuyen-2-quet.png)
+
+3. Điền hộp hiện ra:
+
+| Ô | Bắt buộc | Ghi chú |
+|---|---|---|
+| **Lý do** | Có | Hệ thống chọn sẵn, nhớ xem lại: Trả brand, Tặng / tiêu hao, Thanh lý, Chuyển kho… |
+| **Người gửi** | Không | Bấm **Dùng tài khoản của tôi** để điền nhanh |
+| **Tên người nhận** | Có | Thêm số điện thoại, địa chỉ |
+| **Kiện hàng** | Không | Khối lượng, giá trị, kích thước |
+| **Đơn vị vận chuyển, Dịch vụ, Phí** | Không | GHN, GHTK, Viettel Post, J&T, Grab, Ahamove, Lalamove, Tài xế riêng |
+| **Mã vận đơn, Link theo dõi** | Không | Link Ahamove, Lalamove tự cập nhật trạng thái |
+
+4. Bấm **Tạo phiếu**. Phiếu ở trạng thái **Đang chuẩn bị**.
+
+**Giao hàng:**
+
+1. Mở phiếu, **chụp ảnh gói hàng**. Phải có ít nhất 1 ảnh hoặc video thì mới bấm được bước sau.
+2. Bấm **Giao cho vận chuyển** khi đưa hàng cho người giao.
+3. Bấm **Đang giao**, rồi **Đã giao** khi người nhận có hàng.
+
+![Trang chi tiết phiếu vận chuyển](anh/van-chuyen-4-chi-tiet.png)
+
+**Giao rồi thì không huỷ được.** Đếm lại số món trước khi bấm Giao cho vận chuyển. Còn **Đang chuẩn bị** thì bấm **Huỷ phiếu**, món về lại Trong kho.
+
+**Món đang ở studio mà cần trả brand:** **mang về kho trước** ([3.1](#3-1)), rồi mới tạo phiếu. Quét thẳng vào phiếu thì hệ thống ghi nhầm là món đã về kho (lỗi QUNLKHOBK-13, đã báo).
+
+<a id="3-4"></a>
+
+### 3.4. Xuất kho: hàng đi luôn, không giao
+
+Dùng khi hàng rời kho ngay tại chỗ, không cần người giao. Ví dụ tặng khách tới văn phòng, thanh lý.
+
+1. Vào **Đơn vị**, đánh dấu các món.
+2. Bấm **Xuất**, chọn **Xuất kho**.
+
+![Form Xuất kho](anh/don-vi-5-xuat-kho.png)
+
+3. Chọn **Lý do** (1): Trả brand, Tặng / tiêu hao, Thanh lý, hoặc Xuất kho (lý do khác).
+4. Viết **Ghi chú** (2). Có lý do bắt buộc phải ghi.
+5. Đọc lại danh sách, bấm **Xuất** (3).
+
+**Làm đúng thì thấy:** món thành **Đã rời kho · <lý do>**, tồn kho giảm.
+
+**Xuất kho không hoàn tác được.** Món đi live hay cho mượn thì đừng chọn cách này.
+
+<a id="3-5"></a>
+
+### 3.5. Hay gặp khi xuất
+
+| Bạn thấy | Vì sao | Cách làm |
+|---|---|---|
+| Hiện "Thẻ không xác định" | Mã gõ sai, hoặc thẻ chưa gắn sản phẩm | Bấm × bỏ mã, quét lại. Vẫn bị thì gắn thẻ trước ([2.1](#2-1)) |
+| Nút Mang ra, Gửi yêu cầu bị mờ | Còn thiếu thông tin | Đọc dòng "Còn thiếu: …" cạnh nút |
+| Không bấm được Bàn giao | Phiếu chưa duyệt | Duyệt trước |
+| Người mượn quét QR không mở được | Mã quá 15 phút | Bấm **Tạo mã mới** |
+| Nút Giao cho vận chuyển bị mờ | Chưa có ảnh đóng gói | Thêm ít nhất 1 ảnh hoặc video |
+| Món ghi "Chờ xuất kho" mãi | Món nằm trong phiếu chưa giao | Giao tiếp, hoặc huỷ phiếu |
+| Đặt hạn mang về mà vẫn ghi "Không hạn" | Gõ ngày đã qua, hệ thống bỏ qua không báo | Chọn ngày từ hôm nay trở đi |
 
 [↑ Về mục lục](#muc-luc)
+
+---
 
 <a id="phan-4"></a>
 
 ## 4. Xử lý món có vấn đề
 
-*Đang viết.* Gồm: báo thất lạc, báo đã tìm thấy, tiêu hủy, hoàn về kho.
+Phần này làm khi món **bị mất, hỏng, hết hạn**, hoặc **bấm nhầm**.
+
+<a id="4-0"></a>
+
+### 4.0. Chọn đúng nút
+
+| Chuyện xảy ra | Bấm nút | Làm ở đâu | Có lấy lại được không |
+|---|---|---|---|
+| Tìm không ra món | **Báo thất lạc** | Đơn vị, Xuất studio, Tra cứu | Có, bấm Báo đã tìm thấy |
+| Tìm lại được món đã báo mất | **Báo đã tìm thấy** | Đơn vị, Tra cứu | |
+| Hàng hết hạn, vỡ, hỏng | **Tiêu hủy** | Đơn vị, Tra cứu | **Không** |
+| Nhập nhầm, thẻ hỏng | **Gỡ** | Đơn vị, Tra cứu | Mã thẻ dùng lại được |
+| Món ở studio đã về mà chưa ghi | **Trả về kho** | Đơn vị, Tra cứu | |
+| Phiếu vận chuyển giao không được, hàng quay về | Trạng thái **Hoàn về** của phiếu | Vận chuyển | |
+
+Mọi nút ở trang **Đơn vị** chỉ sáng khi bạn đã **đánh dấu ô vuông** đầu dòng. Số cạnh nút là số món làm được việc đó.
+
+<a id="4-1"></a>
+
+### 4.1. Báo thất lạc
+
+**Ai làm:** cả 4 vai.
+
+1. Vào **Đơn vị**, đánh dấu món, bấm **Báo thất lạc**.
+2. Đọc lại rồi bấm **Xác nhận**.
+
+![Hộp Báo thất lạc](anh/don-vi-7-that-lac.png)
+
+**Làm đúng thì thấy:** trạng thái thành **Thất lạc**, món không còn tính vào tồn kho.
+
+Món mất **ở studio** thì báo ngay ở trang **Xuất studio**: đánh dấu món, bấm **Báo thất lạc**, rồi **Xác nhận thất lạc**. Món này vốn đã ra khỏi kho, nên ở Tồn kho cột Thay đổi ghi 0.
+
+<a id="4-2"></a>
+
+### 4.2. Báo đã tìm thấy
+
+1. Vào **Đơn vị**, ở ô lọc trạng thái chọn **Thất lạc**.
+2. Đánh dấu món, bấm **Báo đã tìm thấy**, rồi **Xác nhận**.
+
+**Làm đúng thì thấy:** món về **Trong kho**, tồn kho tăng 1. Món mất ở studio cũng về **kho**, không về studio.
+
+<a id="4-3"></a>
+
+### 4.3. Tiêu hủy
+
+Dùng cho hàng hết hạn, vỡ, hỏng không dùng được nữa. Cả 4 vai làm được, không cần ai duyệt.
+
+1. Vào **Đơn vị**, đánh dấu món, bấm **Tiêu hủy**.
+2. Viết lý do nếu muốn, ví dụ "hết hạn 12/2026". **Không bắt buộc** (chốt 21/12/2026).
+3. Bấm **Xác nhận**.
+
+![Hộp Tiêu hủy](anh/don-vi-6-tieu-huy.png)
+
+**Tiêu hủy không hoàn tác được.** Kiểm lại mã món trước khi bấm. Món đang ở studio hay đang cho mượn thì không tiêu hủy được, phải mang về trước.
+
+**Ví dụ:** khung Cần chú ý báo 3 cây son đã quá hạn. Tìm 3 cây đó trong **Đơn vị** (lọc **Hết hạn trong vòng** 0 ngày), đánh dấu cả 3, bấm Tiêu hủy. Tồn kho giảm 3.
+
+<a id="4-4"></a>
+
+### 4.4. Gỡ món nhập nhầm
+
+Dùng khi quét nhầm thẻ hoặc thẻ hỏng. Chỉ gỡ được món đang **Trong kho**.
+
+1. Vào **Đơn vị**, đánh dấu món, bấm **Gỡ**.
+2. Đọc lại rồi bấm **Gỡ**.
+
+Món rời khỏi kho, mã thẻ dùng lại được cho món khác. Khác với Tiêu hủy: Gỡ là "coi như chưa từng nhập", Tiêu hủy là "có nhập, rồi bỏ đi".
+
+<a id="4-5"></a>
+
+### 4.5. Trả về kho, hoàn về
+
+**Trả về kho:** món đang ở studio đã mang về mà người làm quên bấm Mang về. Vào **Đơn vị**, đánh dấu món, bấm **Trả về kho**. Kết quả giống nút Mang về ở trang Xuất studio ([3.1](#3-1)).
+
+**Hàng vận chuyển quay về:** phiếu vận chuyển có tab **Thất bại** (giao không được), **Hoàn về** (hàng quay lại kho), **Thất lạc** (mất trên đường). Mở phiếu để xem trạng thái và lịch sử.
+
+<a id="4-6"></a>
+
+### 4.6. Hay gặp
+
+| Bạn thấy | Vì sao | Cách làm |
+|---|---|---|
+| Đầu dòng không có ô vuông | Món đã rời kho hoặc đã tiêu hủy | Không làm gì được nữa, chỉ xem lịch sử |
+| Nút Tiêu hủy, Gỡ bị mờ | Món không ở trong kho | Mang về trước, rồi làm lại |
+| Nút Báo đã tìm thấy luôn mờ | Món không ở trạng thái Thất lạc | Lọc trạng thái Thất lạc trước |
+| Báo thất lạc mà Tồn kho không giảm | Món đang ở studio, vốn đã ra khỏi kho rồi | Không cần làm gì |
 
 [↑ Về mục lục](#muc-luc)
+
+---
 
 <a id="phan-5"></a>
 
 ## 5. Theo dõi
 
-*Đang viết.* Gồm: Tổng quan và cảnh báo, Tồn kho, Tra cứu, Nhật ký thao tác.
+Phần này để **xem**, không sửa gì. Dùng hằng ngày để biết kho còn bao nhiêu, món nào cần xử lý, ai đã làm gì.
+
+| Muốn biết | Mở trang | Ai xem được |
+|---|---|---|
+| Hôm nay có gì cần làm | **Tổng quan** | Cả 4 vai |
+| Kho còn bao nhiêu, ra vào lúc nào | **Tồn kho** | Cả 4 vai |
+| Món đang cầm trên tay là món gì | **Tra cứu** | Cả 4 vai |
+| Ai đã sửa, xoá, tạo gì | **Nhật ký thao tác** | Chỉ Admin |
+
+PIC chính, PIC phụ chỉ thấy số của **kho mình**. Quản kho, Admin thấy cả 3 kho.
+
+<a id="5-1"></a>
+
+### 5.1. Tổng quan: đầu ngày mở ra xem
+
+Đăng nhập xong là vào thẳng trang này.
+
+![Trang Tổng quan](anh/tong-quan-1.png)
+
+| Số | Khung | Cho biết |
+|---|---|---|
+| 1 | Thẻ RFID đã gán | Số món đang theo dõi |
+| 2 | Sản phẩm | Số mẫu hàng |
+| 3 | Sắp hết hạn ≤ 90 ngày | Số món còn 90 ngày trở xuống là hết hạn |
+| 4 | Thẻ đang mượn | Số món người khác đang mượn, kèm số thất lạc |
+| 5 | Tồn kho | Biểu đồ hàng vào, ra |
+| 6, 7, 8 | Mục đích, Sản phẩm theo shop, Thẻ theo trạng thái | Hàng chia theo từng nhóm |
+| 9 | **Cần chú ý** | Danh sách món cần xử lý ([5.2](#5-2)) |
+| 10 | Hoạt động gần đây | Ai vừa làm gì |
+
+**Quản kho, Admin:** bấm **Toàn kho** để xem chung, hoặc bấm tên PIC để xem riêng kho đó.
+
+<a id="5-2"></a>
+
+### 5.2. Cảnh báo: khung Cần chú ý
+
+![Khung Cần chú ý](anh/tong-quan-3-chu-y.png)
+
+| Tab | Cho biết | Nên làm gì |
+|---|---|---|
+| **Sắp hết hạn** | Món gần hết hạn dùng (cột Còn lại) | Ưu tiên đem đi live, cho mượn. Quá hạn thì tiêu hủy ([4.3](#4-3)) |
+| **Lưu kho lâu** | Món nằm trên kệ lâu không ai dùng (cột Đã lưu) | Đề xuất dùng, hoặc trả brand, thanh lý |
+| **Đang ở studio** | Món đi live đã ra bao lâu | Nhắc mang về |
+| **Vận chuyển** | Phiếu đang giao, đã giao | Theo dõi tới khi giao xong |
+| **Đang mượn / thất lạc** | Món ra khỏi kho chưa về (cột Đã ra) | Nhắc người mượn trả |
+
+**Các mốc cảnh báo** đặt ở Cấu hình ([1.7](#1-7)):
+
+| Mốc | Hiện nay | Nghĩa |
+|---|---|---|
+| Cận date | 90 ngày | Còn 90 ngày trở xuống tới hạn dùng |
+| Lưu kho, màu cam | 90 ngày | Nằm trên kệ từ 3 tháng |
+| Lưu kho, màu đỏ | 270 ngày | Nằm trên kệ từ 9 tháng, nên thanh lý |
+
+Mỗi ngày **8 giờ sáng**, hệ thống gửi thông báo về các món này cho từng người theo kho của họ. Xem ở **chuông** góc trên bên phải.
+
+**Ví dụ:** muốn biết món nào hết hạn trong 30 ngày tới, ở tab **Sắp hết hạn** gõ **30** vào ô **Hết hạn trong**.
+
+<a id="5-3"></a>
+
+### 5.3. Tồn kho: kiểm số, xuất Excel
+
+![Trang Tồn kho](anh/ton-kho-1.png)
+
+| Số | Ô | Nghĩa |
+|---|---|---|
+| 5 | **Đang trong kho** | Món đang nằm trên kệ |
+| 6 | **Đã xuất, chưa về** | Đang ở studio, cho mượn, đang giao |
+| 7 | **Thất lạc** | Đã báo mất, chưa tìm thấy |
+| 8 | **Tổng đang theo dõi** | Ba ô trên cộng lại |
+| 11 | **Đối soát tồn trong kỳ** | Phép cộng trừ để kiểm số |
+| 12 | **Nhật ký ra / vào kho** | Từng lượt hàng ra vào |
+
+**Kiểm số bằng Đối soát:**
+
+**Tồn đầu kỳ + Nhập mới + Nhập lại kho − Xuất kho − Tiêu hủy = Tồn cuối kỳ**
+
+**Ví dụ:** đầu kỳ 0, nhập mới 15, nhập lại 80, xuất 90, tiêu hủy 2. Còn 0 + 15 + 80 − 90 − 2 = **3 món**. Số này phải bằng ô Đang trong kho. Đếm trên kệ mà khác thì xem nhật ký để tìm lượt bị sót.
+
+**Tìm ai đã làm gì:** ở Nhật ký ra / vào kho, chọn loại việc (ví dụ **Đi live studio**), gõ tên sản phẩm, xem cột **Người thực hiện**. Cột **Thay đổi**: +1 là vào kho, −1 là ra kho.
+
+**Xuất Excel:** chọn kho và khoảng ngày, bấm **Xuất Excel**, mở file trong thư mục Tải xuống.
+
+**Lưu ý:** xem cả kho theo Tháng hoặc Quý, ô Tồn đầu kỳ có thể hiện số âm. Các số khác vẫn đúng. Điểm này đang chờ kiểm lại.
+
+<a id="5-4"></a>
+
+### 5.4. Tra cứu: quét là biết món gì
+
+Dùng khi cầm một món mà không biết của ai, đang ghi là ở đâu.
+
+![Trang Tra cứu](anh/tra-cuu-1.png)
+
+1. Vào **Tra cứu**, bấm vào ô **EPC** (1).
+2. Quét thẻ, hoặc gõ mã rồi nhấn **Enter**. Quét nhiều món thì quét liên tục, hoặc bấm **Nhập nhiều EPC** (3) rồi dán cả loạt, tối đa 500 mã.
+3. Xem dòng **Tìm thấy**. Ví dụ "Tìm thấy 3/4" là có 1 món hệ thống không biết.
+4. Bấm **Xem đơn vị** (5) để mở chi tiết, hoặc đánh dấu món rồi dùng các nút (7) giống trang Đơn vị.
+
+**Xem món đã đi đâu:** mở chi tiết món, xem khung **Lịch sử thẻ** ([2.5](#2-5)).
+
+<a id="5-5"></a>
+
+### 5.5. Nhật ký thao tác (Admin)
+
+Ghi mọi việc sửa, xoá, tạo trong hệ thống. Dùng khi cần biết **ai đổi gì, lúc nào**.
+
+1. Vào **Nhật ký thao tác**.
+2. Chọn **Người thực hiện**, **Từ ngày**, **Đến ngày**.
+3. Gõ loại việc vào ô **Đối tượng**:
+
+| Gõ | Để xem |
+|---|---|
+| loans | Cho mượn |
+| units | Món hàng |
+| samples | Sản phẩm |
+| studio-checkouts | Mang ra, mang về studio |
+| brands | Thương hiệu |
+| team | Nhân sự, vai trò |
+
+**Ví dụ:** muốn biết hôm qua ai đổi vai trò, chọn ngày hôm qua, gõ **team**.
+
+Muốn biết một món đã đi đâu thì đừng tìm ở đây, xem **Lịch sử thẻ** của món đó dễ hơn. Mật khẩu không bao giờ được lưu trong nhật ký.
+
+**Admin còn có:** **Lượt quét máy cầm tay** ([2.5](#2-5)) và **Phiên live** (chỉ ghi lịch buổi live, chưa lấy số từ TikTok, Shopee).
+
+<a id="5-6"></a>
+
+### 5.6. Hay gặp
+
+| Bạn thấy | Vì sao | Cách làm |
+|---|---|---|
+| Số không đổi sau khi vừa làm xong | Trang đang giữ số cũ | Tải lại trang |
+| Số của bạn khác số của Quản kho | PIC chỉ thấy kho mình | Nhờ Quản kho bấm tên PIC của bạn rồi so |
+| Quét ở Tra cứu không phản ứng | Con trỏ chưa nằm trong ô EPC | Bấm vào ô EPC rồi quét lại |
+| Không thấy lượt vừa làm ở Tồn kho | Đang lọc | Chọn lại Mọi nghiệp vụ, xoá khoảng ngày |
 
 [↑ Về mục lục](#muc-luc)
