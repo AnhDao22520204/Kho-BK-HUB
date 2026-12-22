@@ -10,6 +10,8 @@ Cuốn này chỉ tả **những gì hệ thống đang có**. Thẻ chung (1 nh
 
 ## Mục lục
 
+<!-- toc -->
+
 1. [Thiết lập và nhập dữ liệu](#phan-1): tạo kho, danh mục, người dùng, shop, sản phẩm, người mượn, cấu hình.
     - [1.0 Thứ tự làm](#1-0) · [1.1 Kho và studio](#1-1) · [1.2 Danh mục](#1-2) · [1.3 Người dùng](#1-3) · [1.4 Shop, thương hiệu](#1-4) · [1.5 Sản phẩm](#1-5) · [1.6 Người mượn](#1-6) · [1.7 Cấu hình](#1-7) · [1.8 Hay gặp](#1-8)
 2. [Nhập kho](#phan-2): gắn thẻ, nhập hàng không thẻ, sửa món nhập nhầm.
@@ -20,6 +22,8 @@ Cuốn này chỉ tả **những gì hệ thống đang có**. Thẻ chung (1 nh
     - [4.0 Chọn đúng nút](#4-0) · [4.1 Thất lạc](#4-1) · [4.2 Tìm thấy](#4-2) · [4.3 Tiêu hủy](#4-3) · [4.4 Gỡ](#4-4) · [4.5 Trả về kho](#4-5) · [4.6 Hay gặp](#4-6)
 5. [Theo dõi](#phan-5): tổng quan, cảnh báo, tồn kho, tra cứu, nhật ký.
     - [5.1 Tổng quan](#5-1) · [5.2 Cảnh báo](#5-2) · [5.3 Tồn kho](#5-3) · [5.4 Tra cứu](#5-4) · [5.5 Nhật ký](#5-5) · [5.6 Hay gặp](#5-6)
+
+<!-- /toc -->
 
 **Bốn vai trong hệ thống**
 

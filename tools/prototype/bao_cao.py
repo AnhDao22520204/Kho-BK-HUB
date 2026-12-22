@@ -5,10 +5,14 @@ import io
 import re
 from pathlib import Path
 
+import sys
+
 import markdown
 from PIL import Image
 
 GOC = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(GOC / 'tools' / 'huong-dan'))
+import muc_luc  # noqa: E402
 MD = GOC / 'docs' / 'phan-tich'
 BAI = [('../huong-dan/so-tay-flow.md', 'huong-dan-flow.html', 'Hướng dẫn sử dụng BK HUB theo flow'),
        ('gan-the-3-truong-hop.md', 'bao-cao-gan-the.html', 'Phân tích trang Gắn thẻ'),
@@ -33,12 +37,13 @@ def dung(md, ra, ten):
     s = re.sub(r'(?<!!)\[([^\]]+)\]\((?!https?:|#)[^)]+\)', r'\1', s)
     s = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)', anh, s)
     h = markdown.markdown(s, extensions=['tables', 'sane_lists'])
+    h = muc_luc.dung(h)
     h = h.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
     h = re.sub(r'<p>(<figure>.*?</figure>)</p>', r'\1', h, flags=re.S)
     h = re.sub(r'(</h1>\s*)<p>', r'\1<p class="by">', h, count=1)
     css = re.search(r'<style>.*?</style>', (SRC / 'bao-cao-phan-tich.html').read_text(encoding='utf-8'), re.S).group(0)
     css = css.replace('</style>', 'h3{font-size:15.5px;margin:24px 0 8px}figure{padding:8px}figure img{max-width:100%;width:auto;height:auto;display:block;margin:0 auto;border-radius:10px}'
-                      'table{min-width:620px}td:first-child{font-weight:500}html{scroll-behavior:smooth}[id]{scroll-margin-top:16px}a[href^="#"]{color:#9a6b00}\n</style>')
+                      'table{min-width:620px}td:first-child{font-weight:500}html{scroll-behavior:smooth}[id]{scroll-margin-top:16px}a[href^="#"]{color:#9a6b00}' + muc_luc.CSS + '\n</style>')
     (SRC / ra).write_text('<!DOCTYPE html>\n<html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>\n'
                   f'<title>{ten}</title>\n'
                   '<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>\n'
