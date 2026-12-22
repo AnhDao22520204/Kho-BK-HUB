@@ -37,7 +37,7 @@ Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng d
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
 | 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
 | 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
-| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33. Ngày 16/12 chốt thêm: xét trùng sản phẩm chỉ theo mã canonical, dòng thiếu mã thì báo lỗi (21/12 đổi: để trống mã vẫn nhập được); PIC phụ quản lý chung mọi shop của PIC chính. Ngày 17/12 rà lại ma trận truy vết và ca sử dụng cho khớp các quy tắc đã chốt |
+| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33. Ngày 16/12 chốt thêm: xét trùng sản phẩm chỉ theo mã canonical, dòng thiếu mã thì báo lỗi (21/12 đổi: để trống mã vẫn nhập được); PIC phụ quản lý chung mọi shop của PIC chính. Ngày 17/12 rà lại ma trận truy vết và ca sử dụng cho khớp các quy tắc đã chốt. Ngày 22/12 chốt form Gắn thẻ có 3 lựa chọn: Thẻ riêng, Thẻ chung, Không thẻ (FR-18) |
 
 Bản này dành cho đội phát triển, kiểm thử và người duyệt nghiệp vụ. Người mới nên đọc **Bản tóm tắt** ([01_Ban_tom_tat_He_thong_Kho_BK.md](01_Ban_tom_tat_He_thong_Kho_BK.md)) trước.
 
@@ -430,6 +430,10 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Sau khi chọn sản phẩm, hệ thống tự điền thông tin của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC) và không cho sửa ở bước này.
 - Có thể quét mã vạch để hệ thống tự tìm sản phẩm; nếu sản phẩm chưa có mã vạch, mã vạch vừa quét được lưu cho sản phẩm.
 - **Sản phẩm lớn dùng một thẻ chung** (ví dụ một hộp bút chì là một thẻ RFID). Các sản phẩm con bên trong không dán thẻ; mỗi phân loại con có **mã con do hệ thống tự sinh** khi lưu. Hàng nhỏ như son có thể gom thành một nhóm (hộp, túi zip hoặc khay), dán một thẻ cho cả nhóm; các món bên trong quản lý theo số lượng của từng mã con, ví dụ `SP-0301-01`. (BR-29, BR-33)
+- **Form Gắn thẻ có 3 lựa chọn ở đầu form** (chốt 22/12/2026):
+  - **Thẻ riêng:** 1 món = 1 thẻ. Quét một hoặc nhiều thẻ, các món phải giống nhau.
+  - **Thẻ chung:** 1 nhóm (hộp, túi zip, khay) = 1 thẻ. Mỗi nhóm chỉ chứa 1 sản phẩm, nhập nhiều dòng sản phẩm con, mỗi dòng có số lượng, hạn dùng, tình trạng riêng. Quét lại thẻ của nhóm đã có thì thành nhập bổ sung.
+  - **Không thẻ:** không dán thẻ, nhập theo số lượng (hàng event, hàng trả brand, hàng không có trong deal list).
 
 ### FR-19 · Nhập thông tin riêng của từng món hàng (Must)
 **Người dùng:** PIC phụ, PIC chính, Quản kho · **Màn hình:** SCR-S03 · **Quy tắc:** BR-14, BR-15

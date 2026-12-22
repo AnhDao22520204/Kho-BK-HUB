@@ -245,6 +245,10 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Sau khi chọn sản phẩm, hệ thống tự điền thông tin của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC) và không cho sửa ở bước này.
 - Có thể quét mã vạch để hệ thống tự tìm sản phẩm; nếu sản phẩm chưa có mã vạch, mã vạch vừa quét được lưu cho sản phẩm.
 - **Sản phẩm lớn dùng một thẻ chung** (ví dụ một hộp bút chì là một thẻ RFID). Các sản phẩm con bên trong không dán thẻ; mỗi phân loại con có **mã con do hệ thống tự sinh** khi lưu. Hàng nhỏ như son có thể gom thành một nhóm (hộp, túi zip hoặc khay), dán một thẻ cho cả nhóm; các món bên trong quản lý theo số lượng của từng mã con, ví dụ `SP-0301-01`. (BR-29, BR-33)
+- **Form Gắn thẻ có 3 lựa chọn ở đầu form** (chốt 22/12/2026):
+  - **Thẻ riêng:** 1 món = 1 thẻ. Quét một hoặc nhiều thẻ, các món phải giống nhau.
+  - **Thẻ chung:** 1 nhóm (hộp, túi zip, khay) = 1 thẻ. Mỗi nhóm chỉ chứa 1 sản phẩm, nhập nhiều dòng sản phẩm con, mỗi dòng có số lượng, hạn dùng, tình trạng riêng. Quét lại thẻ của nhóm đã có thì thành nhập bổ sung.
+  - **Không thẻ:** không dán thẻ, nhập theo số lượng (hàng event, hàng trả brand, hàng không có trong deal list).
 
 ### FR-19 · Nhập thông tin riêng của từng món hàng (Must)
 **Người dùng:** PIC phụ, PIC chính, Quản kho · **Màn hình:** SCR-S03 · **Quy tắc:** BR-14, BR-15
