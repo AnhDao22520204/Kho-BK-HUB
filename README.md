@@ -76,7 +76,7 @@ Ví dụ với một thỏi son:
 | Bạn là | Bắt đầu từ |
 |---|---|
 | Người mới, muốn hiểu hệ thống | [Bản tóm tắt](docs/01_Ban_tom_tat_He_thong_Kho_BK.md), đọc khoảng 20 phút |
-| Người dùng hằng ngày ở kho | [Hướng dẫn sử dụng](docs/huong-dan/README.md), mỗi tab một bài có ảnh |
+| Người dùng hằng ngày ở kho | [Hướng dẫn theo flow](docs/huong-dan/so-tay-flow.md), một cuốn đi từ thiết lập đến theo dõi. [Hướng dẫn từng tab](docs/huong-dan/README.md), mỗi tab một bài có ảnh |
 | Lập trình viên, người duyệt nghiệp vụ | [Bản chi tiết](docs/02_Ban_chi_tiet_He_thong_Kho_BK.md), mỗi yêu cầu có mã và tiêu chí nghiệm thu |
 | Người kiểm thử | [Kịch bản kiểm thử](docs/kiem-thu/README.md) và [kết quả mới nhất](docs/kiem-thu/ket-qua/moi-nhat.md) |
 | Người chốt nghiệp vụ | [Danh sách vấn đề mở](issues/van-de-mo.md) |

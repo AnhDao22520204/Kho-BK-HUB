@@ -1,5 +1,7 @@
 # Hướng dẫn sử dụng BK HUB
 
+Muốn đọc theo việc cần làm, từ đầu đến cuối, xem [Hướng dẫn theo flow](so-tay-flow.md).
+
 Mỗi tab một bài, có ảnh đánh số. Mỗi bài có thêm file PDF cùng tên để gửi Zalo hoặc in.
 
 ## Tab nhiều vai cùng dùng
