@@ -231,7 +231,8 @@ const G=[
  ...GCU.filter(g=>/^App máy quét/.test(g[0])).map(g=>[g[0],g[1],'Điện thoại · máy quét']),
  ...GCU.filter(g=>g[0]==='Tài liệu')
 ];
-const S=G.flatMap(([g,items,sec])=>items.map(x=>({g,sec:sec||'',id:x[0],name:x[1],note:x[2],st:x[3]})));
+const themDT=st=>st.some(t=>t[2]==='m')||!/^bk-hub\.html/.test((st[0]||[])[1]||'')?st:[...st,['Điện thoại',(st[0][1]+(st[0][1].includes('?')?'&':'?')+'may=1'),'m']];
+const S=G.flatMap(([g,items,sec])=>items.map(x=>({g,sec:sec||'',id:x[0],name:x[1],note:x[2],st:themDT(x[3])})));
 const $=id=>document.getElementById(id);
 const fr=$('fr');
 let cur=S[0],si=0,q='';
