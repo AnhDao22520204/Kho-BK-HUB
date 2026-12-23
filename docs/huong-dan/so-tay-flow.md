@@ -1,8 +1,8 @@
 # Hướng dẫn sử dụng BK HUB theo flow
 
-Cập nhật 22/12/2026 · Căn cứ: hệ thống thật trên staging, ảnh chụp ngày 15/12/2026
+Cập nhật 23/12/2026 · Căn cứ: hệ thống thật trên staging, ảnh chụp ngày 15/12/2026
 
-Cuốn này hướng dẫn **theo việc cần làm**, từ đầu đến cuối. Muốn tra một màn hình cụ thể thì xem [bài hướng dẫn từng tab](README.md).
+Cuốn này hướng dẫn **theo việc cần làm**, từ đầu đến cuối. Muốn tới một phần cụ thể thì bấm vào mục lục bên dưới.
 
 Cuốn này chỉ tả **những gì hệ thống đang có**. Thẻ chung (1 nhóm = 1 thẻ) đã chốt nhưng hệ thống chưa làm, nên chưa có ở đây.
 
