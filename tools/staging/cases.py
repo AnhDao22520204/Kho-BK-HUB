@@ -867,7 +867,7 @@ def _(p):
         a = dash(ctx.new_page(), '/staff')
     finally:
         ctx.close()
-    return (True if a == b else None), '; '.join(f'{k}: Lucky {a[k]}, PIC phụ {b[k]}' for k in a)
+    return (True if a == b and None not in a.values() else None), '; '.join(f'{k}: Lucky {a[k]}, PIC phụ {b[k]}' for k in a)
 
 
 @case('PP-25', 'pic_phu', 'Đúng', 'Tra cứu 2 mã một lần: mã đúng ra món, mã lạ báo không xác định')
