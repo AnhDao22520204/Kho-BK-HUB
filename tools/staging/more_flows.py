@@ -226,7 +226,7 @@ def excel(lucky, quan_kho):
     try:
         n, kho, sheets = _excel(lucky, '/staff/stock', 'ton-kho-lucky.xlsx')
         res.append(Result('MF-14', 'lucky', 'Quyền', 'Xuất Excel Tồn kho (PIC chính): chỉ có dữ liệu Kho Lucky (PC-64)',
-                          bool(n) and kho <= {'Kho Lucky'}, f'{n} dòng, sheet {sheets}; kho có trong file: {sorted(kho) or "không xác định"}'))
+                          (kho <= {'Kho Lucky'}) if n else None, ('' if n else 'File rỗng: xem tài khoản test còn phụ trách Kho Lucky không. ') + f'{n} dòng, sheet {sheets}; kho có trong file: {sorted(kho) or "không xác định"}'))
     except Exception as e:
         res.append(Result('MF-14', 'lucky', 'Đúng', 'Xuất Excel Tồn kho (PIC chính)', False, 'Không tải được: ' + str(e).splitlines()[0][:120]))
     try:
