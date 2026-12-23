@@ -3,7 +3,9 @@
 import json, re, time
 from pathlib import Path
 
-BASE = 'https://sampleflow.trysyncore.xyz'
+from che import PIC_PHU, QUAN_KHO, RIENG, che
+
+BASE = RIENG['base']                                      # địa chỉ thật nằm trong .claude/rieng.json, không lên GitHub
 LOCAL = Path('D:/Downloads/DLH/Kho BK/.claude')          # ngoài repo: phiên đăng nhập, trạng thái
 AUTH = LOCAL / 'staging-auth'
 STATE = LOCAL / 'staging-state.json'

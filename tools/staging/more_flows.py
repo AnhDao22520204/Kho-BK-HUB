@@ -2,18 +2,18 @@
 """
 Các luồng bổ sung (MF), đều hoàn tác được:
 
-  MF-01 → 03  Phụng từ chối phiếu mượn; người mượn / PIC phụ thấy lý do; món vẫn trong kho
-  MF-04 → 06  Hai người cùng duyệt một phiếu (Phụng, Lucky); rồi PIC phụ huỷ phiếu đã duyệt
+  MF-01 → 03  Quản kho từ chối phiếu mượn; người mượn / PIC phụ thấy lý do; món vẫn trong kho
+  MF-04 → 06  Hai người cùng duyệt một phiếu (Quản kho, Lucky); rồi PIC phụ huỷ phiếu đã duyệt
   MF-07 → 09  Báo thất lạc rồi báo đã tìm thấy; tồn kho và lịch sử
   MF-10 → 13  Lucky (PIC chính) tự làm: mang ra studio / mang về, cho mượn trọn vòng
-  MF-14 → 15  Xuất Excel Tồn kho: Lucky chỉ có Kho Lucky; Phụng có đủ các kho
+  MF-14 → 15  Xuất Excel Tồn kho: Lucky chỉ có Kho Lucky; Quản kho có đủ các kho
   DM-01 → 05  Admin: thêm / trùng tên / sửa / xoá một Mục đích sử dụng TEST-AUTO; PIC phụ thấy ngay ở form nhập
 
 Không làm được tự động: gắn thẻ RFID (phải có thẻ do máy quét CHAINWAY gửi lên), trả thiếu món.
 """
 import re
 from pathlib import Path
-from common import Result, goto, main_text, num_after
+from common import QUAN_KHO, Result, goto, main_text, num_after
 import flows
 from flows import BORROWER, TAG, counts
 from exit_flow import _confirm, unit_state
@@ -44,49 +44,49 @@ def _row_menu(page, row, item):
     return True
 
 
-def _ensure_pending(khang, log, code):
-    _loans(khang, 'staff')
-    if not _pending(khang).count():
-        flows.loan_create(khang, log, 'khang', code)
+def _ensure_pending(pic_phu, log, code):
+    _loans(pic_phu, 'staff')
+    if not _pending(pic_phu).count():
+        flows.loan_create(pic_phu, log, 'pic_phu', code)
 
 
 # ------------------------------------------------------------ MF-01 → 03
-def reject_by_head(khang, phung, log, code):
+def reject_by_head(pic_phu, quan_kho, log, code):
     res = []
     R = lambda tc, acc, kind, title, ok, note: res.append(Result(tc, acc, kind, title, ok, note))
-    _ensure_pending(khang, log, code)
-    _loans(phung, 'head')
-    row = _pending(phung)
-    _row_menu(phung, row, 'Từ chối')
-    d = phung.locator('[role=dialog],[role=alertdialog]').last
+    _ensure_pending(pic_phu, log, code)
+    _loans(quan_kho, 'head')
+    row = _pending(quan_kho)
+    _row_menu(quan_kho, row, 'Từ chối')
+    d = quan_kho.locator('[role=dialog],[role=alertdialog]').last
     title = ' '.join(d.inner_text().split())[:90]
     reason = f'{TAG}: Quản kho từ chối để kiểm thử'
     d.locator('textarea').first.fill(reason)
     d.get_by_role('button', name='Từ chối', exact=True).click()
-    phung.wait_for_timeout(2500)
-    log.add('phung', 'Từ chối yêu cầu mượn', f'Phiếu của {BORROWER}, món {code[-6:]}', 'Phiếu kết thúc, món vẫn trong kho')
+    quan_kho.wait_for_timeout(2500)
+    log.add('quan_kho', 'Từ chối yêu cầu mượn', f'Phiếu của {BORROWER}, món {code[-6:]}', 'Phiếu kết thúc, món vẫn trong kho')
     uuid = re.search(r'[0-9a-f]{8}-[0-9a-f]{4}-', title)
-    R('MF-01', 'phung', 'Quyền', 'Quản kho từ chối được phiếu mượn (chốt 04/12: ai cũng duyệt / từ chối được)', True,
+    R('MF-01', 'quan_kho', 'Quyền', 'Quản kho từ chối được phiếu mượn (chốt 04/12: ai cũng duyệt / từ chối được)', True,
       'Đã từ chối' + ('. Hộp thoại ghi "Từ chối yêu cầu mượn ' + uuid.group(0) + '…?": hiện mã UUID khó hiểu thay vì tên / mã phiếu' if uuid else ''))
-    _loans(khang, 'staff')
-    t = khang.locator('tr').filter(has_text=BORROWER).first.inner_text()
-    R('MF-02', 'khang', 'Đúng', 'PIC phụ thấy phiếu "Từ chối", có người từ chối và lý do', 'từ chối' in t.lower() and ('Phung' in t or 'Phụng' in t),
+    _loans(pic_phu, 'staff')
+    t = pic_phu.locator('tr').filter(has_text=BORROWER).first.inner_text()
+    R('MF-02', 'pic_phu', 'Đúng', 'PIC phụ thấy phiếu "Từ chối", có người từ chối và lý do', 'từ chối' in t.lower() and (QUAN_KHO in t),
       ' '.join(t.split())[:200] + ('' if reason[:20] in t else ' — danh sách không hiện lý do'))
-    st, ev = unit_state(VIEWER or phung, code)
-    R('MF-03', 'phung', 'Số liệu', 'Món của phiếu bị từ chối vẫn Trong kho', 'trong kho' in st.lower(), f'Trạng thái: {st}')
+    st, ev = unit_state(VIEWER or quan_kho, code)
+    R('MF-03', 'quan_kho', 'Số liệu', 'Món của phiếu bị từ chối vẫn Trong kho', 'trong kho' in st.lower(), f'Trạng thái: {st}')
     return res
 
 
 # ------------------------------------------------------------ MF-04 → 06
-def concurrent_approve(khang, phung, lucky, log, code):
+def concurrent_approve(pic_phu, quan_kho, lucky, log, code):
     res = []
     R = lambda tc, acc, kind, title, ok, note: res.append(Result(tc, acc, kind, title, ok, note))
-    _ensure_pending(khang, log, code)
-    _loans(phung, 'head')
-    _loans(lucky, 'staff')                                   # Lucky mở danh sách trước khi Phụng duyệt
-    _pending(phung).get_by_role('button', name='Duyệt').click()
-    flows._dialog_click(phung, 'Duyệt')
-    log.add('phung', 'Duyệt yêu cầu mượn', f'Phiếu của {BORROWER}', 'Khang huỷ phiếu ở bước sau')
+    _ensure_pending(pic_phu, log, code)
+    _loans(quan_kho, 'head')
+    _loans(lucky, 'staff')                                   # Lucky mở danh sách trước khi Quản kho duyệt
+    _pending(quan_kho).get_by_role('button', name='Duyệt').click()
+    flows._dialog_click(quan_kho, 'Duyệt')
+    log.add('quan_kho', 'Duyệt yêu cầu mượn', f'Phiếu của {BORROWER}', 'PIC phụ huỷ phiếu ở bước sau')
     row = _pending(lucky)                                    # trang của Lucky chưa tải lại
     msg = ''
     if row.count() and row.get_by_role('button', name='Duyệt').count():
@@ -101,77 +101,77 @@ def concurrent_approve(khang, phung, lucky, log, code):
     else:
         lt = lucky.locator('tr').filter(has_text=BORROWER).first.inner_text().lower()
         msg = 'Trang của Lucky tự cập nhật sang "' + ('đã duyệt' if 'đã duyệt' in lt else lt[:40]) + '" khi chưa tải lại: không còn nút Duyệt để bấm lần hai'
-    _loans(khang, 'staff')
-    t = khang.locator('tr').filter(has_text=BORROWER).first.inner_text()
-    approvers = [n for n in ('Phung', 'LUCKY', 'Lucky') if n in t]
+    _loans(pic_phu, 'staff')
+    t = pic_phu.locator('tr').filter(has_text=BORROWER).first.inner_text()
+    approvers = [n for n in (QUAN_KHO, 'LUCKY', 'Lucky') if n in t]
     R('MF-04', 'lucky', 'Biên', 'Hai người cùng duyệt một phiếu: người thứ hai không duyệt chồng được, phiếu chỉ ghi một người duyệt',
       ('đã duyệt' in t.lower() and len(set(a.lower() for a in approvers)) == 1) and bool(msg),
       (msg or 'Lucky bấm lần hai không có thông báo gì') + '; người duyệt: ' + (', '.join(approvers) or '?'))
     # PIC phụ huỷ phiếu đã duyệt
-    row = khang.locator('tr').filter(has_text=BORROWER).first
-    got = _row_menu(khang, row, 'Huỷ')
+    row = pic_phu.locator('tr').filter(has_text=BORROWER).first
+    got = _row_menu(pic_phu, row, 'Huỷ')
     if got is True:
-        _confirm(khang)
-        log.add('khang', 'Huỷ phiếu mượn đã duyệt', f'Phiếu của {BORROWER}', '(đây là bước hoàn tác)')
-        _loans(khang, 'staff')
-        t = khang.locator('tr').filter(has_text=BORROWER).first.inner_text()
-        R('MF-05', 'khang', 'Đúng', 'Huỷ phiếu đã duyệt (chưa bàn giao): phiếu "đã huỷ"', 'huỷ' in t.lower() or 'hủy' in t.lower(),
+        _confirm(pic_phu)
+        log.add('pic_phu', 'Huỷ phiếu mượn đã duyệt', f'Phiếu của {BORROWER}', '(đây là bước hoàn tác)')
+        _loans(pic_phu, 'staff')
+        t = pic_phu.locator('tr').filter(has_text=BORROWER).first.inner_text()
+        R('MF-05', 'pic_phu', 'Đúng', 'Huỷ phiếu đã duyệt (chưa bàn giao): phiếu "đã huỷ"', 'huỷ' in t.lower() or 'hủy' in t.lower(),
           ' '.join(t.split())[:140])
     else:
-        R('MF-05', 'khang', 'Đúng', 'Huỷ phiếu đã duyệt (chưa bàn giao)', False, 'Menu không có Huỷ: ' + ', '.join(got))
-    st, _ = unit_state(VIEWER or phung, code)
-    R('MF-06', 'phung', 'Số liệu', 'Huỷ xong: món trở lại Trong kho', 'trong kho' in st.lower(), f'Trạng thái: {st}')
+        R('MF-05', 'pic_phu', 'Đúng', 'Huỷ phiếu đã duyệt (chưa bàn giao)', False, 'Menu không có Huỷ: ' + ', '.join(got))
+    st, _ = unit_state(VIEWER or quan_kho, code)
+    R('MF-06', 'quan_kho', 'Số liệu', 'Huỷ xong: món trở lại Trong kho', 'trong kho' in st.lower(), f'Trạng thái: {st}')
     return res
 
 
 # ------------------------------------------------------------ MF-07 → 09
-def lost_found(khang, phung, log, code):
+def lost_found(pic_phu, quan_kho, log, code):
     res = []
     R = lambda tc, acc, kind, title, ok, note: res.append(Result(tc, acc, kind, title, ok, note))
-    c0 = counts(khang)
-    goto(khang, '/staff/stock', wait=2000)
-    lost0 = num_after(main_text(khang), 'Thất lạc')
-    goto(khang, '/staff/mine/units', wait=2500)
-    row = khang.locator('tr').filter(has_text=code).first
+    c0 = counts(pic_phu)
+    goto(pic_phu, '/staff/stock', wait=2000)
+    lost0 = num_after(main_text(pic_phu), 'Thất lạc')
+    goto(pic_phu, '/staff/mine/units', wait=2500)
+    row = pic_phu.locator('tr').filter(has_text=code).first
     row.get_by_role('button', name=re.compile('Thao tác')).click()
-    khang.wait_for_timeout(600)
-    khang.locator('[role=menuitem]').filter(has_text='Báo thất lạc').first.click()
-    khang.wait_for_timeout(1000)
-    _confirm(khang)
-    log.add('khang', 'Báo thất lạc', f'Món {code[-6:]}', 'Báo đã tìm thấy ở bước sau')
-    c1 = counts(khang)
-    goto(khang, '/staff/stock', wait=2000)
-    lost1 = num_after(main_text(khang), 'Thất lạc')
-    st, ev = unit_state(VIEWER or phung, code)
-    R('MF-07', 'khang', 'Đúng', 'Báo thất lạc: món "Thất lạc", trong kho −1, ô Thất lạc +1, lịch sử có dòng',
+    pic_phu.wait_for_timeout(600)
+    pic_phu.locator('[role=menuitem]').filter(has_text='Báo thất lạc').first.click()
+    pic_phu.wait_for_timeout(1000)
+    _confirm(pic_phu)
+    log.add('pic_phu', 'Báo thất lạc', f'Món {code[-6:]}', 'Báo đã tìm thấy ở bước sau')
+    c1 = counts(pic_phu)
+    goto(pic_phu, '/staff/stock', wait=2000)
+    lost1 = num_after(main_text(pic_phu), 'Thất lạc')
+    st, ev = unit_state(VIEWER or quan_kho, code)
+    R('MF-07', 'pic_phu', 'Đúng', 'Báo thất lạc: món "Thất lạc", trong kho −1, ô Thất lạc +1, lịch sử có dòng',
       'thất lạc' in st.lower() and c1['trong_kho'] == c0['trong_kho'] - 1 and (lost1 or 0) == (lost0 or 0) + 1,
       f'Trạng thái {st}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}; Thất lạc {lost0} → {lost1}; lịch sử: ' + ' | '.join(ev[:2]))
-    goto(phung, '/head', wait=2500)
-    t = main_text(phung)
-    R('MF-08', 'phung', 'Đúng', 'Quản kho thấy món thất lạc ở Tổng quan / Cần chú ý', int((re.search(r'(\d+) thẻ thất lạc', t) or [0, 0])[1]) > 0,
+    goto(quan_kho, '/head', wait=2500)
+    t = main_text(quan_kho)
+    R('MF-08', 'quan_kho', 'Đúng', 'Quản kho thấy món thất lạc ở Tổng quan / Cần chú ý', int((re.search(r'(\d+) thẻ thất lạc', t) or [0, 0])[1]) > 0,
       'Tổng quan: ' + ((re.search(r'\d+ thẻ thất lạc', t) or ['không thấy'])[0]))
     # báo đã tìm thấy: chọn dòng ở Đơn vị của tôi rồi bấm nút trên thanh thao tác
-    goto(khang, '/staff/mine/units', wait=2500)
-    pick = khang.get_by_role('checkbox', name=f'Chọn {code}')
+    goto(pic_phu, '/staff/mine/units', wait=2500)
+    pick = pic_phu.get_by_role('checkbox', name=f'Chọn {code}')
     if not pick.count():
-        pick = khang.locator('tr').filter(has_text=code).first.locator('[role=checkbox], input[type=checkbox]')
+        pick = pic_phu.locator('tr').filter(has_text=code).first.locator('[role=checkbox], input[type=checkbox]')
     if pick.count():
         pick.first.click()
-        khang.wait_for_timeout(400)
-        khang.get_by_role('button', name='Báo đã tìm thấy').first.click()
-        khang.wait_for_timeout(1000)
-        _confirm(khang)
+        pic_phu.wait_for_timeout(400)
+        pic_phu.get_by_role('button', name='Báo đã tìm thấy').first.click()
+        pic_phu.wait_for_timeout(1000)
+        _confirm(pic_phu)
     else:
-        goto(khang, '/staff/mine/units', wait=2500)
-        khang.locator('tr').filter(has_text=code).first.get_by_role('button', name=re.compile('Thao tác')).click()
-        khang.wait_for_timeout(600)
-        khang.locator('[role=menuitem]').filter(has_text='tìm thấy').first.click()
-        khang.wait_for_timeout(1000)
-        _confirm(khang)
-    log.add('khang', 'Báo đã tìm thấy', f'Món {code[-6:]}', '(đây là bước hoàn tác)')
-    c2 = counts(khang)
-    st2, ev2 = unit_state(VIEWER or phung, code)
-    R('MF-09', 'khang', 'Đúng', 'Báo đã tìm thấy: món về Trong kho, tồn +1, lịch sử ghi "tìm thấy"',
+        goto(pic_phu, '/staff/mine/units', wait=2500)
+        pic_phu.locator('tr').filter(has_text=code).first.get_by_role('button', name=re.compile('Thao tác')).click()
+        pic_phu.wait_for_timeout(600)
+        pic_phu.locator('[role=menuitem]').filter(has_text='tìm thấy').first.click()
+        pic_phu.wait_for_timeout(1000)
+        _confirm(pic_phu)
+    log.add('pic_phu', 'Báo đã tìm thấy', f'Món {code[-6:]}', '(đây là bước hoàn tác)')
+    c2 = counts(pic_phu)
+    st2, ev2 = unit_state(VIEWER or quan_kho, code)
+    R('MF-09', 'pic_phu', 'Đúng', 'Báo đã tìm thấy: món về Trong kho, tồn +1, lịch sử ghi "tìm thấy"',
       'trong kho' in st2.lower() and c2['trong_kho'] == c0['trong_kho'],
       f'Trạng thái {st2}; trong kho {c1["trong_kho"]} → {c2["trong_kho"]}; lịch sử: ' + ' | '.join(ev2[:2]))
     return res
@@ -221,7 +221,7 @@ def _excel(page, path, name):
     return rows, kho, [ws.title for ws in wb.worksheets]
 
 
-def excel(lucky, phung):
+def excel(lucky, quan_kho):
     res = []
     try:
         n, kho, sheets = _excel(lucky, '/staff/stock', 'ton-kho-lucky.xlsx')
@@ -230,11 +230,11 @@ def excel(lucky, phung):
     except Exception as e:
         res.append(Result('MF-14', 'lucky', 'Đúng', 'Xuất Excel Tồn kho (PIC chính)', False, 'Không tải được: ' + str(e).splitlines()[0][:120]))
     try:
-        n, kho, sheets = _excel(phung, '/head/stock', 'ton-kho-phung.xlsx')
-        res.append(Result('MF-15', 'phung', 'Đúng', 'Xuất Excel Tồn kho (Quản kho): có dữ liệu cả 3 kho', bool(n) and len(kho) >= 2,
+        n, kho, sheets = _excel(quan_kho, '/head/stock', 'ton-kho-quan_kho.xlsx')
+        res.append(Result('MF-15', 'quan_kho', 'Đúng', 'Xuất Excel Tồn kho (Quản kho): có dữ liệu cả 3 kho', bool(n) and len(kho) >= 2,
                           f'{n} dòng, sheet {sheets}; kho có trong file: {sorted(kho) or "không xác định"}'))
     except Exception as e:
-        res.append(Result('MF-15', 'phung', 'Đúng', 'Xuất Excel Tồn kho (Quản kho)', False, 'Không tải được: ' + str(e).splitlines()[0][:120]))
+        res.append(Result('MF-15', 'quan_kho', 'Đúng', 'Xuất Excel Tồn kho (Quản kho)', False, 'Không tải được: ' + str(e).splitlines()[0][:120]))
     return res
 
 
@@ -253,7 +253,7 @@ def _add_label(admin, name):
     return ' '.join(t for t in admin.locator('[data-sonner-toast],[role=status],[role=alert]').all_inner_texts() if t.strip())[:160]
 
 
-def labels_crud(admin, khang, log):
+def labels_crud(admin, pic_phu, log):
     res = []
     R = lambda tc, acc, kind, title, ok, note: res.append(Result(tc, acc, kind, title, ok, note))
     if TAG not in _labels(admin):
@@ -261,12 +261,12 @@ def labels_crud(admin, khang, log):
     log.add('admin', 'Thêm Mục đích sử dụng', LABEL, 'Xoá ở bước cuối')
     t = _labels(admin)
     R('DM-01', 'admin', 'Đúng', 'Thêm một Mục đích sử dụng mới', LABEL in t, 'Có trong danh sách' if LABEL in t else 'Không thấy')
-    goto(khang, '/staff/waiting/new', wait=2500)
-    seen = LABEL in main_text(khang)
+    goto(pic_phu, '/staff/waiting/new', wait=2500)
+    seen = LABEL in main_text(pic_phu)
     if not seen:
-        goto(khang, '/staff/waiting/untagged', wait=2500)
-        seen = LABEL in main_text(khang)
-    R('DM-02', 'khang', 'Đúng', 'PIC phụ thấy mục mới ngay ở form nhập hàng', seen, 'Có' if seen else 'Không thấy ở form gắn thẻ / nhập không thẻ')
+        goto(pic_phu, '/staff/waiting/untagged', wait=2500)
+        seen = LABEL in main_text(pic_phu)
+    R('DM-02', 'pic_phu', 'Đúng', 'PIC phụ thấy mục mới ngay ở form nhập hàng', seen, 'Có' if seen else 'Không thấy ở form gắn thẻ / nhập không thẻ')
     before = t.count('Event')
     msg = _add_label(admin, 'Event')
     t2 = _labels(admin)
@@ -301,19 +301,19 @@ def labels_crud(admin, khang, log):
     return res
 
 
-def run(admin, phung, lucky, khang, log):
+def run(admin, quan_kho, lucky, pic_phu, log):
     global VIEWER
     VIEWER = admin
-    codes = flows.unit_codes(khang)
+    codes = flows.unit_codes(pic_phu)
     if len(codes) < 2:
-        return [Result('MF-00', 'khang', 'Lỗi chạy', 'Cần ít nhất 2 món TEST-AUTO trong kho', None, f'Có {len(codes)}')]
+        return [Result('MF-00', 'pic_phu', 'Lỗi chạy', 'Cần ít nhất 2 món TEST-AUTO trong kho', None, f'Có {len(codes)}')]
     a, b = codes[0], codes[1]
     out = []
-    for fn, args in ((reject_by_head, (khang, phung, log, a)), (concurrent_approve, (khang, phung, lucky, log, a)),
-                     (lost_found, (khang, phung, log, b)), (lucky_cycle, (lucky, log, b)), (excel, (lucky, phung)),
-                     (labels_crud, (admin, khang, log))):
+    for fn, args in ((reject_by_head, (pic_phu, quan_kho, log, a)), (concurrent_approve, (pic_phu, quan_kho, lucky, log, a)),
+                     (lost_found, (pic_phu, quan_kho, log, b)), (lucky_cycle, (lucky, log, b)), (excel, (lucky, quan_kho)),
+                     (labels_crud, (admin, pic_phu, log))):
         try:
             out += fn(*args)
         except Exception as e:
-            out.append(Result(fn.__name__, 'khang', 'Lỗi chạy', f'{fn.__name__} không chạy hết', None, str(e).splitlines()[0][:200]))
+            out.append(Result(fn.__name__, 'pic_phu', 'Lỗi chạy', f'{fn.__name__} không chạy hết', None, str(e).splitlines()[0][:200]))
     return out

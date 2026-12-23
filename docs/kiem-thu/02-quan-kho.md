@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Tài khoản | phung@sampleflow.local (vai trò Quản kho, "Trưởng kho") |
-| Trang | https://sampleflow.trysyncore.xyz/head · tài khoản này cũng mở được `/panel` với menu rút gọn |
+| Tài khoản | tài khoản Quản kho (vai trò Quản kho, "Trưởng kho") |
+| Trang | /head · tài khoản này cũng mở được `/panel` với menu rút gọn |
 | Trọng tâm | Số liệu cả 3 kho đúng và khớp nhau; duyệt phiếu mượn; cảnh báo và thông báo; theo dõi hàng ngoài kho (studio, mượn, vận chuyển); báo cáo |
 | Khảo sát | 14/12/2026 (chỉ xem, chưa thao tác) |
 | Tài liệu liên quan | FR-30, FR-35, FR-36, FR-39 → FR-45 · BR-17, BR-24, BR-30 · RPT-01 → RPT-07 · NOTI-01 → NOTI-11 · ISS-18, ISS-19 |
@@ -16,8 +16,8 @@
 |---|---|
 | 0.1 | Đăng nhập lần đầu có thể bật hộp thoại **Chọn mục đích sử dụng mặc định** (cài đặt riêng của tài khoản). Bấm **Để sau** nếu chưa muốn đặt |
 | 0.2 | Ghi lại số liệu đầu buổi để so sánh sau mỗi thao tác. Ngày 14/12/2026: Thẻ RFID đã gán **8** · Sản phẩm **56** · Sắp hết hạn **1** · Đang mượn **0** · Tồn kho: đang trong kho **5**, đã xuất chưa về **3** (2 ở studio, 0 đang mượn, 1 đang giao) · Đơn vị: **10** (8 có thẻ, 2 không thẻ) |
-| 0.3 | Phiếu mượn đang chờ duyệt: Lotion Snowy Region (Thu Trang, tạo 14/12, hạn trả 17/12) và TEST Flow1 Son Clio (tạo 01/12, hạn trả 01/12 đã qua) |
-| 0.4 | Mở thêm cửa sổ ẩn danh đăng nhập Lucky hoặc Khang, để làm thao tác ở kho rồi quay lại xem Quản kho có thấy ngay không |
+| 0.3 | Phiếu mượn đang chờ duyệt: Lotion Snowy Region (Người mượn B, tạo 14/12, hạn trả 17/12) và TEST Flow1 Son Clio (tạo 01/12, hạn trả 01/12 đã qua) |
+| 0.4 | Mở thêm cửa sổ ẩn danh đăng nhập Lucky hoặc PIC phụ A, để làm thao tác ở kho rồi quay lại xem Quản kho có thấy ngay không |
 
 ## 1. Truy cập và phạm vi
 
@@ -38,7 +38,7 @@
 | QK-08 | Số liệu | So số món đang trong kho ở 3 chỗ: (1) **Tổng quan › ô Tồn kho** ("… thẻ đang có trong kho"); (2) **Tổng quan › khung Thẻ theo trạng thái › Trong kho** (cột phải, dưới "Sản phẩm theo shop"); (3) **trang Tồn kho › ô Đang trong kho** | Ba số bằng nhau | 14/12 trước 17:15: **Không đạt** ((1) = 7, (2) = 8, (3) = 7). 17:37 sau bản mới: **Đạt** (8 = 8 = 8) |
 | QK-09 | Số liệu | So **Đang ở studio 2** (Tổng quan) với trang Xuất studio | Phải bằng nhau. Ngày 14/12/2026 trang Xuất studio trống: ghi lại | |
 | QK-10 | Số liệu | Bấm lần lượt Toàn kho / LUCKY / MIN / MIT | Mọi thẻ số liệu, biểu đồ, danh sách Cần chú ý đổi theo kho; cộng 3 kho = Toàn kho | |
-| QK-11 | Số liệu | Thẻ từng kho (Kho Lucky, Min, Mit): % trong kho, sản phẩm, thẻ, đang mượn, sắp hết hạn, PIC chính, PIC phụ | Đúng với dữ liệu thật; PIC đúng người (Lucky: LUCKY / Khang; Min: MIN; Mit: MIT) | |
+| QK-11 | Số liệu | Thẻ từng kho (Kho Lucky, Min, Mit): % trong kho, sản phẩm, thẻ, đang mượn, sắp hết hạn, PIC chính, PIC phụ | Đúng với dữ liệu thật; PIC đúng người (Lucky: LUCKY / PIC phụ A; Min: MIN; Mit: MIT) | |
 | QK-12 | Đúng | Biểu đồ Tồn kho: đổi Ngày / Tuần / Tháng / Quý / Năm | Cột và đường tồn đổi đúng kỳ; di chuột vào cột thấy số; số không đè nhau | |
 | QK-13 | Số liệu | Khung **Mục đích sử dụng** | Tổng số thẻ có nhãn và % mỗi nhãn đúng; đơn vị không nhãn không bị tính | |
 | QK-14 | Đúng | Khung **Sản phẩm theo shop** → Xem tất cả | Mở trang Shop, số sản phẩm mỗi shop khớp | |
@@ -63,10 +63,10 @@ Recap 04/12 chốt **ai cũng duyệt được phiếu mượn** (BR-24), nhưng
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
-| QK-24 | Đúng | Tab **Chờ duyệt**, bấm **Duyệt** phiếu Lotion Snowy Region | Phiếu sang Đã duyệt, cột Người duyệt = Phung kèm giờ; người mượn nhận được thông báo | |
+| QK-24 | Đúng | Tab **Chờ duyệt**, bấm **Duyệt** phiếu Lotion Snowy Region | Phiếu sang Đã duyệt, cột Người duyệt = Quản kho A kèm giờ; người mượn nhận được thông báo | |
 | QK-25 | Đúng | Tạo một phiếu `TEST` khác rồi **Từ chối**, nhập lý do | Phiếu sang "Từ chối hoặc đã huỷ", có lý do; món không bị giữ | |
 | QK-26 | Biên | Phiếu TEST Son Clio: hạn trả 01/12 đã qua nhưng vẫn "chờ duyệt" | Ghi nhận hệ thống xử lý thế nào: cho duyệt với hạn đã qua, tự huỷ, hay bắt đổi hạn. Đề xuất: không cho duyệt khi hạn trả đã qua | |
-| QK-27 | Biên | Hai người (Phụng và Lucky) cùng bấm Duyệt một phiếu gần như cùng lúc | Chỉ một lần duyệt được ghi; người sau thấy phiếu đã được duyệt | |
+| QK-27 | Biên | Hai người (Quản kho A và Lucky) cùng bấm Duyệt một phiếu gần như cùng lúc | Chỉ một lần duyệt được ghi; người sau thấy phiếu đã được duyệt | |
 | QK-28 | Đúng | Duyệt xong → **Bàn giao** → **Ký nhận** → **Ghi nhận trả** | Mỗi bước đổi trạng thái đúng; tồn kho trừ khi bàn giao, cộng lại khi trả | |
 | QK-29 | Biên | Phiếu đang mượn qua hạn trả | Chuyển tab **Quá hạn**; có cảnh báo cho người phụ trách | |
 | QK-30 | Đúng | Chọn nhiều phiếu, dùng thao tác hàng loạt Duyệt / Từ chối | Chỉ xử lý phiếu đúng trạng thái, báo phiếu bị bỏ qua | |
@@ -77,22 +77,22 @@ Recap 04/12 chốt **ai cũng duyệt được phiếu mượn** (BR-24), nhưng
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả (14/12/2026, tự động) |
 |---|---|---|---|---|
-| MF-01 | Quyền | Phụng **từ chối** phiếu mượn của Khang, ghi lý do | Từ chối được | **Đạt**. Hộp thoại ghi "Từ chối yêu cầu mượn 5dd192a3-…?": hiện mã UUID thay vì tên / mã phiếu (G19) |
-| MF-02 | Đúng | Khang xem lại phiếu | Thấy "bị từ chối", người từ chối, lý do | **Đạt** |
+| MF-01 | Quyền | Quản kho A **từ chối** phiếu mượn của PIC phụ A, ghi lý do | Từ chối được | **Đạt**. Hộp thoại ghi "Từ chối yêu cầu mượn 5dd192a3-…?": hiện mã UUID thay vì tên / mã phiếu (G19) |
+| MF-02 | Đúng | PIC phụ A xem lại phiếu | Thấy "bị từ chối", người từ chối, lý do | **Đạt** |
 | MF-03 | Số liệu | Món của phiếu bị từ chối | Vẫn Trong kho | **Đạt** |
-| MF-04 | Biên | Phụng và Lucky cùng mở phiếu chờ duyệt; Phụng duyệt trước | Lucky không duyệt chồng được; phiếu chỉ ghi một người duyệt | **Đạt**: trang của Lucky tự cập nhật sang "đã duyệt", người duyệt chỉ có Phung |
-| MF-05 | Đúng | Khang **huỷ** phiếu đã duyệt (chưa bàn giao) | Phiếu "đã huỷ" | **Đạt** |
+| MF-04 | Biên | Quản kho A và Lucky cùng mở phiếu chờ duyệt; Quản kho A duyệt trước | Lucky không duyệt chồng được; phiếu chỉ ghi một người duyệt | **Đạt**: trang của Lucky tự cập nhật sang "đã duyệt", người duyệt chỉ có Quản kho A |
+| MF-05 | Đúng | PIC phụ A **huỷ** phiếu đã duyệt (chưa bàn giao) | Phiếu "đã huỷ" | **Đạt** |
 | MF-06 | Số liệu | Món sau khi huỷ | Trở lại Trong kho | **Đạt** |
-| MF-08 | Đúng | Khang báo thất lạc 1 món; Phụng mở Tổng quan | Thấy số thẻ thất lạc tăng | **Đạt** |
-| MF-15 | Đúng | Phụng **Xuất Excel** ở Tồn kho | File có dữ liệu các kho | **Đạt**, nhưng file là "Nhật ký ra vào kho" chứ không phải danh sách tồn hiện tại (G20) |
+| MF-08 | Đúng | PIC phụ A báo thất lạc 1 món; Quản kho A mở Tổng quan | Thấy số thẻ thất lạc tăng | **Đạt** |
+| MF-15 | Đúng | Quản kho A **Xuất Excel** ở Tồn kho | File có dữ liệu các kho | **Đạt**, nhưng file là "Nhật ký ra vào kho" chứ không phải danh sách tồn hiện tại (G20) |
 
 ## 5. Theo dõi hàng ngoài kho
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
 | QK-33 | Số liệu | Trang **Xuất studio**, các tab Đang ở studio / Quá hạn / Đã mang về / Thất lạc | Số món khớp Tổng quan và Tồn kho | |
-| QK-34 | Đúng | Lucky mang 1 món `TEST` ra studio (cửa sổ khác) | Phụng thấy ngay ở Xuất studio, Tổng quan (Đang ở studio +1), Tồn kho (Đã xuất chưa về +1) | |
-| QK-34s | Số liệu | Lucky chuyển món đó từ Stu 3 sang Stu 1 (ST-02) | Phụng thấy vị trí mới ở Xuất studio và Cần chú ý; lọc theo Stu 1 ra đúng món; lịch sử món cho biết đã qua Stu 3 rồi Stu 1 | |
+| QK-34 | Đúng | Lucky mang 1 món `TEST` ra studio (cửa sổ khác) | Quản kho A thấy ngay ở Xuất studio, Tổng quan (Đang ở studio +1), Tồn kho (Đã xuất chưa về +1) | |
+| QK-34s | Số liệu | Lucky chuyển món đó từ Stu 3 sang Stu 1 (ST-02) | Quản kho A thấy vị trí mới ở Xuất studio và Cần chú ý; lọc theo Stu 1 ra đúng món; lịch sử món cho biết đã qua Stu 3 rồi Stu 1 | |
 | QK-35 | Số liệu | Trang **Vận chuyển**: đếm theo tab trạng thái | Ngày 14/12/2026: Tất cả 4, Đang chuẩn bị 2, Đã giao 1, Đã huỷ 1. Trang Tồn kho lại ghi "1 đang giao": đối chiếu xem món nào được tính "đang giao" | |
 | QK-36 | Đúng | Bộ lọc Lý do ở Vận chuyển | Có Chuyển kho, Trả brand, Tặng / tiêu hao, Xuất kho (lý do khác), Thanh lý. Chuyển kho có ở bộ lọc nhưng chưa tạo phiếu được (ISS-19) | |
 | QK-37 | Quyền | Thao tác hàng loạt trên phiếu vận chuyển của kho khác (Giao cho vận chuyển, Huỷ) | Ghi nhận Quản kho có được làm thay PIC không, và có ghi nhật ký người làm không | |

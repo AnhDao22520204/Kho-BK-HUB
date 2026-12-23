@@ -17,14 +17,14 @@ m.querySelectorAll('select').forEach(e=>[...e.options].forEach(x=>o.push(['lựa
 m.querySelectorAll('input,textarea').forEach(e=>{if(e.placeholder&&!/dd\\/mm|checkbox/.test(e.placeholder))o.push(['ô',e.placeholder])});return o}'''
 chuan = lambda t: re.sub(r'\s+', ' ', re.sub(r'[\d.…*›‹+\n]+', ' ', t)).strip().lower().replace('huỷ', 'hủy').replace('xoá', 'xóa')
 # nút và gợi ý chung đã giải thích ở README, hoặc tên ô có nội dung số đi kèm
-BO = re.compile(r'^(kéo để .*|mở .+ & .+|mở (thời trang|tiêu dùng nhanh|đời sống)|thao tác cho .*|.*, ví dụ .*|(sgn|han|cash)[-_: ].*|mặc định \(.*|.*\((tự nhập|không bắt buộc)\)|khang|lucky|mit|min|phung|quản kho|admin bạn|.* demo|aiza|vd .*|xxx+|quét hoặc gõ epc.*|video phối đồ.*|gửi yêu cầu đơn vị|sandbox đang dùng|chọn ngày|gợi ý số ngày|trước|sau|chọn (mọi|các|hoặc|tất cả|thương).*|kho (lucky|min|mit)|tất cả kho|mọi .*|sản phẩm / .*|tên sản phẩm / .*|thời gian|thao tác|https.*|nhập .*|tìm .*|dán .*|gỡ epc|.*a–z|.* trước|sắp xếp.*|đến hạn .*|.*\( \)|mã phiếu, .*|người mượn, .*|shop, .*|thông tin khác.*|(sắp hết hạn|thẻ đang mượn|thất lạc|tổng đang|đang trong|đã xuất|báo thất lạc|mang về|chọn tất cả)\b.+)$')
+BO = re.compile(r'^(kéo để .*|mở .+ & .+|mở (thời trang|tiêu dùng nhanh|đời sống)|thao tác cho .*|.*, ví dụ .*|(sgn|han|cash)[-_: ].*|mặc định \(.*|.*\((tự nhập|không bắt buộc)\)|pic_phu|lucky|mit|min|quan_kho|quản kho|admin bạn|.* demo|aiza|vd .*|xxx+|quét hoặc gõ epc.*|video phối đồ.*|gửi yêu cầu đơn vị|sandbox đang dùng|chọn ngày|gợi ý số ngày|trước|sau|chọn (mọi|các|hoặc|tất cả|thương).*|kho (lucky|min|mit)|tất cả kho|mọi .*|sản phẩm / .*|tên sản phẩm / .*|thời gian|thao tác|https.*|nhập .*|tìm .*|dán .*|gỡ epc|.*a–z|.* trước|sắp xếp.*|đến hạn .*|.*\( \)|mã phiếu, .*|người mượn, .*|shop, .*|thông tin khác.*|(sắp hết hạn|thẻ đang mượn|thất lạc|tổng đang|đang trong|đã xuất|báo thất lạc|mang về|chọn tất cả)\b.+)$')
 thieu = 0
 with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge')
-    may = {'lucky': May(b, 'lucky'), 'phung': May(b, 'phung')}
+    may = {'lucky': May(b, 'lucky'), 'quan_kho': May(b, 'quan_kho')}
     for bai, (pic, qk) in ({} if '--admin' in sys.argv else TRANG).items():          # --admin: chỉ 18 tab của Admin
         chu = chuan((D / f'{bai}.md').read_text(encoding='utf-8'))
-        for acc, goc, duong in (('lucky', '/staff', pic), ('phung', '/head', qk)):
+        for acc, goc, duong in (('lucky', '/staff', pic), ('quan_kho', '/head', qk)):
             if duong is None:
                 continue
             may[acc].mo(f'{goc}/{duong}'.rstrip('/'), 3000)

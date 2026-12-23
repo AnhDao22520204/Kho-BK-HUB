@@ -11,7 +11,7 @@ Không hoàn tác được: chỉ chạy khi staging có bản build mới, ho�
 """
 import re
 from pathlib import Path
-from common import Result, goto, main_text
+from common import PIC_PHU, Result, goto, main_text
 from flows import PRODUCT, TAG, counts, import_untagged, unit_codes
 from studio_tour import history, ledger_rows
 
@@ -149,39 +149,39 @@ def ship_deliver(page, log, code, account):
     done = 'Đã giao' in t[:600]
     R('RK-05b', 'Đúng', 'Phiếu đi hết Giao cho vận chuyển → Đang giao → Đã giao', done, f'{px}: ' + ' → '.join(steps))
     sec = t[t.find('Lịch sử'):][:700] if 'Lịch sử' in t else ''
-    R('RK-05c', 'Số liệu', 'Lịch sử thao tác của phiếu ghi đủ từng bước, có người làm', all(s in sec for s in ('Đã giao',)) and 'Khang' in sec or (None if not sec else False),
+    R('RK-05c', 'Số liệu', 'Lịch sử thao tác của phiếu ghi đủ từng bước, có người làm', all(s in sec for s in ('Đã giao',)) and PIC_PHU in sec or (None if not sec else False),
       ' '.join(sec.split())[:220] or 'Không thấy mục Lịch sử')
     return res, px
 
 
-def run(khang, lucky, admin, log, codes=None):
+def run(pic_phu, lucky, admin, log, codes=None):
     res = []
     R = lambda tc, acc, kind, title, ok, note: res.append(Result(tc, acc, kind, title, ok, note))
     if codes:
         new = list(codes)
     else:
-        before = set(unit_codes(khang, None))
+        before = set(unit_codes(pic_phu, None))
         for _ in range(4):
-            import_untagged(khang, log)
-        new = [c for c in unit_codes(khang, None) if c not in before]
+            import_untagged(pic_phu, log)
+        new = [c for c in unit_codes(pic_phu, None) if c not in before]
     if len(new) < 4:
-        R('RK-00', 'khang', 'Lỗi chạy', 'Nhập 4 món TEST-AUTO cho bộ rời kho', None, f'Chỉ có {len(new)} món mới')
+        R('RK-00', 'pic_phu', 'Lỗi chạy', 'Nhập 4 món TEST-AUTO cho bộ rời kho', None, f'Chỉ có {len(new)} món mới')
         return res
     X, Y, Z, W = new[:4]
     for c, tag in ((X, 'giao thật trả brand'), (Y, 'xuất tặng / tiêu hao'), (Z, 'tiêu hủy'), (W, 'thanh lý')):
-        log.add('khang', 'Dành món cho bộ rời kho', f'Món {c[-6:]}: {tag}', 'Món này sẽ rời kho vĩnh viễn')
+        log.add('pic_phu', 'Dành món cho bộ rời kho', f'Món {c[-6:]}: {tag}', 'Món này sẽ rời kho vĩnh viễn')
 
-    # --- X: giao thật phiếu trả brand (Khang)
-    c0 = counts(khang)
-    r, px = ship_deliver(khang, log, X, 'khang')
+    # --- X: giao thật phiếu trả brand (PIC phụ)
+    c0 = counts(pic_phu)
+    r, px = ship_deliver(pic_phu, log, X, 'pic_phu')
     res += r
-    c1 = counts(khang)
+    c1 = counts(pic_phu)
     st, ev = unit_state(admin, X)
-    R('RK-05d', 'khang', 'Số liệu', 'Sau khi Đã giao: món "Đã rời kho", tồn trong kho −1, lịch sử thẻ có dòng gửi đi',
+    R('RK-05d', 'pic_phu', 'Số liệu', 'Sau khi Đã giao: món "Đã rời kho", tồn trong kho −1, lịch sử thẻ có dòng gửi đi',
       'rời kho' in st.lower() and c1['trong_kho'] == c0['trong_kho'] - 1,
       f'Trạng thái: {st}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}; lịch sử: ' + ' | '.join(ev))
-    led = ledger_rows(khang, X)
-    R('RK-05e', 'khang', 'Số liệu', 'Nhật ký ra / vào kho có dòng "Gửi vận chuyển" −1', any('Gửi vận chuyển' in x for x in led[:2]),
+    led = ledger_rows(pic_phu, X)
+    R('RK-05e', 'pic_phu', 'Số liệu', 'Nhật ký ra / vào kho có dòng "Gửi vận chuyển" −1', any('Gửi vận chuyển' in x for x in led[:2]),
       (led[0][:150] if led else 'Không có dòng'))
 
     # --- Y: xuất kho tặng / tiêu hao (Lucky), thử chặn thiếu ghi chú, rồi thử trả về kho
@@ -205,7 +205,7 @@ def run(khang, lucky, admin, log, codes=None):
     R('RK-01b', 'lucky', 'Số liệu', 'Lịch sử thẻ ghi đúng cách xuất (xuất tại kho, không qua vận chuyển)',
       bool(ev) and 'vận chuyển' not in ev[0], (ev[0] if ev else 'không có dòng') +
       (' — món xuất thẳng tại kho nhưng lịch sử ghi "giao qua vận chuyển"' if ev and 'vận chuyển' in ev[0] else ''))
-    res += run_rest(khang, lucky, admin, log, Y, Z, W)
+    res += run_rest(pic_phu, lucky, admin, log, Y, Z, W)
     return res
 
 
@@ -236,7 +236,7 @@ def restore(lucky, admin, log, Y):
     return res
 
 
-def run_rest(khang, lucky, admin, log, Y, Z, W):
+def run_rest(pic_phu, lucky, admin, log, Y, Z, W):
     """Phần sau khi món Y đã xuất: trả về kho, tiêu hủy Z (PIC phụ), thanh lý W, kiểm món đã rời kho."""
     res = []
     R = lambda tc, acc, kind, title, ok, note: res.append(Result(tc, acc, kind, title, ok, note))
@@ -244,29 +244,29 @@ def run_rest(khang, lucky, admin, log, Y, Z, W):
     res += restore(lucky, admin, log, Y)
 
     # --- Z: tiêu hủy bằng PIC phụ
-    has = _menu(khang, Z, 'Tiêu hủy')
+    has = _menu(pic_phu, Z, 'Tiêu hủy')
     if has:
-        d = khang.locator('[role=dialog],[role=alertdialog]').last
+        d = pic_phu.locator('[role=dialog],[role=alertdialog]').last
         blank_blocked = d.get_by_role('button', name='Xác nhận').is_disabled()
-        R('RK-03a', 'khang', 'Đúng', 'Tiêu hủy khi để trống lý do: vẫn bấm được (chốt lại 21/12/2026)', not blank_blocked,
+        R('RK-03a', 'pic_phu', 'Đúng', 'Tiêu hủy khi để trống lý do: vẫn bấm được (chốt lại 21/12/2026)', not blank_blocked,
           'Nút Xác nhận khoá' if blank_blocked else 'Bấm được khi chưa có lý do')
-        c0 = counts(khang)
-        _menu(khang, Z, 'Tiêu hủy')
-        d = khang.locator('[role=dialog],[role=alertdialog]').last
+        c0 = counts(pic_phu)
+        _menu(pic_phu, Z, 'Tiêu hủy')
+        d = pic_phu.locator('[role=dialog],[role=alertdialog]').last
         d.locator('textarea').first.fill(f'{TAG}: hết hạn (kiểm thử tiêu hủy)')
         d.get_by_role('button', name='Xác nhận').click()
-        khang.wait_for_timeout(2500)
-        log.add('khang', 'Tiêu hủy', f'Món {Z[-6:]}', 'KHÔNG hoàn tác được')
-        c1 = counts(khang)
+        pic_phu.wait_for_timeout(2500)
+        log.add('pic_phu', 'Tiêu hủy', f'Món {Z[-6:]}', 'KHÔNG hoàn tác được')
+        c1 = counts(pic_phu)
         st, ev = unit_state(admin, Z)
         done = c1['trong_kho'] == c0['trong_kho'] - 1
-        R('RK-03b', 'khang', 'Quyền', 'PIC phụ tự tiêu hủy được (chốt 15/12/2026)', done,
+        R('RK-03b', 'pic_phu', 'Quyền', 'PIC phụ tự tiêu hủy được (chốt 15/12/2026)', done,
           f'Tiêu hủy được: trạng thái {st}, trong kho {c0["trong_kho"]} → {c1["trong_kho"]}' if done else 'Bấm Xác nhận nhưng tồn không giảm')
-        R('RK-03c', 'khang', 'Số liệu', 'Tiêu hủy: tồn −1, lịch sử thẻ và nhật ký ra / vào kho có dòng Tiêu hủy (PC-53)',
+        R('RK-03c', 'pic_phu', 'Số liệu', 'Tiêu hủy: tồn −1, lịch sử thẻ và nhật ký ra / vào kho có dòng Tiêu hủy (PC-53)',
           done and any('hủy' in e.lower() for e in ev[:2]),
-          f'Lịch sử: ' + ' | '.join(ev) + '; nhật ký: ' + ((ledger_rows(khang, Z) or ['không có'])[0][:120]))
+          f'Lịch sử: ' + ' | '.join(ev) + '; nhật ký: ' + ((ledger_rows(pic_phu, Z) or ['không có'])[0][:120]))
     else:
-        R('RK-03b', 'khang', 'Quyền', 'PIC phụ tự tiêu hủy được (chốt 15/12/2026)', False, 'Menu không có Tiêu hủy')
+        R('RK-03b', 'pic_phu', 'Quyền', 'PIC phụ tự tiêu hủy được (chốt 15/12/2026)', False, 'Menu không có Tiêu hủy')
 
     # --- W: thanh lý (Lucky)
     c0 = counts(lucky)
@@ -280,9 +280,9 @@ def run_rest(khang, lucky, admin, log, Y, Z, W):
       (ev[0] if ev else 'không có dòng') + ('' if ev and 'thanh lý' in ev[0].lower() else ' — trạng thái đơn vị ghi "Thanh lý" nhưng lịch sử thẻ chỉ ghi "khác"'))
 
     # --- thao tác lên món đã rời kho phải bị chặn
-    goto(khang, '/staff/mine/units', wait=2500)
-    rows = khang.locator('tr').filter(has_text=W)
-    R('RK-07', 'khang', 'Chặn', 'Món đã rời kho không còn trong "Đơn vị của tôi" đang trong kho, không mang ra studio / cho mượn được',
+    goto(pic_phu, '/staff/mine/units', wait=2500)
+    rows = pic_phu.locator('tr').filter(has_text=W)
+    R('RK-07', 'pic_phu', 'Chặn', 'Món đã rời kho không còn trong "Đơn vị của tôi" đang trong kho, không mang ra studio / cho mượn được',
       rows.count() == 0 or 'rời kho' in rows.first.inner_text().lower(),
       'Không còn trong danh sách' if rows.count() == 0 else ' '.join(rows.first.inner_text().split())[:120])
     return res

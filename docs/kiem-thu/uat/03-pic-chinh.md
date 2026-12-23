@@ -5,9 +5,9 @@
 | | |
 |---|---|
 | Người nghiệm thu | Lucky (PIC chính Kho Lucky) |
-| Trang | https://sampleflow.trysyncore.xyz/staff |
+| Trang | /staff |
 | Mục tiêu | Đi trọn vòng đời một món hàng ở Kho Lucky: nhận → gắn thẻ → đi live → luân chuyển giữa các studio → mang về → cho mượn → gửi đi → rời kho. Mỗi bước tồn kho đúng và lịch sử ghi đủ |
-| Chuẩn bị | 3 món `TEST` (2 có thẻ RFID, 1 không thẻ) thuộc shop của Lucky; người mượn `TEST`; 3 studio Stu 1, Stu 2, Stu 3; một cửa sổ đăng nhập chị Phụng để xem chéo |
+| Chuẩn bị | 3 món `TEST` (2 có thẻ RFID, 1 không thẻ) thuộc shop của Lucky; người mượn `TEST`; 3 studio Stu 1, Stu 2, Stu 3; một cửa sổ đăng nhập Quản kho A để xem chéo |
 | Ký hiệu lịch sử | H1 → H9 xem [bản đồ lịch sử](README.md#2-lịch-sử-lưu-ở-đâu-hiển-thị-ở-đâu) |
 
 ---
@@ -21,7 +21,7 @@
 |---|---|---|
 | 1 | Đăng nhập, xem menu | Có Tổng quan, Tồn kho, Tra cứu, Sản phẩm, Đơn vị, Xuất studio, Khoản mượn, Vận chuyển, Nhân viên. Không có Cấu hình, Nhân sự |
 | 2 | Mở Sản phẩm, Đơn vị, Tồn kho | Chỉ có hàng Kho Lucky; bộ lọc kho chỉ có Kho Lucky |
-| 3 | Dán link chi tiết một sản phẩm của Kho Mit (xin chị Phụng gửi) | Bị chặn, báo không có quyền |
+| 3 | Dán link chi tiết một sản phẩm của Kho Mit (xin Quản kho A gửi) | Bị chặn, báo không có quyền |
 | 4 | Mở `/panel/samples`, `/head`, `/panel/config` | Bị chặn hoặc chỉ thấy hàng kho mình |
 
 **Lịch sử phải thấy:** H4 có dòng các lần bị chặn (nếu hệ thống ghi).
@@ -58,14 +58,14 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
 | 1 | Xuất studio → **Mang ra studio**: quét 2 món `TEST`, chọn **Stu 3**, đặt hạn mang về hôm nay 18:00 | 2 món ở tab "Đang ở studio", vị trí Stu 3. Tồn kho: Đang trong kho −2, Đã xuất chưa về +2 |
-| 2 | Mở cửa sổ chị Phụng: Tổng quan, Cần chú ý → Đang ở studio | Thấy đúng 2 món, Stu 3, người mang Lucky |
+| 2 | Mở cửa sổ Quản kho A: Tổng quan, Cần chú ý → Đang ở studio | Thấy đúng 2 món, Stu 3, người mang Lucky |
 | 3 | **Luân chuyển 1 món sang Stu 1**: dòng của món → biểu tượng sửa → Vị trí studio **Stu 1** → Lưu | Dòng hiện Stu 1; món còn lại vẫn Stu 3 |
 | 4 | Lọc Xuất studio theo Vị trí studio Stu 1, rồi Stu 3 | Mỗi studio đúng 1 món |
 | 5 | Xem Tồn kho sau khi luân chuyển | Không đổi so với sau bước 1 (luân chuyển không phải nhập / xuất kho) |
 | 6 | Luân chuyển tiếp món đó sang **Stu 2**, rồi đổi **hạn mang về** sang ngày mai | Lưu được; hạn mới hiện ở dòng |
 | 7 | Luân chuyển một món **đã báo thất lạc** hoặc **đã mang về** | Không có nút sửa, hoặc bị chặn |
 | 8 | **Mang về** món ở Stu 3, chọn tình trạng sử dụng "Còn nguyên" | Món về Trong kho; Tồn kho +1; Đã xuất chưa về −1 |
-| 9 | Để món ở Stu 2 qua hạn | Sang tab **Quá hạn**; chị Phụng thấy ở Cần chú ý |
+| 9 | Để món ở Stu 2 qua hạn | Sang tab **Quá hạn**; Quản kho A thấy ở Cần chú ý |
 | 10 | Mang về món còn lại | Tồn kho về đúng số đầu buổi |
 
 **Lịch sử phải thấy:**
@@ -101,7 +101,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 |---|---|---|
 | 1 | Mang 1 món `TEST` ra Stu 2 | — |
 | 2 | Dòng của món → **Báo thất lạc**, ghi lý do | Món sang tab Thất lạc; Tồn kho: trừ khỏi "chưa về", cộng vào Thất lạc |
-| 3 | Chị Phụng xem Cần chú ý | Thấy món thất lạc, vị trí cuối Stu 2, người báo |
+| 3 | Quản kho A xem Cần chú ý | Thấy món thất lạc, vị trí cuối Stu 2, người báo |
 | 4 | Tra cứu EPC món đó → **Báo đã tìm thấy** | Món về Trong kho (hoặc về lại studio tuỳ quy định: cần chốt) |
 
 **Lịch sử phải thấy:** H1 "Thất lạc" và "Đã tìm thấy" kèm người · H3 dòng Thất lạc −1 và dòng nhập lại · H6 trạng thái Thất lạc.
@@ -163,7 +163,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | 5 | Xuất với lý do cần ghi chú mà để trống | Bị chặn |
 | 6 | Món xuất nhầm: **Trả về kho** | Đưa về được, lịch sử ghi rõ |
 
-**Kết quả 14/12/2026 (tự động):** Bước 1 đạt (tồn −1; lịch sử, nhật ký đủ). Bước 2 đạt: Khang tiêu hủy được, đúng như chốt 15/12/2026. Bước 3 đạt. Bước 4 đạt một phần: lịch sử ghi sai cách rời kho (G13). Bước 5: chỉ "lý do khác" bắt buộc ghi chú. Bước 6 **đạt** từ bản 15/12/2026: có Hoàn về kho (G15).
+**Kết quả 14/12/2026 (tự động):** Bước 1 đạt (tồn −1; lịch sử, nhật ký đủ). Bước 2 đạt: PIC phụ A tiêu hủy được, đúng như chốt 15/12/2026. Bước 3 đạt. Bước 4 đạt một phần: lịch sử ghi sai cách rời kho (G13). Bước 5: chỉ "lý do khác" bắt buộc ghi chú. Bước 6 **đạt** từ bản 15/12/2026: có Hoàn về kho (G15).
 
 **Lịch sử phải thấy:** H1 "Tiêu hủy" kèm người (và lý do nếu có ghi) · H3 Tiêu hủy −1 · H4 có dòng.
 
@@ -192,8 +192,8 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
-| 1 | Nhân viên → xem Khang | Thấy đúng PIC phụ của Kho Lucky |
-| 2 | Mở trang Shop bằng Lucky, rồi bằng Khang | Hai người thấy cùng danh sách shop (quản lý chung, không gán từng shop) |
+| 1 | Nhân viên → xem PIC phụ A | Thấy đúng PIC phụ của Kho Lucky |
+| 2 | Mở trang Shop bằng Lucky, rồi bằng PIC phụ A | Hai người thấy cùng danh sách shop (quản lý chung, không gán từng shop) |
 
 **Lịch sử phải thấy:** không có, phần này chỉ xem.
 

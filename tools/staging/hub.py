@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Tự log các trường hợp Không đạt lên Syncore Hub, project "Quản lí kho BK", giao cho Anh Dao.
+Tự log các trường hợp Không đạt lên Syncore Hub, project "Quản lí kho BK", giao cho người phụ trách.
 
   python tools/staging/hub.py                       log từ báo cáo mới nhất
   python tools/staging/hub.py <báo cáo.md>          log từ một báo cáo khác
@@ -19,17 +19,17 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import AUTH, RESULT_DIR
+from common import AUTH, RESULT_DIR, RIENG, che
 import notes
 import viec_hub
 
-HUB = 'https://hub.trysyncore.xyz'
-WS, PROJECT = 'syncore-team', '183c8e39-656f-4e83-bce8-6752f4bd9935'
-ASSIGNEE = 'anhdao4869'                  # tên hiển thị của Anh Dao trên Hub
+HUB = RIENG['hub']                       # địa chỉ, project, người nhận: trong .claude/rieng.json, không lên GitHub
+WS, PROJECT, MA = RIENG['ws'], RIENG['project'], RIENG['ma_viec']
+ASSIGNEE = RIENG['nguoi_nhan']           # tên hiển thị trên Hub
 STATE = 'Todo'
 REPORT_URL = 'https://github.com/AnhDao22520204/Kho-BK-HUB/blob/main/docs/kiem-thu/ket-qua/moi-nhat.md'
 API = f'/api/workspaces/{WS}/projects/{PROJECT}/'
-NAMES = {'admin': 'Admin', 'phung': 'Quản kho (Phung)', 'lucky': 'PIC chính (Lucky)', 'khang': 'PIC phụ (Khang)'}
+NAMES = {'admin': 'Admin', 'quan_kho': 'Quản kho', 'lucky': 'PIC chính (Lucky)', 'pic_phu': 'PIC phụ'}
 MERGED = {'ST-12d': 'ST-13', 'UAT-PC-03.12': 'ST-13', 'UAT-PC-03.13': 'ST-13', 'UAT-PP-03.6': 'ST-13',
           'UAT-QK-05.4': 'UAT-QK-07.2'}  # mã nằm chung việc với mã khác
 LOGGED = AUTH.parent / 'hub-da-log.json'   # {mã test: số việc} đã từng tạo
@@ -129,7 +129,7 @@ def log(fails, build='', dry=False):
                     done[f['tc']] = i['sequence_id']
                     LOGGED.write_text(json.dumps(done, ensure_ascii=False), encoding='utf-8')
                 n = i['sequence_id']
-                out.append((f['tc'], n, f'{HUB}/{WS}/browse/QUNLKHOBK-{n}/', kind))
+                out.append((f['tc'], n, f'{HUB}/{WS}/browse/{MA}-{n}/', kind))
             LOGGED.write_text(json.dumps(done, ensure_ascii=False), encoding='utf-8')
             ctx.storage_state(path=str(auth))            # gia hạn phiên
             return out
@@ -144,7 +144,7 @@ def section(rows=None, error=None):
         return L + [f'⚠️ Chưa log được: {error}', '']
     if not rows:
         return L + ['Không có trường hợp Không đạt nào để log.', '']
-    L += ['Mỗi trường hợp Không đạt là một việc giao cho Anh Dao. Đã có việc cùng mã thì không tạo trùng.', '',
+    L += ['Mỗi trường hợp Không đạt là một việc giao cho người phụ trách. Đã có việc cùng mã thì không tạo trùng.', '',
           '| Mã test | Việc | Tình trạng |', '|---|---|---|']
     return L + [f'| {tc} | ' + (f'[QUNLKHOBK-{n}]({u})' if u else f'QUNLKHOBK-{n}') + f' | {k} |' for tc, n, u, k in rows] + ['']
 
@@ -152,7 +152,7 @@ def section(rows=None, error=None):
 def from_report(text):
     """Đọc lại các dòng Không đạt từ báo cáo md."""
     acc, out = None, []
-    heads = {'## Admin': 'admin', '## Quản kho': 'phung', '## PIC chính': 'lucky', '## PIC phụ': 'khang'}
+    heads = {'## Admin': 'admin', '## Quản kho': 'quan_kho', '## PIC chính': 'lucky', '## PIC phụ': 'pic_phu'}
     for l in text.split('\n'):
         if l.startswith('## '):
             acc = next((v for k, v in heads.items() if l.startswith(k)), None)
@@ -177,7 +177,7 @@ if __name__ == '__main__':
         print(*r, sep=' · ')
     if '--dry-run' not in sys.argv and rows:
         base = re.sub(r'\n## Việc đã log lên Syncore Hub\n.*?(?=\n## |\Z)', '', text, flags=re.S).rstrip()
-        new = base + '\n\n' + '\n'.join(section(rows))
+        new = che(base + '\n\n' + '\n'.join(section(rows)))
         for g in RESULT_DIR.glob('*.md'):                  # moi-nhat.md và bản có ngày giờ giống hệt nhau
             if g == f or g.read_text(encoding='utf-8') == text:
                 g.write_text(new, encoding='utf-8')

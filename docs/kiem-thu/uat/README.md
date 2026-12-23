@@ -7,20 +7,20 @@ UAT (User Acceptance Testing, nghiệm thu người dùng) là bước **ngườ
 | | Kịch bản kiểm thử (AD, QK, PC, PP) | UAT (UAT-…) |
 |---|---|---|
 | Hỏi gì | Từng nút, từng ô có chạy đúng không | Cả một việc từ đầu đến cuối có làm xong được không |
-| Ai làm | Người test (hoặc harness tự động) | Người dùng thật của từng vai: Admin, chị Phụng, Lucky, Khang |
+| Ai làm | Người test (hoặc harness tự động) | Người dùng thật của từng vai: Admin, Quản kho A, Lucky, PIC phụ A |
 | Một dòng là | Một thao tác nhỏ | Một nghiệp vụ trọn vẹn (nhiều bước, nhiều người) |
 | Kết quả | Đạt / Không đạt | Chấp nhận / Chấp nhận có điều kiện / Không chấp nhận, có chữ ký |
 
-Môi trường: staging https://sampleflow.trysyncore.xyz. Mật khẩu không ghi trong tài liệu.
+Môi trường: staging (link staging nội bộ). Mật khẩu không ghi trong tài liệu.
 
 ## 1. Bộ UAT theo tài khoản
 
 | # | Tài khoản | Vai | Trang | Số kịch bản | Trọng tâm |
 |---|---|---|---|---|---|
 | 1 | [Admin](01-admin.md) | Admin | `/panel` | 7 | Dựng hệ thống trước khi dùng: kho, người, danh mục, cấu hình, nhập file; truy vết |
-| 2 | [Quản kho](02-quan-kho.md) | Quản kho (chị Phụng) | `/head` | 7 | Nhìn toàn cảnh 3 kho, duyệt, xử lý cảnh báo, báo cáo cuối kỳ |
+| 2 | [Quản kho](02-quan-kho.md) | Quản kho (Quản kho A) | `/head` | 7 | Nhìn toàn cảnh 3 kho, duyệt, xử lý cảnh báo, báo cáo cuối kỳ |
 | 3 | [PIC chính](03-pic-chinh.md) | PIC chính (Lucky) | `/staff` | 9 | Trọn vòng đời một món hàng ở Kho Lucky: nhận, live, luân chuyển studio, mượn, gửi đi, rời kho |
-| 4 | [PIC phụ](04-pic-phu.md) | PIC phụ (Khang) | `/staff` | 6 | Việc tay chân hằng ngày nhanh, đúng, và không làm được việc ngoài quyền |
+| 4 | [PIC phụ](04-pic-phu.md) | PIC phụ | `/staff` | 6 | Việc tay chân hằng ngày nhanh, đúng, và không làm được việc ngoài quyền |
 
 Kết quả tự động trên staging: [ket-qua/moi-nhat.md](../ket-qua/moi-nhat.md). Kịch bản UAT nào có bước harness đã tự chạy thì ghi mã ở cột "Tự động".
 
@@ -100,7 +100,7 @@ Chi tiết từng điểm ở mục "Góp ý" cuối mỗi file UAT. Tổng hợ
 | G4 | Trung bình | Luân chuyển studio không để lại dấu "từ Stu A → Stu B": lịch sử thẻ ghi như một lần đưa lên mới, hồ sơ xuất studio bị ghi đè vị trí, nhật ký ra / vào kho không có dòng | UAT-PC-03 |
 | G12 | Cao | **Món đang ở studio, cho vào phiếu vận chuyển rồi huỷ phiếu thì bị đếm là trong kho.** **Ví dụ:** trong kho 3 món, ở studio 1 món. Cho món ở studio vào phiếu rồi huỷ: đúng ra trong kho vẫn là 3, hệ thống lại đếm thành 4. (Món đang trong kho thì tạo phiếu rồi huỷ vẫn đúng: 4 → 4). **Cần sửa:** huỷ phiếu thì món vẫn ở đúng studio cũ; Lịch sử thẻ không tự ghi "Đã mang về từ studio". Không cần nhắc lúc quét (chốt 15/12/2026) | UAT-PC-03 |
 | G5 | Nhẹ | Trang Nhật ký thao tác chung không ghi giá trị cũ → mới (từng món đã có ở Lịch sử chỉnh sửa, chốt 15/12/2026 là đạt), ghi cả lượt tra cứu, hiển thị dạng lệnh kỹ thuật | UAT-AD-07 |
-| G6 | Trung bình | Phân quyền rộng hơn thiết kế: Lucky vào `/head`; Khang gõ thẳng link `/staff/mine/staff` thì mở được "Nhân viên của tôi" (chốt 15/12/2026: chấp nhận, vì menu không có), mở được `/panel/scans`; Phụng vào được `/panel/import` | UAT-AD-02, UAT-PP-05 |
+| G6 | Trung bình | Phân quyền rộng hơn thiết kế: Lucky vào `/head`; PIC phụ A gõ thẳng link `/staff/mine/staff` thì mở được "Nhân viên của tôi" (chốt 15/12/2026: chấp nhận, vì menu không có), mở được `/panel/scans`; Quản kho A vào được `/panel/import` | UAT-AD-02, UAT-PP-05 |
 | G7 | Trung bình | Bàn giao không chữ ký, không ảnh, không biên bản vẫn qua được | UAT-PC-05 |
 | G8 | Thấp | Hạn trả hiển thị "00:00 21 thg 12": dễ hiểu nhầm là hết hạn từ đầu ngày 21 | UAT-PC-05 |
 | G9 | Thấp | SĐT lúc mượn hiển thị "84900000009" thay vì "0900 000 009" | UAT-PC-05 |
@@ -123,7 +123,7 @@ Chi tiết từng điểm ở mục "Góp ý" cuối mỗi file UAT. Tổng hợ
 | Vai | Người đại diện | Kết luận | Điều kiện kèm theo | Ngày | Ký |
 |---|---|---|---|---|---|
 | Admin | | | | | |
-| Quản kho | Phụng | | | | |
+| Quản kho | Quản kho A | | | | |
 | PIC chính | Lucky | | | | |
-| PIC phụ | Khang | | | | |
+| PIC phụ | PIC phụ A | | | | |
 | Đội phát triển | | | | | |

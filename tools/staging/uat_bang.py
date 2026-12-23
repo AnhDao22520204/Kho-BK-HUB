@@ -12,6 +12,7 @@ KT = HERE.parent.parent / 'docs' / 'kiem-thu'
 VAI = {'AD': ('Admin', '01-admin.md'), 'QK': ('Quản kho', '02-quan-kho.md'), 'PC': ('PIC chính', '03-pic-chinh.md'), 'PP': ('PIC phụ', '04-pic-phu.md')}
 sys.path.insert(0, str(HERE))
 import notes
+from che import che
 
 MARK = {'dat': '✅ Đạt', 'loi': '❌ Không đạt', 'xem': '⚠️ Cần xem', 'chua': '⏳ Chưa làm'}
 
@@ -58,7 +59,7 @@ def steps():
 
 def codes():
     """{mã hoặc mã/tài khoản: (trạng thái, ghi chú, ngày giờ)}: lần chạy được gần nhất của từng mã."""
-    acc_of = {'Admin': 'admin', 'Quản kho': 'phung', 'PIC chính': 'lucky', 'PIC phụ': 'khang'}
+    acc_of = {'Admin': 'admin', 'Quản kho': 'quan_kho', 'PIC chính': 'lucky', 'PIC phụ': 'pic_phu'}
     got = {}
     for f in sorted((KT / 'ket-qua').glob('20*.md'), reverse=True):
         acc, when = '', f'{f.stem[8:10]}/{f.stem[5:7]} {f.stem[11:13]}:{f.stem[13:15]}'
@@ -128,7 +129,7 @@ def section():
 
 def fails():
     """Bước Không đạt do uat.py tự tìm ra (bước ghép từ mã harness đã được log theo mã đó)."""
-    acc = {'AD': 'admin', 'QK': 'phung', 'PC': 'lucky', 'PP': 'khang'}
+    acc = {'AD': 'admin', 'QK': 'quan_kho', 'PC': 'lucky', 'PP': 'pic_phu'}
     rows, own = table()
     return [{'tc': f'UAT-{uc}.{n}', 'account': acc[uc[:2]], 'title': re.sub(r'[*`]', '', viec), 'note': note}
             for uc, ten, n, viec, st, note, _ in rows if st == 'loi' and f'{uc}.{n}' in own['buoc']]
@@ -145,7 +146,7 @@ def put(text):
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     f = KT / 'ket-qua' / 'moi-nhat.md'
-    old = f.read_text(encoding='utf-8'); new = put(old)
+    old = f.read_text(encoding='utf-8'); new = che(put(old))
     if '--xem' in sys.argv:
         print('\n'.join(section()))
     else:

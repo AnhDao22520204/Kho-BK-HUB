@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Harness test staging BK HUB (https://sampleflow.trysyncore.xyz).
+Harness test staging BK HUB.
 
   python tools/staging/run.py              chạy nếu staging có bản mới, rồi đẩy báo cáo lên GitHub
   python tools/staging/run.py --force      chạy dù staging chưa đổi
@@ -20,11 +20,11 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
+from common import LOCAL, che, AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
 import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows, notes, hub, cases, catalog, coverage
 
-ACCOUNTS = ['admin', 'phung', 'lucky', 'khang']
-SHOT_DIR = RESULT_DIR / 'anh'
+ACCOUNTS = ['admin', 'quan_kho', 'lucky', 'pic_phu']
+SHOT_DIR = LOCAL / 'anh-loi'          # ảnh lỗi chụp màn hình thật (có thể có QR, link ký): chỉ ở trên máy
 
 
 def fingerprint():
@@ -67,9 +67,9 @@ def safe(results, fn, *args, tc='?', account='?', page=None):
         shot = None
         if page is not None:
             SHOT_DIR.mkdir(parents=True, exist_ok=True)
-            shot = f'anh/loi-{fn.__name__}-{account}.png'
+            shot = f'loi-{fn.__name__}-{account}.png'
             try:
-                page.screenshot(path=str(RESULT_DIR / shot))
+                page.screenshot(path=str(SHOT_DIR / shot))
             except Exception:
                 shot = None
         results.append(Result(tc, account, 'Lỗi chạy', f'{fn.__name__} không chạy hết',
@@ -78,10 +78,10 @@ def safe(results, fn, *args, tc='?', account='?', page=None):
 
 
 def write_flows(page, log, results, fresh):
-    """Các luồng ghi dữ liệu, chạy bằng tài khoản Khang (PIC phụ). Mỗi luồng tự hoàn tác.
+    """Các luồng ghi dữ liệu, chạy bằng tài khoản PIC phụ. Mỗi luồng tự hoàn tác.
     Chỉ nhập thêm 1 món mới khi staging có bản mới (fresh) hoặc chưa có món TEST-AUTO nào,
     để dữ liệu test không phình ra mỗi lần chạy."""
-    a = 'khang'
+    a = 'pic_phu'
     if fresh or not flows.unit_code(page):
         safe(results, flows.import_untagged, page, log, tc='PP-10*', account=a, page=page)
     code = flows.unit_code(page)               # mọi luồng sau dùng cùng một đơn vị TEST-AUTO
@@ -96,8 +96,8 @@ def write_flows(page, log, results, fresh):
         safe(results, flows.studio_back, page, log, out, a, code, tc='PP-16b', account=a, page=page)
     # ST-01 → ST-12: 2 món đi qua cả 3 studio, trả brand thẳng từ studio; Quản kho xem chéo
     codes = flows.unit_codes(page)
-    if len(codes) >= 2 and (AUTH / 'phung.json').exists() and (AUTH / 'admin.json').exists():
-        pctx = page.context.browser.new_context(storage_state=str(AUTH / 'phung.json'), viewport={'width': 1440, 'height': 1100})
+    if len(codes) >= 2 and (AUTH / 'quan_kho.json').exists() and (AUTH / 'admin.json').exists():
+        pctx = page.context.browser.new_context(storage_state=str(AUTH / 'quan_kho.json'), viewport={'width': 1440, 'height': 1100})
         actx = page.context.browser.new_context(storage_state=str(AUTH / 'admin.json'), viewport={'width': 1440, 'height': 1100})
         safe(results, studio_tour.tour, page, pctx.new_page(), actx.new_page(), log, codes[1], codes[0], tc='ST', account=a, page=page)
         pctx.close(); actx.close()
@@ -127,7 +127,7 @@ def report(build, results, log, prev, started, read_only, extra=()):
         L += ['## So với lần chạy trước', '',
               '- Lỗi mới: ' + (', '.join(k.replace('|', ' / ') for k in new_fail) or 'không có'),
               '- Đã được sửa: ' + (', '.join(k.replace('|', ' / ') for k in fixed) or 'không có'), '']
-    names = {'admin': 'Admin', 'phung': 'Quản kho (phung)', 'lucky': 'PIC chính (lucky)', 'khang': 'PIC phụ (khang)'}
+    names = {'admin': 'Admin', 'quan_kho': 'Quản kho', 'lucky': 'PIC chính', 'pic_phu': 'PIC phụ'}
     for acc in ACCOUNTS:
         rows = [r for r in results if r.account == acc]
         if not rows:
@@ -135,7 +135,7 @@ def report(build, results, log, prev, started, read_only, extra=()):
         L += [f'## {names[acc]}', '', '| Mã | Loại | Nội dung | Kết quả | Ghi chú |', '|---|---|---|---|---|']
         for r in rows:
             mark = {'Đạt': '✅ Đạt', 'Không đạt': '❌ Không đạt', 'Cần xem': '⚠️ Cần xem'}[r.mark]
-            note = notes.detail(r.tc, r.mark, r.note.replace('|', '/') + (f' ([ảnh]({r.shot}))' if r.shot else ''))
+            note = notes.detail(r.tc, r.mark, r.note.replace('|', '/') + (f' (ảnh lỗi lưu trên máy: {r.shot})' if r.shot else ''))
             L.append(f'| {r.tc} | {r.kind} | {r.title} | {mark} | {note} |')
         L.append('')
     L += ['## Dữ liệu đã ghi lên staging trong lần chạy này', '']
@@ -147,11 +147,11 @@ def report(build, results, log, prev, started, read_only, extra=()):
     L += ['', 'Mọi dữ liệu do harness tạo có tên bắt đầu bằng `TEST-AUTO`. Chỉ bộ RK (chạy khi staging có bản mới) cho rời kho hẳn, và chỉ trên món TEST-AUTO nhập riêng cho bộ đó.', '']
     L += extra
     L += coverage.section({r.tc for r in results if r.kind != 'Lỗi chạy'})
-    text = '\n'.join(L)
+    text = che('\n'.join(L))
     (RESULT_DIR / f'{stamp}.md').write_text(text, encoding='utf-8')
     try:                                                   # bảng UAT đọc cả báo cáo vừa ghi ở trên, nên chèn sau
         import uat_bang
-        text = uat_bang.put(text)
+        text = che(uat_bang.put(text))
         (RESULT_DIR / f'{stamp}.md').write_text(text, encoding='utf-8')
     except Exception as e:
         print('Chưa ghép được bảng UAT:', str(e)[:200])
@@ -212,8 +212,8 @@ def go(build, wh, fresh, state, started, read_only, no_push):
             if acc == 'admin' and not read_only:
                 print('  admin: danh mục TEST-AUTO')
                 safe(results, catalog.run, page, log, tc='DM2', account='admin', page=page)
-            if acc == 'khang' and not read_only:
-                print('  khang: các luồng ghi dữ liệu')
+            if acc == 'pic_phu' and not read_only:
+                print('  pic_phu: các luồng ghi dữ liệu')
                 write_start = time.localtime()
                 code = write_flows(page, log, results, fresh)
             ctx.storage_state(path=str(f))          # gia hạn phiên
@@ -223,25 +223,25 @@ def go(build, wh, fresh, state, started, read_only, no_push):
             ctx = b.new_context(storage_state=str(AUTH / 'admin.json'), viewport={'width': 1440, 'height': 1100})
             page = ctx.new_page()
             safe(results, flows.history_checks, page, log, code, write_start, tc='LS', account='admin', page=page)
-            if not any(x in expired for x in ('phung', 'khang')):
-                print('  admin + phung + khang: cảnh báo cận date, ngày mở, PAO, lưu kho lâu')
-                cp = b.new_context(storage_state=str(AUTH / 'phung.json'), viewport={'width': 1440, 'height': 1100})
-                ck = b.new_context(storage_state=str(AUTH / 'khang.json'), viewport={'width': 1440, 'height': 1100})
+            if not any(x in expired for x in ('quan_kho', 'pic_phu')):
+                print('  admin + quan_kho + pic_phu: cảnh báo cận date, ngày mở, PAO, lưu kho lâu')
+                cp = b.new_context(storage_state=str(AUTH / 'quan_kho.json'), viewport={'width': 1440, 'height': 1100})
+                ck = b.new_context(storage_state=str(AUTH / 'pic_phu.json'), viewport={'width': 1440, 'height': 1100})
                 safe(results, warnings_flow.run, page, cp.new_page(), ck.new_page(), log, code, tc='CB', account='admin', page=page)
                 cp.close(); ck.close()
-            if (fresh or EXIT) and not any(x in expired for x in ('lucky', 'khang')):
-                print('  khang + lucky: rời kho vĩnh viễn (giao thật trả brand, xuất, tiêu hủy, thanh lý) trên 4 món TEST-AUTO mới')
-                ck = b.new_context(storage_state=str(AUTH / 'khang.json'), viewport={'width': 1440, 'height': 1100})
+            if (fresh or EXIT) and not any(x in expired for x in ('lucky', 'pic_phu')):
+                print('  pic_phu + lucky: rời kho vĩnh viễn (giao thật trả brand, xuất, tiêu hủy, thanh lý) trên 4 món TEST-AUTO mới')
+                ck = b.new_context(storage_state=str(AUTH / 'pic_phu.json'), viewport={'width': 1440, 'height': 1100})
                 cl = b.new_context(storage_state=str(AUTH / 'lucky.json'), viewport={'width': 1440, 'height': 1100})
                 kp = ck.new_page()
-                safe(results, exit_flow.run, kp, cl.new_page(), page, log, tc='RK', account='khang', page=kp)
+                safe(results, exit_flow.run, kp, cl.new_page(), page, log, tc='RK', account='pic_phu', page=kp)
                 ck.close(); cl.close()
-            if not any(x in expired for x in ('phung', 'lucky', 'khang')):
+            if not any(x in expired for x in ('quan_kho', 'lucky', 'pic_phu')):
                 print('  4 tài khoản: từ chối / duyệt chồng / huỷ phiếu mượn, thất lạc, Lucky tự làm, Excel, danh mục')
                 cs = {k: b.new_context(storage_state=str(AUTH / f'{k}.json'), viewport={'width': 1440, 'height': 1100},
-                                       accept_downloads=True) for k in ('phung', 'lucky', 'khang')}
+                                       accept_downloads=True) for k in ('quan_kho', 'lucky', 'pic_phu')}
                 ps = {k: c.new_page() for k, c in cs.items()}
-                safe(results, more_flows.run, page, ps['phung'], ps['lucky'], ps['khang'], log, tc='MF', account='khang', page=ps['khang'])
+                safe(results, more_flows.run, page, ps['quan_kho'], ps['lucky'], ps['pic_phu'], log, tc='MF', account='pic_phu', page=ps['pic_phu'])
                 for c in cs.values():
                     c.close()
             ctx.close()

@@ -4,12 +4,12 @@ Các luồng có GHI DỮ LIỆU lên staging. Mọi dữ liệu đều mang ti�
 được ghi vào WriteLog để người dùng xem lại. Không có luồng nào xoá, tiêu huỷ hay thanh lý.
 """
 import re
-from common import TAG, goto, main_text, num_after, Result
+from common import PIC_PHU, TAG, goto, main_text, num_after, Result
 
 PRODUCT = f'{TAG} Sản phẩm kiểm thử harness'
 BORROWER = f'{TAG} Người mượn kiểm thử'
 BORROWER_PHONE = '0900000009'
-SHOP = 'dove_store'          # shop thuộc Kho Lucky, PIC chính Lucky, PIC phụ Khang
+SHOP = 'dove_store'          # shop thuộc Kho Lucky, PIC chính Lucky, PIC phụ PIC phụ
 
 
 def _pick(page, button, option):
@@ -97,7 +97,7 @@ def _counts(page, role='staff'):
 
 
 # --------------------------------------------------------------- nhập kho (PIC phụ)
-def import_untagged(page, log, account='khang'):
+def import_untagged(page, log, account='pic_phu'):
     """Nhập 1 món TEST-AUTO không gắn thẻ. Trả về Result."""
     before = counts(page)
     if before['trong_kho'] is None or before['khong_the'] is None:    # trang chưa tải kịp: đọc lại một lần
@@ -147,7 +147,7 @@ def _pick_product_unit(page, code=None, search_label='Tìm theo tên, SKU hoặc
         page.wait_for_timeout(800)
 
 
-def studio_out(page, log, account='khang', code=None):
+def studio_out(page, log, account='pic_phu', code=None):
     before = counts(page)
     goto(page, '/staff/studio-checkouts/new')
     _pick(page, page.get_by_text('Chọn vị trí studio', exact=True).first, 'Stu 3')
@@ -167,7 +167,7 @@ def studio_out(page, log, account='khang', code=None):
                   f"Trong kho {before['trong_kho']} → {after['trong_kho']}; Đã xuất chưa về {before['o_studio']} → {after['o_studio']}"), before
 
 
-def studio_back(page, log, before_out, account='khang', code=None):
+def studio_back(page, log, before_out, account='pic_phu', code=None):
     """Mang món TEST-AUTO đang ở studio về kho; so với số liệu trước khi mang ra."""
     goto(page, '/staff/mine/studio-checkouts', wait=2500)
     row = page.locator('tbody tr').filter(has_text=code or PRODUCT).first     # có code thì chỉ lấy đúng món đó
@@ -204,7 +204,7 @@ def unit_codes(page, status='Trong kho'):
     return out
 
 
-def loan_create(page, log, account='khang', code=None):
+def loan_create(page, log, account='pic_phu', code=None):
     import datetime
     code = code or unit_code(page)
     goto(page, '/staff/loans/new')
@@ -240,7 +240,7 @@ def _dialog_click(page, name):
     page.wait_for_timeout(2000)
 
 
-def loan_approve(page, log, account='khang'):
+def loan_approve(page, log, account='pic_phu'):
     row = _loan_row(page)
     row.get_by_role('button', name='Duyệt').click()
     _dialog_click(page, 'Duyệt')
@@ -251,7 +251,7 @@ def loan_approve(page, log, account='khang'):
                   'Trạng thái sau khi duyệt: ' + ('đã duyệt' if ok else ' '.join(st.split())[:100]))
 
 
-def loan_handover(page, log, account='khang', code=None):
+def loan_handover(page, log, account='pic_phu', code=None):
     row = _loan_row(page)
     row.get_by_role('button', name='Bàn giao').click()
     page.wait_for_timeout(1200)
@@ -283,7 +283,7 @@ def loan_handover(page, log, account='khang', code=None):
     return res
 
 
-def loan_return(page, log, account='khang'):
+def loan_return(page, log, account='pic_phu'):
     before_stock = counts(page)['trong_kho']
     row = _loan_row(page)
     btn = row.get_by_role('button', name=re.compile('Ghi nhận trả|Nhận trả'))
@@ -310,7 +310,7 @@ def loan_return(page, log, account='khang'):
 
 
 # --------------------------------------------------------------- vận chuyển
-def shipment_create_cancel(page, log, account='khang', code=None):
+def shipment_create_cancel(page, log, account='pic_phu', code=None):
     """Tạo phiếu Trả brand (Tài xế riêng), thử giao khi chưa có ảnh, rồi huỷ phiếu. Trả về 3 Result."""
     res = []
     code = code or unit_code(page)
@@ -370,7 +370,7 @@ def shipment_create_cancel(page, log, account='khang', code=None):
     return res
 
 
-def studio_move(page, log, src='Stu 3', dst='Stu 1', account='khang'):
+def studio_move(page, log, src='Stu 3', dst='Stu 1', account='pic_phu'):
     """Luân chuyển món đang ở studio sang studio khác (sửa vị trí). Món vẫn tính là ngoài kho."""
     before = counts(page)
     goto(page, '/staff/mine/studio-checkouts')
@@ -433,7 +433,7 @@ def unit_history(page, code, start):
     return [e for e in ev if _after(e[2], start)]
 
 
-def history_checks(page, log, code, start, actor='Khang'):
+def history_checks(page, log, code, start, actor=PIC_PHU):
     res = []
     ev = unit_history(page, code, start)
     expect = [('Đưa lên studio', 'Đã đưa lên studio'), ('Mang về từ studio', 'Đã mang về từ studio'),

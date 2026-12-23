@@ -5,7 +5,7 @@
 **Trạng thái:** ngày 18/12/2026 đã chạy 20 bước máy ảo: 15 đạt, 4 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-18.md).
 
 **App thử:** bản 0.0.9-dev, nối vào web thử nghiệm (staging).
-**Người dùng:** Khang, PIC phụ Kho Lucky.
+**Người dùng:** PIC phụ A, PIC phụ Kho Lucky.
 
 ## Vì sao không dùng luôn UAT của web
 
@@ -20,7 +20,7 @@ Có 20 bước máy ảo và 10 bước cần máy Chainway.
 
 ## Các màn đã xem
 
-Ngày 18/12 đã mở các màn chính bằng tài khoản Khang, chỉ xem, chưa lưu gì. App không bị thoát lần nào.
+Ngày 18/12 đã mở các màn chính bằng tài khoản PIC phụ A, chỉ xem, chưa lưu gì. App không bị thoát lần nào.
 
 ![Sáu màn: Gắn thẻ, Tra thẻ, Xuất studio, Khoản mượn, Vận chuyển, Quét vào trang web](anh/cac-man.png)
 
@@ -49,7 +49,7 @@ Phải thấy: app nói rõ các thẻ đang chờ và cần làm gì tiếp, kh
 Phải thấy: món trong kho hiện tên, trạng thái, PIC, shop. Mã lạ báo "Chưa gắn với sản phẩm nào".
 
 **APP-05 [Máy ảo]** Gõ mã của một món thuộc kho khác.
-Phải thấy: Khang không thao tác được trên món đó.
+Phải thấy: PIC phụ A không thao tác được trên món đó.
 
 ### A3. Mang ra studio và mang về
 
@@ -74,7 +74,7 @@ Phải thấy: tồn kho trở lại như trước APP-06.
 **APP-11 [Máy ảo]** Tạo lượt mượn cho người mượn thử, 1 món, hạn trả 3 ngày sau.
 Phải thấy: phiếu "Chờ duyệt".
 
-**APP-12 [Máy ảo]** Khang duyệt rồi bàn giao đúng món đó.
+**APP-12 [Máy ảo]** PIC phụ A duyệt rồi bàn giao đúng món đó.
 Phải thấy: phiếu "Đang mượn", tồn kho giảm 1.
 
 **APP-13 [Máy ảo]** Nhận trả.
@@ -126,8 +126,8 @@ Phải thấy: dưới 1 phút. Đây là mức đề xuất, cần bạn chốt
 **APP-25 [Chainway]** Bấm giờ: quét và nhận về 10 món từ studio.
 Phải thấy: dưới 1 phút. Đây là mức đề xuất, cần bạn chốt.
 
-**APP-26 [Chainway]** Cho Khang dùng lần đầu, không ai chỉ, nhờ mang 3 món ra studio.
-Phải thấy: Khang tự làm được, không phải hỏi. Ghi lại chỗ bị khựng.
+**APP-26 [Chainway]** Cho PIC phụ A dùng lần đầu, không ai chỉ, nhờ mang 3 món ra studio.
+Phải thấy: PIC phụ A tự làm được, không phải hỏi. Ghi lại chỗ bị khựng.
 
 ---
 
@@ -137,7 +137,7 @@ Phải thấy: Khang tự làm được, không phải hỏi. Ghi lại chỗ b�
 Phải thấy: web cũng giảm 2 và hiện đúng 2 món ở Stu 3.
 
 **APP-28 [Máy ảo]** Mở lịch sử của một món vừa mang ra bằng app.
-Phải thấy: ghi đúng người Khang, đúng giờ, đúng vị trí.
+Phải thấy: ghi đúng người PIC phụ A, đúng giờ, đúng vị trí.
 
 **APP-29 [Máy ảo]** Mang 1 món về bằng web, rồi bấm tải lại trên app.
 Phải thấy: app không còn hiện món đó ở studio.
@@ -149,7 +149,7 @@ Phải thấy: app báo món đã ở studio, không ghi hai lần.
 
 ## Chỗ cần bạn cho ý kiến
 
-1. **PIC phụ có nên thấy mục "Vô hiệu hóa thẻ" không?** Mục này ở màn Công cụ, làm hỏng thẻ vĩnh viễn. Khang đang thấy nó. Chưa bấm vào nên chưa biết app có chặn theo quyền không. Bộ UAT này không test mục đó.
+1. **PIC phụ có nên thấy mục "Vô hiệu hóa thẻ" không?** Mục này ở màn Công cụ, làm hỏng thẻ vĩnh viễn. PIC phụ A đang thấy nó. Chưa bấm vào nên chưa biết app có chặn theo quyền không. Bộ UAT này không test mục đó.
 2. **Mức 1 phút cho 10 món** ở APP-24 và APP-25 đã hợp lý chưa?
 3. **Tên app đang có hai kiểu:** biểu tượng ghi "BK HUB", menu và màn đăng nhập ghi "SampleFlow". Nên dùng một tên.
 

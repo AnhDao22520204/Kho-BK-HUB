@@ -71,13 +71,13 @@ VIEC = {
          'Bấm Báo thất lạc, rồi Xác nhận thất lạc.', 'Mở tab Thất lạc: phải thấy "quên ở bàn live".']),
     'UAT-PC-04.3': ('Món thất lạc không ghi mất ở đâu, ai báo',
         'Quản kho thấy món thất lạc ở khung Cần chú ý, nhưng dòng đó không ghi nơi cuối cùng có món và người báo.',
-        'Món mất ở Stu 2, Khang là người báo. Quản kho chỉ thấy chữ "Thất lạc", phải mở món ra, đọc Lịch sử thẻ mới biết.',
+        'Món mất ở Stu 2, PIC phụ là người báo. Quản kho chỉ thấy chữ "Thất lạc", phải mở món ra, đọc Lịch sử thẻ mới biết.',
         'Có nhiều món thất lạc thì phải mở từng món để biết đi tìm ở đâu, hỏi ai.',
-        'Ghi ngay trên dòng, ví dụ: "Thất lạc · lần cuối ở Stu 2 · Khang báo 15/12".',
+        'Ghi ngay trên dòng, ví dụ: "Thất lạc · lần cuối ở Stu 2 · PIC phụ báo 15/12".',
         ['Dùng tài khoản PIC, báo thất lạc 1 món đang ở Stu 2.', 'Đăng nhập Quản kho, vào Tổng quan › Cần chú ý › Đang mượn / thất lạc.',
          'Dòng của món phải có Stu 2 và tên người báo.']),
 }
-TAI_KHOAN = {'ST-13': 'khang', 'ST-06': 'khang', 'UAT-AD-01.3': 'admin'}
+TAI_KHOAN = {'ST-13': 'pic_phu', 'ST-06': 'pic_phu', 'UAT-AD-01.3': 'admin'}
 
 
 def _p(v):

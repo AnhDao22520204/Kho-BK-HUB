@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Lấy giao diện staging cho prototype: đi qua mọi trang của một vai, mở thử tab / menu / hộp thoại, lưu HTML thô.
 
-python tools/prototype/lay.py admin|phung|lucky|khang [đường-dẫn…]
+python tools/prototype/lay.py admin|quan_kho|lucky|pic_phu [đường-dẫn…]
 Chỉ xem: mọi lệnh ghi (POST, PATCH, PUT, DELETE) bị chặn ngay ở trình duyệt. Bản thô nằm ngoài repo (.claude/proto-raw)
 vì còn tên người thật; ghep.py che tên rồi mới đưa vào prototype.
 """
@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 from common import AUTH, BASE
 
 RAW = AUTH.parent / 'proto-raw'
-GOC = {'admin': '/panel', 'phung': '/head', 'lucky': '/staff', 'khang': '/staff'}
+GOC = {'admin': '/panel', 'quan_kho': '/head', 'lucky': '/staff', 'pic_phu': '/staff'}
 ID = re.compile(r'/(?:[0-9a-f]{8}-[0-9a-f-]{27}|[0-9A-F]{24}|[0-9a-f]{24}|\d{6,})(?=/|$|\?)')
 mau = lambda u: ID.sub('/:id', u.split('?')[0].split('#')[0])
 CAM = re.compile(r'đăng xuất|sign out|log ?out|tải lại trang|sắp xếp theo|chọn ngày~|trang (trước|sau)|^button\|(trước|sau)(~|$)|^button\|#(~|$)|xuất excel|tải (file|về)', re.I)

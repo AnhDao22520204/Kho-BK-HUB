@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Tài khoản | admin@sampleflow.local (vai trò Admin) |
-| Trang | https://sampleflow.trysyncore.xyz/panel |
+| Tài khoản | tài khoản Admin (vai trò Admin) |
+| Trang | /panel |
 | Trọng tâm | Cấu hình đúng; đổi cấu hình thì trang của Quản kho, PIC chính, PIC phụ thay đổi theo; danh mục; nhân sự và phân quyền; nhập file; truy vết |
 | Khảo sát | 14/12/2026 (chỉ xem, chưa thao tác) |
 | Tài liệu liên quan | FR-04 → FR-16, FR-35, FR-36, FR-39, FR-40 · BR-03 → BR-11, BR-17, BR-31, BR-32 · ISS-14, ISS-15, ISS-19, ISS-20, ISS-21 |
@@ -17,7 +17,7 @@ Admin có đủ các mục nghiệp vụ (sản phẩm, thẻ RFID, xuất studi
 | Bước | Việc cần làm |
 |---|---|
 | 0.1 | Mở **Cấu hình**, chụp lại giá trị hiện tại để đặt lại sau khi test. Giá trị ngày 14/12/2026: cận date **90** ngày · tồn kho cần xử lý (cam) **90** ngày · cần thanh lý (đỏ) **270** ngày · mượn qua link tối đa **5** mẫu cùng lúc, **30** ngày |
-| 0.2 | Mở thêm một cửa sổ ẩn danh (hoặc trình duyệt khác) để đăng nhập tài khoản Lucky / Khang, kiểm tra cấu hình đổi xong có áp dụng cho các vai khác không |
+| 0.2 | Mở thêm một cửa sổ ẩn danh (hoặc trình duyệt khác) để đăng nhập tài khoản Lucky / PIC phụ A, kiểm tra cấu hình đổi xong có áp dụng cho các vai khác không |
 | 0.3 | Ghi nhận dữ liệu mẫu đang có: món **Lotion Cân Bằng Ẩm Snowy Region 160ml** (Kho Mit) hạn dùng 31/12/2026, còn khoảng 17 ngày; hiện **chưa có món nào** nằm kho từ 90 ngày |
 
 ## 1. Đăng nhập và tài khoản
@@ -32,11 +32,11 @@ Admin có đủ các mục nghiệp vụ (sản phẩm, thẻ RFID, xuất studi
 
 ## 2. Nhân sự và vai trò
 
-Hiện có 9 tài khoản. Vai trò: phung = **Quản kho**, lucky / min / mit = **PIC chính**, khang = **PIC phụ**. Hệ thống không có vai trò "Nhân viên" riêng.
+Hiện có 9 tài khoản. Vai trò: Quản kho = **Quản kho**, lucky / min / mit = **PIC chính**, PIC phụ = **PIC phụ**. Hệ thống không có vai trò "Nhân viên" riêng.
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
-| AD-06 | Đúng | Mời thành viên mới với email `test.xxx@sampleflow.local`, vai trò PIC phụ | Tài khoản xuất hiện trong danh sách; người được mời nhận link để tự đặt mật khẩu | |
+| AD-06 | Đúng | Mời thành viên mới với email `test.xxx@example.com`, vai trò PIC phụ | Tài khoản xuất hiện trong danh sách; người được mời nhận link để tự đặt mật khẩu | |
 | AD-07 | Chặn | Mời lại đúng email đã có tài khoản | Bị chặn, báo email đã tồn tại | |
 | AD-08 | Chặn | Mời với email sai định dạng hoặc để trống | Bị chặn ngay ở form | |
 | AD-09 | Quyền | Đổi vai trò tài khoản test từ PIC phụ sang PIC chính, rồi đăng nhập tài khoản đó | Menu và phạm vi dữ liệu đổi theo vai trò mới, không cần tạo lại tài khoản | |
@@ -55,7 +55,7 @@ Hiện có 9 tài khoản. Vai trò: phung = **Quản kho**, lucky / min / mit =
 | AD-15 | Đúng | Với mốc 90 ngày, mở Tổng quan → Cần chú ý → **Sắp hết hạn** | Món Lotion Snowy Region (còn ~17 ngày) có trong danh sách; thẻ số liệu "Sắp hết hạn ≤ 90 ngày" đếm đúng | |
 | AD-16 | Biên | Đổi mốc cận date xuống **10** ngày, lưu | Món Lotion biến mất khỏi danh sách và khỏi thẻ số liệu | |
 | AD-17 | Biên | Đổi mốc cận date đúng bằng số ngày còn lại của món Lotion (ví dụ 17) | Ghi nhận món có được tính là cận date hay không (đúng mốc tính "còn dưới" hay "còn từ … trở xuống"), đối chiếu với BR-17 | |
-| AD-18 | Số liệu | Đăng nhập Lucky và Khang (Kho Lucky) | Không thấy món Lotion vì món thuộc Kho Mit; đăng nhập Phụng thì thấy | |
+| AD-18 | Số liệu | Đăng nhập Lucky và PIC phụ A (Kho Lucky) | Không thấy món Lotion vì món thuộc Kho Mit; đăng nhập Quản kho A thì thấy | |
 | AD-19 | Chặn | Nhập mốc âm, bằng 0, có chữ, để trống, rồi bấm Lưu | Bị chặn, báo lỗi rõ; giá trị cũ giữ nguyên | |
 | AD-20 | Đúng | Tạo một đơn vị `TEST` có hạn dùng **đã qua** (hôm qua) | Đơn vị được tính vào cảnh báo dù mốc cận date là bao nhiêu (trang Cấu hình ghi "đơn vị đã quá date luôn được tính") | |
 | AD-21 | Đúng | Tạo một đơn vị `TEST` có ngày mở bao bì và thời hạn sau mở (PAO) | Hạn sau mở được tự tính; lọc "Chỉ sản phẩm đã mở bao bì" ra đúng đơn vị này | |
@@ -73,7 +73,7 @@ Dữ liệu hiện tại chưa có món nào nằm kho đủ 90 ngày, nên ph�
 | AD-24 | Biên | Tạm đổi mốc cam = **30**, đỏ = **50**, lưu | Các món nhập trước đây 30 ngày hiện màu **cam** (cần xử lý), trước đây 50 ngày hiện màu **đỏ** (cần thanh lý) | |
 | AD-25 | Chặn | Đặt mốc đỏ **nhỏ hơn** mốc cam (ví dụ cam 90, đỏ 30) | Bị chặn, vì mốc thanh lý phải lớn hơn mốc cần xử lý | |
 | AD-26 | Biên | Một món được mang ra studio rồi mang về | Ghi nhận "nằm trên kệ từ" tính lại từ lúc mang về hay vẫn tính từ ngày nhập đầu tiên; đối chiếu với BR-17 và hỏi lại người chốt nếu chưa rõ | |
-| AD-27 | Số liệu | Đăng nhập Lucky và Khang | Chỉ thấy các món của Kho Lucky trong danh sách lưu kho lâu | |
+| AD-27 | Số liệu | Đăng nhập Lucky và PIC phụ A | Chỉ thấy các món của Kho Lucky trong danh sách lưu kho lâu | |
 | AD-28 | Đúng | Dùng bộ lọc "Không di chuyển … ngày" và "Lên kệ từ ngày … đến ngày" | Danh sách lọc đúng theo điều kiện | |
 | AD-29 | Chặn | Tìm ô cấu hình cho mốc **1 năm** (recap 04/12: từ 1 năm tiếp tục cảnh báo cần thanh lý) | Ngày 14/12/2026 trang Cấu hình chỉ có 2 mốc (cam, đỏ). Nếu vẫn chưa có thì ghi **Không đạt** | |
 
@@ -159,7 +159,7 @@ Nhập theo thứ tự: **Người dùng → Vị trí → Thương hiệu → S
 | AD-74 | Đúng | **Phiên live:** lên lịch một phiên `TEST`, loại Hằng ngày / Mega | Phiên hiện trong danh sách với nền tảng, bàn live, host, giờ bắt đầu | |
 | AD-75 | Chặn | Lên lịch phiên với giờ kết thúc trước giờ bắt đầu, hoặc thiếu nền tảng | Bị chặn | |
 | AD-76 | Đúng | **Lượt quét máy cầm tay:** quét thử bằng máy Chainway, bấm Dừng | Lượt quét được ghi lại với người quét, số thẻ, số khớp / không xác định | |
-| AD-77 | Đúng | **Thẻ RFID → Đang chờ từ máy quét:** có thẻ chưa gắn sản phẩm (ví dụ thẻ do Khang quét từ 10 ngày trước) | Bấm Đăng ký thì mở form gắn thẻ cho thẻ đó; bấm Không đăng ký thì thẻ rời khỏi danh sách chờ | |
+| AD-77 | Đúng | **Thẻ RFID → Đang chờ từ máy quét:** có thẻ chưa gắn sản phẩm (ví dụ thẻ do PIC phụ A quét từ 10 ngày trước) | Bấm Đăng ký thì mở form gắn thẻ cho thẻ đó; bấm Không đăng ký thì thẻ rời khỏi danh sách chờ | |
 
 ## 7. Truy vết và số liệu tổng
 
@@ -178,7 +178,7 @@ Nhập theo thứ tự: **Người dùng → Vị trí → Thương hiệu → S
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả (14/12/2026, tự động) |
 |---|---|---|---|---|
 | DM-01 | Đúng | Thêm Mục đích sử dụng "TEST-AUTO Mục đích kiểm thử" | Có trong danh sách | **Đạt** |
-| DM-02 | Đúng | Khang mở form nhập hàng | Thấy mục mới ngay | **Đạt** |
+| DM-02 | Đúng | PIC phụ A mở form nhập hàng | Thấy mục mới ngay | **Đạt** |
 | DM-03 | Chặn | Thêm trùng tên "Event" | Bị chặn, báo rõ | **Đạt**, nhưng thông báo lẫn tiếng Anh và mã lỗi: "(A label named Event already exists) SAMPLE_LABEL_NAME_TAKEN" (G21) |
 | DM-04 | Đúng | Sửa tên mục vừa thêm | Đổi tên | **Đạt** |
 | DM-05 | Đúng | Xoá mục vừa thêm | Không còn trong danh sách | **Đạt** (đã dọn sạch) |

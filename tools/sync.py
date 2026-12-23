@@ -20,7 +20,7 @@ PROTO = HUB / 'prototype'                                           # nơi lưu 
 SRC = Path(os.environ.get('KHOBK_SRC', r'D:/Downloads/DLH/Kho BK'))  # thư mục đang sửa prototype
 HD_SRC = SRC / 'Huong-dan-su-dung'                                  # bản PDF để gửi Zalo / in, đặt cạnh prototype
 PDF_BAI = {'so-tay-flow.md'}                                        # chỉ cuốn theo flow có PDF (bỏ PDF từng tab ngày 22/12/2026)
-TRAILER = 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+TRAILER = 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
 # Menu trái bản desktop phải có đủ các mục này (trang nào có mục Tồn kho thì là menu desktop)
 MENU_CORE = ['brand.html', 'san-pham-chi-tiet.html', 'the-rfid-chi-tiet.html',
              'ton-kho.html', 'van-chuyen.html', 'xuat-studio.html']

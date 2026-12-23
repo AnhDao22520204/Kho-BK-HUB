@@ -17,11 +17,11 @@ Thao tác:
   shot:TÊN             chụp màn hình vào scratchpad
 Thao tác GHI DỮ LIỆU (bấm Lưu, Tạo...) chỉ được dùng khi đã định ghi.
 """
-import sys
+import sys, tempfile
 from playwright.sync_api import sync_playwright
 from common import AUTH, goto, main_text
 
-SHOT = 'C:/Users/DELL/AppData/Local/Temp/claude/s/108657929550/scratchpad/'
+SHOT = tempfile.gettempdir() + '/'
 
 
 def run(page, step):

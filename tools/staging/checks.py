@@ -9,12 +9,12 @@ from common import goto, main_text, num_after, Result
 # ------------------------------------------------------------------ 1. quyền vào trang
 # (mã TC, tài khoản, đường dẫn, mong đợi, nội dung). mong đợi: 'chan' = phải bị chuyển đi nơi khác
 ACCESS = [
-    ('PP-02', 'khang', ['/head'], 'chan', 'PIC phụ không vào được trang Quản kho'),
-    ('PP-03', 'khang', ['/panel/config', '/panel/team', '/panel/import'], 'chan', 'PIC phụ không vào được Cấu hình, Nhân sự, Nhập file'),
-    ('PP-07', 'khang', ['/staff/samples/new'], 'chan', 'PIC phụ không tạo được sản phẩm'),
+    ('PP-02', 'pic_phu', ['/head'], 'chan', 'PIC phụ không vào được trang Quản kho'),
+    ('PP-03', 'pic_phu', ['/panel/config', '/panel/team', '/panel/import'], 'chan', 'PIC phụ không vào được Cấu hình, Nhân sự, Nhập file'),
+    ('PP-07', 'pic_phu', ['/staff/samples/new'], 'chan', 'PIC phụ không tạo được sản phẩm'),
     ('PC-05', 'lucky', ['/panel/config', '/panel/team'], 'chan', 'PIC chính không vào được Cấu hình, Nhân sự'),
     ('PC-06', 'lucky', ['/head'], 'chan', 'PIC chính không vào giao diện Quản kho (chờ người chốt xác nhận)'),
-    ('QK-03', 'phung', ['/panel/config', '/panel/team', '/panel/import', '/panel/samples/exit-reasons'], 'chan',
+    ('QK-03', 'quan_kho', ['/panel/config', '/panel/team', '/panel/import', '/panel/samples/exit-reasons'], 'chan',
      'Quản kho không vào được Cấu hình, Nhân sự, Nhập file, Lý do xuất kho'),
 ]
 
@@ -32,7 +32,7 @@ def access(page, account):
         ok = not leaked
         out.append(Result(tc, account, 'Quyền', title, ok,
                           'Bị chặn đúng ở: ' + ', '.join(paths) if ok else 'Vẫn vào được: ' + ', '.join(leaked)))
-    if account == 'khang':                     # chốt 15/12/2026: menu không có mục Nhân viên là đạt; gõ thẳng link chỉ ghi nhận
+    if account == 'pic_phu':                     # chốt 15/12/2026: menu không có mục Nhân viên là đạt; gõ thẳng link chỉ ghi nhận
         goto(page, '/staff', wait=1500)
         menu = page.locator('a[href="/staff/mine/staff"]').count()
         opens = goto(page, '/staff/mine/staff', wait=1200) == '/staff/mine/staff'
@@ -46,10 +46,10 @@ OTHER = re.compile(r'\b(MIN|MIT|Kho Min|Kho Mit)\b')
 
 
 def scope(page, account):
-    if account not in ('lucky', 'khang'):
+    if account not in ('lucky', 'pic_phu'):
         return []
     out = []
-    tc = {'lucky': 'PC-04', 'khang': 'PP-04'}[account]
+    tc = {'lucky': 'PC-04', 'pic_phu': 'PP-04'}[account]
     final = goto(page, '/panel/samples', wait=2000)
     rows = page.locator('tbody tr')
     n = rows.count()
@@ -59,7 +59,7 @@ def scope(page, account):
                       f'Thấy {n} dòng, trong đó {len(leak)} dòng thuộc kho khác' if not ok else
                       ('Bị chặn' if final != '/panel/samples' else f'{n} dòng, đều thuộc Kho Lucky')))
     stock = '/staff/stock' if account == 'lucky' else '/panel/stock'
-    tc2 = {'lucky': 'PC-02', 'khang': 'PP-05'}[account]
+    tc2 = {'lucky': 'PC-02', 'pic_phu': 'PP-05'}[account]
     final = goto(page, stock)
     t = main_text(page)
     ok = final != stock or not re.search(r'Kho Min|Kho Mit', t)
@@ -95,9 +95,9 @@ def reconcile(t):
 
 def numbers(page, account):
     out = []
-    if account in ('phung', 'admin'):
-        home = {'phung': '/head', 'admin': '/panel'}[account]
-        pre = {'phung': 'QK', 'admin': 'AD'}[account]
+    if account in ('quan_kho', 'admin'):
+        home = {'quan_kho': '/head', 'admin': '/panel'}[account]
+        pre = {'quan_kho': 'QK', 'admin': 'AD'}[account]
         goto(page, home, wait=2500)
         d = main_text(page)
         goto(page, home + '/stock', wait=2500)
@@ -115,7 +115,7 @@ def numbers(page, account):
                         'Tồn kho › ô Đã xuất, chưa về › "… ở studio"', studio_stock))
         ok, note = reconcile(s)
         out.append(Result('QK-38' if pre == 'QK' else 'AD-82', account, 'Số liệu', 'Đối soát tồn cộng trừ ra đúng Tồn cuối', ok, note))
-    if account in ('lucky', 'khang'):
+    if account in ('lucky', 'pic_phu'):
         goto(page, '/staff', wait=2500)
         d = main_text(page)
         goto(page, '/staff/mine/units')

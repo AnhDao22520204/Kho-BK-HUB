@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from playwright.sync_api import sync_playwright
-from common import AUTH, BASE, TAG, WriteLog, goto, main_text, num_after
+from common import RIENG, PIC_PHU, QUAN_KHO, che, AUTH, BASE, TAG, WriteLog, goto, main_text, num_after
 import catalog, exit_flow, flows, more_flows, studio_tour as st, warnings_flow as wf
 
 OUT = Path(__file__).parent / 'uat_ket_qua.json'
@@ -37,16 +37,16 @@ def toast(p):
 
 
 def in_stock(n=1):
-    c = flows.unit_codes(P['khang'])
+    c = flows.unit_codes(P['pic_phu'])
     if len(c) < n:
         raise RuntimeError(f'cần {n} món TEST-AUTO trong kho, có {len(c)}')
     return c
 
 
 def new_unit():
-    old = set(flows.unit_codes(P['khang'], status=None))
-    flows.import_untagged(P['khang'], LOG)
-    return next(c for c in flows.unit_codes(P['khang']) if c not in old)
+    old = set(flows.unit_codes(P['pic_phu'], status=None))
+    flows.import_untagged(P['pic_phu'], LOG)
+    return next(c for c in flows.unit_codes(P['pic_phu']) if c not in old)
 
 
 def to_studio(acc, code, studio):
@@ -95,7 +95,7 @@ def studio():
     cur = name2 if renamed else name
     LOG.add('admin', 'Đổi tên vị trí studio', f'{name} → {cur}', 'Xoá ở bước cuối')
     code = in_stock()[0]
-    err = to_studio('khang', code, cur)
+    err = to_studio('pic_phu', code, cur)
     cnt = msg = ''
     blocked = None
     if not err:
@@ -109,7 +109,7 @@ def studio():
             b.last.click(); a.wait_for_timeout(1800)
         msg = toast(a) or (one(dlg(a).inner_text()) if a.locator('[role=dialog],[role=alertdialog]').count() else '') or text
         blocked = bool(catalog._has(a, '/panel/studios', cur))
-        st.back(P['khang'], LOG, code)
+        st.back(P['pic_phu'], LOG, code)
     gone = catalog._delete(a, '/panel/studios', cur); why = toast(a)
     LOG.add('admin', 'Xoá vị trí studio', cur, '(đây là bước hoàn tác)' if gone else 'CHƯA xoá được vì đã có lịch sử, còn trong danh sách')
     R('AD-01.3', (renamed and blocked and gone) if not err else None,
@@ -123,17 +123,17 @@ def people():
     got = {}
     for r in a.locator('main tr').all():
         t = r.inner_text()
-        for n in ('Phung', 'LUCKY', 'Khang'):
+        for n in (QUAN_KHO, 'LUCKY', PIC_PHU):
             if re.search(rf'(^|\n|\t)\s*{n}\b', t):
                 s = r.locator('select')
                 got[n] = s.first.evaluate('e=>e.selectedOptions[0].text') if s.count() else one(t, 80)
-    want = {'Phung': 'Quản kho', 'LUCKY': 'PIC chính', 'Khang': 'PIC phụ'}
+    want = {QUAN_KHO: 'Quản kho', 'LUCKY': 'PIC chính', PIC_PHU: 'PIC phụ'}
     R('AD-02.1', all(want[k] in got.get(k, '') for k in want), '; '.join(f'{k}: {v}' for k, v in got.items()))
 
 
 def lists():
     """AD-03 bước 1 → 3, PC-02 bước 5."""
-    a, k = P['admin'], P['khang']
+    a, k = P['admin'], P['pic_phu']
     miss = []
     for path, need in (('/panel/samples/labels', ['Event', 'Trả brand', 'SBE', 'Daily']), ('/panel/samples/conditions', ['Còn nguyên', 'Đã mở seal', 'Đã dùng thử', 'Móp / xước vỏ hộp', 'Thiếu phụ kiện', 'Hư hỏng']),
                        ('/panel/samples/exit-reasons', ['Trả brand', 'Tặng / tiêu hao', 'Thanh lý', 'Chuyển kho'])):
@@ -168,7 +168,7 @@ def lists():
     c1 = flows.counts(k)
     ok = c1['trong_kho'] == c0['trong_kho']
     if not ok:
-        LOG.add('khang', 'Nhập hàng không thẻ', '1 món TEST-AUTO (form không chặn thiếu ghi chú)', 'Giữ lại')
+        LOG.add('pic_phu', 'Nhập hàng không thẻ', '1 món TEST-AUTO (form không chặn thiếu ghi chú)', 'Giữ lại')
     R('AD-03.2', ok, f'Thử bằng mục "{cond}" bật Bắt buộc ghi chú: thiếu ghi chú thì ' + (f'không lưu được, báo: {said or "không thấy câu báo"}' if ok else 'VẪN lưu được'))
     R('PC-02.5', ok, 'Như UAT-AD-03 bước 2: tình trạng bật Bắt buộc ghi chú mà để trống thì ' + ('không lưu' if ok else 'vẫn lưu'))
     goto(a, url, wait=2000)
@@ -219,7 +219,7 @@ def _unit_label(a, code, label):
 
 def thresholds():
     """AD-04 bước 1, 2: mốc 90 / 90 / 270; tạm hạ 30 / 50 rồi trả lại ngay."""
-    a, f = P['admin'], P['phung']
+    a, f = P['admin'], P['quan_kho']
     names = ('Cận date', 'Tồn kho', 'Cần thanh lý')
     box = lambda n: a.locator('main').get_by_label(re.compile('^' + n)).first
 
@@ -270,7 +270,7 @@ def thresholds():
 # ------------------------------------------------------------------ PIC
 def lost():
     """PC-04 bước 1 → 4, PC-03 bước 7: báo thất lạc khi món đang ở Stu 2."""
-    l, f, a = P['lucky'], P['phung'], P['admin']
+    l, f, a = P['lucky'], P['quan_kho'], P['admin']
     code = in_stock()[0]
     err = to_studio('lucky', code, 'Stu 2')
     R('PC-04.1', not err, err or f'Món …{code[-6:]} ở Stu 2')
@@ -357,17 +357,17 @@ def _return(acc='lucky', photo=False):
 
 def loan():
     """PC-05 bước 1, 4 → 6; PC-06 bước 4; PP-03 bước 4; PP-04 bước 3."""
-    l, k, a = P['lucky'], P['khang'], P['admin']
+    l, k, a = P['lucky'], P['pic_phu'], P['admin']
     code = in_stock()[0]
     err = _request(code)
     if err:
         return R('PC-05.1', False, err)
-    e1 = to_studio('khang', code, 'Stu 1')
+    e1 = to_studio('pic_phu', code, 'Stu 1')
     if not e1:
         st.back(k, LOG, code)
     r = flows.loan_approve(l, LOG, 'lucky')
     s1, _ = exit_flow.unit_state(a, code)
-    e2 = to_studio('khang', code, 'Stu 1')
+    e2 = to_studio('pic_phu', code, 'Stu 1')
     if not e2:
         st.back(k, LOG, code)
     R('PC-05.1', True if e1 else (None if e2 else False), ('' if e1 else 'Hệ thống chỉ giữ chỗ món sau khi duyệt; tài liệu UAT ghi giữ từ lúc gửi yêu cầu. Cần chốt. ') + f'Phiếu Chờ duyệt. Chưa duyệt: mang món ra studio thì {"bị chặn, " + e1 if e1 else "VẪN mang ra được (món chưa được giữ chỗ)"}. Sau khi duyệt: trạng thái "{s1}", mang ra thì {"bị chặn, " + e2 if e2 else "VẪN mang ra được"}')
@@ -418,7 +418,7 @@ def loan():
       f'Trong kho {c0["trong_kho"]} → {c1["trong_kho"]}; trang ký: {signed or "không ký được"}; hồ sơ phiếu: ' + ('có chữ ký' if has_sig else 'KHÔNG thấy chữ ký'))
     R('PP-04.3', bool(signed) and 'đang mượn' in row.lower(), f'Ô Chọn đơn vị {"đã chọn sẵn" if pre else "phải tự chọn"}; chỉ có món cùng sản phẩm (đúng thiết kế, PC-36*); người mượn ký qua link: {"được" if signed else "không được"}')
     # món đang mượn: không cho vào phiếu vận chuyển, không cho ra studio
-    e3 = to_studio('khang', code, 'Stu 1')
+    e3 = to_studio('pic_phu', code, 'Stu 1')
     goto(k, '/staff/shipments/new'); b = k.get_by_placeholder('Quét hoặc gõ EPC…'); b.fill(code); b.press('Enter'); k.wait_for_timeout(1800)
     t = main_text(k); blk = 'không ở trên kệ' in t or bool(k.get_by_role('button', name='Tạo phiếu vận chuyển').first.is_disabled())
     ship_note = next((x for x in t.split('\n') if 'kệ' in x or 'mượn' in x), '')
@@ -483,7 +483,7 @@ def _record():
     return t
 
 
-def _shipment(code, acc='khang', why='sẽ huỷ ngay'):
+def _shipment(code, acc='pic_phu', why='sẽ huỷ ngay'):
     p = P[acc]
     goto(p, '/staff/shipments/new'); b = p.get_by_placeholder('Quét hoặc gõ EPC…'); b.fill(code); b.press('Enter'); p.wait_for_timeout(1800)
     p.get_by_role('button', name='Tạo phiếu vận chuyển').first.click(); p.wait_for_timeout(1200)
@@ -498,7 +498,7 @@ def _shipment(code, acc='khang', why='sẽ huỷ ngay'):
     return px, p.url
 
 
-def _cancel(px, acc='khang'):
+def _cancel(px, acc='pic_phu'):
     p = P[acc]; p.goto(px[1], wait_until='domcontentloaded'); p.wait_for_timeout(3000)
     p.locator('main').get_by_role('button', name=re.compile('^(Huỷ|Hủy) phiếu')).first.click(); p.wait_for_timeout(900)
     dlg(p).get_by_role('button', name=re.compile('^(Huỷ|Hủy) phiếu|^Xác nhận')).last.click(); p.wait_for_timeout(2500)
@@ -521,9 +521,9 @@ def nosign():
 
 def brand():
     """PC-03 bước 11 → 14, PP-03 bước 6: trả brand thẳng từ Stu 3, giao thật trên món nhập riêng."""
-    k, a = P['khang'], P['admin']
+    k, a = P['pic_phu'], P['admin']
     code = new_unit()
-    err = to_studio('khang', code, 'Stu 3')
+    err = to_studio('pic_phu', code, 'Stu 3')
     if err:
         return R('PC-03.13', None, err)
     c0 = flows.counts(k)
@@ -538,7 +538,7 @@ def brand():
     for n in ('Giao cho vận chuyển', 'Đang giao', 'Đã giao'):
         b = k.locator('main').get_by_role('button', name=re.compile(n)).first
         b.click(); exit_flow._confirm(k); k.wait_for_timeout(2500)
-        LOG.add('khang', f'Phiếu {px[0]}: {n}', f'Món {code[-6:]}', 'KHÔNG hoàn tác, món nhập riêng để thử')
+        LOG.add('pic_phu', f'Phiếu {px[0]}: {n}', f'Món {code[-6:]}', 'KHÔNG hoàn tác, món nhập riêng để thử')
     s2, e2 = exit_flow.unit_state(a, code)
     R('PC-03.13', 'rời kho' in s2.lower() and not fake and any('Stu 3' in x and 'trả' in x.lower() for x in e2),
       f'Giao xong: "{s2}"; lịch sử: {" | ".join(e2)}' + ('. Đúng ra phải thấy món đi từ Stu 3, không phải từ kho' if fake else ''))
@@ -550,14 +550,14 @@ def _tracking(p, px):
     b.click(); p.wait_for_timeout(1000)
     d = dlg(p); d.get_by_label(re.compile('Mã vận đơn')).first.fill(f'{TAG}-VD-{px}')
     d.get_by_role('button', name='Lưu').last.click(); p.wait_for_timeout(2000)
-    LOG.add('khang', 'Sửa phiếu vận chuyển', f'{px}: mã vận đơn', '—')
+    LOG.add('pic_phu', 'Sửa phiếu vận chuyển', f'{px}: mã vận đơn', '—')
 
 
 def overdue():
     """PC-03 bước 9, QK-02 bước 4: món ở Stu 2 qua hạn mang về."""
-    k, f = P['khang'], P['phung']
+    k, f = P['pic_phu'], P['quan_kho']
     code = in_stock()[0]
-    err = to_studio('khang', code, 'Stu 2')
+    err = to_studio('pic_phu', code, 'Stu 2')
     if err:
         return R('PC-03.9', None, err)
     tried = []
@@ -576,14 +576,14 @@ def overdue():
     R('PC-03.9', bool(on and t), ('Đặt hạn mang về là hôm nay hoặc ngày đã qua: hệ thống báo "Đã lưu" nhưng không lưu, hạn giữ như cũ. Đặt ngày mai thì lưu được. Vì vậy chưa tạo được món quá hạn. ' if not on else '') + '; '.join(tried))
     goto(f, '/head/studio-checkouts', wait=2200); f.locator('main button', has_text='Quá hạn').first.click(); f.wait_for_timeout(1800)
     q = f.locator('tbody tr').filter(has_text=code); t2 = one(q.first.inner_text(), 220) if q.count() else ''
-    R('QK-02.4', bool(t2) and 'Khang' in t2 and 'Stu 2' in t2 if on else None, f'Quản kho mở tab Quá hạn: {t2}' if on else 'Chưa thử được vì không đặt được hạn đã qua (xem UAT-PC-03 bước 9). Đặt hạn ngày mai rồi xem lại vào hôm sau')
+    R('QK-02.4', bool(t2) and PIC_PHU in t2 and 'Stu 2' in t2 if on else None, f'Quản kho mở tab Quá hạn: {t2}' if on else 'Chưa thử được vì không đặt được hạn đã qua (xem UAT-PC-03 bước 9). Đặt hạn ngày mai rồi xem lại vào hôm sau')
     st.back(k, LOG, code)
 
 
 # ------------------------------------------------------------------ Mượn qua link, truy vết, quyền
 def link():
     """AD-04 bước 3, QK-03 bước 1: mở link mượn của người mượn TEST-AUTO như một KOC thật."""
-    a, f = P['admin'], P['phung']
+    a, f = P['admin'], P['quan_kho']
     goto(a, '/panel/borrowers', wait=2500)
     a.locator('main').get_by_text(flows.BORROWER, exact=True).first.click(); a.wait_for_timeout(2500)
     prof = a.url
@@ -675,7 +675,7 @@ def link():
 
 def _reject():
     """Quản kho từ chối mọi yêu cầu TEST-AUTO gửi qua link còn chờ duyệt."""
-    f = P['phung']
+    f = P['quan_kho']
     for _ in range(4):
         goto(f, '/head/loans', wait=2500)
         row = f.locator('tr').filter(has_text=f'{TAG}: thử mượn qua link').filter(has_text=re.compile('chờ duyệt', re.I))
@@ -687,7 +687,7 @@ def _reject():
         if d.locator('textarea, input[type=text]').count():
             d.locator('textarea, input[type=text]').first.fill(f'{TAG}: kết thúc lượt thử')
         d.get_by_role('button', name=re.compile('^Từ chối')).last.click(); f.wait_for_timeout(2500)
-        LOG.add('phung', 'Từ chối yêu cầu mượn', 'Phiếu gửi qua link của ' + flows.BORROWER, '(đây là bước hoàn tác)')
+        LOG.add('quan_kho', 'Từ chối yêu cầu mượn', 'Phiếu gửi qua link của ' + flows.BORROWER, '(đây là bước hoàn tác)')
 
 
 def files():
@@ -760,13 +760,13 @@ def canon():
 
 def trace():
     """AD-06, QK-05, QK-06 bước 3, PC-08 bước 3: lần theo một món đã đi lại nhiều."""
-    a, f, l = P['admin'], P['phung'], P['lucky']
+    a, f, l = P['admin'], P['quan_kho'], P['lucky']
     goto(a, '/panel/scans'); n = a.locator('tbody tr').count()
     last = one(a.locator('tbody tr').first.inner_text(), 90) if n else ''
     R('AD-06.1', None, f'Trang mở được, có {n} lượt quét cũ, mới nhất: {last}. Chưa có lượt quét của buổi nghiệm thu vì bước đó cần máy cầm tay')
     goto(a, '/panel/live-sessions'); t1 = 'Phiên live' in main_text(a); goto(a, '/panel/tags/waiting'); t2 = main_text(a)
     R('AD-06.2', None, f'Trang Phiên live {"mở được" if t1 else "KHÔNG mở được"}; Thẻ RFID ghi: {"không có thẻ nào đang chờ" if "Không có thẻ nào đang chờ" in t2 else one(t2, 120)}. Cần máy quét gửi thẻ thật mới thử được')
-    code = flows.unit_codes(P['khang'], status=None)[-1]
+    code = flows.unit_codes(P['pic_phu'], status=None)[-1]
     goto(f, '/head/search', wait=2000)
     b = f.locator('main textarea, main input').first; b.fill(code); b.press('Enter'); f.wait_for_timeout(2500)
     t = main_text(f); s = re.search('Trong kho|Tại studio|Đã rời kho|Đang cho mượn|Chờ xuất kho|Thất lạc|Đã tiêu hủy', t)
@@ -774,7 +774,7 @@ def trace():
     t = main_text(f)
     R('QK-05.1', bool(s) and 'Kho Lucky' in t, f'Tra món …{code[-6:]}: trạng thái "{s.group(0) if s else "?"}", {"có" if "Kho Lucky" in t else "KHÔNG có"} nơi cất')
     i = t.upper().find('LỊCH SỬ THẺ'); sec = t[i:i + 2500]
-    rows = re.findall(r'Đã [^\n]{5,90}', sec); who = re.findall(r'\b(Khang|LUCKY|Phung|Admin)\b', sec); when = re.findall(r'\d+ thg \d+|\d+ (?:phút|giờ|ngày) trước', sec)
+    rows = re.findall(r'Đã [^\n]{5,90}', sec); who = re.findall(rf'\b({PIC_PHU}|LUCKY|{QUAN_KHO}|Admin)\b', sec); when = re.findall(r'\d+ thg \d+|\d+ (?:phút|giờ|ngày) trước', sec)
     R('QK-05.2', bool(rows and who and when), f'Lịch sử thẻ mới nhất: {one(sec[11:], 200)}')
     pg = re.search(r'Trang \d+/(\d+)', sec) or re.search(r'(\d+) sự kiện', sec)
     R('QK-06.3', None, f'Đọc được từng dòng, nhưng món đi lại nhiều thì phải lật trang ({pg.group(0) if pg else "không thấy số trang"}) và không có ô lọc (G10)')
@@ -795,15 +795,15 @@ def trace():
 
 def rights():
     """PC-01 bước 3, PC-09 bước 2, PP-05 bước 5 và 7, PP-06 bước 1."""
-    a, l, k = P['admin'], P['lucky'], P['khang']
-    l.goto(BASE + '/staff/samples/07cbb33f-1949-4ef8-8a59-f3fd3a26d84f'); l.wait_for_timeout(3500); t = main_text(l)
+    a, l, k = P['admin'], P['lucky'], P['pic_phu']
+    l.goto(BASE + '/staff/samples/' + RIENG['mau_san_pham'] + ''); l.wait_for_timeout(3500); t = main_text(l)
     edit = [x for x in l.locator('main button, main a').all_inner_texts() if re.match('Sửa|Xoá|Xóa', x.strip())]
     sees = 'Snowy Region' in t
     R('PC-01.3', True if not sees else None, 'Bị chặn' if not sees else f'Vẫn xem được trang sản phẩm Kho Mit, {"có nút " + ", ".join(edit) if edit else "không có nút sửa, xoá"}. Tài liệu UAT ghi phải bị chặn; cần chốt chỉ xem có được không')
     goto(a, '/panel/shops', wait=2500); a.locator('main').get_by_role('button', name='Sửa').first.click(); a.wait_for_timeout(1200)
     d = dlg(a); d.locator('button').filter(has_text=re.compile(r'^\s*(MIN|MIT|LUCKY)\s*$')).first.click(force=True); a.wait_for_timeout(900)
     opts = [re.sub(r'\S+@\S+', '', one(x, 40)).strip() for x in a.locator('[role=option]').all_inner_texts()]; a.keyboard.press('Escape'); a.keyboard.press('Escape')
-    goto(l, '/staff/mine/staff'); l.get_by_role('button', name='Thao tác cho Khang').click(); l.wait_for_timeout(600)
+    goto(l, '/staff/mine/staff'); l.get_by_role('button', name=f'Thao tác cho {PIC_PHU}').click(); l.wait_for_timeout(600)
     menu = [x.strip() for x in l.locator('[role=menuitem]').all_inner_texts()]; l.keyboard.press('Escape')
     can = any('shop' in x.lower() for x in menu)
     R('PC-09.2', True, 'Không cần gán từng shop: PIC chính và PIC phụ quản lý chung mọi shop của PIC chính (chốt 16/12/2026)')
@@ -815,24 +815,24 @@ def rights():
     R('PP-05.5', None if on else True, 'Chọn 2 phiếu thì nút Xoá ' + ('SÁNG, PIC phụ bấm được (không bấm thử). Tài liệu UAT ghi không có nút Xoá; cần chốt PIC phụ có được xoá phiếu không (PP-19)' if on else 'không bấm được'))
     goto(k, '/panel/scans'); out = '/panel/scans' not in k.url
     R('PP-05.7', True if out else None, 'Bị đưa về trang của mình, không xem được lượt quét' if out else 'Vẫn mở được; cần chốt PIC phụ có được xem không')
-    goto(k, '/staff/stock', wait=2500); k.get_by_placeholder(re.compile('Tìm sản phẩm, mã thẻ')).fill('Khang'); k.wait_for_timeout(2500)
+    goto(k, '/staff/stock', wait=2500); k.get_by_placeholder(re.compile('Tìm sản phẩm, mã thẻ')).fill(PIC_PHU); k.wait_for_timeout(2500)
     tb = k.locator('table').last.locator('tbody tr').all_inner_texts()
-    R('PP-06.1', bool(tb) and all('Khang' in x for x in tb), f'Gõ "Khang" vào ô tìm: {len(tb)} dòng trang đầu, {"đều do Khang làm" if all("Khang" in x for x in tb) else "LẪN người khác"}; mới nhất: {one(tb[0], 160) if tb else "trống"}')
+    R('PP-06.1', bool(tb) and all(PIC_PHU in x for x in tb), f'Gõ "PIC phụ" vào ô tìm: {len(tb)} dòng trang đầu, {"đều do PIC phụ làm" if all(PIC_PHU in x for x in tb) else "LẪN người khác"}; mới nhất: {one(tb[0], 160) if tb else "trống"}')
 
 
 def tidy():
     """PP-06 bước 3: trả mọi món TEST-AUTO còn ở studio, thất lạc, đang mượn về kho (chỉ dòng ghi chú của harness)."""
-    k, a = P['khang'], P['admin']
+    k, a = P['pic_phu'], P['admin']
     for code in flows.unit_codes(k, status='Thất lạc'):
         goto(k, '/staff/mine/units'); k.locator('tr').filter(has_text=code).first.locator('[role=checkbox]').first.click(); k.wait_for_timeout(500)
         k.get_by_role('button', name=re.compile('Báo đã tìm thấy')).first.click(); k.wait_for_timeout(1000); exit_flow._confirm(k)
-        LOG.add('khang', 'Báo đã tìm thấy', f'Món {code[-6:]}', '(đây là bước hoàn tác)')
+        LOG.add('pic_phu', 'Báo đã tìm thấy', f'Món {code[-6:]}', '(đây là bước hoàn tác)')
     _reject()
     for _ in range(6):
         flows._loan_row(k)
         if not k.locator('tr').filter(has_text=flows.BORROWER).filter(has_text=re.compile('đang mượn')).count():
             break
-        _return('khang')
+        _return('pic_phu')
     for _ in range(8):
         st._tab(k, 'Đang ở studio')
         left = [m.group(0) for x in k.locator('tbody tr').filter(has_text=flows.PRODUCT).all_inner_texts() if (m := re.search(r'5346\d{16,}[0-9A-F]*', x))]
@@ -870,7 +870,7 @@ def main(names):
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch(channel='msedge')
-            for acc in ('admin', 'phung', 'lucky', 'khang'):
+            for acc in ('admin', 'quan_kho', 'lucky', 'pic_phu'):
                 P[acc] = b.new_context(storage_state=str(AUTH / f'{acc}.json'), viewport={'width': 1440, 'height': 1100}, accept_downloads=True).new_page()
                 P[acc].set_default_timeout(15000)
             more_flows.VIEWER = P['admin']
@@ -888,7 +888,7 @@ def main(names):
         old = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'buoc': {}, 'ghi': []}
         old['buoc'] |= KQ
         old['ghi'] += [[time.strftime('%d/%m ') + r[0], *r[1:]] for r in LOG.rows]
-        OUT.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding='utf-8')
+        OUT.write_text(che(json.dumps(old, ensure_ascii=False, indent=1)), encoding='utf-8')
         for r in LOG.rows:
             print('GHI', r)
 

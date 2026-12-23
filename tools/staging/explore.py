@@ -2,7 +2,7 @@
 """
 Công cụ phụ khi viết test: in chữ trên trang (và danh sách nút) bằng phiên đã lưu.
 
-  python tools/staging/explore.py khang /staff /staff/stock
+  python tools/staging/explore.py pic_phu /staff /staff/stock
 """
 import sys
 from playwright.sync_api import sync_playwright

@@ -24,18 +24,18 @@ Tồn kho từ 22 còn 17. Các món này không đưa lại kho.
 
 ## 21/12/2026: app điện thoại bản mới
 
-File app: `BKHUB_v0.0.9-dev (1).apk`, nhận 21/12 lúc 11:08. Thử trên điện thoại ảo, tài khoản Khang (PIC phụ), đối chiếu với web thử nghiệm. App vẫn ghi số bản 0.0.9-dev như file cũ.
+File app: `BKHUB_v0.0.9-dev (1).apk`, nhận 21/12 lúc 11:08. Thử trên điện thoại ảo, tài khoản PIC phụ A, đối chiếu với web thử nghiệm. App vẫn ghi số bản 0.0.9-dev như file cũ.
 
-**[Việc 48](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-48/): nhập hàng thẳng trên app không lưu được. ✅ Đạt, đã chuyển Done.**
+**Việc 48: nhập hàng thẳng trên app không lưu được. ✅ Đạt, đã chuyển Done.**
 Nhập 2 thẻ, bấm Thêm đơn vị rồi Gán. App báo "Đã gắn 2 thẻ", web tăng từ 14 lên 16 món trong kho, giờ nhận đúng 11:33.
 
-**[Việc 50](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-50/): gửi thẻ lên web thì phải chọn lại sản phẩm và khu vực. ✅ Đạt, đã chuyển Done.**
+**Việc 50: gửi thẻ lên web thì phải chọn lại sản phẩm và khu vực. ✅ Đạt, đã chuyển Done.**
 Chọn sản phẩm trên app (khu vực app để sẵn Kho Lucky) rồi bấm Gửi. Mở form trên web đã điền sẵn đúng cả hai.
 
-**[Việc 52](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-52/): danh sách Khoản mượn ghi hạn trả sớm 1 ngày. ✅ Đạt, đã chuyển Done.**
+**Việc 52: danh sách Khoản mượn ghi hạn trả sớm 1 ngày. ✅ Đạt, đã chuyển Done.**
 Phiếu của món 7E57…04: app ghi hạn 25/12, web cũng ghi 25/12. Chỉ xem phiếu có sẵn, không tạo phiếu mới.
 
-**[Việc 54](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-54/): món đã ở studio thì báo lỗi bằng tiếng Anh. ✅ Đạt, đã chuyển Done.**
+**Việc 54: món đã ở studio thì báo lỗi bằng tiếng Anh. ✅ Đạt, đã chuyển Done.**
 App báo "Món …000024 đang ở Stu 3 rồi. Chưa món nào được gửi."
 
 **Việc 44: ❎ Đã xoá, vì đổi quy tắc.**
@@ -59,24 +59,24 @@ Tồn kho từ 14 thành 18, đúng bằng 4 thẻ thử vừa thêm.
 
 Bản web: `index-DpXuC596.js`. Tài khoản: Lucky, PIC chính. Trang Chi tiết tồn kho xem thêm bằng Admin.
 
-**[Việc 26](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-26/): tặng hàng tại kho, lịch sử ghi nhầm là giao qua vận chuyển. ✅ Đạt, đã chuyển Done.**
+**Việc 26: tặng hàng tại kho, lịch sử ghi nhầm là giao qua vận chuyển. ✅ Đạt, đã chuyển Done.**
 Xuất món 28 với lý do Tặng / tiêu hao. Lịch sử thẻ ghi "Đã tặng / tiêu hao tại kho". Tồn kho 15 còn 14.
 
-**[Việc 30](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-30/): bỏ dòng "Trong 30 ngày qua" ở Chi tiết tồn kho. ✅ Đạt, đã chuyển Done.**
+**Việc 30: bỏ dòng "Trong 30 ngày qua" ở Chi tiết tồn kho. ✅ Đạt, đã chuyển Done.**
 Admin và Lucky mở trang đều không còn dòng này. Biểu đồ và bảng đối soát bên dưới vẫn đủ.
 
-**[Việc 35](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-35/): báo thất lạc bị mất lý do. ⚠️ Đạt một phần. Trên Hub đã được chuyển Done.**
+**Việc 35: báo thất lạc bị mất lý do. ⚠️ Đạt một phần. Trên Hub đã được chuyển Done.**
 - Đã đổi: nút Báo thất lạc không còn nằm trong hộp sửa, nên không còn chuyện gõ lý do rồi bị mất.
 - Còn thiếu: hộp "Báo 1 đơn vị thất lạc?" không có ô để ghi lý do.
 - Cách đang dùng được: bấm sửa, gõ "quên ở bàn live", bấm Lưu, rồi mới báo thất lạc. Tab Thất lạc hiện đúng câu đó, nhưng trang của món thì không.
 
-**[Việc 27](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-27/): thanh lý hàng, lịch sử chỉ ghi "khác". ✅ Đạt, đã chuyển Done.**
+**Việc 27: thanh lý hàng, lịch sử chỉ ghi "khác". ✅ Đạt, đã chuyển Done.**
 Lịch sử giờ ghi "Đã xuất kho: Thanh lý".
 
-**[Việc 13](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-13/): huỷ phiếu trả brand thì món ở studio bị tính nhầm là đã về kho. ✅ Đạt, đã chuyển Done.**
+**Việc 13: huỷ phiếu trả brand thì món ở studio bị tính nhầm là đã về kho. ✅ Đạt, đã chuyển Done.**
 Theo lần test tự động 14:39 cùng ngày: huỷ phiếu xong, món quay về đúng Stu 3.
 
-**[Việc 19](https://hub.trysyncore.xyz/syncore-team/browse/QUNLKHOBK-19/): lịch sử không ghi món đi từ studio nào sang studio nào. ✅ Đạt, đã chuyển Done.**
+**Việc 19: lịch sử không ghi món đi từ studio nào sang studio nào. ✅ Đạt, đã chuyển Done.**
 Lịch sử giờ ghi rõ "Chuyển studio: Stu 3 → Stu 1".
 
 **Việc 46 và 47: ❎ Đã xoá, vì bộ test chấm nhầm chứ web không lỗi.**

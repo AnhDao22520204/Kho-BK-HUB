@@ -168,7 +168,7 @@ tr.grp b{color:var(--ink);font-weight:600}
    <a href="#"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>Thương hiệu</a>
   </nav>
  </div>
- <div class="user"><div class="av">K</div><div style="flex:1"><b>Khang</b><span>Nhân viên kho</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h11"/></svg></div>
+ <div class="user"><div class="av">K</div><div style="flex:1"><b>PIC phụ A</b><span>Nhân viên kho</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h11"/></svg></div>
 </aside>
 
 <main>
@@ -230,7 +230,7 @@ let TAGS=[
  {epc:'E2003412000048212724409',t:'18/11/2026 16:53',dev:'HH-02',by:'MIT',st:'wait'},
  {epc:'E2003412000042315753244',t:'18/11/2026 16:55',dev:'HH-01',by:'MIN',st:'wait'},
  {epc:'E2003412000057868253630',t:'18/11/2026 16:58',dev:'HH-01',by:'MIN',st:'wait'},
- {epc:'E2003412000031122334455',t:'17/11/2026 10:04',dev:'HH-01',by:'Khang',st:'skip'},
+ {epc:'E2003412000031122334455',t:'17/11/2026 10:04',dev:'HH-01',by:'PIC phụ A',st:'skip'},
 ];
 // Thẻ đã gán ở form (lưu trong phiên để mockup nối các trang): [{epc, sp, by, at}]
 const getA=()=>{try{return JSON.parse(sessionStorage.getItem('sfAssigned')||'[]')}catch(_){return[]}};
@@ -309,7 +309,7 @@ function removeTags(list){const ids=new Set(list.map(i=>TAGS[i].epc));TAGS=TAGS.
 let simN=0;
 function simulate(){
  const now=new Date(),pad=x=>String(x).padStart(2,'0'),ts=`${pad(now.getDate())}/${pad(now.getMonth()+1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
- const add=[0,1].map(k=>({epc:'E20034120000'+String(770000000000+simN*2+k).slice(-12),t:ts,dev:'HH-01',by:'Khang',st:'wait',isNew:true}));simN++;
+ const add=[0,1].map(k=>({epc:'E20034120000'+String(770000000000+simN*2+k).slice(-12),t:ts,dev:'HH-01',by:'PIC phụ A',st:'wait',isNew:true}));simN++;
  TAGS=[...TAGS,...add];tab='wait';draw();
  const idx=add.map(a=>TAGS.indexOf(a));
  if(S.when==='notify')toast(`Máy <b>HH-01</b> vừa gửi ${add.length} thẻ mới`,'Gán ngay',()=>openGan(idx));
@@ -346,7 +346,7 @@ $('plist').onclick=ev=>{const p=ev.target.closest('[data-p]');if(p){mPick=+p.dat
 $('mClose').onclick=$('mCancel').onclick=closeM;
 $('ov').onclick=ev=>{if(ev.target.id==='ov')closeM()};
 $('mOk').onclick=()=>{const p=PRODS[mPick],n=mTags.length,at=(d=>[d.getDate(),d.getMonth()+1].map(x=>String(x).padStart(2,'0')).join('/')+'/'+d.getFullYear()+' '+d.toTimeString().slice(0,5))(new Date());
- const ep=mTags.map(i=>TAGS[i].epc);setA([...getA().filter(x=>!ep.includes(x.epc)),...ep.map(x=>({epc:x,sp:p[0],by:'Khang',at}))]);
+ const ep=mTags.map(i=>TAGS[i].epc);setA([...getA().filter(x=>!ep.includes(x.epc)),...ep.map(x=>({epc:x,sp:p[0],by:'PIC phụ A',at}))]);
  p[5]+=n;removeTags(mTags);closeM();LAST={n,sp:p[0]};draw();doneToast()};
 function doneToast(){if(LAST)toast(`Đã gán <b>${LAST.n} thẻ</b> vào ${e(LAST.sp)} · thành đơn vị Trong kho`,'Xem đơn vị',()=>location.href='don-vi-cua-toi.html?new=1')}
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){closeM();$('setPop').hidden=true}});

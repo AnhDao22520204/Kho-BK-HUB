@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Người nghiệm thu | Admin hệ thống |
-| Trang | https://sampleflow.trysyncore.xyz/panel |
+| Trang | /panel |
 | Mục tiêu | Dựng đủ mọi thứ để 3 kho bắt đầu dùng được: kho, người, quyền, danh mục, cấu hình, dữ liệu shop; khi có sự cố thì truy vết được |
 | Chuẩn bị | File mẫu Người dùng, Vị trí, Thương hiệu, Sản phẩm; mọi mục tự tạo đặt tên `TEST`; ghi lại cấu hình cũ trước khi đổi |
 | Ký hiệu lịch sử | H1 → H9 xem [bản đồ lịch sử](README.md#2-lịch-sử-lưu-ở-đâu-hiển-thị-ở-đâu) |
@@ -34,7 +34,7 @@
 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
-| 1 | Nhân sự: kiểm 4 vai đúng người (Phung Quản kho, Lucky PIC chính, Khang PIC phụ) | Đúng |
+| 1 | Nhân sự: kiểm 4 vai đúng người (Quản kho A Quản kho, Lucky PIC chính, PIC phụ A PIC phụ) | Đúng |
 | 2 | Tạo tài khoản `TEST`, gán PIC phụ Kho Lucky; đăng nhập thử | Menu đúng vai, chỉ thấy Kho Lucky |
 | 3 | Đổi vai sang PIC chính; khoá tài khoản | Menu đổi; khoá thì không đăng nhập được |
 | 4 | Đối chiếu bảng phân quyền trong [docs/tom-tat/03](../../tom-tat/03-vai-tro-va-phan-quyen.md) với kết quả tự động | Khớp |
@@ -112,7 +112,7 @@ Sau khi PIC chính, PIC phụ làm xong UAT của họ, Admin kiểm toàn bộ 
 |---|---|---|
 | 1 | Tra cứu EPC một món `TEST` → Lịch sử thẻ (H1) | Đủ mọi bước người khác vừa làm, đúng người, đúng giờ |
 | 2 | Sửa một trường của đơn vị (vd Mã vận đơn nhận) → Lịch sử chỉnh sửa (H2) | Ghi trường, cũ → mới, người, giờ |
-| 3 | Nhật ký thao tác (H4): lọc người Khang, đối tượng `studio-checkouts`, `loans`, `shipments` | Mỗi việc có dòng |
+| 3 | Nhật ký thao tác (H4): lọc người PIC phụ A, đối tượng `studio-checkouts`, `loans`, `shipments` | Mỗi việc có dòng |
 | 4 | Mở một dòng "update" trong nhật ký | Thấy được đã đổi gì (cũ → mới) |
 | 5 | So H1, H3, H4 cho cùng một việc | Cùng giờ, cùng người, không mâu thuẫn |
 | 6 | Hỏi "ai đã chuyển món này sang Stu 1, từ studio nào?" | Trả lời được |

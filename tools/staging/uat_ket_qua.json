@@ -7,7 +7,7 @@
   },
   "AD-02.1": {
    "ok": true,
-   "note": "Phung: Quản kho; LUCKY: PIC chính; Khang: PIC phụ",
+   "note": "Quản kho A: Quản kho; LUCKY: PIC chính; PIC phụ A: PIC phụ",
    "luc": "15/12 15:32"
   },
   "AD-01.1": {
@@ -92,7 +92,7 @@
   },
   "QK-05.2": {
    "ok": true,
-   "note": "Lịch sử thẻ mới nhất: Đã mang về từ studio → Kho Lucky Khang 15:31 15 thg 12 Đã đưa lên studio → Stu 3 LUCKY 14:59 15 thg 12 Người mượn đã trả → Kho Lucky Khang 14:52 15 thg 12 Đã cho mượn → TEST-AUTO Người mượn kiểm thử K",
+   "note": "Lịch sử thẻ mới nhất: Đã mang về từ studio → Kho Lucky PIC phụ A 15:31 15 thg 12 Đã đưa lên studio → Stu 3 LUCKY 14:59 15 thg 12 Người mượn đã trả → Kho Lucky PIC phụ A 14:52 15 thg 12 Đã cho mượn → TEST-AUTO Người mượn kiểm thử K",
    "luc": "15/12 15:45"
   },
   "QK-06.3": {
@@ -102,7 +102,7 @@
   },
   "QK-05.3": {
    "ok": true,
-   "note": "Lọc theo mã ra 25 dòng, đều của món này; mới nhất: 15:31 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …00000012 Nhập lại kho Stu 3 → Kho Lucky +1 10 → 11 Khang",
+   "note": "Lọc theo mã ra 25 dòng, đều của món này; mới nhất: 15:31 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …00000012 Nhập lại kho Stu 3 → Kho Lucky +1 10 → 11 PIC phụ A",
    "luc": "15/12 15:45"
   },
   "QK-05.4": {
@@ -127,7 +127,7 @@
   },
   "PC-09.2": {
    "ok": true,
-   "note": "Không cần gán từng shop: PIC chính và PIC phụ quản lý chung mọi shop của PIC chính (chốt 16/12/2026). Khang và Lucky thấy cùng 2 shop: dove_store, vanish_official",
+   "note": "Không cần gán từng shop: PIC chính và PIC phụ quản lý chung mọi shop của PIC chính (chốt 16/12/2026). PIC phụ A và Lucky thấy cùng 2 shop: dove_store, vanish_official",
    "luc": "16/12 xem lại"
   },
   "PP-05.5": {
@@ -142,7 +142,7 @@
   },
   "PP-06.1": {
    "ok": true,
-   "note": "Gõ \"Khang\" vào ô tìm: 25 dòng trang đầu, đều do Khang làm; mới nhất: 16:22 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000001F Nhập lại kho TEST-AUTO Stu 9 (1621) → Kho Lucky +1 6 → 7 Khang",
+   "note": "Gõ \"PIC phụ A\" vào ô tìm: 25 dòng trang đầu, đều do PIC phụ A làm; mới nhất: 16:22 15 thg 12 Kho Lucky TEST-AUTO Sản phẩm kiểm thử harness …0000001F Nhập lại kho TEST-AUTO Stu 9 (1621) → Kho Lucky +1 6 → 7 PIC phụ A",
    "luc": "15/12 16:25"
   },
   "AD-05.1": {
@@ -259,21 +259,21 @@
  "ghi": [
   [
    "15/12 15:31:23",
-   "khang",
+   "pic_phu",
    "Báo đã tìm thấy",
    "Món 00001D",
    "(đây là bước hoàn tác)"
   ],
   [
    "15/12 15:31:36",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 00001F",
    "(đây là bước hoàn tác)"
   ],
   [
    "15/12 15:31:50",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 000012",
    "(đây là bước hoàn tác)"
@@ -308,7 +308,7 @@
   ],
   [
    "15/12 15:34:03",
-   "khang",
+   "pic_phu",
    "Mang ra studio",
    "Món 00001F → TEST-AUTO Stu 9 (đã sửa)",
    "Mang về ở bước sau"
@@ -371,42 +371,42 @@
   ],
   [
    "15/12 15:37:39",
-   "khang",
+   "pic_phu",
    "Mang ra studio",
    "Món 00001D → Stu 2",
    "Mang về ở bước sau"
   ],
   [
    "15/12 15:37:47",
-   "khang",
+   "pic_phu",
    "Sửa dòng xuất studio",
    "Món 00001D: hạn mang về → 14/12/2026",
    "Mang về kho ở bước sau"
   ],
   [
    "15/12 15:38:04",
-   "khang",
+   "pic_phu",
    "Sửa dòng xuất studio",
    "Món 00001D: hạn mang về → 15/12/2026",
    "Mang về kho ở bước sau"
   ],
   [
    "15/12 15:38:44",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 00001D",
    "(đây là bước hoàn tác)"
   ],
   [
    "15/12 15:39:24",
-   "khang",
+   "pic_phu",
    "Báo đã tìm thấy",
    "Món 00001E",
    "(đây là bước hoàn tác)"
   ],
   [
    "15/12 15:39:37",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 00001F",
    "(đây là bước hoàn tác)"
@@ -441,21 +441,21 @@
   ],
   [
    "15/12 15:41:15",
-   "khang",
+   "pic_phu",
    "Mang ra studio",
    "Món 00001F → Stu 2",
    "Mang về ở bước sau"
   ],
   [
    "15/12 15:42:03",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 00001F",
    "(đây là bước hoàn tác)"
   ],
   [
    "15/12 15:42:03",
-   "khang",
+   "pic_phu",
    "Sửa hạn mang về 3 lần",
    "00001F",
    "Đã mang về"
@@ -595,14 +595,14 @@
   ],
   [
    "15/12 15:53:23",
-   "khang",
+   "pic_phu",
    "Mang ra studio",
    "Món 00001E → Stu 1",
    "Mang về ở bước sau"
   ],
   [
    "15/12 15:53:32",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 00001E",
    "(đây là bước hoàn tác)"
@@ -644,21 +644,21 @@
   ],
   [
    "15/12 15:57:12",
-   "khang",
+   "pic_phu",
    "Ghi nhận trả",
    "TEST-AUTO Người mượn kiểm thử trả 1 món",
    "(đây là bước hoàn tác)"
   ],
   [
    "15/12 15:57:26",
-   "khang",
+   "pic_phu",
    "Ghi nhận trả",
    "TEST-AUTO Người mượn kiểm thử trả 1 món",
    "(đây là bước hoàn tác)"
   ],
   [
    "15/12 15:57:46",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 00001F",
    "(đây là bước hoàn tác)"
@@ -672,14 +672,14 @@
   ],
   [
    "15/12 15:58:37",
-   "khang",
+   "pic_phu",
    "Mang ra studio",
    "Món 00001F → Stu 1",
    "Mang về ở bước sau"
   ],
   [
    "15/12 15:58:46",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 00001F",
    "(đây là bước hoàn tác)"
@@ -707,14 +707,14 @@
   ],
   [
    "15/12 16:01:29",
-   "khang",
+   "pic_phu",
    "Tạo phiếu vận chuyển",
    "PX-0038 Trả brand, món 00001F",
    "sẽ huỷ ngay"
   ],
   [
    "15/12 16:01:49",
-   "khang",
+   "pic_phu",
    "Huỷ phiếu vận chuyển",
    "PX-0038",
    "(đây là bước hoàn tác)"
@@ -770,7 +770,7 @@
   ],
   [
    "15/12 16:04:29",
-   "khang",
+   "pic_phu",
    "Ghi nhận trả",
    "TEST-AUTO Người mượn kiểm thử trả 1 món",
    "(đây là bước hoàn tác)"
@@ -791,49 +791,49 @@
   ],
   [
    "15/12 16:06:20",
-   "khang",
+   "pic_phu",
    "Nhập hàng không thẻ",
    "1 món TEST-AUTO Sản phẩm kiểm thử harness (Event, Còn nguyên, HSD 31/12/2027)",
    "Giữ lại, dùng cho các luồng sau"
   ],
   [
    "15/12 16:06:39",
-   "khang",
+   "pic_phu",
    "Mang ra studio",
    "Món 000024 → Stu 3",
    "Mang về ở bước sau"
   ],
   [
    "15/12 16:06:55",
-   "khang",
+   "pic_phu",
    "Tạo phiếu vận chuyển",
    "PX-0039 Trả brand, món 000024",
    "giao thật từ studio, món nhập riêng, KHÔNG hoàn tác"
   ],
   [
    "15/12 16:07:19",
-   "khang",
+   "pic_phu",
    "Sửa phiếu vận chuyển",
    "PX-0039: mã vận đơn",
    "—"
   ],
   [
    "15/12 16:07:24",
-   "khang",
+   "pic_phu",
    "Phiếu PX-0039: Giao cho vận chuyển",
    "Món 000024",
    "KHÔNG hoàn tác, món nhập riêng để thử"
   ],
   [
    "15/12 16:07:29",
-   "khang",
+   "pic_phu",
    "Phiếu PX-0039: Đang giao",
    "Món 000024",
    "KHÔNG hoàn tác, món nhập riêng để thử"
   ],
   [
    "15/12 16:07:35",
-   "khang",
+   "pic_phu",
    "Phiếu PX-0039: Đã giao",
    "Món 000024",
    "KHÔNG hoàn tác, món nhập riêng để thử"
@@ -882,7 +882,7 @@
   ],
   [
    "15/12 16:12:02",
-   "khang",
+   "pic_phu",
    "Ghi nhận trả",
    "TEST-AUTO Người mượn kiểm thử trả 1 món",
    "(đây là bước hoàn tác)"
@@ -966,14 +966,14 @@
   ],
   [
    "15/12 16:16:32",
-   "phung",
+   "quan_kho",
    "Từ chối yêu cầu mượn",
    "Phiếu gửi qua link của TEST-AUTO Người mượn kiểm thử",
    "(đây là bước hoàn tác)"
   ],
   [
    "15/12 16:16:40",
-   "phung",
+   "quan_kho",
    "Từ chối yêu cầu mượn",
    "Phiếu gửi qua link của TEST-AUTO Người mượn kiểm thử",
    "(đây là bước hoàn tác)"
@@ -1001,7 +1001,7 @@
   ],
   [
    "15/12 16:18:56",
-   "phung",
+   "quan_kho",
    "Từ chối yêu cầu mượn",
    "Phiếu gửi qua link của TEST-AUTO Người mượn kiểm thử",
    "(đây là bước hoàn tác)"
@@ -1029,14 +1029,14 @@
   ],
   [
    "15/12 16:21:46",
-   "khang",
+   "pic_phu",
    "Mang ra studio",
    "Món 00001F → TEST-AUTO Stu 9 (1621)",
    "Mang về ở bước sau"
   ],
   [
    "15/12 16:22:02",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 00001F",
    "(đây là bước hoàn tác)"
@@ -1099,28 +1099,28 @@
   ],
   [
    "15/12 16:26:49",
-   "khang",
+   "pic_phu",
    "Mang ra studio",
    "Món 00001F → Stu 2",
    "Mang về ở bước sau"
   ],
   [
    "15/12 16:26:58",
-   "khang",
+   "pic_phu",
    "Sửa dòng xuất studio",
    "Món 00001F: hạn mang về → 14/12/2026",
    "Mang về kho ở bước sau"
   ],
   [
    "15/12 16:27:15",
-   "khang",
+   "pic_phu",
    "Sửa dòng xuất studio",
    "Món 00001F: hạn mang về → 15/12/2026",
    "Mang về kho ở bước sau"
   ],
   [
    "15/12 16:27:46",
-   "khang",
+   "pic_phu",
    "Mang về từ studio",
    "Món 00001F",
    "(đây là bước hoàn tác)"

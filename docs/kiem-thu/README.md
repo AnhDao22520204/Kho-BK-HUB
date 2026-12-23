@@ -2,14 +2,14 @@
 
 [← Về mục lục](../../README.md)
 
-Bộ kịch bản kiểm thử hệ thống thử nghiệm **BK HUB** (https://sampleflow.trysyncore.xyz). Mỗi tài khoản có một kịch bản riêng, viết theo đúng việc vai đó làm hằng ngày.
+Bộ kịch bản kiểm thử hệ thống thử nghiệm **BK HUB** ((link staging nội bộ)). Mỗi tài khoản có một kịch bản riêng, viết theo đúng việc vai đó làm hằng ngày.
 
 | # | Kịch bản | Tài khoản | Vai trò trong hệ thống | Trang | Trọng tâm |
 |---|---|---|---|---|---|
-| 1 | [Admin](01-admin.md) | admin@sampleflow.local | Admin | `/panel` | Cấu hình, danh mục, nhân sự, nhập file, truy vết |
-| 2 | [Quản kho](02-quan-kho.md) | phung@sampleflow.local | Quản kho | `/head` | Dashboard cả 3 kho, duyệt, cảnh báo, báo cáo |
-| 3 | [PIC chính](03-pic-chinh.md) | lucky@sampleflow.local | PIC chính · Kho Lucky | `/staff` | Nhập kho, xuất studio, cho mượn, vận chuyển, rời kho |
-| 4 | [PIC phụ](04-pic-phu.md) | khang@sampleflow.local | PIC phụ · Kho Lucky | `/staff` | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
+| 1 | [Admin](01-admin.md) | tài khoản Admin | Admin | `/panel` | Cấu hình, danh mục, nhân sự, nhập file, truy vết |
+| 2 | [Quản kho](02-quan-kho.md) | tài khoản Quản kho | Quản kho | `/head` | Dashboard cả 3 kho, duyệt, cảnh báo, báo cáo |
+| 3 | [PIC chính](03-pic-chinh.md) | tài khoản PIC chính | PIC chính · Kho Lucky | `/staff` | Nhập kho, xuất studio, cho mượn, vận chuyển, rời kho |
+| 4 | [PIC phụ](04-pic-phu.md) | tài khoản PIC phụ | PIC phụ · Kho Lucky | `/staff` | Thao tác hằng ngày, các trường hợp bị chặn vì không đủ quyền |
 
 Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người phụ trách môi trường thử nghiệm.
 

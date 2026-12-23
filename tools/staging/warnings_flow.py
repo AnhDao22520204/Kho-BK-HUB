@@ -97,18 +97,18 @@ def attention(page, role, tab, code):
     return ' '.join(r.inner_text().split()), tone
 
 
-def run(admin, phung, khang, log, code):
+def run(admin, quan_kho, pic_phu, log, code):
     res = []
     R = lambda tc, kind, title, ok, note: res.append(Result(tc, 'admin', kind, title, ok, note))
-    near = lambda: attention(phung, 'head', 'Sắp hết hạn', code)
+    near = lambda: attention(quan_kho, 'head', 'Sắp hết hạn', code)
 
     # --- cận date theo hạn sử dụng
     edit_unit(admin, log, code, hsd=D(20), mo='', pao=('', None))
     row, _ = near()
     R('CB-01', 'Đúng', 'HSD còn 20 ngày (mốc cận date 90): hiện ở Sắp hết hạn, "Còn 20 ngày"', bool(row) and '20 ngày' in row,
       row[:140] or 'Không có trong Sắp hết hạn')
-    krow, _ = attention(khang, 'staff', 'Sắp hết hạn', code)
-    R('CB-02', 'Quyền', 'PIC phụ (Khang) cũng thấy cảnh báo của món thuộc kho mình', bool(krow), krow[:100] or 'Khang không thấy')
+    krow, _ = attention(pic_phu, 'staff', 'Sắp hết hạn', code)
+    R('CB-02', 'Quyền', 'PIC phụ cũng thấy cảnh báo của món thuộc kho mình', bool(krow), krow[:100] or 'PIC phụ không thấy')
     edit_unit(admin, log, code, hsd=D(-1))
     row, _ = near()
     R('CB-03', 'Biên', 'HSD đã qua (hôm qua): vẫn hiện, ghi rõ đã quá hạn', bool(row) and re.search(r'Quá|quá|hết hạn|-1|trước', row) is not None,
@@ -137,37 +137,37 @@ def run(admin, phung, khang, log, code):
 
     # --- lưu kho lâu
     edit_unit(admin, log, code, mo='', pao=('', None), nhan_back=(3, 4), note='ngày nhận lùi ~100 ngày')
-    row, tone = attention(phung, 'head', 'Lưu kho lâu', code)
+    row, tone = attention(quan_kho, 'head', 'Lưu kho lâu', code)
     R('CB-09', 'Đúng', 'Ngày nhận lùi ~100 ngày (mốc cam 90): hiện ở Lưu kho lâu', bool(row) or None,
       row[:140] if row else 'Không hiện: Lưu kho lâu tính theo "Lên kệ từ" (lần cuối món về kệ), không theo Ngày nhận. '
       'Món nhận từ 3 tháng trước nhưng vừa đi live về sẽ không bị cảnh báo: cần nhóm chốt cách tính')
-    goto(phung, '/head', wait=2500)
-    phung.locator('main button', has_text='Lưu kho lâu').first.click()
-    phung.wait_for_timeout(1500)
-    t0 = main_text(phung)
-    box = phung.locator('main input').first
-    box.fill('30'); box.press('Enter'); phung.wait_for_timeout(2200)
-    t = main_text(phung)
+    goto(quan_kho, '/head', wait=2500)
+    quan_kho.locator('main button', has_text='Lưu kho lâu').first.click()
+    quan_kho.wait_for_timeout(1500)
+    t0 = main_text(quan_kho)
+    box = quan_kho.locator('main input').first
+    box.fill('30'); box.press('Enter'); quan_kho.wait_for_timeout(2200)
+    t = main_text(quan_kho)
     days = [int(x) for x in re.findall(r'(\d+) ngày\n', t[t.find('Đã lưu'):])]
     R('CB-10', 'Số liệu', 'Lọc "Không di chuyển 30 ngày": chỉ ra món đã nằm kệ từ 30 ngày, cột "Đã lưu" đúng',
       bool(days) and min(days) >= 30, f'{len(days)} món, đã lưu {sorted(set(days))} ngày' if days else 'Không có món nào')
     R('CB-11', 'Biên', 'Có mốc nhắc riêng cho hàng lưu trên 1 năm (recap 04/12)', ('1 năm' in t0 or '365' in t0) or None,
       'Không thấy mốc 1 năm trong trang Cần chú ý và Cấu hình (chỉ có cam, đỏ)')
     others = [k for k in ('Kho Min', 'Kho Mit') if k in t]
-    goto(khang, '/staff', wait=2500)
-    khang.locator('main button', has_text='Lưu kho lâu').first.click()
-    khang.wait_for_timeout(1500)
-    kb = khang.locator('main input').first
-    kb.fill('30'); kb.press('Enter'); khang.wait_for_timeout(2200)
-    kt = main_text(khang)
+    goto(pic_phu, '/staff', wait=2500)
+    pic_phu.locator('main button', has_text='Lưu kho lâu').first.click()
+    pic_phu.wait_for_timeout(1500)
+    kb = pic_phu.locator('main input').first
+    kb.fill('30'); kb.press('Enter'); pic_phu.wait_for_timeout(2200)
+    kt = main_text(pic_phu)
     kother = [k for k in ('Kho Min', 'Kho Mit') if k in kt]
-    R('CB-12', 'Quyền', 'PIC phụ (Khang) chỉ thấy hàng lưu kho lâu của Kho Lucky', not kother,
+    R('CB-12', 'Quyền', 'PIC phụ chỉ thấy hàng lưu kho lâu của Kho Lucky', not kother,
       'Thấy: ' + (', '.join(kother) if kother else 'chỉ Kho Lucky hoặc không có món'))
 
     # --- trả về như cũ
     edit_unit(admin, log, code, hsd='31/12/2027', mo='', pao=('', None), nhan_back='today', note='trả về như cũ')
     row1, _ = near()
-    row2, _ = attention(phung, 'head', 'Lưu kho lâu', code)
+    row2, _ = attention(quan_kho, 'head', 'Lưu kho lâu', code)
     mo_left = saved_field(admin, code, 'Ngày mở bao bì')
     R('CB-13', 'Đúng', 'Xoá Ngày mở bao bì (nút "Xoá ngày") rồi Lưu: ngày mở bị xoá', mo_left in ('–', '-', ''),
       'Còn lại: ' + mo_left + ('' if mo_left in ('–', '-', '') else '. Ô trống trên form nhưng lệnh lưu (PATCH /api/v1/units/…) không gửi trường ngày mở, nên không xoá được'))

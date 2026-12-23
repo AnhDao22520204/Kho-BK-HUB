@@ -9,7 +9,7 @@ import datetime as dt
 import re
 import tempfile
 from pathlib import Path
-from common import Result, goto, main_text, num_after, TAG
+from common import PIC_PHU, QUAN_KHO, Result, goto, main_text, num_after, TAG
 
 CASES = []                                     # (mã, tài khoản, loại, nội dung, hàm)
 MIT_EPC = '534600000000000000000011'           # món thật của Kho Mit: chỉ xem, không bấm nút ghi dữ liệu
@@ -254,7 +254,7 @@ def import_check(p, tab, data):
 
 @case('AD-66', 'admin', 'Chặn', 'Nhập file người dùng có dòng sai: báo đúng dòng, không ghi dòng nào')
 def _(p):
-    t = import_check(p, 0, [['email', 'role', 'name'], ['test-auto-a@sampleflow.local', 'vai-tro-sai', f'{TAG} A'],
+    t = import_check(p, 0, [['email', 'role', 'name'], ['test-auto-a@example.com', 'vai-tro-sai', f'{TAG} A'],
                             ['khong-phai-email', 'warehouse-staff', f'{TAG} B']])
     goto(p, '/panel/team')
     ok = 'chưa nhập gì' in t and 'vai-tro-sai' in t and 'khong-phai-email' in t and TAG not in main_text(p)
@@ -293,7 +293,7 @@ def _(p):
     p.get_by_label('Người thực hiện').select_option(label='Admin')
     p.wait_for_timeout(2000)
     r = rows(p)
-    other = [x for x in r if re.search(r'(trước|qua|thg \d+) (Khang|LUCKY|Phung|MIN|MIT)\b', x)]
+    other = [x for x in r if re.search(rf'(trước|qua|thg \d+) ({PIC_PHU}|LUCKY|{QUAN_KHO}|MIN|MIT)\b', x)]
     leak = re.search(r'(password|mat_khau)"?\s*[:=]\s*"?(?![\[*•]|redacted|null)[^\s",}]{4,}', ' '.join(r), re.I)
     note = f'{len(r)} dòng, ' + (f'{len(other)} dòng của người khác' if other else 'đều của Admin') + ('; có dòng nghi chứa mật khẩu' if leak else '; không thấy mật khẩu')
     return (True if r and not other and not leak else None), note
@@ -317,20 +317,20 @@ def _(p):
 
 
 # ================================================================ QUẢN KHO
-@case('QK-01', 'phung', 'Đúng', 'Quản kho thấy đủ menu')
+@case('QK-01', 'quan_kho', 'Đúng', 'Quản kho thấy đủ menu')
 def _(p):
     return need_menu(p, '/head', ['Tổng quan', 'Tồn kho', 'Tra cứu', 'Sản phẩm', 'Đơn vị', 'Xuất studio', 'Khoản mượn', 'Vận chuyển',
                                   'Người mượn', 'Shop', 'Thương hiệu'], ban=['Cấu hình', 'Nhân sự'])
 
 
-@case('QK-02', 'phung', 'Quyền', 'Quản kho gõ link /panel thì về giao diện của mình')
+@case('QK-02', 'quan_kho', 'Quyền', 'Quản kho gõ link /panel thì về giao diện của mình')
 def _(p):
     f = goto(p, '/panel')
     ok = f.startswith('/head')
     return (True if ok else None), f'Được đưa về {f}' if ok else f'Vẫn vào được {f}: cần chốt Quản kho có dùng giao diện này không'
 
 
-@case('QK-05', 'phung', 'Quyền', 'Quản kho không có nút Xoá sản phẩm')
+@case('QK-05', 'quan_kho', 'Quyền', 'Quản kho không có nút Xoá sản phẩm')
 def _(p):
     goto(p, '/head/samples')
     c = p.locator('main tbody [role=checkbox]')
@@ -341,7 +341,7 @@ def _(p):
     return (None if has else True), 'Thấy nút ' + ', '.join(has) if has else 'Trang Sản phẩm không có nút Xoá'
 
 
-@case('QK-06', 'phung', 'Số liệu', 'Đơn vị: cộng 3 kho bằng "Mọi kho"')
+@case('QK-06', 'quan_kho', 'Số liệu', 'Đơn vị: cộng 3 kho bằng "Mọi kho"')
 def _(p):
     goto(p, '/head/units')
     sel, n = p.locator('main select').filter(has=p.locator('option', has_text='Mọi kho')).first, {}
@@ -356,21 +356,21 @@ def _(p):
     return (True if s == a else None), note + ('' if s == a else f'. {a - s} món không thuộc kho nào, cần xem là dữ liệu mẫu hay đếm sót')
 
 
-@case('QK-10', 'phung', 'Số liệu', 'Tổng quan Quản kho: cộng 3 kho bằng Toàn kho')
+@case('QK-10', 'quan_kho', 'Số liệu', 'Tổng quan Quản kho: cộng 3 kho bằng Toàn kho')
 def _(p):
     return store_sum(p, '/head')
 
 
-@case('QK-11', 'phung', 'Số liệu', 'Thẻ từng kho ghi đúng PIC: Lucky / Khang, MIN, MIT')
+@case('QK-11', 'quan_kho', 'Số liệu', 'Thẻ từng kho ghi đúng PIC: Lucky / PIC phụ, MIN, MIT')
 def _(p):
     goto(p, '/head', 2200)
     t = ' '.join(main_text(p).split())
     got = re.findall(r'Kho (Lucky|Min|Mit) Xem sản phẩm.*?PIC chính (\S+) PIC phụ (\S+)', t)
-    ok = got == [('Lucky', 'LUCKY', 'Khang'), ('Min', 'MIN', '—'), ('Mit', 'MIT', '—')]
+    ok = got == [('Lucky', 'LUCKY', PIC_PHU), ('Min', 'MIN', '—'), ('Mit', 'MIT', '—')]
     return (True if ok else None), '; '.join(f'Kho {a}: {b} / {c}' for a, b, c in got)
 
 
-@case('QK-12', 'phung', 'Đúng', 'Biểu đồ Tồn kho đổi theo Ngày / Tuần / Tháng / Quý / Năm')
+@case('QK-12', 'quan_kho', 'Đúng', 'Biểu đồ Tồn kho đổi theo Ngày / Tuần / Tháng / Quý / Năm')
 def _(p):
     goto(p, '/head', 2200)
     seen = {}
@@ -382,7 +382,7 @@ def _(p):
     return (True if n == 5 else None), f'{n}/5 kỳ ra biểu đồ khác nhau'
 
 
-@case('QK-13', 'phung', 'Số liệu', 'Mục đích sử dụng: cộng các nhãn bằng tổng thẻ có nhãn')
+@case('QK-13', 'quan_kho', 'Số liệu', 'Mục đích sử dụng: cộng các nhãn bằng tổng thẻ có nhãn')
 def _(p):
     goto(p, '/head', 2200)
     t = main_text(p)
@@ -392,7 +392,7 @@ def _(p):
     return (True if ok else None), f'Tổng {whole}; cộng các nhãn đang hiện = {sum(parts)}' + ('' if ok else ' (phần còn lại có thể nằm sau dấu "…")')
 
 
-@case('QK-14', 'phung', 'Đúng', 'Sản phẩm theo shop › Xem tất cả: mở trang Shop, số shop khớp')
+@case('QK-14', 'quan_kho', 'Đúng', 'Sản phẩm theo shop › Xem tất cả: mở trang Shop, số shop khớp')
 def _(p):
     goto(p, '/head', 2200)
     a = p.locator('main a').filter(has_text=re.compile(r'Xem tất cả \d+ shop')).first
@@ -404,7 +404,7 @@ def _(p):
     return (True if '/shops' in p.url and got == n else None), f'Tổng quan ghi {n} shop; trang Shop có {got}'
 
 
-@case('QK-16', 'phung', 'Đúng', 'Sắp hết hạn: số ngày còn lại tính đúng từ hôm nay')
+@case('QK-16', 'quan_kho', 'Đúng', 'Sắp hết hạn: số ngày còn lại tính đúng từ hôm nay')
 def _(p):
     attention(p, '/head', 'Sắp hết hạn')
     chk, bad = 0, []
@@ -418,13 +418,13 @@ def _(p):
     return (None if not chk else not bad), f'{chk} món, số ngày ' + ('đúng hết' if not bad else 'sai: ' + '; '.join(bad))
 
 
-@case('QK-17', 'phung', 'Biên', 'Sắp hết hạn: đổi "Hết hạn trong … ngày" thì danh sách lọc theo')
+@case('QK-17', 'quan_kho', 'Biên', 'Sắp hết hạn: đổi "Hết hạn trong … ngày" thì danh sách lọc theo')
 def _(p):
     attention(p, '/head', 'Sắp hết hạn')
     return filter_days(p, 'Hết hạn trong', ('1', '30', '365'), 1)
 
 
-@case('QK-20', 'phung', 'Đúng', 'Cần chú ý › Đang ở studio khớp trang Xuất studio')
+@case('QK-20', 'quan_kho', 'Đúng', 'Cần chú ý › Đang ở studio khớp trang Xuất studio')
 def _(p):
     a = set(EPC.findall(attention(p, '/head', 'Đang ở studio')))
     goto(p, '/head/studio-checkouts')
@@ -435,7 +435,7 @@ def _(p):
         + (f'. Chỉ có ở Cần chú ý: …{", …".join(x[-6:] for x in only)} (có thể là dữ liệu mẫu không có phiếu xuất)' if only else '')
 
 
-@case('QK-21', 'phung', 'Đúng', 'Cần chú ý › Vận chuyển có cả phiếu Đang chuẩn bị')
+@case('QK-21', 'quan_kho', 'Đúng', 'Cần chú ý › Vận chuyển có cả phiếu Đang chuẩn bị')
 def _(p):
     shown = len(set(re.findall(r'PX-\d+', attention(p, '/head', 'Vận chuyển'))))
     goto(p, '/head/shipments')
@@ -444,7 +444,7 @@ def _(p):
     return (True if shown >= n else None), f'Trang Vận chuyển có {n} phiếu Đang chuẩn bị; Cần chú ý hiện {shown} phiếu (chỉ liệt kê phiếu đang giao, đã giao). Cần chốt có hiện phiếu đang chuẩn bị không'
 
 
-@case('QK-22', 'phung', 'Biên', 'Phiếu vận chuyển để Đang chuẩn bị quá lâu thì có cảnh báo')
+@case('QK-22', 'quan_kho', 'Biên', 'Phiếu vận chuyển để Đang chuẩn bị quá lâu thì có cảnh báo')
 def _(p):
     goto(p, '/head/shipments')
     pick_tab(p, 'Đang chuẩn bị')
@@ -455,7 +455,7 @@ def _(p):
     return (True if warn else None), f'{len(r)} phiếu từ 01/12 vẫn Đang chuẩn bị, ' + ('có cảnh báo' if warn else 'không có nhắc nhở nào. Đề xuất: nhắc khi để quá 3 ngày')
 
 
-@case('QK-23', 'phung', 'Đúng', 'Cần chú ý › Đang mượn / thất lạc: số món khớp Tổng quan')
+@case('QK-23', 'quan_kho', 'Đúng', 'Cần chú ý › Đang mượn / thất lạc: số món khớp Tổng quan')
 def _(p):
     b = total(attention(p, '/head', 'Đang mượn / thất lạc'))
     d = main_text(p)
@@ -463,7 +463,7 @@ def _(p):
     return (None if b is None else a == b), f'Tổng quan: đang mượn + thất lạc = {a}; danh sách = {b}'
 
 
-@case('QK-26', 'phung', 'Biên', 'Yêu cầu mượn đã qua hạn trả thì không còn chờ duyệt')
+@case('QK-26', 'quan_kho', 'Biên', 'Yêu cầu mượn đã qua hạn trả thì không còn chờ duyệt')
 def _(p):
     goto(p, '/head/loans')
     pick_tab(p, 'Chờ duyệt')
@@ -475,7 +475,7 @@ def _(p):
     return (None if old else True), f'{len(old)} phiếu đã qua hạn trả vẫn chờ duyệt, vẫn có nút Duyệt: {old[0]}. Đề xuất: không cho duyệt khi hạn trả đã qua' if old else 'Không có phiếu nào như vậy'
 
 
-@case('QK-31', 'phung', 'Số liệu', 'Khoản mượn: lọc theo Loại ra đúng loại')
+@case('QK-31', 'quan_kho', 'Số liệu', 'Khoản mượn: lọc theo Loại ra đúng loại')
 def _(p):
     goto(p, '/head/loans')
     sel, bad, n = p.get_by_label('Loại', exact=True), 0, {}
@@ -488,7 +488,7 @@ def _(p):
     return (None if bad else True), '; '.join(f'{k} {v}' for k, v in n.items()) + (f'; {bad} dòng sai loại' if bad else '; không dòng nào sai loại')
 
 
-@case('QK-35', 'phung', 'Số liệu', 'Vận chuyển: cộng các tab trạng thái bằng "Tất cả"')
+@case('QK-35', 'quan_kho', 'Số liệu', 'Vận chuyển: cộng các tab trạng thái bằng "Tất cả"')
 def _(p):
     goto(p, '/head/shipments')
     t = main_text(p)
@@ -499,7 +499,7 @@ def _(p):
     return n['Tất cả'] == s, f'Tất cả {n["Tất cả"]}; cộng các tab = {s} (' + ', '.join(f'{k} {v}' for k, v in n.items() if v and k != 'Tất cả') + ')'
 
 
-@case('QK-36', 'phung', 'Đúng', 'Vận chuyển: bộ lọc Lý do lọc đúng')
+@case('QK-36', 'quan_kho', 'Đúng', 'Vận chuyển: bộ lọc Lý do lọc đúng')
 def _(p):
     goto(p, '/head/shipments')
     sel, n, bad = p.locator('main select').filter(has=p.locator('option', has_text='Mọi lý do')).first, {}, 0
@@ -513,7 +513,7 @@ def _(p):
     return (None if bad or len(opts) < 5 else True), '; '.join(f'{k}: {v}' for k, v in n.items()) + (f'; {bad} dòng sai lý do' if bad else '')
 
 
-@case('QK-39', 'phung', 'Số liệu', 'Tồn kho: cộng 3 kho bằng Tất cả kho')
+@case('QK-39', 'quan_kho', 'Số liệu', 'Tồn kho: cộng 3 kho bằng Tất cả kho')
 def _(p):
     goto(p, '/head/stock', 2200)
     sel, res = p.locator('main select').filter(has=p.locator('option', has_text='Tất cả kho')).first, {}
@@ -531,7 +531,7 @@ def _(p):
         + ('' if same else '. Phần lệch là món không thuộc kho nào, cần đối chiếu')
 
 
-@case('QK-41', 'phung', 'Đúng', 'Nhật ký ra / vào kho: mỗi bộ lọc ra đúng nghiệp vụ')
+@case('QK-41', 'quan_kho', 'Đúng', 'Nhật ký ra / vào kho: mỗi bộ lọc ra đúng nghiệp vụ')
 def _(p):
     goto(p, '/head/stock', 2200)
     sel, bad, n = p.locator('main select').filter(has=p.locator('option', has_text='Mọi nghiệp vụ')).first, [], {}
@@ -544,7 +544,7 @@ def _(p):
     return (None if bad or not any(n.values()) else True), '; '.join(f'{k} {v}' for k, v in n.items()) + (f'. Sai: {bad[0]}' if bad else ' dòng ở trang đầu')
 
 
-@case('QK-43', 'phung', 'Chặn', 'Xem tổng nhập / xuất / tồn theo Tháng và Quý, có Xuất Excel (FR-45)')
+@case('QK-43', 'quan_kho', 'Chặn', 'Xem tổng nhập / xuất / tồn theo Tháng và Quý, có Xuất Excel (FR-45)')
 def _(p):
     from checks import reconcile
     goto(p, '/head/stock', 2200)
@@ -557,14 +557,14 @@ def _(p):
     return (True if all(r[1] for r in res) and xl and not neg else None), '; '.join(f'{k}: {n}' for k, _, n in res) + ('. Phép cộng đúng nhưng Tồn đầu kỳ bị âm, vô lý' if neg else '') + ('; có nút Xuất Excel' if xl else '; không có Xuất Excel')
 
 
-@case('QK-44', 'phung', 'Đúng', 'Chuông thông báo có yêu cầu mượn mới và nhắc cận date')
+@case('QK-44', 'quan_kho', 'Đúng', 'Chuông thông báo có yêu cầu mượn mới và nhắc cận date')
 def _(p):
     _d, n = notif(p, '/head')
     a, b = sum('Yêu cầu mượn' in x for x in n), sum('cận date' in x for x in n)
     return (True if a and b else None), f'{len(n)} thông báo đang hiện: {a} về yêu cầu mượn, {b} về cận date'
 
 
-@case('QK-45', 'phung', 'Đúng', 'Bấm một thông báo thì mở đúng trang')
+@case('QK-45', 'quan_kho', 'Đúng', 'Bấm một thông báo thì mở đúng trang')
 def _(p):
     d, _n = notif(p, '/head')
     x = d.get_by_text(TAG)
@@ -585,7 +585,7 @@ def _(p):
     return need_menu(p, '/staff', STAFF_MENU + ['Nhân viên'])
 
 
-@case('PP-01', 'khang', 'Đúng', 'PIC phụ thấy đủ menu, không có mục Nhân viên')
+@case('PP-01', 'pic_phu', 'Đúng', 'PIC phụ thấy đủ menu, không có mục Nhân viên')
 def _(p):
     return need_menu(p, '/staff', STAFF_MENU, ban=['Nhân viên'])
 
@@ -618,7 +618,7 @@ def _(p):
     return other_store(p)
 
 
-@case('PP-08', 'khang', 'Quyền', 'Món của Kho Mit: PIC phụ xem được nhưng không sửa, xuất, tiêu hủy được')
+@case('PP-08', 'pic_phu', 'Quyền', 'Món của Kho Mit: PIC phụ xem được nhưng không sửa, xuất, tiêu hủy được')
 def _(p):
     return other_store(p)
 
@@ -637,7 +637,7 @@ def _(p):
         + ('' if area else '. Ô Khu vực cũng bắt buộc nhưng không thấy báo thiếu dưới ô')
 
 
-@case('PP-15', 'khang', 'Chặn', 'PIC phụ nhập hàng bỏ trống ô bắt buộc: không lưu')
+@case('PP-15', 'pic_phu', 'Chặn', 'PIC phụ nhập hàng bỏ trống ô bắt buộc: không lưu')
 def _(p):
     goto(p, '/staff/waiting/untagged')
     p.get_by_role('button', name='Thêm đơn vị').last.click()
@@ -717,7 +717,7 @@ def _(p):
     return blocked_out(p)
 
 
-@case('PP-22', 'khang', 'Chặn', 'PIC phụ mang ra studio một món đã rời kho: bị chặn')
+@case('PP-22', 'pic_phu', 'Chặn', 'PIC phụ mang ra studio một món đã rời kho: bị chặn')
 def _(p):
     return blocked_out(p)
 
@@ -801,7 +801,7 @@ def px3(p):
     if not r.count():
         return None, 'Không thấy PX-0003 ở tab Đang chuẩn bị (đã xử lý xong hoặc không được xem)'
     ok = 'Giao cho vận chuyển' in r.first.inner_text()
-    return (True if ok else None), 'Thấy PX-0003 (Khang tạo 01/12), ' + ('có nút Giao cho vận chuyển để làm tiếp' if ok else 'không thấy nút làm tiếp ngay trên dòng')
+    return (True if ok else None), 'Thấy PX-0003 (PIC phụ tạo 01/12), ' + ('có nút Giao cho vận chuyển để làm tiếp' if ok else 'không thấy nút làm tiếp ngay trên dòng')
 
 
 @case('PC-48', 'lucky', 'Biên', 'PIC chính thấy và làm tiếp được phiếu PIC phụ để dở')
@@ -809,7 +809,7 @@ def _(p):
     return px3(p)
 
 
-@case('PP-21', 'khang', 'Biên', 'PIC phụ làm tiếp được phiếu mình để dở từ 01/12')
+@case('PP-21', 'pic_phu', 'Biên', 'PIC phụ làm tiếp được phiếu mình để dở từ 01/12')
 def _(p):
     return px3(p)
 
@@ -829,7 +829,7 @@ def _(p):
     return own_alerts(p)
 
 
-@case('AD-18', 'khang', 'Số liệu', 'Cần chú ý của PIC phụ không có món kho khác')
+@case('AD-18', 'pic_phu', 'Số liệu', 'Cần chú ý của PIC phụ không có món kho khác')
 def _(p):
     return own_alerts(p)
 
@@ -845,20 +845,20 @@ def _(p):
     return own_notif(p)
 
 
-@case('PP-23', 'khang', 'Đúng', 'Thông báo của PIC phụ chỉ về hàng mình phụ trách')
+@case('PP-23', 'pic_phu', 'Đúng', 'Thông báo của PIC phụ chỉ về hàng mình phụ trách')
 def _(p):
     return own_notif(p)
 
 
-@case('PC-61', 'lucky', 'Đúng', 'Nhân viên của tôi: thấy Khang, có nút Thêm và Gỡ')
+@case('PC-61', 'lucky', 'Đúng', 'Nhân viên của tôi: thấy PIC phụ, có nút Thêm và Gỡ')
 def _(p):
     goto(p, '/staff/mine/staff')
     t = main_text(p)
-    ok = all(x in t for x in ('Khang', 'Thêm', 'Gỡ'))
-    return (True if ok else None), 'Thấy Khang, có nút Thêm và Gỡ (chỉ xem, không bấm)' if ok else ' '.join(t.split())[:150]
+    ok = all(x in t for x in (PIC_PHU, 'Thêm', 'Gỡ'))
+    return (True if ok else None), 'Thấy PIC phụ, có nút Thêm và Gỡ (chỉ xem, không bấm)' if ok else ' '.join(t.split())[:150]
 
 
-@case('PP-24', 'khang', 'Số liệu', 'Tổng quan của PIC phụ giống PIC chính')
+@case('PP-24', 'pic_phu', 'Số liệu', 'Tổng quan của PIC phụ giống PIC chính')
 def _(p):
     b = dash(p, '/staff')
     from common import AUTH
@@ -867,10 +867,10 @@ def _(p):
         a = dash(ctx.new_page(), '/staff')
     finally:
         ctx.close()
-    return (True if a == b else None), '; '.join(f'{k}: Lucky {a[k]}, Khang {b[k]}' for k in a)
+    return (True if a == b else None), '; '.join(f'{k}: Lucky {a[k]}, PIC phụ {b[k]}' for k in a)
 
 
-@case('PP-25', 'khang', 'Đúng', 'Tra cứu 2 mã một lần: mã đúng ra món, mã lạ báo không xác định')
+@case('PP-25', 'pic_phu', 'Đúng', 'Tra cứu 2 mã một lần: mã đúng ra món, mã lạ báo không xác định')
 def _(p):
     goto(p, '/staff/search')
     for e in (MIT_EPC, NO_EPC):
@@ -884,7 +884,7 @@ def _(p):
     return (True if m and m.groups() == ('1', '2') and unk else None), (m.group() if m else 'Không thấy dòng "Tìm thấy"') + ('; mã lạ báo không xác định' if unk else '; mã lạ không có báo')
 
 
-@case('PP-13', 'khang', 'Biên', 'Màn hình điện thoại (rộng 390): form không phải cuộn ngang, thấy nút Lưu')
+@case('PP-13', 'pic_phu', 'Biên', 'Màn hình điện thoại (rộng 390): form không phải cuộn ngang, thấy nút Lưu')
 def _(p):
     size, bad = p.viewport_size, []
     try:

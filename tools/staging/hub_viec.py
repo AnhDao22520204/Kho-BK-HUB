@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Tạo việc "thay đổi thiết kế đã chốt" trên Syncore Hub, giao cho Anh Dao. Lỗi test thì dùng hub.py.
+Tạo việc "thay đổi thiết kế đã chốt" trên Syncore Hub, giao cho người phụ trách. Lỗi test thì dùng hub.py.
 
   python tools/staging/hub_viec.py --list              liệt kê việc đang có (chỉ đọc)
   python tools/staging/hub_viec.py <việc.json>         tạo việc: {"ten": "...", "mo_ta": "<p>html</p>", "uu_tien": "medium"}
@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH
-from hub import API, ASSIGNEE, HUB, STATE, WS, HubError, PROJECT, _call, _issues
+from hub import API, ASSIGNEE, MA, HUB, STATE, WS, HubError, PROJECT, _call, _issues
 
 
 def main(arg):
@@ -44,7 +44,7 @@ def main(arg):
                 print('mới', end=' · ')
             else:
                 print('đã có', end=' · ')
-            print(f'{HUB}/{WS}/browse/QUNLKHOBK-{cu["sequence_id"]}/')
+            print(f'{HUB}/{WS}/browse/{MA}-{cu["sequence_id"]}/')
             ctx.storage_state(path=str(auth))
         finally:
             b.close()

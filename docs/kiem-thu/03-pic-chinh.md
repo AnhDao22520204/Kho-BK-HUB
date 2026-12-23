@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Tài khoản | lucky@sampleflow.local (vai trò PIC chính, Kho Lucky) |
-| Trang | https://sampleflow.trysyncore.xyz/staff |
+| Tài khoản | tài khoản PIC chính (vai trò PIC chính, Kho Lucky) |
+| Trang | /staff |
 | Trọng tâm | Làm đúng các nghiệp vụ nhập / xuất của kho mình; tồn kho trừ và cộng đúng sau mỗi thao tác; chỉ thấy và chỉ làm được trong Kho Lucky; quản lý PIC phụ của mình |
 | Khảo sát | 14/12/2026 (chỉ xem, chưa thao tác) |
 | Tài liệu liên quan | FR-17 → FR-37, FR-43, FR-44 · BR-12 → BR-26, BR-29 → BR-32 · ISS-18 → ISS-21 |
@@ -16,7 +16,7 @@
 |---|---|
 | 0.1 | Ghi lại số liệu đầu buổi. Ngày 14/12/2026 Kho Lucky có: Thẻ RFID đã gán **1** (trang Đơn vị của tôi lại ghi **2**) · Sản phẩm **2** · Tồn kho: đang trong kho **1**, đã xuất chưa về **0** · Đơn vị: 2 đơn vị Dove (1 "Đã rời kho · Trả brand", 1 "Chờ xuất kho" trong phiếu PX-0003) |
 | 0.2 | Chuẩn bị 3–5 thẻ RFID trắng và máy cầm tay Chainway; 1 sản phẩm `TEST` thuộc shop của Lucky (nhờ Admin hoặc Quản kho tạo, vì PIC chính không có mục Tạo sản phẩm, xem PC-03) |
-| 0.3 | Mở thêm cửa sổ ẩn danh đăng nhập Phụng để kiểm tra thao tác của Lucky có hiện ngay ở dashboard Quản kho không |
+| 0.3 | Mở thêm cửa sổ ẩn danh đăng nhập Quản kho A để kiểm tra thao tác của Lucky có hiện ngay ở dashboard Quản kho không |
 | 0.4 | Sau mỗi phần, mở **Tồn kho** và **Nhật ký ra / vào kho** để kiểm tra số liệu (cột Số liệu trong bảng) |
 
 ## 1. Truy cập và phạm vi
@@ -80,12 +80,12 @@ Món đang ở studio này chuyển sang studio khác mà không về kho (FR-26
 | ST-07 | Chặn | Chuyển studio một đơn vị đã báo thất lạc hoặc đã mang về | Không có nút sửa hoặc bị chặn | |
 | ST-08 | Biên | Chuyển sang đúng studio đang đứng (Stu 2 → Stu 2) | Không tạo thêm dòng lịch sử thừa | |
 | ST-09 | Biên | Đơn vị đã quá hạn mang về rồi mới chuyển studio | Vẫn ở tab Quá hạn cho tới khi đổi hạn | |
-| ST-10 | Quyền | Chị Phụng và Lucky cùng xem sau ST-02 | Cả hai thấy vị trí mới ngay (Cần chú ý → Đang ở studio) | |
+| ST-10 | Quyền | Quản kho A và Lucky cùng xem sau ST-02 | Cả hai thấy vị trí mới ngay (Cần chú ý → Đang ở studio) | |
 | ST-11 | Số liệu | Mang về đơn vị đã chuyển | Nhật ký ra / vào kho ghi "Nhập lại kho" **từ studio cuối** (Stu 2 → Kho Lucky); tồn +1 | |
 | ST-12 | Biên | Món đang ở **Stu 3** không mang về kho mà **trả brand luôn**: Vận chuyển → Tạo phiếu, quét món đó, lý do Trả brand | Thêm vào phiếu được, không cần nhắc (chốt 15/12/2026); khi giao thật, món đi thẳng từ studio sang "Đã rời kho · Trả brand", không qua kho; lịch sử ghi "Stu 3 → Trả brand" | |
 | ST-13 | Biên | Huỷ phiếu ở ST-12 | Món quay về đúng chỗ thật của nó (Stu 3), không tự thành "Trong kho"; Lịch sử thẻ ghi "Bỏ khỏi phiếu → Stu 3", không có dòng "Đã mang về từ studio" khi không ai mang về | |
 
-Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 món TEST-AUTO, B đi Stu 3 → Stu 1 → Stu 2 → về kho; A ở Stu 3 rồi đưa thẳng vào phiếu Trả brand):
+Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản PIC phụ A (2 món TEST-AUTO, B đi Stu 3 → Stu 1 → Stu 2 → về kho; A ở Stu 3 rồi đưa thẳng vào phiếu Trả brand):
 
 | Mã | Kết quả | Ghi nhận |
 |---|---|---|
@@ -102,7 +102,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
-| PC-32 | Đúng | Khoản mượn → **Tạo yêu cầu mượn**: chọn người mượn Thu Trang, mục đích, hạn trả, quét 2 đơn vị → Gửi | Phiếu "Chờ duyệt"; đơn vị sang "Đã yêu cầu" | |
+| PC-32 | Đúng | Khoản mượn → **Tạo yêu cầu mượn**: chọn người mượn Người mượn B, mục đích, hạn trả, quét 2 đơn vị → Gửi | Phiếu "Chờ duyệt"; đơn vị sang "Đã yêu cầu" | |
 | PC-33 | Chặn | Gửi khi thiếu người mượn hoặc chưa có đơn vị | Nút gửi bị khoá, báo "Còn thiếu: …" | |
 | PC-34 | Biên | Hạn trả ở quá khứ; 201 đơn vị (giới hạn 200) | Bị chặn | |
 | PC-35 | Quyền | Lucky **tự duyệt** phiếu vừa tạo | Theo chốt 04/12 "ai cũng duyệt được" thì được. Ghi lại kết quả thật | |
@@ -123,7 +123,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 | PC-45 | Chặn | Thêm đơn vị đang ở phiếu vận chuyển khác (PX-0003 đang giữ 1 đơn vị Dove) | Bị chặn | |
 | PC-46 | Chặn | Chọn Grab Express / Lalamove mà không có tọa độ điểm giao | Không tạo được phiếu | |
 | PC-47 | Đúng | **Huỷ phiếu** đang chuẩn bị | Đơn vị về Trong kho | |
-| PC-48 | Biên | Phiếu PX-0003 do Khang tạo, Đang chuẩn bị từ 01/12 | Lucky (PIC chính của Khang) thấy và xử lý tiếp được | |
+| PC-48 | Biên | Phiếu PX-0003 do PIC phụ A tạo, Đang chuẩn bị từ 01/12 | Lucky (PIC chính của PIC phụ A) thấy và xử lý tiếp được | |
 | PC-49 | Chặn | Tạo phiếu lý do **Chuyển kho** | Ngày 14/12/2026 chưa có ở form (ISS-19) | |
 | PC-50 | Biên | Trạng thái Thất bại → Giao lại / Hoàn về; Thất lạc | Đơn vị về đúng trạng thái (hoàn về thì về kho, tồn +1) | |
 
@@ -133,7 +133,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 |---|---|---|---|---|
 | PC-51 | Đúng | Đơn vị → chọn 1 đơn vị `TEST` → **Xuất** lý do Tặng / tiêu hao, ghi chú | Đơn vị "Đã rời kho"; tồn −1 | **Đạt** (14/12, harness RK-01). Nhưng lịch sử thẻ ghi "Đã tặng / tiêu hao **(giao qua vận chuyển)**" dù món xuất thẳng tại kho (RK-01b, G13) |
 | PC-52 | Chặn | Xuất với lý do bắt buộc ghi chú mà không ghi chú | Bị chặn | **Đạt một phần** (RK-02): chỉ "Xuất kho (lý do khác)" bắt buộc ghi chú. Tặng / tiêu hao, Thanh lý, Trả brand xuất được khi để trống ghi chú: cần nhóm chốt **21/12:** web đã bỏ "Xuất kho (lý do khác)", nên không còn lý do nào bắt ghi chú |
-| PC-53 | Đúng | **Tiêu huỷ** 1 đơn vị | Tồn −1; Đối soát tồn có cột Tiêu huỷ +1 | **Đạt** (RK-03a/c): tồn −1; lịch sử thẻ "Đã tiêu hủy", nhật ký ra / vào kho "Tiêu hủy −1". PIC phụ (Khang) cũng tiêu hủy được, đúng như chốt 15/12/2026 (RK-03b) **21/12:** chốt lại, để trống lý do vẫn tiêu hủy được |
+| PC-53 | Đúng | **Tiêu huỷ** 1 đơn vị | Tồn −1; Đối soát tồn có cột Tiêu huỷ +1 | **Đạt** (RK-03a/c): tồn −1; lịch sử thẻ "Đã tiêu hủy", nhật ký ra / vào kho "Tiêu hủy −1". PIC phụ cũng tiêu hủy được, đúng như chốt 15/12/2026 (RK-03b) **21/12:** chốt lại, để trống lý do vẫn tiêu hủy được |
 | PC-54 | Biên | **Trả về kho** một đơn vị đã rời kho do làm nhầm | Ghi nhận có hoàn tác được không và nhật ký ghi thế nào | **Đạt** (RK-04, bản 15/12/2026): menu Thao tác của món đã rời kho có **Hoàn về kho**, tồn +1, lịch sử ghi người hoàn (G15) |
 | PC-55 | Đúng | Thao tác hàng loạt trên nhiều đơn vị khác trạng thái | Chỉ xử lý đơn vị hợp lệ, báo đơn vị bị bỏ qua | Chưa test: món đã rời kho không có ô chọn nên không trộn được |
 | PC-55a | Đúng | Xuất kho lý do **Thanh lý** | Món rời kho, tồn −1, lịch sử ghi "Thanh lý" | **Đạt một phần** (RK-06): rời kho, tồn −1, nhưng lịch sử thẻ chỉ ghi "Đã xuất kho (khác)" (RK-06b, G13) |
@@ -141,12 +141,12 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản Khang (2 m�
 
 ## 6b. Cảnh báo: cận date, ngày mở bao bì, thời hạn sau mở, lưu kho lâu
 
-Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO cho rơi vào từng mốc, rồi xem trang **Cần chú ý** của Phụng và Khang. Cuối bộ trả món về như cũ. Không đổi cấu hình mốc của hệ thống (cận date 90 ngày, lưu kho cam 90, đỏ 270).
+Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO cho rơi vào từng mốc, rồi xem trang **Cần chú ý** của Quản kho A và PIC phụ A. Cuối bộ trả món về như cũ. Không đổi cấu hình mốc của hệ thống (cận date 90 ngày, lưu kho cam 90, đỏ 270).
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả (14/12/2026) |
 |---|---|---|---|---|
 | CB-01 | Đúng | HSD còn 20 ngày | Hiện ở Sắp hết hạn, ghi "Còn 20 ngày" | **Đạt** |
-| CB-02 | Quyền | Cùng món, xem bằng Khang | Khang thấy (món Kho Lucky) | **Đạt** |
+| CB-02 | Quyền | Cùng món, xem bằng PIC phụ A | PIC phụ A thấy (món Kho Lucky) | **Đạt** |
 | CB-03 | Biên | HSD đã qua 1 ngày | Vẫn hiện, ghi "Hết hạn 1 ngày trước" | **Đạt** |
 | CB-04 | Đúng | Ngày mở 30 ngày trước + PAO 2 tháng | Hiện mốc "Sau mở" = ngày mở + 2 tháng; nhãn "Đã mở bao bì" | **Đạt** ("Sau mở: 14 thg 1, 2027") |
 | CB-05 | Đúng | Ngày mở 30 ngày trước + PAO 12 tháng, HSD còn xa | Không cảnh báo | **Đạt** |
@@ -156,7 +156,7 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 | CB-09 | Đúng | Ngày nhận lùi ~100 ngày (qua mốc cam 90) | Hiện ở Lưu kho lâu, màu cam | **Cần xem**: không hiện. Lưu kho lâu tính theo cột "Lên kệ từ" (lần cuối món về kệ), không theo Ngày nhận. Món nhận 3 tháng trước nhưng vừa đi live về sẽ không bị cảnh báo (G17) |
 | CB-10 | Số liệu | Lọc "Không di chuyển 30 ngày" | Chỉ ra món đã nằm kệ ≥ 30 ngày, cột "Đã lưu" đúng | **Đạt** (3 món, đã lưu 60 ngày) |
 | CB-11 | Biên | Mốc nhắc riêng hàng lưu trên 1 năm (recap 04/12) | Có mốc 1 năm | **Cần xem**: chỉ có cam, đỏ; chưa có mốc 1 năm (G11) |
-| CB-12 | Quyền | Khang xem Lưu kho lâu | Chỉ hàng Kho Lucky | **Đạt** |
+| CB-12 | Quyền | PIC phụ A xem Lưu kho lâu | Chỉ hàng Kho Lucky | **Đạt** |
 | CB-13 | Đúng | Xoá Ngày mở bao bì (nút "Xoá ngày") rồi Lưu | Ngày mở bị xoá | **Đạt** (bản 15/12/2026): xoá rồi lưu, mở lại thấy ô trống (G18) |
 
 ## 7. Tồn kho, cảnh báo, nhân viên
@@ -168,16 +168,16 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 | PC-58 | Số liệu | Đối soát tồn: Tồn đầu + Nhập mới + Nhập lại − Xuất − Tiêu huỷ = Tồn cuối (ngày 14/12/2026: 0 + 2 + 4 − 5 = 1) | Đúng sau mỗi thao tác ở các phần trên | |
 | PC-59 | Đúng | Cần chú ý → Sắp hết hạn / Lưu kho lâu | Chỉ món của Kho Lucky; món Lotion Kho Mit **không** hiện | |
 | PC-60 | Đúng | Thông báo (21 mới) | Chỉ có thông báo liên quan Kho Lucky; bấm vào mở đúng trang | |
-| PC-61 | Đúng | **Nhân viên của tôi**: thấy Khang (PIC phụ) | Thêm / Gỡ nhân viên; mỗi người chỉ có một quản lý | |
+| PC-61 | Đúng | **Nhân viên của tôi**: thấy PIC phụ A | Thêm / Gỡ nhân viên; mỗi người chỉ có một quản lý | |
 | PC-62 | Chặn | Thêm một nhân viên đang có quản lý khác | Bị chặn | |
-| PC-63 | Quyền | Gỡ Khang khỏi danh sách, đăng nhập Khang | Khang không còn thấy hàng của shop Lucky phụ trách. **Thêm lại ngay** sau khi test | |
+| PC-63 | Quyền | Gỡ PIC phụ A khỏi danh sách, đăng nhập PIC phụ A | PIC phụ A không còn thấy hàng của shop Lucky phụ trách. **Thêm lại ngay** sau khi test | |
 | PC-64 | Đúng | Tồn kho → **Xuất Excel** | Chỉ có dữ liệu Kho Lucky | |
 
 ## 7b. Chạy tự động trên staging (`more_flows.py`)
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả (14/12/2026, tự động) |
 |---|---|---|---|---|
-| MF-07 | Đúng | Khang **báo thất lạc** 1 món TEST-AUTO | Món "Thất lạc"; trong kho −1; ô Thất lạc +1; lịch sử có dòng | **Đạt** (4 → 3; Thất lạc 0 → 1; "Đã báo thất lạc") |
+| MF-07 | Đúng | PIC phụ A **báo thất lạc** 1 món TEST-AUTO | Món "Thất lạc"; trong kho −1; ô Thất lạc +1; lịch sử có dòng | **Đạt** (4 → 3; Thất lạc 0 → 1; "Đã báo thất lạc") |
 | MF-09 | Đúng | **Báo đã tìm thấy** món đó | Về Trong kho; tồn +1; lịch sử "tìm thấy" | **Đạt** (3 → 4; "Đã tìm thấy → Kho Lucky") |
 | MF-10 | Đúng | Lucky mang 1 món ra studio | Trong kho −1, đã xuất chưa về +1 | **Đạt** |
 | MF-11 | Đúng | Lucky mang về | Số trở lại như trước | **Đạt** |

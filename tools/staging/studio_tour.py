@@ -3,7 +3,7 @@
 Bộ ST-01 → ST-12: luân chuyển một món qua cả 3 studio rồi mang về, và trường hợp
 hàng đang ở studio được đưa thẳng vào phiếu trả brand (không về kho trước).
 
-Chạy bằng tài khoản Khang (PIC phụ) trên 2 món TEST-AUTO A, B. Mọi thao tác tự hoàn tác:
+Chạy bằng tài khoản PIC phụ trên 2 món TEST-AUTO A, B. Mọi thao tác tự hoàn tác:
 phiếu trả brand chỉ tạo rồi huỷ, không giao thật (giao thật là không quay lại được).
 """
 import datetime, re
@@ -45,7 +45,7 @@ def per_studio(page):
     return out
 
 
-def edit(page, log, code, dst=None, due=None, account='khang'):
+def edit(page, log, code, dst=None, due=None, account='pic_phu'):
     """Mở hộp 'Sửa vị trí, hạn và ghi chú' của dòng có code; đổi vị trí và / hoặc hạn rồi Lưu."""
     row = _row(page, code).first
     row.locator('button').last.click()
@@ -75,7 +75,7 @@ def edit(page, log, code, dst=None, due=None, account='khang'):
     return src
 
 
-def back(page, log, code, account='khang'):
+def back(page, log, code, account='pic_phu'):
     row = _row(page, code).first
     row.locator('input[type=checkbox], button[role=checkbox]').first.click()
     page.wait_for_timeout(500)
@@ -111,11 +111,11 @@ def ledger_rows(page, code):
     return [' '.join(r.split()) for r in rows if code[-8:] in r]
 
 
-def tour(page, phung, viewer, log, A, B, account='khang'):
-    """phung: xem chéo vai Quản kho. viewer: Admin, đọc lịch sử thẻ (Quản kho không mở được Tra cứu EPC)."""
+def tour(page, quan_kho, viewer, log, A, B, account='pic_phu'):
+    """quan_kho: xem chéo vai Quản kho. viewer: Admin, đọc lịch sử thẻ (Quản kho không mở được Tra cứu EPC)."""
     res = []
     try:
-        _tour(res, page, phung, viewer, log, A, B, account)
+        _tour(res, page, quan_kho, viewer, log, A, B, account)
     except Exception as e:
         msg = str(e).splitlines()[0][:160]
         res.append(Result('ST', account, 'Lỗi chạy', 'Bộ luân chuyển studio không chạy hết', None, msg))
@@ -129,7 +129,7 @@ def tour(page, phung, viewer, log, A, B, account='khang'):
     return res
 
 
-def _tour(res, page, phung, viewer, log, A, B, account):
+def _tour(res, page, quan_kho, viewer, log, A, B, account):
     R = lambda tc, kind, title, ok, note: res.append(Result(tc, account, kind, title, ok, note))
 
     # ST-01: A và B cùng ra Stu 3
@@ -157,12 +157,12 @@ def _tour(res, page, phung, viewer, log, A, B, account):
       ', '.join(f'{k} {v} món' for k, v in ps.items()))
 
     # ST-10: Quản kho thấy vị trí mới
-    goto(phung, '/head/studio-checkouts', wait=2500)
-    if '/head/studio-checkouts' not in phung.url:
-        goto(phung, '/panel/studio-checkouts', wait=2500)
-    prow = phung.locator('tbody tr').filter(has_text=B)
+    goto(quan_kho, '/head/studio-checkouts', wait=2500)
+    if '/head/studio-checkouts' not in quan_kho.url:
+        goto(quan_kho, '/panel/studio-checkouts', wait=2500)
+    prow = quan_kho.locator('tbody tr').filter(has_text=B)
     seen = prow.count() and 'Stu 1' in prow.first.inner_text()
-    R('ST-10', 'Quyền', 'Quản kho (Phụng) thấy ngay B ở Stu 1', bool(seen), f'Trang {phung.url.split(".xyz")[-1]}: ' + ('thấy Stu 1' if seen else 'không thấy'))
+    R('ST-10', 'Quyền', 'Quản kho thấy ngay B ở Stu 1', bool(seen), f'Trang {quan_kho.url.split(".xyz")[-1]}: ' + ('thấy Stu 1' if seen else 'không thấy'))
 
     # ST-05: B Stu 1 → Stu 2, đổi hạn mang về sang ngày mai
     tomorrow = (datetime.date.today() + datetime.timedelta(days=1)).strftime('%d/%m/%Y')
@@ -222,7 +222,7 @@ def _tour(res, page, phung, viewer, log, A, B, account):
     return res
 
 
-def ship_from_studio(page, viewer, log, A, account='khang'):
+def ship_from_studio(page, viewer, log, A, account='pic_phu'):
     """ST-12: hàng đang ở studio đưa thẳng vào phiếu Trả brand. Tạo phiếu, xem trạng thái, rồi huỷ."""
     res = []
     R = lambda tc, kind, title, ok, note: res.append(Result(tc, account, kind, title, ok, note))

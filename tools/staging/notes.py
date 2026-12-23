@@ -6,6 +6,7 @@ Chỉ thêm cho dòng Không đạt / Cần xem, để báo cáo không quá dà
 run.py tự dùng khi viết báo cáo. Thêm vào báo cáo đã có: python tools/staging/notes.py <file.md> …
 """
 import pathlib, re, sys
+from che import che
 
 # mã: (cách test tay, đúng ra phải thế nào / cách hiểu)
 NOTES = {
@@ -66,14 +67,14 @@ NOTES = {
     'LS-01': ('Làm đủ ra studio, về kho, cho mượn, nhận trả, vào phiếu rồi huỷ với cùng một món; xem Lịch sử thẻ của món đó.',
               'Mỗi bước một dòng, có người và giờ. Nếu lúc bàn giao chọn thẻ khác của cùng sản phẩm thì dòng cho mượn nằm ở thẻ kia, đó là đúng.'),
     'LS-03': ('Sửa một trường của đơn vị, rồi mở đơn vị đó, xem Lịch sử chỉnh sửa.',
-              'Ghi ai sửa và giá trị cũ → mới. **Ví dụ:** "Phung: Hạn sử dụng 28/02/2027 → 10/02/2027".'),
+              'Ghi ai sửa và giá trị cũ → mới. **Ví dụ:** "Quản kho: Hạn sử dụng 28/02/2027 → 10/02/2027".'),
     'CB-09': ('Admin sửa Ngày nhận của món lùi 100 ngày, xem Cần chú ý › Lưu kho lâu.',
               'Cần nhóm chốt: tính từ Ngày nhận hay từ lần cuối món về kệ. Hiện tính theo lần cuối về kệ (G17).'),
     'CB-11': ('Admin xem Cấu hình cảnh báo và trang Cần chú ý.', 'Có mốc nhắc riêng cho hàng lưu trên 1 năm (recap 04/12). Hiện chỉ có mốc cam và đỏ.'),
     'CB-13': ('Admin mở sửa đơn vị có Ngày mở bao bì, bấm "Xoá ngày", Lưu, mở lại.', 'Ngày mở trống. **Ví dụ:** lỡ điền ngày mở 15/11 cho hộp chưa mở, bấm xoá rồi Lưu, mở lại vẫn thấy 15/11 (G18).'),
     'RK-01b': ('Đơn vị, chọn 1 món đang trong kho, bấm Xuất, lý do Tặng / tiêu hao. Mở món đó, xem Lịch sử thẻ.',
                'Ghi đúng cách xuất. **Ví dụ:** đưa quà tận tay tại kho thì ghi "Đã tặng / tiêu hao tại kho", không ghi "giao qua vận chuyển" vì không có phiếu vận chuyển nào (G13).'),
-    'RK-03b': ('Đăng nhập PIC phụ (Khang), chọn 1 món, bấm Tiêu hủy, ghi lý do, Xác nhận.',
+    'RK-03b': ('Đăng nhập PIC phụ, chọn 1 món, bấm Tiêu hủy, ghi lý do, Xác nhận.',
                'Món chuyển sang Đã tiêu hủy, tồn kho giảm 1, không cần PIC chính duyệt.'),
     'RK-04': ('Xuất 1 món TEST ra khỏi kho, rồi tìm cách đưa về: Tra cứu EPC, menu Thao tác, trang chi tiết của món.',
               'Menu Thao tác của món đã rời kho có Hoàn về kho, và lịch sử ghi rõ ai hoàn, vì sao. **Ví dụ:** bấm nhầm Xuất cho 1 món còn trên kệ: kệ có 5 món, hệ thống đếm 4 và không sửa lại được (G15, mức Cao).'),
@@ -81,8 +82,8 @@ NOTES = {
                'Lịch sử ghi "Thanh lý", đúng lý do đã chọn. Hiện ghi "Đã xuất kho (khác)" nên sau này không biết món đã bán thanh lý (G13).'),
     'RK-08': ('Mở một món đã rời kho, ví dụ 53460000000000000000001C (Tặng / tiêu hao) hoặc 53460000000000000000001D (Trả brand), xem Lịch sử thẻ. So với món còn trong kho 534600000000000000000012.',
               'Lịch sử chỉ thêm, không mất. **Ví dụ:** món …001C ngày 14/12 còn ghi "Đã thêm đơn vị" và "Đã tặng / tiêu hao", nay trống, ghi "tổng 0". Món còn trong kho …0012 vẫn đủ 8 dòng. Mất lịch sử thì không biết ai đã xuất món, lúc nào (mức Cao).'),
-    'PP-06': ('Đăng nhập Khang, xem menu bên trái.', 'Menu không có mục Nhân viên.'),
-    'PP-18': ('Đăng nhập Khang, tạo yêu cầu mượn, bấm Duyệt ở phiếu đó.', 'Phiếu chuyển sang Đã duyệt (chốt 04/12: ai cũng duyệt được).'),
+    'PP-06': ('Đăng nhập PIC phụ, xem menu bên trái.', 'Menu không có mục Nhân viên.'),
+    'PP-18': ('Đăng nhập PIC phụ, tạo yêu cầu mượn, bấm Duyệt ở phiếu đó.', 'Phiếu chuyển sang Đã duyệt (chốt 04/12: ai cũng duyệt được).'),
 }
 NOTES['PP-24b'], NOTES['PP-24a'], NOTES['PC-36*'] = NOTES['PC-57'], NOTES['PC-56'], NOTES['MF-12d']
 MARK = '**Cách test:**'
@@ -113,4 +114,4 @@ def annotate(text, extra=None):
 
 if __name__ == '__main__':
     for f in map(pathlib.Path, sys.argv[1:]):
-        f.write_text(annotate(f.read_text(encoding='utf-8')), encoding='utf-8')
+        f.write_text(che(annotate(f.read_text(encoding='utf-8'))), encoding='utf-8')

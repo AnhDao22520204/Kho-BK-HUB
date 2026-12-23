@@ -2,7 +2,7 @@
 """
 Lưu phiên đăng nhập staging BK HUB cho một tài khoản test.
 
-  python tools/staging/login.py khang      (admin | phung | lucky | khang)
+  python tools/staging/login.py pic_phu      (admin | quan_kho | lucky | pic_phu)
   python tools/staging/login.py hub        Syncore Hub, để harness tự log lỗi thành việc
 
 Script mở một cửa sổ Edge ở trang đăng nhập. NGƯỜI DÙNG tự gõ email và mật khẩu.
@@ -13,23 +13,26 @@ import sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = 'https://sampleflow.trysyncore.xyz'
+sys.path.insert(0, str(Path(__file__).parent))
+from che import RIENG
+
+BASE = RIENG['base']
 AUTH = Path('D:/Downloads/DLH/Kho BK/.claude/staging-auth')
-ACCOUNTS = ('admin', 'phung', 'lucky', 'khang', 'hub')
-HUB = 'https://hub.trysyncore.xyz'
+ACCOUNTS = ('admin', 'quan_kho', 'lucky', 'pic_phu', 'hub')
+HUB, WS = RIENG['hub'], RIENG['ws']
 
 
 def main(name):
     sys.stdout.reconfigure(encoding='utf-8')
     if name not in ACCOUNTS:
         sys.exit(f'Tài khoản phải là một trong: {", ".join(ACCOUNTS)}')
-    base, inside = (HUB, ('/syncore-team',)) if name == 'hub' else (BASE, ('/panel', '/head', '/staff'))
+    base, inside = (HUB, (f'/{WS}',)) if name == 'hub' else (BASE, ('/panel', '/head', '/staff'))
     AUTH.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(channel='msedge', headless=False)
         ctx = b.new_context(viewport={'width': 1280, 'height': 860})
         page = ctx.new_page()
-        page.goto(f'{base}/?next_path=/syncore-team/' if name == 'hub' else f'{base}/login')
+        page.goto(f'{base}/?next_path=/{WS}/' if name == 'hub' else f'{base}/login')
         page.wait_for_timeout(2500)
         page.evaluate("""n => { const d=document.createElement('div');
             d.textContent='Đăng nhập tài khoản: '+n+' (cửa sổ tự đóng khi xong)';
