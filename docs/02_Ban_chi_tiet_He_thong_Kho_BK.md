@@ -1,6 +1,6 @@
 # Hệ thống Kho BK – Bản chi tiết
 
-Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.4 · cập nhật 17/12/2026
+Hệ thống quản lý kho hàng mẫu SampleFlow · thiết kế hiện tại · phiên bản 1.4 · cập nhật 23/12/2026
 
 - [Giới thiệu](#giới-thiệu)
 - [1. Giới thiệu và phạm vi](#1-giới-thiệu-và-phạm-vi)
@@ -24,7 +24,7 @@ Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng d
 |---|---|
 | Tên tài liệu | Đặc tả hệ thống Kho BK (SampleFlow) |
 | Phiên bản | 1.4 |
-| Ngày cập nhật | 17/12/2026 |
+| Ngày cập nhật | 23/12/2026 |
 | Người soạn | BA dự án Kho BK |
 | Người duyệt | (chờ điền) |
 | Trạng thái | Bản nháp chờ duyệt |
@@ -37,7 +37,7 @@ Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng d
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
 | 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
 | 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
-| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33. Ngày 16/12 chốt thêm: xét trùng sản phẩm chỉ theo mã canonical, dòng thiếu mã thì báo lỗi (21/12 đổi: để trống mã vẫn nhập được); PIC phụ quản lý chung mọi shop của PIC chính. Ngày 17/12 rà lại ma trận truy vết và ca sử dụng cho khớp các quy tắc đã chốt. Ngày 22/12 chốt form Gắn thẻ có 3 lựa chọn: Thẻ riêng, Thẻ chung, Không thẻ (FR-18) |
+| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33. Ngày 16/12 chốt thêm: xét trùng sản phẩm chỉ theo mã canonical, dòng thiếu mã thì báo lỗi (21/12 đổi: để trống mã vẫn nhập được); PIC phụ quản lý chung mọi shop của PIC chính. Ngày 17/12 rà lại ma trận truy vết và ca sử dụng cho khớp các quy tắc đã chốt. Ngày 22/12 chốt form Gắn thẻ có 3 lựa chọn: Thẻ riêng, Thẻ chung, Không thẻ (FR-18). Ngày 23/12 cập nhật giao diện điện thoại của form Gắn thẻ và chi tiết nhóm (FR-19) |
 
 Bản này dành cho đội phát triển, kiểm thử và người duyệt nghiệp vụ. Người mới nên đọc **Bản tóm tắt** ([01_Ban_tom_tat_He_thong_Kho_BK.md](01_Ban_tom_tat_He_thong_Kho_BK.md)) trước.
 
@@ -454,8 +454,9 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Mỗi dòng: trên cùng là mã và chỗ thêm ảnh, dưới là 3 hàng: Phân loại, Số lượng; Tình trạng, Ghi chú tình trạng; HSD, Ngày mở bao bì / bóc seal, PAO.
 - Danh sách này tên là *Sản phẩm con*. Mỗi sản phẩm con có chỗ *Thêm ảnh* (không bắt buộc, tối đa 12 ảnh): chụp hoặc chọn nhiều ảnh một lần, bấm ảnh để xem lớn, bấm × để bỏ. Ảnh lưu theo mã sản phẩm con và hiện ở chi tiết nhóm.
 - Đầu các khối Nhận hàng, Tình trạng nhận, Hạn dùng là biểu tượng, không đánh số.
-- Trên điện thoại, Thẻ chung và Không thẻ xếp theo thứ tự: Thông tin sản phẩm, Nhận hàng, Sản phẩm con (kèm Ghi chú). Ô nhập cao 32px, chữ 12 đến 13px.
-- Trên điện thoại, màn Gắn thẻ dùng menu của app SampleFlow (nền trắng, chia nhóm Kho mẫu, Xuất & mượn, Máy quét, Cài đặt và Công cụ), giống nhau ở web và máy quét. Nhóm Kho mẫu gồm Gắn thẻ, Sản phẩm, Đơn vị, Tra thẻ (chốt 16/12: có Sản phẩm và Đơn vị). Riêng app máy quét tạm ẩn 3 ô chọn Thẻ riêng, Thẻ chung, Không thẻ vì chưa chốt; form đang là Thẻ riêng. Các trang danh sách trên máy quét: mỗi dòng là một thẻ dọc, bộ lọc nằm trong nút Bộ lọc, thanh thao tác hàng loạt chỉ hiện khi đã chọn. Mọi trang máy quét có thanh điều hướng tối ở đáy gồm 5 mục: Gắn thẻ, Xuất studio, Tra thẻ (nút tròn ở giữa), Khoản mượn, Vận chuyển (chốt 16/12); vì vậy trang Đơn vị trên máy quét không có nút Gắn thẻ riêng.
+- Trên điện thoại, Thẻ chung và Không thẻ xếp theo thứ tự: Thông tin sản phẩm, Nhận hàng, Sản phẩm con (kèm Ghi chú). Ô nhập cao 32 đến 36px, chữ 13 đến 13,5px. Có từ 2 dòng sản phẩm con thì mỗi dòng thu thành một dòng tóm tắt (phân loại, số lượng, tình trạng, HSD), bấm vào mới mở; dòng thiếu HSD báo chữ đỏ. Chọn Không thẻ thì không có dải đen ở đầu form.
+- Trên điện thoại, trang chi tiết nhóm có: tên và mã thẻ, số món Trong kho / Ngoài kho, số sản phẩm con; 3 nút Mang ra studio, Cho mượn, Vận chuyển; 4 tab Sản phẩm con, Thông tin, Lịch sử, Phiếu. Đủ chức năng như bản web.
+- Trên điện thoại, màn Gắn thẻ dùng menu của app SampleFlow (nền trắng, chia nhóm Kho mẫu, Xuất & mượn, Máy quét, Cài đặt và Công cụ), giống nhau ở web và máy quét. Nhóm Kho mẫu gồm Gắn thẻ, Sản phẩm, Đơn vị, Tra thẻ (chốt 16/12: có Sản phẩm và Đơn vị). Máy quét có đủ 3 nút Thẻ riêng, Thẻ chung, Không thẻ như web (chốt 22/12/2026), xếp thành một hàng rộng bằng nhau ở đầu form. Các trang danh sách trên máy quét: mỗi dòng là một thẻ dọc, bộ lọc nằm trong nút Bộ lọc, thanh thao tác hàng loạt chỉ hiện khi đã chọn. Mọi trang máy quét có thanh điều hướng tối ở đáy gồm 5 mục: Gắn thẻ, Xuất studio, Tra thẻ (nút tròn ở giữa), Khoản mượn, Vận chuyển (chốt 16/12); vì vậy trang Đơn vị trên máy quét không có nút Gắn thẻ riêng.
 - Thông tin sản phẩm xếp theo hàng: Tên sản phẩm; Mã canonical, Thương hiệu, Đơn vị tính; Ngành, Danh mục cấp 1, Danh mục cấp 2; Tên shop, Shop ID, Item ID; Vị trí, PIC chính, PIC phụ; Link sản phẩm, Giá gốc, Giá deal.
 - Mục đích sử dụng: bấm để chọn, chọn được nhiều, bấm lại để bỏ; nút đang chọn nền đen chữ trắng ở cả 3 cách gán thẻ.
 - Ô ngày: gõ tay hoặc bấm vào ô để chọn trên lịch (chuyển tháng, gõ năm, Hôm nay, Xoá ngày). Ngày nhận chọn thêm được giờ, phút.
