@@ -86,6 +86,7 @@ Mã có dấu `*` là biến thể tự động của trường hợp cùng số
 
 ## 6. An toàn khi ghi dữ liệu lên staging
 
+- **Từ 23/12/2026 đang tạm tắt phần ghi dữ liệu**, vì Kho Lucky đã giao cho người dùng thật. Bộ test chỉ chạy phần xem. Khi có shop test riêng thì bật lại: đổi `tam_tat_ghi` thành `false` trong `.claude/rieng.json` (file chỉ có trên máy).
 - Mọi thứ harness tạo ra có tên bắt đầu bằng **`TEST-AUTO`**: sản phẩm "TEST-AUTO Sản phẩm kiểm thử harness", người mượn "TEST-AUTO Người mượn kiểm thử", người nhận "TEST-AUTO Người nhận kiểm thử".
 - Mỗi luồng tự hoàn tác: mang ra thì mang về, cho mượn thì nhận trả, phiếu vận chuyển thì huỷ.
 - Chỉ nhập thêm 1 món mới khi staging có bản mới (để dữ liệu không phình ra mỗi lần chạy).

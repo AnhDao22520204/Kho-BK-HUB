@@ -20,7 +20,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import LOCAL, che, AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
+from common import LOCAL, RIENG, che, AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
 import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows, notes, hub, cases, catalog, coverage
 
 ACCOUNTS = ['admin', 'quan_kho', 'lucky', 'pic_phu']
@@ -163,6 +163,9 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     force, read_only, no_push = '--force' in sys.argv, '--read-only' in sys.argv, '--no-push' in sys.argv
     auto = '--auto' in sys.argv
+    if RIENG.get('tam_tat_ghi') and not read_only:          # công tắc trong .claude/rieng.json, xem docs/harness/staging.md
+        print('Đang tạm tắt phần ghi dữ liệu TEST-AUTO: chỉ chạy các tool chỉ xem.')
+        read_only = True
     global EXIT
     EXIT = '--exit' in sys.argv
     started = time.time()
