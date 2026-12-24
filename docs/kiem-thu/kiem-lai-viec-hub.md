@@ -4,6 +4,22 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 24/12/2026: việc 56, món đang giữ cho phiếu mượn
+
+**Việc 56 (web): món đang giữ cho người mượn vẫn mang ra studio được. ✅ Đạt trên web.**
+Thử bằng tài khoản PIC phụ A, mang món 34 (đang giữ cho phiếu mượn thử) cùng món 36 ra Stu 3.
+
+- Gõ mã món 34: web hiện ngay "Đang giữ cho phiếu mượn của …", trước khi bấm gửi.
+- Bấm gửi: chỉ món 36 đi. Web báo "Đã mang 1 đơn vị ra studio. 1 đơn vị đang giữ cho phiếu mượn ở lại kho."
+- Chọn theo sản phẩm: món đang giữ không hiện trong danh sách.
+- Điểm nhỏ: dòng đếm vẫn ghi "2 đơn vị sẽ mang ra" dù chỉ 1 món đi. Nút bấm thì ghi đúng 1.
+
+Việc con 51 (app điện thoại) chưa thử lại.
+
+### Đã ghi lên web thử nghiệm
+
+Món 36 mang ra Stu 3 rồi mang về ngay. Tồn kho trước và sau đều là 5. Không tạo hay huỷ phiếu mượn nào.
+
 ## 21/12/2026: chạy lại nhóm xuất kho và cấu hình mượn qua link
 
 Hai phần này trước đó dừng giữa chừng vì bộ test tìm chữ cũ, web không hỏng. Đã sửa bộ test và chạy lại.
