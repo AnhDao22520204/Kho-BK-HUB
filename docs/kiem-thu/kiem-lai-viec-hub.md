@@ -6,7 +6,7 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 
 ## 24/12/2026: việc 56, món đang giữ cho phiếu mượn
 
-**Việc 56 (web): món đang giữ cho người mượn vẫn mang ra studio được. ✅ Đạt trên web.**
+**Việc 56 (web): món đang giữ cho người mượn vẫn mang ra studio được. ✅ Đạt trên web, đã chuyển Done.**
 Thử bằng tài khoản PIC phụ A, mang món 34 (đang giữ cho phiếu mượn thử) cùng món 36 ra Stu 3.
 
 - Gõ mã món 34: web hiện ngay "Đang giữ cho phiếu mượn của …", trước khi bấm gửi.
