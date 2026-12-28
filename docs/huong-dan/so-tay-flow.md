@@ -17,7 +17,7 @@ Cuốn này chỉ tả **những gì hệ thống đang có**.
 1. [Thiết lập và nhập dữ liệu](#phan-1): tạo kho, danh mục, người dùng, shop, sản phẩm, người mượn, cấu hình.
     - [1.0 Thứ tự làm](#1-0) · [1.1 Kho và studio](#1-1) · [1.2 Danh mục](#1-2) · [1.3 Người dùng](#1-3) · [1.4 Shop, thương hiệu](#1-4) · [1.5 Sản phẩm](#1-5) · [1.6 Người mượn](#1-6) · [1.7 Cấu hình](#1-7) · [1.8 Hay gặp](#1-8)
 2. [Nhập kho](#phan-2): thẻ riêng, thẻ chung, không thẻ, sửa món nhập nhầm.
-    - [2.0 Chọn cách nhập](#2-0) · [2.1 Thẻ riêng](#2-1) · [2.2 Thẻ chung](#2-2) · [2.3 Các ô cần điền](#2-3) · [2.4 Không thẻ](#2-4) · [2.5 Hạn dùng](#2-5) · [2.6 Kiểm lại, sửa](#2-6) · [2.7 Trang nhóm](#2-7) · [2.8 Hay gặp](#2-8)
+    - [2.0 Chọn cách nhập](#2-0) · [2.1 Thẻ riêng](#2-1) · [2.2 Thẻ chung](#2-2) · [2.3 Không thẻ](#2-3) · [2.4 Các ô cần điền](#2-4) · [2.5 Hạn dùng](#2-5) · [2.6 Kiểm lại, sửa](#2-6) · [2.7 Trang nhóm](#2-7) · [2.8 Hay gặp](#2-8)
 3. [Xuất và nhập lại](#phan-3): xuất studio, cho mượn, vận chuyển, xuất kho.
     - [3.0 Chọn cách xuất](#3-0) · [3.1 Xuất studio](#3-1) · [3.2 Cho mượn](#3-2) · [3.3 Vận chuyển](#3-3) · [3.4 Xuất kho](#3-4) · [3.5 Lấy món từ nhóm](#3-5) · [3.6 Hay gặp](#3-6)
 4. [Xử lý món có vấn đề](#phan-4): thất lạc, tìm thấy, tiêu hủy, gỡ, trả về kho.
@@ -351,7 +351,7 @@ Hệ thống cho chọn 1 trong 3 cách:
 
 1. Nhận hàng, kiểm xem mẫu hàng **đã có trong hệ thống** chưa: vào **Sản phẩm**, gõ tên.
 2. Chưa có thì nhờ Quản kho tạo trước ([mục 1.5](#1-5)). Không tạo sản phẩm mới ngay trong form nhập hàng.
-3. Làm theo cách đã chọn: [Thẻ riêng](#2-1), [Thẻ chung](#2-2) hoặc [Không thẻ](#2-4).
+3. Làm theo cách đã chọn: [Thẻ riêng](#2-1), [Thẻ chung](#2-2) hoặc [Không thẻ](#2-3).
 4. Kiểm lại món vừa nhập ([mục 2.6](#2-6), nhóm thì xem [mục 2.7](#2-7)).
 
 <a id="2-1"></a>
@@ -374,7 +374,7 @@ Hệ thống cho chọn 1 trong 3 cách:
 
 2. Xem mã thẻ (4) có đúng không. Sai thì bấm **Chọn lại thẻ** (5), hoặc bấm **×** cạnh mã để bỏ thẻ đó.
 3. Chọn sản phẩm ở ô **Sản phẩm đã có trong hệ thống?** (6). Tên, thương hiệu, shop, giá, PIC tự điền.
-4. Điền thông tin nhận hàng, tình trạng và hạn dùng. Các ô giống hệt [mục 2.3](#2-3).
+4. Điền thông tin nhận hàng, tình trạng và hạn dùng. Các ô giống hệt [mục 2.4](#2-4).
 5. Bấm **Thêm đơn vị** ở góc dưới bên phải.
 
 **Làm đúng thì thấy:** món mới ở đầu danh sách Đơn vị, nhãn **EPC**, trạng thái **Trong kho**.
@@ -423,7 +423,7 @@ Dùng khi nhiều món nhỏ **cùng một sản phẩm** để chung một hộ
 
 5. Còn loại khác thì bấm **Thêm dòng** (8). Các loại cùng hạn thì đánh dấu **Áp dụng cho tất cả: HSD** ở dòng đầu, khỏi gõ lại.
 6. Xem dòng tổng (9). Ví dụ "Số lượng 10, Phân loại 2" phải khớp với số món trong hộp.
-7. Chọn **Khu vực** (10), điền ngày nhận, mục đích như [mục 2.3](#2-3).
+7. Chọn **Khu vực** (10), điền ngày nhận, mục đích như [mục 2.4](#2-4).
 8. Bấm **Thêm đơn vị** ở góc dưới bên phải.
 
 **Làm đúng thì thấy:** trang Đơn vị có thêm **một dòng** nhãn **NHÓM**, ghi "Trong kho 10". Tồn kho tăng **10**, không phải 1.
@@ -445,13 +445,43 @@ Sau này lấy son hồng ra, hệ thống tự lấy cây **hạn gần nhất 
 
 <a id="2-3"></a>
 
-### 2.3. Các ô cần điền khi nhập
+### 2.3. Không thẻ: nhập hàng không dán thẻ
 
-Thẻ riêng và Không thẻ dùng cùng các ô này. Ảnh dưới là cách **Không thẻ**, số trên ảnh khớp với bảng.
+**Ai làm:** PIC phụ, PIC chính, Quản kho, Admin.
+
+Không cần máy quét, làm hết trên web.
+
+1. Vào **Đơn vị**, bấm **Gắn thẻ**, chọn **Không thẻ** (1).
+
+![Form nhập, cách Không thẻ](anh/don-vi-9-khong-the.png)
+
+2. Gõ **Số lượng** (2): số món **giống hệt nhau**.
+3. Chọn sản phẩm ở ô **Sản phẩm đã có trong hệ thống?** (3).
+4. Điền ngày nhận, **Khu vực** (4), tình trạng, hạn dùng như [mục 2.4](#2-4).
+5. Bấm **Thêm đơn vị** ở góc dưới bên phải.
+
+**Làm đúng thì thấy:** các món mới ở đầu danh sách, nhãn **MÃ TẠO**, trạng thái **Trong kho**.
+
+**Ví dụ:** nhận 6 cây son, 4 cây màu Đỏ 03 còn nguyên, 2 cây màu Hồng 01 móp hộp.
+
+| Lần nhập | Số lượng | Phân loại | Tình trạng | Tồn kho tăng |
+|---|---|---|---|---|
+| 1 | 4 | Đỏ 03 | Còn nguyên | 4 |
+| 2 | 2 | Hồng 01 | Móp / xước vỏ hộp, ghi "móp góc hộp" | 2 |
+
+Món khác phân loại, tình trạng hoặc hạn dùng thì nhập **lần riêng**.
+
+**Mũi tên cạnh nút Thêm đơn vị** có thêm **Lưu nháp**: cất form để làm tiếp sau, chưa nhập món nào.
+
+<a id="2-4"></a>
+
+### 2.4. Các ô cần điền khi nhập
+
+Thẻ riêng và Không thẻ dùng cùng các ô này. Ảnh dưới là cả form của cách **Không thẻ**, số trên ảnh khớp với bảng.
 
 Thẻ chung cũng có các ô này, chỉ khác là phân loại, tình trạng và hạn dùng điền **theo từng dòng sản phẩm con** ([mục 2.2](#2-2)).
 
-![Form nhập, cách Không thẻ](anh/don-vi-3-nhap-khong-the.png)
+![Cả form nhập, cách Không thẻ](anh/don-vi-3-nhap-khong-the.png)
 
 | Số | Ô | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -468,31 +498,6 @@ Thẻ chung cũng có các ô này, chỉ khác là phân loại, tình trạng 
 | 11 | **Ngày mở bao bì** | Không | Chỉ điền nếu hàng đã mở |
 | 12 | **Thời hạn sau mở (PAO)** | Không | Số ngày, tháng hoặc năm dùng được sau khi mở |
 | 13 | **Thêm đơn vị** | | Lưu |
-
-<a id="2-4"></a>
-
-### 2.4. Nhập hàng không thẻ
-
-**Ai làm:** PIC phụ, PIC chính, Quản kho, Admin.
-
-1. Vào **Đơn vị**, bấm **Gắn thẻ**, chọn **Không thẻ**.
-2. Gõ **Số lượng** (1): số món **giống hệt nhau**.
-3. Chọn sản phẩm (2).
-4. Điền các ô như [mục 2.3](#2-3).
-5. Bấm **Thêm đơn vị** (13).
-
-**Làm đúng thì thấy:** các món mới ở đầu danh sách, nhãn **MÃ TẠO**, trạng thái **Trong kho**.
-
-**Ví dụ:** nhận 6 cây son, 4 cây màu Đỏ 03 còn nguyên, 2 cây màu Hồng 01 móp hộp.
-
-| Lần nhập | Số lượng | Phân loại | Tình trạng | Tồn kho tăng |
-|---|---|---|---|---|
-| 1 | 4 | Đỏ 03 | Còn nguyên | 4 |
-| 2 | 2 | Hồng 01 | Móp / xước vỏ hộp, ghi "móp góc hộp" | 2 |
-
-Món khác phân loại, tình trạng hoặc hạn dùng thì nhập **lần riêng**.
-
-**Mũi tên cạnh nút Thêm đơn vị** có thêm **Lưu nháp**: cất form để làm tiếp sau, chưa nhập món nào.
 
 <a id="2-5"></a>
 
@@ -1167,7 +1172,7 @@ Quét một thẻ 2 lần, app chỉ tính 1 lần.
 
 1. Dán thẻ lên món hàng.
 2. Mở **Gắn thẻ**, bấm **Đọc thẻ**. Các mã đọc được hiện ở khung **Thẻ RFID — đã đọc**.
-3. Chọn **Sản phẩm**, rồi điền các ô như trên web ([2.3](#2-3)).
+3. Chọn **Sản phẩm**, rồi điền các ô như trên web ([2.4](#2-4)).
 4. Lưu theo 1 trong 2 cách:
 
 | Cách | Bấm | Khi nào dùng |

@@ -133,6 +133,8 @@ def nhap_kho(B):
     k.p.set_viewport_size({'width': 1360, 'height': 1340}); c = k.chu
     k.chup('don-vi-3-nhap-khong-the', [c('Số lượng'), k.chu('Chọn từ danh sách'), k.nut('Chụp ảnh'), c('Phân loại size, màu...'), c('Ngày nhận'), c('Mã vận đơn nhận'),
                                        c('Khu vực'), c('Mục đích sử dụng'), c('Tình trạng nhận'), c('Hạn sử dụng'), c('Ngày mở bao bì / bóc seal'), c('Thời hạn sau mở (PAO)'), k.nut('Thêm đơn vị')], cat='main', cao=1330)
+    c('Số lượng').locator('xpath=following::input[1]').fill('4')
+    k.chup('don-vi-9-khong-the', [c('Không thẻ'), c('Số lượng'), c('Chọn từ danh sách'), c('Khu vực')], cat='main', cao=590)
 
 
 def nhom(B):
