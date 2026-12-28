@@ -1,5 +1,5 @@
 /* Thẻ chung: 1 nhóm = 1 thẻ, trong nhóm có nhiều món quản lý theo số lượng.
-   Phần này hệ thống CHƯA CÓ, là thiết kế đề xuất. Dùng chung cho bk-hub.html và 2 màn điện thoại.
+   Thiết kế chốt 22/12/2026; hệ thống thật có từ 28/12/2026, vài chỗ trình bày khác. Dùng chung cho bk-hub.html và 2 màn điện thoại.
    Dữ liệu nằm ở localStorage "sfRo" (nút Đặt lại dữ liệu ở mục lục sẽ xoá). */
 (()=>{
 const KHOA='sfRo13',TT=['Nguyên seal','Đã dùng'];
