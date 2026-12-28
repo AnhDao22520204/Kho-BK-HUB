@@ -729,17 +729,20 @@ def files():
 
 
 def canon():
-    """AD-05 bước 3: chỉ xét trùng theo mã canonical, để trống mã vẫn nhập được (chốt lại 21/12/2026). Chỉ bấm Kiểm tra tệp (dryRun), không ghi gì."""
+    """AD-05 bước 3: trùng cả Item ID lẫn mã canonical mới là trùng, để trống mã vẫn nhập được (chốt lại 28/12/2026). Chỉ bấm Kiểm tra tệp (dryRun), không ghi gì."""
     import csv, tempfile, uuid
     a, tmp = P['admin'], Path(tempfile.mkdtemp())
     a.route('**/api/v1/samples/import', lambda r: r.continue_() if re.search(r'name="dryRun"\s+true', r.request.post_data or '') else r.abort())
-    iid, co = '99900000077', '66b9fac6-e97d-405e-8fc6-3b701b6992eb'      # co: mã canonical của sản phẩm Dove đang có
+    goto(a, '/panel/samples')
+    ds = a.evaluate("async()=>{let o=[];for(let k=1;k<30;k++){const d=await (await fetch('/api/v1/samples?page='+k,{credentials:'include'})).json();o=o.concat(d.data);if(k>=d.totalPages)break}return o}")
+    cu = next(i for i in ds if i['shopeeItemId'] and i['canonicalId'] and i['brand'] and i['shopName'])      # sản phẩm đang có đủ hai mã
+    iid, iid2, co = '99900000077', '99900000078', cu['canonicalId']
 
     def check(rows, tick=False):
         goto(a, '/panel/import'); a.locator('main [role=tab]').nth(3).click(); a.wait_for_timeout(700)
         f = tmp / f'{uuid.uuid4().hex}.csv'
         with f.open('w', encoding='utf-8-sig', newline='') as h:
-            csv.writer(h).writerows([['brand', 'name', 'shop_name', 'item_id', 'canonical_id']] + [['Dove', f'{TAG} SP file {n}', 'dove_store', iid, c] for n, c in enumerate(rows, 1)])
+            csv.writer(h).writerows([['brand', 'name', 'shop_name', 'item_id', 'canonical_id']] + [[cu['brand']['name'], f'{TAG} SP file {n}', cu['shopName'], i, c] for n, (i, c) in enumerate(rows, 1)])
         if tick:
             a.get_by_text('Cập nhật sản phẩm đã có canonical id của dòng', exact=False).last.click(); a.wait_for_timeout(400)
         a.locator('input[type=file]').first.set_input_files(str(f)); a.wait_for_timeout(700)
@@ -748,13 +751,16 @@ def canon():
         t = t[t.find('Tạo shop chưa có trong danh sách', t.find('Tệp CSV')) + 33:]
         return b.count() > 0 and b.first.is_enabled(), t
     x, y = str(uuid.uuid4()), str(uuid.uuid4())
-    res = {k: check(*v) for k, v in {'khác mã': ([x, y],), 'trùng trong file': ([x, x],), 'trùng mã đã có': ([co],), 'trùng, bật ô Cập nhật': ([co], True)}.items()} | {'thiếu mã': check([''])}
+    lan = {'cùng Item ID, khác canonical': ([(iid, x), (iid, y)],), 'cùng canonical, khác Item ID (trong file)': ([(iid, x), (iid2, x)],),
+           'cùng canonical, khác Item ID (với sản phẩm đã có)': ([(iid, co)],), 'trùng cả hai trong file': ([(iid, x), (iid, x)],),
+           'trùng cả hai với sản phẩm đã có': ([(cu['shopeeItemId'], co)],), 'trùng cả hai, bật ô Cập nhật': ([(cu['shopeeItemId'], co)], True), 'để trống mã': ([(iid, '')],)}
+    chan = {'trùng cả hai trong file', 'trùng cả hai với sản phẩm đã có'}      # phải bị chặn, còn lại phải nhập được
+    res = {k: check(*v) for k, v in lan.items()}
     a.unroute('**/api/v1/samples/import')
     for k, (on, t) in res.items():
         print('CANON', k, '| nhập được:', on, '|', t[:420])
-    ok = {'để trống mã': res['thiếu mã'][0], 'khác mã': res['khác mã'][0], 'trùng trong file': not res['trùng trong file'][0],
-          'trùng mã đã có': not res['trùng mã đã có'][0], 'trùng, bật ô Cập nhật': res['trùng, bật ô Cập nhật'][0]}
-    R('AD-05.3', all(ok.values()), 'Để trống mã canonical vẫn nhập được, trùng mã thì chặn và báo dòng (chốt lại 21/12/2026). '
+    ok = {k: on != (k in chan) for k, (on, _) in res.items()}
+    R('AD-05.3', all(ok.values()), 'Trùng cả Item ID lẫn mã canonical mới là trùng (chốt lại 28/12/2026). '
       + '; '.join(f'{k}: {"đúng" if v else "SAI"}' for k, v in ok.items()))
 
 
