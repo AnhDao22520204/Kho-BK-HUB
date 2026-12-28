@@ -7,7 +7,7 @@
 Kho BK là kho chứa **hàng mẫu (sample)** mà các brand gửi cho BK để phục vụ các hoạt động bán hàng và truyền thông. Hàng mẫu được dùng cho:
 
 - **Livestream:** gồm Live Mega (các ngày đôi như 11.11, 12.12, ngày đầu tháng, cuối tháng và ngày 15) và Live Daily (live hằng ngày).
-- **Sự kiện (Event) và Minigame:** quà tặng, gift box cho các chương trình của team Diệp Lê.
+- **Sự kiện (Event) và Minigame:** quà tặng, gift box cho các chương trình của team Event.
 - **Cho KOL / KOC mượn:** để quay video, review sản phẩm.
 - **Lưu kho:** hàng chưa dùng hoặc đã dùng một phần được giữ lại, sau đó trả brand hoặc thanh lý khi gần hết hạn hay lưu quá lâu.
 

@@ -48,7 +48,7 @@ Bản này dành cho đội phát triển, kiểm thử và người duyệt ngh
 Kho BK là kho chứa **hàng mẫu (sample)** mà các brand gửi cho BK để phục vụ các hoạt động bán hàng và truyền thông. Hàng mẫu được dùng cho:
 
 - **Livestream:** gồm Live Mega (các ngày đôi như 11.11, 12.12, ngày đầu tháng, cuối tháng và ngày 15) và Live Daily (live hằng ngày).
-- **Sự kiện (Event) và Minigame:** quà tặng, gift box cho các chương trình của team Diệp Lê.
+- **Sự kiện (Event) và Minigame:** quà tặng, gift box cho các chương trình của team Event.
 - **Cho KOL / KOC mượn:** để quay video, review sản phẩm.
 - **Lưu kho:** hàng chưa dùng hoặc đã dùng một phần được giữ lại, sau đó trả brand hoặc thanh lý khi gần hết hạn hay lưu quá lâu.
 
@@ -315,7 +315,7 @@ Super Admin thiết lập sẵn các danh sách để mọi người **chọn** 
 | Nguồn | Lấy gì | Bỏ gì |
 |---|---|---|
 | **File dữ liệu sản phẩm Shopee đã chuẩn hoá** (bq-results / Cấu trúc quản lý kho) | Mã canonical, tên, thương hiệu, loại, dung tích, ngành và danh mục | Các cột kỹ thuật như source, matching_result |
-| **Deal list của phiên live** (dạng file 2026_10_09_Dieple) | **Chỉ lấy giá** (giá gốc, giá deal) và **model** (Model ID, tên phân loại) | Thông tin quà tặng kèm, voucher, hoa hồng (cms), review / ATC, giảm giá sau voucher |
+| **Deal list của phiên live** (dạng file 2026_10_09_deal-list) | **Chỉ lấy giá** (giá gốc, giá deal) và **model** (Model ID, tên phân loại) | Thông tin quà tặng kèm, voucher, hoa hồng (cms), review / ATC, giảm giá sau voucher |
 | **Danh sách shop và PIC** (mm_shop_info_PIC) | Shop ID, tên shop, kho, PIC phụ, ngành hàng | |
 | **Cây danh mục Shopee VN** (PDF 6 ngành) | Ngành, danh mục cấp 1, cấp 2 | |
 
@@ -388,7 +388,6 @@ Kết quả: shop và sản phẩm hiện ra trên SampleFlow, đúng kho phụ 
 **Trường hợp sản phẩm có trong danh sách:**
 
 3. **Dán tem RFID** lên từng món hàng: mỗi món một tem. Sản phẩm lớn (ví dụ hộp bút chì) chỉ dán **một thẻ chung**; các món con bên trong không dán thẻ, mã con do hệ thống tự sinh. Hàng nhỏ như son gom thành một nhóm (hộp, túi zip hoặc khay), dán một thẻ cho cả nhóm. Trên form Gắn thẻ, người nhận chọn 1 trong 3 cách: **Thẻ riêng**, **Thẻ chung** hoặc **Không thẻ** (chốt 22/12/2026).
-
 4. **Quét tem** bằng máy cầm tay và chụp ảnh món hàng. Mã tem hiện trên SampleFlow ở mục "Chờ chọn sản phẩm".
 5. **Gán thẻ:** chọn sản phẩm tương ứng trong danh sách. Hệ thống tự điền các thông tin có sẵn của mẫu (tên, thương hiệu, shop, giá, ngành, đơn vị tính, PIC).
 6. **Nhập thêm thông tin riêng của món hàng:** phân loại (size / màu), hạn sử dụng, ngày mở bao bì và thời hạn sau mở (nếu đã mở), tình trạng khi nhận, mã vận đơn nhận (không bắt buộc), ngày và giờ nhận, mục đích sử dụng (Daily, SBE, Mega, Minigame, Trả brand, Event). Có thể chọn nhiều tem cùng lúc để gán vào cùng một sản phẩm.
@@ -444,9 +443,9 @@ Sơ đồ chung với Live Mega, xem mục 5.4.
 
 ---
 
-## 5.6. Xuất hàng cho Event / Minigame (team Diệp Lê)
+## 5.6. Xuất hàng cho Event / Minigame
 
-Hàng cho event và minigame chủ yếu là **gift box** và **quà minigame** của team Diệp Lê.
+Hàng cho event và minigame chủ yếu là **gift box** và **quà minigame** của team Event.
 
 **Quà minigame không nhập kho BK** (chốt ngày 04/12). Quy trình dưới đây áp dụng cho hàng event đã nhập kho.
 
@@ -457,7 +456,7 @@ Hàng cho event và minigame chủ yếu là **gift box** và **quà minigame** 
 3. **PIC chính duyệt.**
 4. PIC phụ **soạn hàng, quét tem** khi xuất.
 5. **Bắt buộc nhập mã vận đơn** của đơn vị vận chuyển.
-6. Hàng được gửi sang team Diệp Lê và **rời khỏi kho**: hệ thống tự trừ tồn và lưu lịch sử.
+6. Hàng được gửi sang team Event và **rời khỏi kho**: hệ thống tự trừ tồn và lưu lịch sử.
 
 
 ---
@@ -630,8 +629,8 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 
 ## 7.3. Về event, minigame và cho mượn
 
-10. **Kho của team Diệp Lê (đã chốt 04/12):** quà minigame **không nhập kho BK**. Câu hỏi ban đầu: team Diệp Lê có kho riêng trên ứng dụng của mình (một kho hàng tự mua như giấy gói quà, một kho hàng brand mang tới), trong khi quà minigame lại được BK bốc và trừ tồn ở kho BK. Cần chốt ranh giới: hàng nào nằm ở kho BK, hàng nào nằm ở kho Diệp Lê.
-11. **Tài khoản cho người mượn và người ngoài kho:** team Diệp Lê và người mượn có cần tài khoản riêng không, hay chỉ dùng link?
+10. **Kho của team Event (đã chốt 04/12):** quà minigame **không nhập kho BK**. Câu hỏi ban đầu: team Event có kho riêng trên ứng dụng của mình (một kho hàng tự mua như giấy gói quà, một kho hàng brand mang tới), trong khi quà minigame lại được BK bốc và trừ tồn ở kho BK. Cần chốt ranh giới: hàng nào nằm ở kho BK, hàng nào nằm ở kho team Event.
+11. **Tài khoản cho người mượn và người ngoài kho:** team Event và người mượn có cần tài khoản riêng không, hay chỉ dùng link?
 12. **Hạn trả và xử lý khi mất / hỏng hàng mượn:** mặc định mượn bao nhiêu ngày, xử lý thế nào khi trả trễ, mất hoặc hỏng.
 
 ## 7.4. Về quyền và cấu hình

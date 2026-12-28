@@ -17,7 +17,7 @@ Các điểm chưa có câu trả lời cuối cùng. Mỗi điểm cần một 
 | ISS-07 | Thời điểm trừ tồn: lúc quét xuất hay lúc bàn giao xong | FR-24, RPT-01 | Trừ tồn khi quét xuất | | | Mở | |
 | ISS-08 | Có duyệt một phần không (xin 10, còn 8) | FR-23, UC-04, UC-05 | Cho PIC chính duyệt số lượng thực có, ghi lý do | | | Mở | |
 | ISS-09 | Có tháo tem khi hàng rời kho không; cách dán tem không ảnh hưởng thẩm mỹ khi live | BR-13, BR-22 | Không tháo tem để giữ hành trình; thống nhất vị trí dán | | | Mở | |
-| ISS-10 | Ranh giới kho BK và kho Diệp Lê (quà minigame, hàng tự mua, hàng brand mang tới) | UC-06, FR-27 | Quà minigame bốc từ kho BK thì trừ tồn kho BK; hàng của Diệp Lê không vào hệ thống | | 04/12/2026 | Đã chốt | Quà minigame không nhập kho BK (BR-31) |
+| ISS-10 | Ranh giới kho BK và kho team Event (quà minigame, hàng tự mua, hàng brand mang tới) | UC-06, FR-27 | Quà minigame bốc từ kho BK thì trừ tồn kho BK; hàng của team Event không vào hệ thống | | 04/12/2026 | Đã chốt | Quà minigame không nhập kho BK (BR-31) |
 | ISS-11 | Người mượn và người ngoài kho có cần tài khoản không | UC-07, FR-28, roles | Chỉ dùng link riêng, không tài khoản | | | Mở | |
 | ISS-12 | Hạn mượn mặc định; xử lý trả trễ, mất, hỏng | BR-18, BR-19, FR-32, FR-33 | Hạn mặc định theo cấu hình; mất / hỏng ghi biên bản và báo PIC chính | | | Mở | |
 | ISS-13 | PIC phụ được sửa những trường nào của sản phẩm | FR-15, quyền | Chỉ trường mô tả và ảnh; không sửa giá, Shop ID, Item ID | | | Mở | |

@@ -21,8 +21,8 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 
 ## 7.3. Về event, minigame và cho mượn
 
-10. **Kho của team Diệp Lê (đã chốt 04/12):** quà minigame **không nhập kho BK**. Câu hỏi ban đầu: team Diệp Lê có kho riêng trên ứng dụng của mình (một kho hàng tự mua như giấy gói quà, một kho hàng brand mang tới), trong khi quà minigame lại được BK bốc và trừ tồn ở kho BK. Cần chốt ranh giới: hàng nào nằm ở kho BK, hàng nào nằm ở kho Diệp Lê.
-11. **Tài khoản cho người mượn và người ngoài kho:** team Diệp Lê và người mượn có cần tài khoản riêng không, hay chỉ dùng link?
+10. **Kho của team Event (đã chốt 04/12):** quà minigame **không nhập kho BK**. Câu hỏi ban đầu: team Event có kho riêng trên ứng dụng của mình (một kho hàng tự mua như giấy gói quà, một kho hàng brand mang tới), trong khi quà minigame lại được BK bốc và trừ tồn ở kho BK. Cần chốt ranh giới: hàng nào nằm ở kho BK, hàng nào nằm ở kho team Event.
+11. **Tài khoản cho người mượn và người ngoài kho:** team Event và người mượn có cần tài khoản riêng không, hay chỉ dùng link?
 12. **Hạn trả và xử lý khi mất / hỏng hàng mượn:** mặc định mượn bao nhiêu ngày, xử lý thế nào khi trả trễ, mất hoặc hỏng.
 
 ## 7.4. Về quyền và cấu hình

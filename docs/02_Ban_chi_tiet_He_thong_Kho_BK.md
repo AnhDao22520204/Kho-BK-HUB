@@ -77,7 +77,7 @@ Người mới muốn hiểu nhanh hệ thống nên đọc **bản tóm tắt**
 
 ## 1.3. Bối cảnh
 
-BK nhận **hàng mẫu (sample)** từ các brand để phục vụ livestream bán hàng trên Shopee và TikTok, các sự kiện và minigame của team Diệp Lê, và cho KOL / KOC mượn để làm nội dung. Trước đây hàng được quản lý bằng KiotViet và các file Excel thủ công, gây ra các vấn đề:
+BK nhận **hàng mẫu (sample)** từ các brand để phục vụ livestream bán hàng trên Shopee và TikTok, các sự kiện và minigame của team Event, và cho KOL / KOC mượn để làm nội dung. Trước đây hàng được quản lý bằng KiotViet và các file Excel thủ công, gây ra các vấn đề:
 
 - Nhập hàng bằng tay nên sai, thiếu.
 - Không biết món hàng đang nằm ở đâu, ai đang giữ.
@@ -109,9 +109,9 @@ Hệ thống mới quản lý **từng món hàng bằng tem RFID**, phân quy�
 
 | # | Nội dung | Lý do |
 |---|---|---|
-| 1 | Kho riêng của team Diệp Lê (hàng tự mua như giấy gói quà) trên ứng dụng của Diệp Lê | Thuộc hệ thống khác; ranh giới đang chờ chốt (ISS-10) |
+| 1 | Kho riêng của team Event (hàng tự mua như giấy gói quà) trên ứng dụng của team Event | Thuộc hệ thống khác; ranh giới đang chờ chốt (ISS-10) |
 | 2 | Đối chiếu tự động với dữ liệu TikTok / Shopee qua API | Giai đoạn sau, nếu có quyền truy cập API đối tác |
-| 3 | Luồng event của ứng dụng Diệp Lê (đăng ký, AI duyệt, quay thưởng) | Thuộc dự án ứng dụng Diệp Lê, không thuộc kho |
+| 3 | Luồng event trong ứng dụng riêng của team Event (đăng ký, AI duyệt, quay thưởng) | Thuộc dự án khác, không thuộc kho |
 | 4 | Chuyển dữ liệu hàng cũ từ KiotViet | Chờ chốt (ISS-04) |
 | 5 | Kiểm kê định kỳ | Giữ để tham khảo, mức ưu tiên Could |
 
@@ -124,7 +124,7 @@ Hệ thống mới quản lý **từng món hàng bằng tem RFID**, phân quy�
 | PIC chính | Phụ trách mỗi kho | Duyệt xuất, quyết định trả brand / thanh lý |
 | PIC phụ | Người dùng hằng ngày | Nhận hàng nhanh, dán tem, nhập liệu ít thao tác |
 | Người mượn | Mượn hàng | Gửi yêu cầu dễ, biết hạn trả |
-| Team Diệp Lê | Nhận hàng event / minigame | Nhận đúng quà, có mã vận đơn |
+| Team Event | Nhận hàng event / minigame | Nhận đúng quà, có mã vận đơn |
 | Brand | Gửi hàng, nhận lại hàng | Hàng được dùng đúng, trả đúng hạn, có báo cáo quyền lợi |
 | Đội phát triển | Xây dựng hệ thống | Yêu cầu rõ ràng, có tiêu chí chấp nhận |
 | BA | Viết và duy trì tài liệu | |
@@ -964,7 +964,7 @@ Sơ đồ chung với Live Mega, xem UC-04.
 
 ## UC-06 · Xuất hàng cho Event / Minigame
 
-**Tác nhân:** PIC phụ, PIC chính, team Diệp Lê (nhận) · **Yêu cầu liên quan:** FR-27, FR-34 · **Quy tắc:** BR-20, BR-23, BR-25, BR-31
+**Tác nhân:** PIC phụ, PIC chính, team Event (nhận) · **Yêu cầu liên quan:** FR-27, FR-34 · **Quy tắc:** BR-20, BR-23, BR-25, BR-31
 
 **Điều kiện trước:** hàng event / minigame (gift box, quà) đã được nhận và nhập kho theo UC-03.
 
@@ -972,7 +972,7 @@ Sơ đồ chung với Live Mega, xem UC-04.
 1. PIC phụ tạo yêu cầu xuất mục đích Event / Minigame.
 2. PIC chính duyệt.
 3. PIC phụ soạn hàng, quét tem.
-4. PIC phụ tạo phiếu gửi, nhập **mã vận đơn** (bắt buộc), gửi sang team Diệp Lê.
+4. PIC phụ tạo phiếu gửi, nhập **mã vận đơn** (bắt buộc), gửi sang team Event.
 5. Hệ thống ghi các món rời kho với lý do Event / Minigame, trừ tồn, lưu lịch sử.
 
 **Luồng thay thế:**
@@ -1271,7 +1271,7 @@ Ngành → Danh mục cấp 1 → cấp 2. Ngành của shop lấy từ danh sá
 
 #### `purposes` · Loại hàng / mục đích
 
-Mục đích xuất / sử dụng: Live Mega, Live Daily, Event / Minigame (Diệp Lê Team), KOL mượn.
+Mục đích xuất / sử dụng: Live Mega, Live Daily, Event / Minigame (team Event), KOL mượn.
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|
@@ -1565,7 +1565,7 @@ Một lần hàng ra hoặc vào kho, của đúng một kho. Phiếu xuất ph�
 | created_by | bigint | FK | Có | Người tạo / quét, tham chiếu users.id. |
 | approved_by | bigint | FK | Không | PIC chính duyệt xuất kho, tham chiếu users.id. |
 | loan_request_id | bigint | FK | Không | Yêu cầu mượn của KOL (nếu có), tham chiếu loan_requests.id. |
-| shipping_tracking_no | varchar(40) |  | Không | Mã vận đơn chuyển: bắt buộc khi ship (Event cho Diệp Lê Team, KOL ở ngoài, trả Brand). |
+| shipping_tracking_no | varchar(40) |  | Không | Mã vận đơn chuyển: bắt buộc khi ship (Event cho team Event, KOL ở ngoài, trả Brand). |
 | created_at | timestamp |  | Có | Thời điểm tạo. |
 
 #### `stock_document_lines` · Dòng sản phẩm trong phiếu
@@ -1985,7 +1985,7 @@ Các điểm chưa có câu trả lời cuối cùng. Mỗi điểm cần một 
 | ISS-07 | Thời điểm trừ tồn: lúc quét xuất hay lúc bàn giao xong | FR-24, RPT-01 | Trừ tồn khi quét xuất | | | Mở | |
 | ISS-08 | Có duyệt một phần không (xin 10, còn 8) | FR-23, UC-04, UC-05 | Cho PIC chính duyệt số lượng thực có, ghi lý do | | | Mở | |
 | ISS-09 | Có tháo tem khi hàng rời kho không; cách dán tem không ảnh hưởng thẩm mỹ khi live | BR-13, BR-22 | Không tháo tem để giữ hành trình; thống nhất vị trí dán | | | Mở | |
-| ISS-10 | Ranh giới kho BK và kho Diệp Lê (quà minigame, hàng tự mua, hàng brand mang tới) | UC-06, FR-27 | Quà minigame bốc từ kho BK thì trừ tồn kho BK; hàng của Diệp Lê không vào hệ thống | | 04/12/2026 | Đã chốt | Quà minigame không nhập kho BK (BR-31) |
+| ISS-10 | Ranh giới kho BK và kho team Event (quà minigame, hàng tự mua, hàng brand mang tới) | UC-06, FR-27 | Quà minigame bốc từ kho BK thì trừ tồn kho BK; hàng của team Event không vào hệ thống | | 04/12/2026 | Đã chốt | Quà minigame không nhập kho BK (BR-31) |
 | ISS-11 | Người mượn và người ngoài kho có cần tài khoản không | UC-07, FR-28, roles | Chỉ dùng link riêng, không tài khoản | | | Mở | |
 | ISS-12 | Hạn mượn mặc định; xử lý trả trễ, mất, hỏng | BR-18, BR-19, FR-32, FR-33 | Hạn mặc định theo cấu hình; mất / hỏng ghi biên bản và báo PIC chính | | | Mở | |
 | ISS-13 | PIC phụ được sửa những trường nào của sản phẩm | FR-15, quyền | Chỉ trường mô tả và ảnh; không sửa giá, Shop ID, Item ID | | | Mở | |

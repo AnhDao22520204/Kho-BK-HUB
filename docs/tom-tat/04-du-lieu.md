@@ -88,7 +88,7 @@ Super Admin thiết lập sẵn các danh sách để mọi người **chọn** 
 | Nguồn | Lấy gì | Bỏ gì |
 |---|---|---|
 | **File dữ liệu sản phẩm Shopee đã chuẩn hoá** (bq-results / Cấu trúc quản lý kho) | Mã canonical, tên, thương hiệu, loại, dung tích, ngành và danh mục | Các cột kỹ thuật như source, matching_result |
-| **Deal list của phiên live** (dạng file 2026_10_09_Dieple) | **Chỉ lấy giá** (giá gốc, giá deal) và **model** (Model ID, tên phân loại) | Thông tin quà tặng kèm, voucher, hoa hồng (cms), review / ATC, giảm giá sau voucher |
+| **Deal list của phiên live** (dạng file 2026_10_09_deal-list) | **Chỉ lấy giá** (giá gốc, giá deal) và **model** (Model ID, tên phân loại) | Thông tin quà tặng kèm, voucher, hoa hồng (cms), review / ATC, giảm giá sau voucher |
 | **Danh sách shop và PIC** (mm_shop_info_PIC) | Shop ID, tên shop, kho, PIC phụ, ngành hàng | |
 | **Cây danh mục Shopee VN** (PDF 6 ngành) | Ngành, danh mục cấp 1, cấp 2 | |
 

@@ -206,7 +206,7 @@ Sơ đồ chung với Live Mega, xem UC-04.
 
 ## UC-06 · Xuất hàng cho Event / Minigame
 
-**Tác nhân:** PIC phụ, PIC chính, team Diệp Lê (nhận) · **Yêu cầu liên quan:** FR-27, FR-34 · **Quy tắc:** BR-20, BR-23, BR-25, BR-31
+**Tác nhân:** PIC phụ, PIC chính, team Event (nhận) · **Yêu cầu liên quan:** FR-27, FR-34 · **Quy tắc:** BR-20, BR-23, BR-25, BR-31
 
 **Điều kiện trước:** hàng event / minigame (gift box, quà) đã được nhận và nhập kho theo UC-03.
 
@@ -214,7 +214,7 @@ Sơ đồ chung với Live Mega, xem UC-04.
 1. PIC phụ tạo yêu cầu xuất mục đích Event / Minigame.
 2. PIC chính duyệt.
 3. PIC phụ soạn hàng, quét tem.
-4. PIC phụ tạo phiếu gửi, nhập **mã vận đơn** (bắt buộc), gửi sang team Diệp Lê.
+4. PIC phụ tạo phiếu gửi, nhập **mã vận đơn** (bắt buộc), gửi sang team Event.
 5. Hệ thống ghi các món rời kho với lý do Event / Minigame, trừ tồn, lưu lịch sử.
 
 **Luồng thay thế:**

@@ -175,7 +175,7 @@ Ngành → Danh mục cấp 1 → cấp 2. Ngành của shop lấy từ danh sá
 
 #### `purposes` · Loại hàng / mục đích
 
-Mục đích xuất / sử dụng: Live Mega, Live Daily, Event / Minigame (Diệp Lê Team), KOL mượn.
+Mục đích xuất / sử dụng: Live Mega, Live Daily, Event / Minigame (team Event), KOL mượn.
 
 | Trường | Kiểu | Khoá | Bắt buộc | Ý nghĩa |
 |---|---|---|---|---|
@@ -469,7 +469,7 @@ Một lần hàng ra hoặc vào kho, của đúng một kho. Phiếu xuất ph�
 | created_by | bigint | FK | Có | Người tạo / quét, tham chiếu users.id. |
 | approved_by | bigint | FK | Không | PIC chính duyệt xuất kho, tham chiếu users.id. |
 | loan_request_id | bigint | FK | Không | Yêu cầu mượn của KOL (nếu có), tham chiếu loan_requests.id. |
-| shipping_tracking_no | varchar(40) |  | Không | Mã vận đơn chuyển: bắt buộc khi ship (Event cho Diệp Lê Team, KOL ở ngoài, trả Brand). |
+| shipping_tracking_no | varchar(40) |  | Không | Mã vận đơn chuyển: bắt buộc khi ship (Event cho team Event, KOL ở ngoài, trả Brand). |
 | created_at | timestamp |  | Có | Thời điểm tạo. |
 
 #### `stock_document_lines` · Dòng sản phẩm trong phiếu

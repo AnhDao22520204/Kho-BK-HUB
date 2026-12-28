@@ -33,7 +33,7 @@ Người mới muốn hiểu nhanh hệ thống nên đọc **bản tóm tắt**
 
 ## 1.3. Bối cảnh
 
-BK nhận **hàng mẫu (sample)** từ các brand để phục vụ livestream bán hàng trên Shopee và TikTok, các sự kiện và minigame của team Diệp Lê, và cho KOL / KOC mượn để làm nội dung. Trước đây hàng được quản lý bằng KiotViet và các file Excel thủ công, gây ra các vấn đề:
+BK nhận **hàng mẫu (sample)** từ các brand để phục vụ livestream bán hàng trên Shopee và TikTok, các sự kiện và minigame của team Event, và cho KOL / KOC mượn để làm nội dung. Trước đây hàng được quản lý bằng KiotViet và các file Excel thủ công, gây ra các vấn đề:
 
 - Nhập hàng bằng tay nên sai, thiếu.
 - Không biết món hàng đang nằm ở đâu, ai đang giữ.
@@ -65,9 +65,9 @@ Hệ thống mới quản lý **từng món hàng bằng tem RFID**, phân quy�
 
 | # | Nội dung | Lý do |
 |---|---|---|
-| 1 | Kho riêng của team Diệp Lê (hàng tự mua như giấy gói quà) trên ứng dụng của Diệp Lê | Thuộc hệ thống khác; ranh giới đang chờ chốt (ISS-10) |
+| 1 | Kho riêng của team Event (hàng tự mua như giấy gói quà) trên ứng dụng của team Event | Thuộc hệ thống khác; ranh giới đang chờ chốt (ISS-10) |
 | 2 | Đối chiếu tự động với dữ liệu TikTok / Shopee qua API | Giai đoạn sau, nếu có quyền truy cập API đối tác |
-| 3 | Luồng event của ứng dụng Diệp Lê (đăng ký, AI duyệt, quay thưởng) | Thuộc dự án ứng dụng Diệp Lê, không thuộc kho |
+| 3 | Luồng event trong ứng dụng riêng của team Event (đăng ký, AI duyệt, quay thưởng) | Thuộc dự án khác, không thuộc kho |
 | 4 | Chuyển dữ liệu hàng cũ từ KiotViet | Chờ chốt (ISS-04) |
 | 5 | Kiểm kê định kỳ | Giữ để tham khảo, mức ưu tiên Could |
 
@@ -80,7 +80,7 @@ Hệ thống mới quản lý **từng món hàng bằng tem RFID**, phân quy�
 | PIC chính | Phụ trách mỗi kho | Duyệt xuất, quyết định trả brand / thanh lý |
 | PIC phụ | Người dùng hằng ngày | Nhận hàng nhanh, dán tem, nhập liệu ít thao tác |
 | Người mượn | Mượn hàng | Gửi yêu cầu dễ, biết hạn trả |
-| Team Diệp Lê | Nhận hàng event / minigame | Nhận đúng quà, có mã vận đơn |
+| Team Event | Nhận hàng event / minigame | Nhận đúng quà, có mã vận đơn |
 | Brand | Gửi hàng, nhận lại hàng | Hàng được dùng đúng, trả đúng hạn, có báo cáo quyền lợi |
 | Đội phát triển | Xây dựng hệ thống | Yêu cầu rõ ràng, có tiêu chí chấp nhận |
 | BA | Viết và duy trì tài liệu | |
