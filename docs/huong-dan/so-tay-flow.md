@@ -789,7 +789,7 @@ Dùng khi hàng rời kho ngay tại chỗ, không cần người giao. Ví dụ
 4. Viết **Ghi chú** (2). Có lý do bắt buộc phải ghi.
 5. Đọc lại danh sách, bấm **Xuất** (3).
 
-**Làm đúng thì thấy:** món thành **Đã rời kho · <lý do>**, tồn kho giảm.
+**Làm đúng thì thấy:** món thành **Đã rời kho · Thanh lý**, tồn kho giảm.
 
 **Xuất nhầm thì sửa thế nào:** ở trang Đơn vị, đánh dấu món đó, bấm **Hoàn về kho**. Món về lại Trong kho, tồn kho tăng lại. Món đi live hay cho mượn thì đừng chọn cách Xuất kho.
 
