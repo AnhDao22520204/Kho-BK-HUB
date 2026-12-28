@@ -25,7 +25,7 @@ Cuốn này chỉ tả **những gì hệ thống đang có**.
 5. [Theo dõi](#phan-5): tổng quan, cảnh báo, tồn kho, tra cứu, nhật ký.
     - [5.1 Tổng quan](#5-1) · [5.2 Cảnh báo](#5-2) · [5.3 Tồn kho](#5-3) · [5.4 Tra cứu](#5-4) · [5.5 Nhật ký](#5-5) · [5.6 Hay gặp](#5-6)
 6. [Máy quét cầm tay](#phan-6): app trên máy Chainway, gắn thẻ, tra thẻ, xuất studio, quét vào trang web.
-    - [6.0 App có gì](#6-0) · [6.1 Gắn thẻ](#6-1) · [6.2 Tra thẻ](#6-2) · [6.3 Mang ra studio](#6-3) · [6.4 Mượn, vận chuyển](#6-4) · [6.5 Quét vào web](#6-5) · [6.6 Tìm món, cài đặt](#6-6) · [6.7 Hay gặp](#6-7)
+    - [6.0 Mở app, đọc thẻ](#6-0) · [6.1 Gắn thẻ](#6-1) · [6.2 Tra thẻ](#6-2) · [6.3 Studio](#6-3) · [6.4 Cho mượn](#6-4) · [6.5 Vận chuyển](#6-5) · [6.6 Mất, hỏng, xuất kho](#6-6) · [6.7 Quét vào web](#6-7) · [6.8 Tìm món, cài đặt](#6-8) · [6.9 Hay gặp](#6-9)
 
 <!-- /toc -->
 
@@ -360,13 +360,25 @@ Hệ thống cho chọn 1 trong 3 cách:
 
 **Ai làm:** PIC phụ, PIC chính, Quản kho, Admin.
 
-**Bước 1. Trên máy cầm tay**
+Làm theo 3 bước: **quét trên máy cầm tay → gửi lên web → điền thông tin trên web**.
 
-1. Dán thẻ lên món hàng.
-2. Quét thẻ.
-3. Chọn **Đăng ký trên web**, bấm **Gửi**.
+**Bước 1. Quét trên máy cầm tay**
 
-**Bước 2. Trên máy tính**
+1. Dán thẻ lên từng món hàng.
+2. Trên máy, mở app, bấm **☰**, chọn **Gắn thẻ**.
+3. Bấm **Đọc thẻ** (1), hướng máy về phía hàng. Thẻ không đọc được thì bấm **bút chì** (2) để gõ mã.
+4. Xem dòng **Thẻ RFID — đã đọc** (3): số thẻ phải đúng số món vừa dán. Dính thẻ của món khác thì bấm **×** (4) bỏ mã đó.
+
+![Quét thẻ rồi gửi lên web, trên máy cầm tay](anh/app-0-quet-gui.png)
+
+**Bước 2. Gửi lên web**
+
+1. Bấm **Gửi** (5). Số trong ngoặc là số thẻ sẽ gửi, ví dụ Gửi (2).
+2. Chờ app báo **"Đã gửi lên web: 2 thẻ chờ đăng ký"** (6).
+
+Lúc này thẻ **mới nằm chờ trên web, chưa tính vào tồn kho**. Các ô khác trên máy không cần điền. Lỡ chọn sản phẩm, khu vực trên máy rồi thì web tự điền theo.
+
+**Bước 3. Nhập trên web**
 
 1. Vào **Đơn vị**, bấm **Gắn thẻ**, chọn **Thẻ riêng** (1). Thẻ vừa quét hiện sẵn ở đầu form.
 
@@ -399,9 +411,21 @@ Hệ thống cho chọn 1 trong 3 cách:
 
 Dùng khi nhiều món nhỏ **cùng một sản phẩm** để chung một hộp. Trong hộp có thể khác màu, khác size, khác hạn dùng.
 
-**Bước 1. Trên máy cầm tay:** dán 1 thẻ lên hộp, quét thẻ đó, chọn **Đăng ký trên web**, bấm **Gửi**.
+Cũng 3 bước như thẻ riêng, khác ở chỗ **cả hộp chỉ quét 1 thẻ**.
 
-**Bước 2. Trên máy tính**
+**Bước 1. Quét trên máy cầm tay**
+
+1. Bỏ hàng vào hộp, dán **1 thẻ** lên hộp.
+2. Trên máy, mở **Gắn thẻ**, bấm **Đọc thẻ**, quét thẻ trên hộp.
+3. Dòng **Thẻ RFID — đã đọc** phải ghi **1**. Nhiều hơn 1 là máy đọc dính thẻ khác, bấm **×** bỏ bớt.
+
+**Bước 2. Gửi lên web**
+
+Bấm **Gửi (1)**, chờ app báo "Đã gửi lên web: 1 thẻ chờ đăng ký". Màn hình giống ảnh ở [mục 2.1](#2-1), chỉ khác số thẻ.
+
+**Trên máy không cần nhập số lượng hay màu.** Phần đó điền trên web ở bước 3.
+
+**Bước 3. Nhập trên web**
 
 1. Vào **Đơn vị**, bấm **Gắn thẻ**, chọn **Thẻ chung** (1).
 
@@ -1136,140 +1160,285 @@ Muốn biết một món đã đi đâu thì đừng tìm ở đây, xem **Lịc
 
 Máy quét Chainway có cài app **BK HUB** (trong app ghi tên SampleFlow). App nối thẳng vào hệ thống, nên việc làm trên máy hiện ngay trên web và ngược lại.
 
-> Phần này tả app bản 0.0.9-dev, chụp ngày 18/12/2026 trên điện thoại thử. Các bước cần đầu đọc thật (quét 20 thẻ một lượt, dò món trong kệ) **chưa thử bằng máy Chainway thật**.
+> **Ảnh trong phần này chụp từ app bản 0.0.9**, ngày 18/12 và 21/12/2026, trên điện thoại thử. Hiện app **bắt cập nhật lên bản 0.0.10** mới dùng tiếp được, nên vài chỗ trên máy của bạn có thể hơi khác. Các bước cần đầu đọc thật (quét 20 thẻ một lượt, dò món trong kệ) **chưa thử bằng máy Chainway thật**.
 
 <a id="6-0"></a>
 
-### 6.0. App có gì
+### 6.0. Mở app, đọc thẻ
+
+**Lần đầu:** mở app, gõ **Email** và **Mật khẩu**, bấm **Đăng nhập**. Dùng đúng tài khoản đang dùng trên web. Mỗi người một tài khoản, vì hệ thống ghi tên người quét.
+
+**App hiện "Cập nhật ứng dụng":** bấm **Cập nhật**. Chưa cập nhật thì không dùng tiếp được.
 
 Bấm **☰** ở góc trên bên trái để mở menu.
 
-| Nhóm | Màn | Dùng để |
+![Menu, chỗ đọc thẻ và hộp gõ mã tay](anh/app-1-bat-dau.png)
+
+| Số | Màn | Dùng để |
 |---|---|---|
-| Kho mẫu | **Gắn thẻ** | Nhập hàng có thẻ ([6.1](#6-1)) |
-| | Sản phẩm, Đơn vị | Xem danh sách, giống web |
-| | **Tra thẻ** | Quét để biết món gì, đang ở đâu ([6.2](#6-2)) |
-| Xuất & mượn | **Xuất studio, Khoản mượn, Vận chuyển** | Làm như trên web ([6.3](#6-3), [6.4](#6-4)) |
-| Máy quét | **Quét vào trang web** | Dùng máy làm đầu quét cho trang web ([6.5](#6-5)) |
-| | Bàn phím Bluetooth | Máy làm bàn phím cho máy tính |
-| | Cài đặt, Công cụ | Tài khoản và thông số đầu đọc ([6.6](#6-6)) |
+| 1 | **Gắn thẻ** | Nhập hàng có thẻ ([6.1](#6-1)) |
+| | **Sản phẩm** | Xem danh sách sản phẩm |
+| 2 | **Tra thẻ** | Quét để biết món gì, đang ở đâu. **Mang ra studio, cho mượn, vận chuyển, báo mất cũng bắt đầu từ đây** ([6.2](#6-2)) |
+| 3 | **Xuất studio, Khoản mượn, Vận chuyển** | Xem các món đang ở ngoài và các phiếu ([6.3](#6-3), [6.4](#6-4), [6.5](#6-5)) |
+| 4 | **Quét vào trang web, Bàn phím Bluetooth** | Dùng máy quét để điền mã vào máy tính ([6.7](#6-7)) |
 
 **Cách đọc thẻ** giống nhau ở mọi màn:
 
-1. Chọn kiểu đọc ở ô trên cùng: **Thẻ RFID · Liên tục** (đọc nhiều thẻ một lượt) hoặc **Thẻ RFID · Từng thẻ**.
-2. Bấm **Đọc thẻ**. Hướng máy về phía hàng.
-3. Không có thẻ để quét thì bấm **bút chì** để gõ mã tay. Bấm nút **xoá** bên cạnh để xoá danh sách vừa đọc.
+1. Chọn kiểu đọc (5): **Liên tục** đọc nhiều thẻ một lượt, **Từng thẻ** đọc từng cái.
+2. Bấm **Đọc thẻ** (6). Hướng máy về phía hàng.
+3. Thẻ không đọc được thì bấm **bút chì** (7), gõ mã vào ô **EPC** (9), mỗi dòng một mã, rồi bấm **Tiếp tục** (10).
+4. Muốn bỏ hết các mã vừa đọc thì bấm nút **xoá** (8).
 
 Quét một thẻ 2 lần, app chỉ tính 1 lần.
 
-![Màn Gắn thẻ, Tra thẻ và Xuất studio trên app](anh/may-quet-1-gan-tra-xuat.png)
-
-> **Thẻ chung trên app:** bản app này chưa có. Máy vẫn dùng để quét thẻ của hộp rồi **Gửi**, phần còn lại điền trên web ([2.2](#2-2)). Cần lấy món từ nhóm thì cũng làm trên web ([3.5](#3-5)).
+> **Thẻ chung (thẻ của nhóm) trên app:** bản 0.0.9 chưa có, bản 0.0.10 chưa kiểm tra. Cách chắc chắn làm được: dùng máy **quét rồi Gửi**, phần còn lại điền trên web ([2.2](#2-2)). Lấy món từ nhóm cũng làm trên web ([3.5](#3-5)).
 
 <a id="6-1"></a>
 
 ### 6.1. Gắn thẻ trên máy
 
-1. Dán thẻ lên món hàng.
-2. Mở **Gắn thẻ**, bấm **Đọc thẻ**. Các mã đọc được hiện ở khung **Thẻ RFID — đã đọc**.
-3. Chọn **Sản phẩm**, rồi điền các ô như trên web ([2.4](#2-4)).
-4. Lưu theo 1 trong 2 cách:
+Có 2 cách. Bước quét giống nhau, chỉ khác lúc lưu.
 
 | Cách | Bấm | Khi nào dùng |
 |---|---|---|
-| Lưu ngay trên máy | **Thêm đơn vị** | Điền đủ thông tin trên máy được |
-| Gửi lên web | **Gửi** | Muốn điền tiếp trên máy tính cho nhanh. Thẻ hiện ở trang Gắn thẻ trên web, sản phẩm và khu vực đã chọn được điền sẵn ([2.1](#2-1)) |
+| **A. Gửi lên web** | **Gửi** | Muốn điền tiếp trên máy tính cho nhanh. Thẻ chung thì dùng cách này |
+| **B. Làm hết trên máy** | **Thêm đơn vị** | Không có máy tính ở gần, và gắn thẻ riêng |
 
-**Làm đúng thì thấy:** app báo "Đã gắn 2 thẻ" (với 2 thẻ), web tăng đúng 2 món Trong kho.
+**Quét thẻ (cả hai cách)**
+
+1. Dán thẻ lên món hàng.
+2. Mở **Gắn thẻ**, bấm **Đọc thẻ**. Các mã đọc được hiện ở khung **Thẻ RFID — đã đọc** (1).
+3. Đếm lại: số thẻ phải bằng số món. Bấm **×** (2) để bỏ mã thừa.
+
+![Quét thẻ, chọn sản phẩm, điền thông tin nhận hàng](anh/app-2-gan-the.png)
+
+**Cách A. Gửi lên web**
+
+1. Bấm **Gửi** (1).
+2. Chờ app báo "Đã gửi lên web: 2 thẻ chờ đăng ký" (2).
+3. Sang máy tính làm tiếp [bước 3 của mục 2.1](#2-1), hoặc [mục 2.2](#2-2) nếu là thẻ chung.
+
+![Gửi lên web, và khi quét trúng thẻ đã gắn](anh/app-4-gui.png)
+
+**Thẻ hiện màu đỏ** (3) là thẻ đã gắn cho món khác, app ghi rõ tên món. Thẻ đó **sẽ không được lưu**, bấm **×** để bỏ.
+
+**Cách B. Làm hết trên máy**
+
+Vuốt lên để điền từ trên xuống. Số 3 đến 6 ở ảnh quét thẻ phía trên, số 7 đến 11 ở ảnh dưới đây.
+
+| Số | Ô | Bắt buộc | Ghi chú |
+|---|---|---|---|
+| 3 | **Sản phẩm** | Có | Chọn xong thì thương hiệu, PIC, shop tự hiện |
+| 4 | **Ngày nhận** | Có | Điền sẵn hôm nay |
+| 5 | **Khu vực** | Có | Chỗ cất hàng |
+| 6 | **Mục đích sử dụng** | Không | Chọn nhiều được |
+| 7 | **Tình trạng nhận** | Không | Mục có hình bút chì thì phải viết ghi chú |
+| 8 | **Hạn sử dụng** | Có | Bấm vào để chọn ngày |
+
+![Điền hạn dùng, xác nhận và báo đã gắn](anh/app-3-luu.png)
+
+1. Bấm **Thêm đơn vị** (9).
+2. App hỏi lại "Gắn 2 thẻ vào…". Đúng thì bấm **Gán** (10).
+
+**Làm đúng thì thấy:** app báo "Đã gắn 2 thẻ vào…" (11). Trên web, trang Đơn vị có thêm đúng 2 món Trong kho.
 
 **Cần nhớ:**
 
-- Thẻ đã gắn cho món khác thì app báo đỏ, nói rõ tên món, không lưu đè.
-- **Tự lưu nháp** chỉ giữ phần đang nhập khi chuyển màn. **Tắt hẳn app thì mất** phần đang nhập. Lưu hoặc Gửi trước khi tắt.
+- Các thẻ gắn chung một lần phải **cùng sản phẩm, cùng màu, cùng hạn**. Khác thì chia thành nhiều lần.
+- **Tự lưu nháp** chỉ giữ phần đang nhập khi chuyển màn. **Tắt hẳn app thì mất** phần đang nhập. Gửi hoặc lưu trước khi tắt.
 
 <a id="6-2"></a>
 
 ### 6.2. Tra thẻ
 
 1. Mở **Tra thẻ**, bấm **Đọc thẻ**.
-2. Mỗi món hiện tên, trạng thái, PIC, shop, đang ở đâu.
-3. Xem theo tab: **Tất cả**, **Đang mượn**, **Studio**.
+2. Mỗi món (2) hiện tên, trạng thái, thương hiệu, giá, PIC, shop, vị trí.
+3. Bấm tab (1) để lọc: **Tất cả**, **Đang mượn**, **Studio**.
 
-Mã lạ thì app báo **"Chưa gắn với sản phẩm nào"**: gắn thẻ trước ([6.1](#6-1)).
+![Kết quả tra thẻ, menu của một món, menu của thẻ lạ](anh/app-5-tra-the.png)
 
-Tra thẻ cũng là chỗ bắt đầu để làm việc với món: **nhấn giữ** vào món để chọn, rồi bấm **⋮** để chọn việc ([6.3](#6-3)).
+Dòng "Tìm thấy 2/3" nghĩa là quét 3 thẻ, 2 thẻ có trong hệ thống.
+
+**Làm việc với một món:** bấm **⋮** (4) cạnh món đó.
+
+| Số | Chọn | Để làm gì |
+|---|---|---|
+| 5 | **Mở đơn vị** | Xem chi tiết, lịch sử của món |
+| 6 | **Sửa đơn vị** | Sửa hạn dùng, khu vực, ghi chú |
+| | **Mở phiếu mượn, Mở phiếu xuất studio** | Xem phiếu, chỉ bấm được khi món đang ở ngoài |
+| | **Báo thất lạc, Tiêu hủy, Xuất kho, Gỡ** | Xem [6.6](#6-6) |
+
+Dòng chữ mờ là việc không làm được với món đó lúc này.
+
+**Thẻ lạ** (3) ghi "Chưa gắn với sản phẩm nào". Bấm **⋮** cạnh nó, chọn **Gắn vào sản phẩm** (7) để gắn luôn.
+
+**Làm việc với nhiều món cùng lúc:** nhấn giữ vào một món để bắt đầu chọn, xem [6.3](#6-3).
 
 <a id="6-3"></a>
 
-### 6.3. Mang ra studio, mang về
+### 6.3. Mang ra studio, đổi studio, mang về
 
-**Mang ra:**
+**Mang ra**
 
 1. Mở **Tra thẻ**, đọc thẻ các món cần mang đi.
-2. **Nhấn giữ** một món để bắt đầu chọn, chạm thêm các món khác. Số món đã chọn hiện ở trên cùng.
-3. Bấm **⋮** › **Xuất** › **Mang ra studio**.
-4. Chọn **Vị trí** studio (bắt buộc), **Hạn** và **Ghi chú** nếu cần.
-5. Bấm **Gửi ra studio**.
+2. **Nhấn giữ** một món (1) để bắt đầu chọn, rồi chạm thêm các món khác. Món đã chọn có viền vàng.
+3. Xem số ở trên cùng (2): phải đúng số món bạn cầm.
+4. Bấm **⋮** (3), chọn **Xuất · Mang ra studio** (4).
+5. Chọn **Vị trí studio** (5), bắt buộc. Chọn **Hạn** (6) và viết ghi chú nếu cần.
+6. Bấm **Gửi ra studio** (7).
 
-![Hộp Gửi ra studio trên app](anh/may-quet-3-mang-ra.png)
+![Chọn món, chọn Mang ra studio, điền vị trí](anh/app-6-mang-ra.png)
 
-**Làm đúng thì thấy:** món hiện ở màn **Xuất studio**, tab **Đang ở studio**. Trên web cũng thấy ngay.
+**Số trong ngoặc ở menu** là số món làm được việc đó. Ví dụ chọn 3 món mà ghi "Xuất · Mang ra studio (2)" thì có 1 món không mang ra được.
 
-**Đổi studio, mang về:** mở màn **Xuất studio**, bấm **⋮** cạnh món. Kết quả giống làm trên web ([3.1](#3-1)).
+**Làm đúng thì thấy:** món hiện ở màn **Xuất studio**, tab **Đang ở studio** (2 ở ảnh dưới). Trên web cũng thấy ngay, tồn kho giảm đúng số món.
+
+![Màn Xuất studio, đổi vị trí, và Trả về kho](anh/app-7-mang-ve.png)
+
+**Xem món nào đang ở studio:** mở **Xuất studio**. Chọn một studio ở ô (1) để chỉ xem studio đó.
+
+**Đổi studio:** bấm **⋮** cạnh món, chọn **Sửa vị trí, hạn và ghi chú**. Chọn studio mới (3), bấm **Lưu** (4). Tồn kho không đổi.
+
+**Mang về kho**
+
+1. Mở **Tra thẻ**, đọc thẻ các món vừa mang về.
+2. Nhấn giữ để chọn các món.
+3. Bấm **⋮**, chọn **Trả về kho** (5).
+4. Món đã dùng thì chọn **Đã dùng** và viết ghi chú. Món còn nguyên thì bỏ qua.
+5. Bấm **Trả về kho**.
+
+**Ví dụ:** mang 2 cây son ra Stu 3 thì tồn kho giảm 2. Chuyển 1 cây sang Stu 1, tồn kho giữ nguyên. Trả cả 2 về thì tồn kho tăng lại 2.
 
 Món đã ở studio mà mang ra lần nữa thì app báo, ví dụ "Món …000024 đang ở Stu 3 rồi", và không ghi 2 lần.
 
 <a id="6-4"></a>
 
-### 6.4. Cho mượn, vận chuyển
+### 6.4. Cho mượn, nhận trả
 
-![Màn Khoản mượn, Vận chuyển và Quét vào trang web trên app](anh/may-quet-2-muon-vc-web.png)
+**Tạo yêu cầu mượn**
 
-- **Khoản mượn:** danh sách phiếu chia theo tab Chờ duyệt, Đã duyệt, Đang mượn… Bấm **+** để tạo phiếu. Các bước tạo, duyệt, bàn giao, nhận trả giống web ([3.2](#3-2)). Nút **Gửi yêu cầu** nằm cuối form, phải vuốt lên mới thấy.
-- **Vận chuyển:** danh sách phiếu chia theo tab. Các bước giống web ([3.3](#3-3)).
+1. Mở **Khoản mượn**, bấm **+** ở góc trên bên phải.
+2. Bấm **Người mượn** (1), tìm theo tên hoặc số điện thoại, chọn người (5).
+3. Chọn **Hạn trả** (2). Viết **Mục đích** (3) nếu cần.
+4. Bấm **Đọc thẻ** (4), quét các món cho mượn.
+5. **Vuốt lên** tới cuối, bấm **Gửi yêu cầu** (6). Nút này nằm khuất phía dưới.
 
-Nhận trả mà chọn tình trạng **Đã dùng** thì app bắt ghi chú.
+![Tạo lượt mượn: điền thông tin, chọn người, gửi yêu cầu](anh/app-8-tao-muon.png)
+
+Cách khác: ở **Tra thẻ**, chọn món rồi bấm **⋮ › Xuất · Cho mượn**.
+
+**Làm đúng thì thấy:** phiếu ở trạng thái **Chờ duyệt**. Lúc này kho **chưa trừ**.
+
+**Duyệt, bàn giao, nhận trả:** ở màn **Khoản mượn**, bấm vào phiếu để mở menu.
+
+![Menu của phiếu mượn, bàn giao, nhận trả](anh/app-9-duyet-tra.png)
+
+| Việc | Cách làm | Tồn kho |
+|---|---|---|
+| **Duyệt** (1) | Bấm Duyệt, rồi OK | Chưa đổi |
+| **Bàn giao** (2) | Quét thẻ của món, hoặc chọn ở ô **Đơn vị** (4), bấm **Bàn giao** (5) | Giảm |
+| **Nhận trả** (3) | Món đã dùng thì chọn **Đã dùng** (6), viết ghi chú (7), rồi bấm **Nhận trả** (8) | Tăng lại |
+
+Dòng **Bàn giao** chỉ bấm được sau khi duyệt. **Nhận trả** chỉ bấm được sau khi bàn giao.
+
+Quy định cho mượn giống trên web, xem [3.2](#3-2).
 
 <a id="6-5"></a>
 
-### 6.5. Quét vào trang web
+### 6.5. Vận chuyển
+
+1. Mở **Tra thẻ**, đọc thẻ các món cần gửi, nhấn giữ để chọn.
+2. Bấm **⋮**, chọn **Xuất · Phiếu vận chuyển** (1).
+3. Điền phiếu: các ô giống trên web, xem [3.3](#3-3).
+
+![Chọn Phiếu vận chuyển, và danh sách phiếu](anh/app-10-van-chuyen.png)
+
+**Xem phiếu:** mở **Vận chuyển**. Bấm tab (2) để lọc theo trạng thái, bấm vào phiếu (3) để xem chi tiết. Tìm được theo mã phiếu, người nhận, số điện thoại, mã vận đơn.
+
+Màn điền phiếu trên app chưa được chạy thử từ đầu đến cuối. Nếu vướng thì tạo phiếu trên web.
+
+<a id="6-6"></a>
+
+### 6.6. Báo mất, tiêu hủy, xuất kho trên máy
+
+1. Mở **Tra thẻ**, đọc thẻ hoặc gõ mã món cần làm.
+2. Bấm **⋮** cạnh món. Nhiều món thì nhấn giữ để chọn, rồi bấm **⋮** ở góc trên.
+3. Chọn việc:
+
+| Chọn | Khi nào | Xem thêm |
+|---|---|---|
+| **Báo thất lạc** | Tìm không ra món | [4.1](#4-1) |
+| **Báo đã tìm thấy** | Tìm lại được món đã báo mất | [4.2](#4-2) |
+| **Tiêu hủy** | Hàng hỏng, hết hạn, đã bỏ | [4.3](#4-3) |
+| **Gỡ** | Nhập nhầm, muốn lấy lại thẻ | [4.4](#4-4) |
+| **Xuất · Xuất kho** | Hàng đi luôn, không cần giao | [3.4](#3-4) |
+| **Hoàn về kho** | Lỡ xuất kho nhầm | [3.4](#3-4) |
+
+Món bị mất thì không có thẻ để quét: bấm **bút chì** gõ mã, hoặc làm trên web cho nhanh.
+
+Menu này đã xem trên app, nhưng các việc trong bảng **chưa chạy thử trên app**. Trên web thì đã thử.
+
+<a id="6-7"></a>
+
+### 6.7. Quét vào trang web
 
 Dùng khi đang làm trên máy tính mà muốn quét thẻ thay vì gõ mã. Ví dụ đang tạo phiếu vận chuyển trên web, cần thêm 5 món.
 
 1. Trên máy tính, **bấm vào ô** cần điền, ví dụ ô EPC.
-2. Trên máy quét, mở **Quét vào trang web**, bấm **Bắt đầu**.
+2. Trên máy quét, mở **Quét vào trang web**, bấm **Bắt đầu** (1).
 3. Quét thẻ. Mã hiện vào đúng ô trên máy tính.
 
-**Ba công tắc trên màn này:**
+![Màn Quét vào trang web và Bàn phím Bluetooth](anh/app-11-quet-web.png)
 
-| Công tắc | Bật thì |
-|---|---|
-| Nhấn Enter để gửi | Phím Enter trên máy quét gửi nội dung đi |
-| Nhấn Enter trên máy tính | Sau mỗi mã, máy tính tự nhấn Enter, sang ô kế tiếp |
-| Kiểm tra trước khi gửi | Mã vào ô **Nội dung gửi** để xem, sửa, rồi bấm **Gửi**. Tắt thì gửi ngay khi quét được |
+| Số | Công tắc | Bật thì |
+|---|---|---|
+| 2 | **Nhấn Enter để gửi** | Phím Enter trên máy quét gửi nội dung đi |
+| 3 | **Nhấn Enter trên máy tính** | Sau mỗi mã, máy tính tự nhấn Enter, sang ô kế tiếp |
+| 4 | **Kiểm tra trước khi gửi** | Mã vào ô **Nội dung gửi** (5) để xem, sửa, rồi bấm **Gửi** (6). Tắt thì gửi ngay khi quét được |
 
-**Bàn phím Bluetooth** là cách khác: ghép đôi máy quét với máy tính như một bàn phím, mã gõ thẳng vào ô đang chọn. Lần đầu phải ghép đôi Bluetooth trên máy tính. Chỉ gõ được chữ không dấu, số và ký hiệu.
+**Bàn phím Bluetooth** là cách khác, gõ được vào mọi chương trình trên máy tính, ví dụ Excel.
 
-<a id="6-6"></a>
+1. Chọn **Bật bàn phím** (7).
+2. Lần đầu: bấm nút **sóng** (8) để máy tính tìm thấy máy quét, rồi thêm thiết bị Bluetooth trên máy tính.
+3. Bấm vào ô cần điền trên máy tính, rồi quét. Đang bật kiểm tra trước khi gửi thì bấm **Gõ** (9).
 
-### 6.6. Tìm món, cài đặt
+Cách này chỉ gõ được chữ không dấu, số và ký hiệu.
 
-**Tìm một món trong kệ:** menu **Công cụ** › **Thử nghiệm** › **Tìm**. Đọc mã món cần tìm, đi quanh kệ: càng lại gần tín hiệu càng mạnh.
+<a id="6-8"></a>
 
-**Cài đặt:** xem đang đăng nhập tài khoản nào, đổi ngôn ngữ, đăng xuất. Dòng **"đã gửi tất cả lần quét"** nghĩa là mọi lượt quét đã lên web. Chưa gửi hết thì bấm **Gửi ngay** khi có mạng.
+### 6.8. Tìm món, cài đặt
 
-**Đừng tự đổi** các thông số đầu đọc (công suất, tần số, Session…) và **đừng bấm Vô hiệu hóa thẻ** ở Công cụ: nút này làm hỏng thẻ vĩnh viễn, không hoàn tác được.
+![Màn Tìm, Cài đặt và Công cụ](anh/app-12-tim-cai-dat.png)
 
-<a id="6-7"></a>
+**Tìm một món trong kệ:** dùng khi hệ thống ghi còn trong kho mà nhìn không thấy.
 
-### 6.7. Hay gặp
+1. Mở màn **Tìm**.
+2. Bấm **Chọn sản phẩm** (1), hoặc **Nhập EPC** (2) nếu biết mã.
+3. Bấm **Bắt đầu tìm** (3), cầm máy đi quanh kệ. **Càng lại gần, tín hiệu càng cao, tiếng bíp càng mạnh.**
+
+**Cài đặt:** xem đang đăng nhập tài khoản nào, đổi ngôn ngữ, đăng xuất. Dòng **"đã gửi tất cả lần quét"** (4) nghĩa là mọi lượt quét đã lên web. Chưa gửi hết thì bấm **Gửi ngay** (5) khi có mạng.
+
+**Công cụ: đừng bấm nếu không rành.**
+
+- **Vô hiệu hóa thẻ** (6) làm hỏng thẻ vĩnh viễn, không lấy lại được.
+- **Khóa, Khóa vĩnh viễn khối, Đọc và ghi, Ghi theo khối** thay đổi bộ nhớ của thẻ. Việc kho hằng ngày không cần tới.
+- Đừng tự đổi các thông số đầu đọc (công suất, tần số, Session…) ở Cài đặt.
+
+<a id="6-9"></a>
+
+### 6.9. Hay gặp
 
 | Bạn thấy | Vì sao | Cách làm |
 |---|---|---|
+| App hiện "Cập nhật ứng dụng", không cho làm gì | Bản app đang dùng đã cũ | Bấm **Cập nhật** |
+| App báo "Chưa kết nối đầu đọc" | Điện thoại thường không có đầu đọc thẻ, hoặc máy quét chưa nhận | Dùng đúng máy Chainway, bấm **Thử lại**. Cần gấp thì gõ mã bằng bút chì |
 | App báo không kết nối được | Máy mất Wi-Fi | Kiểm tra Wi-Fi. Mã đã đọc vẫn còn, có mạng thì bấm Gửi lại. Bấm 2 lần cũng không bị nhập gấp đôi |
+| Đã bấm Gửi mà tồn kho không tăng | Gửi mới là đưa thẻ lên chờ | Lên web làm tiếp bước 3 ở [2.1](#2-1) |
+| Thẻ hiện màu đỏ ở Gắn thẻ | Thẻ đã gắn cho món khác | Bấm × bỏ, lấy thẻ mới |
 | Bấm Gửi ra studio mà không gửi | Chưa chọn vị trí studio | Chọn Vị trí rồi bấm lại |
-| Mở lại app thì mất phần đang nhập | Đã tắt hẳn app | Lưu hoặc Gửi trước khi tắt |
-| Món đang giữ cho phiếu mượn vẫn mang ra studio được | App bản này chưa chặn (web đã chặn) | Trước khi mang ra, xem món có đang giữ cho ai không |
+| Không thấy nút Gửi yêu cầu khi cho mượn | Nút nằm cuối form | Vuốt lên |
+| Mở lại app thì mất phần đang nhập | Đã tắt hẳn app | Gửi hoặc lưu trước khi tắt |
+| Món đang giữ cho phiếu mượn vẫn mang ra studio được | Bản 0.0.9 chưa chặn (web đã chặn) | Trước khi mang ra, xem món có đang giữ cho ai không |
 | Không thấy lượt vừa quét ở trang Lượt quét trên web | Chưa bấm Dừng, hoặc máy mất mạng | Bấm Dừng, kiểm tra mạng |
 
 [↑ Về mục lục](#muc-luc)
