@@ -323,7 +323,7 @@ Super Admin thiết lập sẵn các danh sách để mọi người **chọn** 
 
 - **Chỉ Super Admin được nhập file.** Mỗi phiên live, Super Admin nhập **một file gồm danh sách shop, người phụ trách và deal list**.
 - **Nhập được nhiều file, nhiều lần.** Mọi file gốc đều được lưu lại để xem lại về sau.
-- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **cả Item ID lẫn mã canonical** với sản phẩm đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử. Chỉ trùng một trong hai mã thì là 2 sản phẩm khác nhau, không ghi đè nhau (chốt lại 28/12/2026). Ví dụ: cùng một cây son, shop 1 bán ở Item ID 111, shop 2 bán ở Item ID 222, nhập vào là 2 sản phẩm. **Dòng để trống mã canonical vẫn nhập được**, không báo lỗi (chốt lại 21/12/2026).
+- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **cả Item ID lẫn mã canonical** với sản phẩm đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử. Chỉ trùng một trong hai mã thì là 2 sản phẩm khác nhau, không ghi đè nhau (chốt lại 28/12/2026). Ví dụ: cùng một cây son, shop 1 bán ở Item ID 111, shop 2 bán ở Item ID 222, nhập vào là 2 sản phẩm. **Dòng để trống mã canonical vẫn nhập được**, không báo lỗi (chốt lại 21/12/2026). Dòng trống mã mà Item ID đã có trên hệ thống thì cập nhật sản phẩm cũ, giữ nguyên mã canonical đang có; Item ID đó đang ở nhiều sản phẩm thì báo lỗi (chốt 28/12/2026).
 - **Người phụ trách thay đổi trong file thì tự cập nhật** vào shop.
 - **Kiểm tra trước khi ghi:** hệ thống cho xem trước kết quả (bao nhiêu dòng tạo mới, ghi đè, không đổi, lỗi) và chỉ ghi khi Super Admin xác nhận.
 - **Sửa tay vẫn được phép:** sau khi nhập, Super Admin sửa được từng shop, từng sản phẩm.
@@ -367,7 +367,7 @@ Thứ tự này là bắt buộc: phải có kho thì mới gắn được ngư�
    - **Tạo mới:** shop hoặc sản phẩm chưa có.
    - **Ghi đè:** sản phẩm có cùng Item ID và cùng mã canonical nhưng khác dữ liệu, lấy theo file mới.
    - **Không đổi:** trùng hoàn toàn với dữ liệu đã có.
-   - **Lỗi:** thiếu Shop ID hoặc Item ID, sai định dạng, kho không tồn tại. Để trống mã canonical thì vẫn nhập được.
+   - **Lỗi:** thiếu Shop ID hoặc Item ID, sai định dạng, kho không tồn tại. Để trống mã canonical thì vẫn nhập được; Item ID đã có thì cập nhật sản phẩm cũ.
 4. Nếu có dòng lỗi, Super Admin sửa file rồi tải lại.
 5. Super Admin xác nhận. Hệ thống ghi dữ liệu, gắn PIC theo Shop ID và ghi các thay đổi vào nhật ký.
 6. Sau khi nhập, Super Admin kiểm tra lại danh sách shop (shop nào chưa có PIC chính) và danh sách sản phẩm (sản phẩm nào thiếu thông tin), đánh dấu **sản phẩm cần trả brand**.
@@ -614,7 +614,7 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 
 ## 7.1. Về nhập dữ liệu
 
-1. **Khoá dùng để nhận ra sản phẩm trùng khi nhập file:** **đã chốt lại 28/12/2026, phải trùng cả Item ID lẫn mã canonical**, vì một mã canonical có thể có nhiều Item ID. Dòng để trống mã canonical vẫn nhập được (chốt 21/12/2026).
+1. **Khoá dùng để nhận ra sản phẩm trùng khi nhập file:** **đã chốt lại 28/12/2026, phải trùng cả Item ID lẫn mã canonical**, vì một mã canonical có thể có nhiều Item ID. Dòng để trống mã canonical vẫn nhập được (chốt 21/12/2026); Item ID đã có thì cập nhật sản phẩm cũ (chốt 28/12/2026).
 2. **Một mẫu sản phẩm tương ứng với Item ID hay Model ID:** đề xuất 1 mẫu = 1 Model ID (mỗi màu, mỗi size là một mẫu), sản phẩm không có biến thể thì dùng Item ID.
 3. **Số lô:** có cần quản lý số lô thật không, hay chỉ cần hạn sử dụng?
 4. **Hàng cũ trên KiotViet:** có chuyển sang hệ thống mới không? Nếu chuyển thì mỗi món phải được dán tem và nhập như hàng mới.

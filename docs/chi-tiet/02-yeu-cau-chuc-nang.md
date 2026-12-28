@@ -181,6 +181,7 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Khi một dòng có cùng Item ID và cùng mã canonical với sản phẩm đã có nhưng khác thông tin, thì hệ thống ghi đè bằng dữ liệu của file mới và ghi giá trị cũ vào nhật ký.
 - Trùng cả Item ID lẫn mã canonical mới là trùng (chốt lại 28/12/2026). Cùng mã canonical nhưng khác Item ID, hoặc cùng Item ID nhưng khác mã canonical, thì ra 2 sản phẩm, không báo lỗi, không ghi đè nhau.
 - Khi một dòng để trống mã canonical, thì vẫn nhập được, không báo lỗi (chốt lại 21/12/2026).
+- Khi một dòng để trống mã canonical mà Item ID đã có trên hệ thống, thì cập nhật sản phẩm đó và giữ nguyên mã canonical đang có. Nếu Item ID đang ở nhiều sản phẩm thì báo lỗi dòng đó (chốt 28/12/2026).
 - Khi PIC chính của một shop trong file khác với hiện tại, thì hệ thống cập nhật theo file; PIC phụ đi theo PIC chính, không gán riêng từng shop.
 - Mọi file gốc đều được lưu; có danh sách lịch sử nhập gồm tên file, người tải, thời gian, số tạo mới / ghi đè / không đổi / lỗi, và nút tải lại file gốc.
 

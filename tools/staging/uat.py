@@ -751,17 +751,27 @@ def canon():
         t = t[t.find('Tạo shop chưa có trong danh sách', t.find('Tệp CSV')) + 33:]
         return b.count() > 0 and b.first.is_enabled(), t
     x, y = str(uuid.uuid4()), str(uuid.uuid4())
-    lan = {'cùng Item ID, khác canonical': ([(iid, x), (iid, y)],), 'cùng canonical, khác Item ID (trong file)': ([(iid, x), (iid2, x)],),
-           'cùng canonical, khác Item ID (với sản phẩm đã có)': ([(iid, co)],), 'trùng cả hai trong file': ([(iid, x), (iid, x)],),
-           'trùng cả hai với sản phẩm đã có': ([(cu['shopeeItemId'], co)],), 'trùng cả hai, bật ô Cập nhật': ([(cu['shopeeItemId'], co)], True), 'để trống mã': ([(iid, '')],)}
-    chan = {'trùng cả hai trong file', 'trùng cả hai với sản phẩm đã có'}      # phải bị chặn, còn lại phải nhập được
-    res = {k: check(*v) for k, v in lan.items()}
+    iid0 = cu['shopeeItemId']
+    lan = {                                              # tên: (các dòng, bật ô Cập nhật, phải ra)
+        'cùng Item ID, khác canonical': ([(iid, x), (iid, y)], False, 'mới'),
+        'cùng canonical, khác Item ID (trong file)': ([(iid, x), (iid2, x)], False, 'mới'),
+        'cùng canonical, khác Item ID (với sản phẩm đã có)': ([(iid, co)], False, 'mới'),
+        'cùng Item ID với sản phẩm đã có, khác canonical, bật ô Cập nhật': ([(iid0, x)], True, 'mới'),
+        'trùng cả hai trong file': ([(iid, x), (iid, x)], False, 'chặn'),
+        'trùng cả hai với sản phẩm đã có': ([(iid0, co)], False, 'cập nhật'),
+        'trùng cả hai, bật ô Cập nhật': ([(iid0, co)], True, 'cập nhật'),
+        'để trống mã, Item ID mới': ([(iid, '')], False, 'mới'),
+        'để trống mã, Item ID đã có': ([(iid0, '')], False, 'cập nhật')}
+    sai = []
+    for k, (rows, tick, want) in lan.items():
+        on, t = check(rows, tick)
+        got = 'chặn' if not on else 'cập nhật' if 'sẽ được cập nhật' in t else 'mới'
+        print('CANON', k, '| phải ra:', want, '| web:', got, '|', t[:160])
+        if got != want:
+            sai.append(f'{k}: phải ra {want}, web ra {got}')
     a.unroute('**/api/v1/samples/import')
-    for k, (on, t) in res.items():
-        print('CANON', k, '| nhập được:', on, '|', t[:420])
-    ok = {k: on != (k in chan) for k, (on, _) in res.items()}
-    R('AD-05.3', all(ok.values()), 'Trùng cả Item ID lẫn mã canonical mới là trùng (chốt lại 28/12/2026). '
-      + '; '.join(f'{k}: {"đúng" if v else "SAI"}' for k, v in ok.items()))
+    R('AD-05.3', not sai, 'Trùng cả Item ID lẫn mã canonical mới là trùng (chốt lại 28/12/2026). '
+      + (f'Đúng cả {len(lan)} trường hợp' if not sai else f'Đúng {len(lan) - len(sai)}/{len(lan)}. ' + '; '.join(sai)))
 
 
 def trace():

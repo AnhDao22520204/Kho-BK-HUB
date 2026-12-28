@@ -366,6 +366,7 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 - Khi một dòng có cùng Item ID và cùng mã canonical với sản phẩm đã có nhưng khác thông tin, thì hệ thống ghi đè bằng dữ liệu của file mới và ghi giá trị cũ vào nhật ký.
 - Trùng cả Item ID lẫn mã canonical mới là trùng (chốt lại 28/12/2026). Cùng mã canonical nhưng khác Item ID, hoặc cùng Item ID nhưng khác mã canonical, thì ra 2 sản phẩm, không báo lỗi, không ghi đè nhau.
 - Khi một dòng để trống mã canonical, thì vẫn nhập được, không báo lỗi (chốt lại 21/12/2026).
+- Khi một dòng để trống mã canonical mà Item ID đã có trên hệ thống, thì cập nhật sản phẩm đó và giữ nguyên mã canonical đang có. Nếu Item ID đang ở nhiều sản phẩm thì báo lỗi dòng đó (chốt 28/12/2026).
 - Khi PIC chính của một shop trong file khác với hiện tại, thì hệ thống cập nhật theo file; PIC phụ đi theo PIC chính, không gán riêng từng shop.
 - Mọi file gốc đều được lưu; có danh sách lịch sử nhập gồm tên file, người tải, thời gian, số tạo mới / ghi đè / không đổi / lỗi, và nút tải lại file gốc.
 
@@ -728,7 +729,7 @@ Quy tắc nghiệp vụ là những điều **luôn phải đúng**, áp dụng 
 | **BR-06** | Không được xoá kho còn shop, còn người hoặc còn máy quét; không được xoá tầng còn kho / studio; không được xoá studio còn hàng. | FR-05, FR-06 | Chốt khi làm bản mẫu admin |
 | **BR-07** | Mỗi kho có **một máy quét RFID cầm tay**; máy được gắn với kho để biết tem được quét ở đâu. | FR-07, FR-17 | note câu hỏi, kho BK.docx |
 | **BR-08** | **Chỉ Super Admin** được nhập file shop + PIC + deal list. PIC chính và PIC phụ không nhập file. Deal list được nhập cùng lúc với danh sách shop và PIC. | FR-10 | Chốt với BA (24/11) |
-| **BR-09** | Khi nhập file, dòng có cùng **cả Item ID lẫn mã canonical** với sản phẩm đã có nhưng khác thông tin thì **ghi đè bằng dữ liệu file mới**; giá trị cũ ghi vào nhật ký. Mọi file gốc đều được lưu. Một mã canonical có thể có nhiều Item ID, nên chỉ trùng một trong hai mã thì là 2 sản phẩm. **Dòng để trống mã canonical vẫn nhập được** *(chốt 16/12/2026, chốt lại 21/12 và 28/12/2026, ISS-01)*. | FR-12 | Chốt với BA (24/11); note câu hỏi "giữ cả 2, ưu tiên cái mới" |
+| **BR-09** | Khi nhập file, dòng có cùng **cả Item ID lẫn mã canonical** với sản phẩm đã có nhưng khác thông tin thì **ghi đè bằng dữ liệu file mới**; giá trị cũ ghi vào nhật ký. Mọi file gốc đều được lưu. Một mã canonical có thể có nhiều Item ID, nên chỉ trùng một trong hai mã thì là 2 sản phẩm. **Dòng để trống mã canonical vẫn nhập được**; Item ID đã có thì cập nhật sản phẩm cũ, giữ nguyên mã canonical đang có *(chốt 16/12/2026, chốt lại 21/12 và 28/12/2026, ISS-01)*. | FR-12 | Chốt với BA (24/11); note câu hỏi "giữ cả 2, ưu tiên cái mới" |
 | **BR-10** | Khi file nhập có thay đổi kho hoặc PIC của shop, hệ thống tự cập nhật theo file. Super Admin vẫn được sửa tay sau khi nhập. | FR-12, FR-14 | Chốt với BA (24/11) |
 | **BR-11** | PIC chính của sản phẩm **lấy theo shop** (tra theo Shop ID), không nhập riêng cho từng sản phẩm. **PIC phụ quản lý chung mọi shop của PIC chính**, không gán riêng từng shop (chốt 16/12/2026). | FR-14, FR-15 | kho BK.docx |
 | **BR-12** | Mỗi sản phẩm có cờ **"Cần trả brand"** (Có / Không). Cờ này quyết định cách xử lý khi hàng cận date hoặc lưu quá hạn: Có thì PIC chính phải liên hệ brand; Không thì PIC chính hoặc PIC phụ tự quyết thanh lý (chốt 15/12/2026). | FR-15, FR-37 | note câu hỏi |
@@ -1976,7 +1977,7 @@ Các điểm chưa có câu trả lời cuối cùng. Mỗi điểm cần một 
 
 | Mã | Vấn đề | Ảnh hưởng tới | Đề xuất hiện tại | Người chốt | Hạn | Trạng thái | Quyết định |
 |---|---|---|---|---|---|---|---|
-| ISS-01 | Khoá nhận ra sản phẩm trùng khi nhập file: Shop ID + Item ID hay mã canonical | BR-09, FR-12, UC-02 | Dùng Shop ID + Item ID (+ Model ID khi có) để ghi đè; mã canonical chỉ để gộp hiển thị | | 28/12/2026 | Đã chốt | Trùng cả Item ID lẫn mã canonical mới là trùng, vì một mã canonical có thể có nhiều Item ID (BR-09, chốt lại 28/12/2026, thay chốt 16/12). Dòng để trống mã vẫn nhập được (chốt lại 21/12/2026) |
+| ISS-01 | Khoá nhận ra sản phẩm trùng khi nhập file: Shop ID + Item ID hay mã canonical | BR-09, FR-12, UC-02 | Dùng Shop ID + Item ID (+ Model ID khi có) để ghi đè; mã canonical chỉ để gộp hiển thị | | 28/12/2026 | Đã chốt | Trùng cả Item ID lẫn mã canonical mới là trùng, vì một mã canonical có thể có nhiều Item ID (BR-09, chốt lại 28/12/2026, thay chốt 16/12). Dòng để trống mã vẫn nhập được (chốt lại 21/12/2026); Item ID đã có thì cập nhật sản phẩm cũ (chốt 28/12/2026) |
 | ISS-02 | Một mẫu sản phẩm = Item ID hay Model ID | FR-15, UC-02, dữ liệu products | 1 mẫu = 1 Model ID; không có biến thể thì dùng Item ID | | | Mở | |
 | ISS-03 | Có quản lý số lô thật không | FR-19, SCR-S03 | Chỉ quản lý hạn sử dụng; số lô là trường tuỳ chọn | | | Mở | |
 | ISS-04 | Hàng cũ trên KiotViet có chuyển sang không | UC-03, kế hoạch triển khai | Chuyển dần: mỗi món dán tem và nhập như hàng mới | | | Mở | |
