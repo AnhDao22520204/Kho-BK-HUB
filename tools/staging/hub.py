@@ -11,7 +11,8 @@ run.py tự gọi sau mỗi lần test. Quy tắc:
   - Mỗi mã test một việc, tên bắt đầu bằng "[Test <mã>]". Đã có việc cùng mã (kể cả đã Done) thì KHÔNG tạo thêm.
   - Việc từng log mà người đã xoá trên Hub thì KHÔNG tạo lại (nhớ trong .claude/hub-da-log.json).
   - Lời văn dễ hiểu nằm ở viec_hub.py. Lỗi mới chưa có ở đó thì viết thêm rồi chạy viec_hub.py <số việc>.
-  - Không sửa, không đóng, không xoá việc nào trên Hub: chỉ tạo mới.
+  - Việc mới có kèm ảnh chụp lúc Không đạt (anh.py), đã che tên người, số điện thoại, email, link, QR.
+  - Không sửa, không đóng, không xoá việc nào đã có trên Hub: chỉ tạo mới.
 Phiên đăng nhập do người dùng tự đăng nhập: python tools/staging/login.py hub
 """
 import html, json, re, sys
@@ -20,6 +21,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AUTH, RESULT_DIR, RIENG, che
+import anh
 import notes
 import viec_hub
 
@@ -128,6 +130,12 @@ def log(fails, build='', dry=False):
                     kind = 'mới'
                     done[f['tc']] = i['sequence_id']
                     LOGGED.write_text(json.dumps(done, ensure_ascii=False), encoding='utf-8')
+                    if f.get('shot'):                      # ảnh hỏng thì việc vẫn có, chỉ ghi lại
+                        try:
+                            anh.gan(page, _call, i['id'], [anh.SHOT_DIR / f['shot']])
+                            kind = 'mới, có ảnh'
+                        except Exception as e:
+                            kind = f'mới, chưa gắn được ảnh: {str(e).splitlines()[0][:80]}'
                 n = i['sequence_id']
                 out.append((f['tc'], n, f'{HUB}/{WS}/browse/{MA}-{n}/', kind))
             LOGGED.write_text(json.dumps(done, ensure_ascii=False), encoding='utf-8')

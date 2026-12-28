@@ -20,7 +20,7 @@ Nó là một **người test tự động**. Mỗi lần chạy, nó:
 3. Dùng tài khoản PIC phụ A chạy các **luồng có ghi dữ liệu**: nhập hàng không thẻ, mang ra studio, **chuyển studio**, mang về, cho mượn trọn vòng, tạo rồi huỷ phiếu vận chuyển. Mọi dữ liệu tên bắt đầu bằng `TEST-AUTO`, và luồng nào cũng tự hoàn tác.
 4. Dùng tài khoản Admin **kiểm lịch sử**: lịch sử thẻ của món vừa làm có đủ bước không, nhật ký thao tác có dòng không, sửa một trường thì "Lịch sử chỉnh sửa" có ghi cũ → mới không.
 5. Viết báo cáo vào `docs/kiem-thu/ket-qua/`, so với lần trước (lỗi nào mới, lỗi nào đã được sửa), rồi đẩy lên GitHub.
-6. **Log lỗi lên Syncore Hub** (từ 15/12/2026): mỗi trường hợp **Không đạt** thành một việc trong project "Quản lí kho BK", trạng thái Todo, giao cho người phụ trách. Tên việc bắt đầu bằng `[Test <mã>]`; đã có việc cùng mã thì không tạo trùng, việc người đã xoá trên Hub thì không tạo lại. "Cần xem" không log. Harness chỉ tạo việc mới, không sửa, không đóng việc nào. Cần đăng nhập một lần bằng `python tools/staging/login.py hub`; hết phiên thì báo cáo ghi "Chưa log được".
+6. **Log lỗi lên Syncore Hub** (từ 15/12/2026): mỗi trường hợp **Không đạt** thành một việc trong project "Quản lí kho BK", trạng thái Todo, giao cho người phụ trách. Tên việc bắt đầu bằng `[Test <mã>]`; đã có việc cùng mã thì không tạo trùng, việc người đã xoá trên Hub thì không tạo lại. "Cần xem" không log. Harness chỉ tạo việc mới, không sửa, không đóng việc nào. Cần đăng nhập một lần bằng `python tools/staging/login.py hub`; hết phiên thì báo cáo ghi "Chưa log được". Việc mới có kèm ảnh chụp trang lúc Không đạt (từ 28/12/2026). Tên người, số điện thoại, email, link và mã QR được che trước khi chụp. Việc đã có thì không tự thêm ảnh.
 
 ## 2. Sơ đồ
 
@@ -73,6 +73,7 @@ Mã có dấu `*` là biến thể tự động của trường hợp cùng số
 | File | Để làm gì |
 |---|---|
 | `tools/staging/run.py` | Khung chạy: dấu vân tay, lặp qua tài khoản và tool, viết báo cáo, đẩy GitHub |
+| `tools/staging/anh.py` | Chụp trang lúc Không đạt, che thông tin riêng, gắn ảnh vào việc mới. Gắn tay: `python tools/staging/anh.py 71=loi.png`. Ảnh chỉ ở trên máy và trên Hub, không lên GitHub |
 | `tools/staging/checks.py` | Các tool chỉ xem |
 | `tools/staging/flows.py` | Các luồng có ghi dữ liệu và kiểm lịch sử |
 | `tools/staging/studio_tour.py` | Bộ luân chuyển studio ST-01 → ST-13 |

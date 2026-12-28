@@ -21,10 +21,10 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import LOCAL, RIENG, che, AUTH, BASE, HUB, RESULT_DIR, Result, WriteLog, load_state, save_state
-import checks, flows, studio_tour, warnings_flow, exit_flow, more_flows, notes, hub, cases, catalog, coverage
+import anh, checks, flows, studio_tour, warnings_flow, exit_flow, more_flows, notes, hub, cases, catalog, coverage
 
 ACCOUNTS = ['admin', 'quan_kho', 'lucky', 'pic_phu']
-SHOT_DIR = LOCAL / 'anh-loi'          # ảnh lỗi chụp màn hình thật (có thể có QR, link ký): chỉ ở trên máy
+SHOT_DIR = anh.SHOT_DIR               # ảnh lỗi: chỉ ở trên máy và trên Hub, không lên GitHub
 
 
 def fingerprint():
@@ -69,7 +69,7 @@ def safe(results, fn, *args, tc='?', account='?', page=None):
             SHOT_DIR.mkdir(parents=True, exist_ok=True)
             shot = f'loi-{fn.__name__}-{account}.png'
             try:
-                page.screenshot(path=str(SHOT_DIR / shot))
+                anh.chup(page, SHOT_DIR / shot)
             except Exception:
                 shot = None
         results.append(Result(tc, account, 'Lỗi chạy', f'{fn.__name__} không chạy hết',
@@ -252,7 +252,7 @@ def go(build, wh, fresh, state, started, read_only, no_push):
     for acc in expired:
         results.append(Result('Đăng nhập', acc, 'Lỗi chạy', 'Phiên đăng nhập hết hạn hoặc chưa có', None,
                               f'Chạy: python tools/staging/login.py {acc}'))
-    fails = [dict(tc=r.tc, account=r.account, title=r.title, note=r.note) for r in results if r.ok is False]
+    fails = [dict(tc=r.tc, account=r.account, title=r.title, note=r.note, shot=r.shot) for r in results if r.ok is False]
     try:                                                   # log lỗi lên Hub; hỏng thì vẫn viết báo cáo
         extra = hub.section(hub.log(fails, build))
     except Exception as e:

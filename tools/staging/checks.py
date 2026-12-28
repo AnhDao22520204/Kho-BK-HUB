@@ -32,6 +32,8 @@ def access(page, account):
             if final.rstrip('/') == p.rstrip('/'):
                 leaked.append(p)
         ok = not leaked
+        if leaked and leaked[0] != paths[-1]:
+            goto(page, leaked[0], wait=1200)               # để ảnh chụp đúng trang bị lọt
         out.append(Result(tc, account, 'Quyền', title, ok,
                           'Bị chặn đúng ở: ' + ', '.join(paths) if ok else 'Vẫn vào được: ' + ', '.join(leaked)))
     if account == 'pic_phu':                     # chốt 15/12/2026: menu không có mục Nhân viên là đạt; gõ thẳng link chỉ ghi nhận
