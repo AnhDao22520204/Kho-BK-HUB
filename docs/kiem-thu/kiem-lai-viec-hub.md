@@ -4,6 +4,20 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 28/12/2026 (chiều): xem lại 8 việc đang mở và việc 75
+
+- **Việc 9, ba hình thức quản lý tem: chạy được,** còn các lỗi 68 đến 74. Thử thêm: 2 đỏ của nhóm ra Stu 2, chuyển 1 sang Stu 3, tồn kho không đổi, mang về đủ.
+- **Việc 31, xoá studio từng có hàng: sửa một phần.** Câu báo trong web đã là tiếng Việt, khuyên đổi tên thay vì xoá. Vẫn chưa có nút Ngừng dùng. Chưa bấm xoá thật.
+- **Việc 51, món đang giữ trên app: chưa thử,** app điện thoại chưa có bản mới.
+- **Việc 60, lý do "Khác" ở phiếu vận chuyển: chưa có.** Đang có Trả brand, Tặng / tiêu hao, Thanh lý, Từ thiện.
+- **Việc 61, mục đích "Khác" ở form gắn thẻ: chưa có** (xem ở kiểu Không thẻ).
+- **Việc 63, xoá sản phẩm test và sản phẩm cũ: chưa xoá.** Web còn 35 sản phẩm, đều tạo từ 15/10 đến 14/12, gồm 4 sản phẩm test.
+- **Việc 64, import file sản phẩm: chưa import.** File có 83 sản phẩm, trên web chưa có sản phẩm nào trong số đó.
+- **Việc 65, Studio 5: chưa làm.** Web vẫn là Stu 1, Stu 2, Stu 3.
+- **Việc 75: bộ test chấm sai, web đúng.** Bộ test bỏ sót 13 món nằm trong thẻ chung. Tính đủ là 16, khớp với Tổng quan. Đã sửa câu chấm.
+
+**Đã ghi lên web thử nghiệm:** 2 món đỏ của nhóm thẻ …00A1 ra Stu 2, 1 món chuyển sang Stu 3, rồi mang về cả hai. Tồn kho trước và sau đều là 16.
+
 ## 28/12/2026: flow gắn thẻ theo nhóm (thẻ chung) và chạy lại flow cũ
 
 Thử trên web thử nghiệm, tài khoản PIC phụ A. App điện thoại chưa có bản mới nên không thử.

@@ -69,6 +69,12 @@ def scope(page, account):
 
 
 # ------------------------------------------------------------------ 3. số liệu khớp nhau
+def _group_live(t):
+    """Số món chưa rời kho / tiêu hủy trong một dòng NHÓM, ví dụ "Đã tiêu hủy 1 Trong kho 13" là 13."""
+    states = 'Trong kho|Tại studio|Đang live|Đang cho mượn|Thất lạc|Đang vận chuyển|Chờ xuất kho|Đang giữ cho phiếu mượn|Đã yêu cầu'
+    return sum(int(n) for n in re.findall(rf'(?:{states})\s+(\d+)\b', t))
+
+
 def _cmp(tc, account, title, a_name, a, b_name, b, *more):
     """So 2 (hoặc nhiều) con số cùng ý nghĩa. Tên mỗi số ghi rõ trang › khung › ô để người đọc tìm được."""
     pairs = [(a_name, a), (b_name, b)] + [(more[i], more[i + 1]) for i in range(0, len(more), 2)]
@@ -124,14 +130,16 @@ def numbers(page, account):
         # Đơn vị chỉ đếm món có thẻ thật, gồm cả món đã rời kho. Hai số khác nghĩa, nên đếm từng dòng để so.
         page.wait_for_timeout(1000)
         rows = [t for t in page.locator('tbody tr').all_inner_texts() if re.search(r'\b[0-9A-F]{24}\b', t)]
-        live = [t for t in rows if 'Đã rời kho' not in t and 'Đã tiêu hủy' not in t]
+        groups = [t for t in rows if re.search(r'\bNHÓM\b', t)]           # một thẻ chung = một dòng nhưng nhiều món
+        live = [t for t in rows if t not in groups and 'Đã rời kho' not in t and 'Đã tiêu hủy' not in t]
+        in_group = sum(_group_live(t) for t in groups)
         tagless = sum('MÃ TẠO' in t for t in live)
         one_page = 'Trang 1/1' in u
         r = _cmp('PC-56' if account == 'lucky' else 'PP-24a', account,
                  'Tổng quan "Thẻ RFID đã gán" bằng số món chưa rời kho ở trang Đơn vị',
                  'Tổng quan › ô Thẻ RFID đã gán', num_after(d, 'Thẻ RFID đã gán'),
-                 'Đơn vị của tôi › số dòng chưa rời kho / tiêu hủy', len(live) if one_page else None)
-        r.note += f' (trong đó {tagless} món không có thẻ RFID)'
+                 'Đơn vị của tôi › số món chưa rời kho / tiêu hủy', len(live) + in_group if one_page else None)
+        r.note += f' (trong đó {in_group} món trong thẻ chung, {tagless} món không có thẻ RFID)'
         out.append(r)
         goto(page, '/staff/stock', wait=2500)
         s = main_text(page)
