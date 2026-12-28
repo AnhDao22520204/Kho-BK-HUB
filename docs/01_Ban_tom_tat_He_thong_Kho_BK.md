@@ -34,7 +34,7 @@ Tài liệu mô tả **hệ thống quản lý kho hàng mẫu Kho BK** (ứng d
 | 1.1 | 02/12/2026 | Thêm bản chi tiết: phạm vi, yêu cầu chức năng có tiêu chí nghiệm thu, quy tắc nghiệp vụ, ca sử dụng, mô hình dữ liệu, màn hình, báo cáo và thông báo, phi chức năng, ma trận truy vết, danh sách vấn đề mở |
 | 1.2 | 14/12/2026 | Cập nhật theo buổi demo 04/12 (đã chốt): thẻ chung cho sản phẩm lớn và mã con tự sinh, lưu giờ nhập, hàng trả brand / event nhập tay không dán tem, quà minigame không nhập kho BK, ai cũng duyệt được phiếu mượn, ảnh gửi shipper bắt buộc, cảnh báo lưu kho 3 / 9 / 12 tháng, báo cáo tháng và quý, tab Tồn kho · Vận chuyển · Đang ở Studio trên Tổng quan, danh sách mục đích sử dụng. Thêm FR-44, FR-45, BR-29 → BR-32, RPT-07, SCR-S13, SCR-S14, ISS-18 → ISS-21. Hai bản gộp đã dựng lại theo bản này (từ 14/12 là file Markdown trong `docs/`, bỏ thư mục `bao-cao/` và file Word). Thêm bộ kịch bản kiểm thử BK HUB theo từng tài khoản (bắt đầu với Admin) |
 | 1.3 | 14/12/2026 | Quyền duyệt phiếu mượn: **mọi tài khoản** (Super Admin, Quản kho, PIC chính, PIC phụ) đều duyệt được, trong phạm vi kho mình xem được. Sửa bảng phân quyền, vai trò, ca sử dụng, thông báo và prototype trang Admin cho khớp |
-| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33. Ngày 16/12 chốt thêm: xét trùng sản phẩm chỉ theo mã canonical, dòng thiếu mã thì báo lỗi (21/12 đổi: để trống mã vẫn nhập được); PIC phụ quản lý chung mọi shop của PIC chính. Ngày 17/12 rà lại ma trận truy vết và ca sử dụng cho khớp các quy tắc đã chốt. Ngày 22/12 chốt form Gắn thẻ có 3 lựa chọn: Thẻ riêng, Thẻ chung, Không thẻ (FR-18). Ngày 23/12 cập nhật giao diện điện thoại của form Gắn thẻ và chi tiết nhóm (FR-19); thêm 4 bảng cho thẻ chung vào mô hình dữ liệu và ERD |
+| 1.4 | 15/12/2026 | Chốt quy tắc RFID chung (1 nhóm = 1 thẻ): hết hạn sớm xuất trước, nhóm hết hàng vẫn giữ thẻ, mã món con dạng `SP-0301-01`. Thêm BR-33. Ngày 16/12 chốt thêm: xét trùng sản phẩm chỉ theo mã canonical, dòng thiếu mã thì báo lỗi (21/12 đổi: để trống mã vẫn nhập được); PIC phụ quản lý chung mọi shop của PIC chính. Ngày 17/12 rà lại ma trận truy vết và ca sử dụng cho khớp các quy tắc đã chốt. Ngày 22/12 chốt form Gắn thẻ có 3 lựa chọn: Thẻ riêng, Thẻ chung, Không thẻ (FR-18). Ngày 23/12 cập nhật giao diện điện thoại của form Gắn thẻ và chi tiết nhóm (FR-19); thêm 4 bảng cho thẻ chung vào mô hình dữ liệu và ERD. Ngày 28/12 chốt lại: trùng sản phẩm là trùng cả Item ID lẫn mã canonical, vì một mã canonical có thể có nhiều Item ID (BR-09) |
 
 Bản này dành cho đội phát triển, kiểm thử và người duyệt nghiệp vụ. Người mới nên đọc **Bản tóm tắt** ([01_Ban_tom_tat_He_thong_Kho_BK.md](01_Ban_tom_tat_He_thong_Kho_BK.md)) trước.
 
@@ -256,7 +256,7 @@ Mẫu là một **loại hàng**, ví dụ "Kem chống nắng Sunplay Skin Aqua
 | Trường | Ý nghĩa và nguồn |
 |---|---|
 | Mã BK | Mã nội bộ do hệ thống tự sinh |
-| Mã sản phẩm gốc (canonical) | Lấy từ `canonical_product_uid` của file dữ liệu Shopee đã chuẩn hoá; dùng để nhận ra cùng một sản phẩm và tránh tạo trùng |
+| Mã sản phẩm gốc (canonical) | Lấy từ `canonical_product_uid` của file dữ liệu Shopee đã chuẩn hoá; dùng để biết các Item ID nào là cùng một sản phẩm gốc. Một mã canonical có thể có nhiều Item ID |
 | Shop ID, Item ID, Model ID | Định danh sản phẩm trên Shopee. Model ID là mã của từng biến thể (màu, size) |
 | Phân loại (màu / size) | Ví dụ "09 HIP BROWN", "150g" |
 | Tên sản phẩm | Tên gốc và tên đã chuẩn hoá |
@@ -323,7 +323,7 @@ Super Admin thiết lập sẵn các danh sách để mọi người **chọn** 
 
 - **Chỉ Super Admin được nhập file.** Mỗi phiên live, Super Admin nhập **một file gồm danh sách shop, người phụ trách và deal list**.
 - **Nhập được nhiều file, nhiều lần.** Mọi file gốc đều được lưu lại để xem lại về sau.
-- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **mã canonical** với sản phẩm đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử. Chỉ xét mã canonical (chốt 16/12/2026): hai dòng trùng Item ID mà khác mã canonical là 2 sản phẩm khác nhau. **Dòng để trống mã canonical vẫn nhập được**, chỉ cảnh báo khi trùng mã (chốt lại 21/12/2026).
+- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **cả Item ID lẫn mã canonical** với sản phẩm đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử. Chỉ trùng một trong hai mã thì là 2 sản phẩm khác nhau, không ghi đè nhau (chốt lại 28/12/2026). Ví dụ: cùng một cây son, shop 1 bán ở Item ID 111, shop 2 bán ở Item ID 222, nhập vào là 2 sản phẩm. **Dòng để trống mã canonical vẫn nhập được**, không báo lỗi (chốt lại 21/12/2026).
 - **Người phụ trách thay đổi trong file thì tự cập nhật** vào shop.
 - **Kiểm tra trước khi ghi:** hệ thống cho xem trước kết quả (bao nhiêu dòng tạo mới, ghi đè, không đổi, lỗi) và chỉ ghi khi Super Admin xác nhận.
 - **Sửa tay vẫn được phép:** sau khi nhập, Super Admin sửa được từng shop, từng sản phẩm.
@@ -365,7 +365,7 @@ Thứ tự này là bắt buộc: phải có kho thì mới gắn được ngư�
 2. Tải file lên trang ADMIN. Hệ thống **lưu file gốc** và đọc từng dòng.
 3. Hệ thống kiểm tra và cho xem trước kết quả:
    - **Tạo mới:** shop hoặc sản phẩm chưa có.
-   - **Ghi đè:** sản phẩm có cùng mã canonical nhưng khác dữ liệu, lấy theo file mới.
+   - **Ghi đè:** sản phẩm có cùng Item ID và cùng mã canonical nhưng khác dữ liệu, lấy theo file mới.
    - **Không đổi:** trùng hoàn toàn với dữ liệu đã có.
    - **Lỗi:** thiếu Shop ID hoặc Item ID, sai định dạng, kho không tồn tại. Để trống mã canonical thì vẫn nhập được.
 4. Nếu có dòng lỗi, Super Admin sửa file rồi tải lại.
@@ -614,7 +614,7 @@ Các câu hỏi dưới đây là một phần của hệ thống hiện tại n
 
 ## 7.1. Về nhập dữ liệu
 
-1. **Khoá dùng để nhận ra sản phẩm trùng khi nhập file:** **đã chốt 16/12/2026, chỉ dùng mã canonical**. Dòng để trống mã vẫn nhập được, chỉ cảnh báo khi trùng (chốt lại 21/12/2026).
+1. **Khoá dùng để nhận ra sản phẩm trùng khi nhập file:** **đã chốt lại 28/12/2026, phải trùng cả Item ID lẫn mã canonical**, vì một mã canonical có thể có nhiều Item ID. Dòng để trống mã canonical vẫn nhập được (chốt 21/12/2026).
 2. **Một mẫu sản phẩm tương ứng với Item ID hay Model ID:** đề xuất 1 mẫu = 1 Model ID (mỗi màu, mỗi size là một mẫu), sản phẩm không có biến thể thì dùng Item ID.
 3. **Số lô:** có cần quản lý số lô thật không, hay chỉ cần hạn sử dụng?
 4. **Hàng cũ trên KiotViet:** có chuyển sang hệ thống mới không? Nếu chuyển thì mỗi món phải được dán tem và nhập như hàng mới.

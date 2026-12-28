@@ -121,7 +121,7 @@ Hệ thống mới quản lý **từng món hàng bằng tem RFID**, phân quy�
 | Đơn vị hàng | Một món hàng thật, gắn với một EPC |
 | Gán thẻ | Gắn một EPC vào một mẫu sản phẩm và nhập thông tin riêng của món hàng |
 | Shop ID / Item ID / Model ID | Mã shop, mã sản phẩm và mã biến thể trên Shopee |
-| Mã canonical | Mã sản phẩm gốc sau khi chuẩn hoá dữ liệu Shopee; nhiều Item ID có thể cùng một mã canonical. Khoá duy nhất để nhận ra sản phẩm trùng khi nhập file |
+| Mã canonical | Mã sản phẩm gốc sau khi chuẩn hoá dữ liệu Shopee; nhiều Item ID có thể cùng một mã canonical. Không phải khoá riêng của từng Item ID: khi nhập file, trùng cả Item ID lẫn mã canonical mới là trùng sản phẩm |
 | Deal list | Danh sách sản phẩm và giá của một phiên live |
 | PIC | Người phụ trách (Person In Charge) |
 | PIC chính | Người phụ trách chính của một kho |

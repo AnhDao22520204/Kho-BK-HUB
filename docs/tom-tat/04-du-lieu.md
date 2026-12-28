@@ -29,7 +29,7 @@ Mẫu là một **loại hàng**, ví dụ "Kem chống nắng Sunplay Skin Aqua
 | Trường | Ý nghĩa và nguồn |
 |---|---|
 | Mã BK | Mã nội bộ do hệ thống tự sinh |
-| Mã sản phẩm gốc (canonical) | Lấy từ `canonical_product_uid` của file dữ liệu Shopee đã chuẩn hoá; dùng để nhận ra cùng một sản phẩm và tránh tạo trùng |
+| Mã sản phẩm gốc (canonical) | Lấy từ `canonical_product_uid` của file dữ liệu Shopee đã chuẩn hoá; dùng để biết các Item ID nào là cùng một sản phẩm gốc. Một mã canonical có thể có nhiều Item ID |
 | Shop ID, Item ID, Model ID | Định danh sản phẩm trên Shopee. Model ID là mã của từng biến thể (màu, size) |
 | Phân loại (màu / size) | Ví dụ "09 HIP BROWN", "150g" |
 | Tên sản phẩm | Tên gốc và tên đã chuẩn hoá |
@@ -96,7 +96,7 @@ Super Admin thiết lập sẵn các danh sách để mọi người **chọn** 
 
 - **Chỉ Super Admin được nhập file.** Mỗi phiên live, Super Admin nhập **một file gồm danh sách shop, người phụ trách và deal list**.
 - **Nhập được nhiều file, nhiều lần.** Mọi file gốc đều được lưu lại để xem lại về sau.
-- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **mã canonical** với sản phẩm đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử. Chỉ xét mã canonical (chốt 16/12/2026): hai dòng trùng Item ID mà khác mã canonical là 2 sản phẩm khác nhau. **Dòng để trống mã canonical vẫn nhập được**, chỉ cảnh báo khi trùng mã (chốt lại 21/12/2026).
+- **Trùng dòng thì ghi đè bằng dữ liệu mới:** nếu một dòng trong file mới có cùng **cả Item ID lẫn mã canonical** với sản phẩm đã có nhưng khác thông tin (ví dụ tên sản phẩm khác), hệ thống lấy theo file mới. Giá trị cũ được ghi vào lịch sử. Chỉ trùng một trong hai mã thì là 2 sản phẩm khác nhau, không ghi đè nhau (chốt lại 28/12/2026). Ví dụ: cùng một cây son, shop 1 bán ở Item ID 111, shop 2 bán ở Item ID 222, nhập vào là 2 sản phẩm. **Dòng để trống mã canonical vẫn nhập được**, không báo lỗi (chốt lại 21/12/2026).
 - **Người phụ trách thay đổi trong file thì tự cập nhật** vào shop.
 - **Kiểm tra trước khi ghi:** hệ thống cho xem trước kết quả (bao nhiêu dòng tạo mới, ghi đè, không đổi, lỗi) và chỉ ghi khi Super Admin xác nhận.
 - **Sửa tay vẫn được phép:** sau khi nhập, Super Admin sửa được từng shop, từng sản phẩm.

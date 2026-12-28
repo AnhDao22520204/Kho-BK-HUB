@@ -170,7 +170,7 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 **Tiêu chí chấp nhận:**
 - Sau khi tải file, hệ thống hiện số dòng **Tạo mới / Ghi đè / Không đổi / Lỗi** trước khi ghi.
 - Dòng ghi đè hiện rõ trường nào đổi, giá trị cũ → mới.
-- Dòng lỗi ghi rõ dòng số mấy, cột nào, lý do (thiếu Shop ID, thiếu Item ID, trùng mã canonical, kho không tồn tại, sai định dạng).
+- Dòng lỗi ghi rõ dòng số mấy, cột nào, lý do (thiếu Shop ID, thiếu Item ID, trùng cả Item ID lẫn mã canonical, kho không tồn tại, sai định dạng).
 - Chưa ghi gì vào hệ thống cho đến khi Super Admin bấm xác nhận.
 - Khi file có dòng lỗi, hệ thống không cho xác nhận; Super Admin sửa file và tải lại.
 
@@ -178,9 +178,9 @@ Super Admin tải lên **một file** (.xlsx hoặc .csv) gồm danh sách shop,
 **Người dùng:** Super Admin · **Màn hình:** SCR-A05 · **Quy tắc:** BR-09, BR-10
 
 **Tiêu chí chấp nhận:**
-- Khi một dòng có cùng mã canonical với sản phẩm đã có nhưng khác thông tin, thì hệ thống ghi đè bằng dữ liệu của file mới và ghi giá trị cũ vào nhật ký.
-- Chỉ xét trùng theo mã canonical (chốt 16/12/2026). Hai dòng cùng Shop ID + Item ID nhưng khác mã canonical thì ra 2 sản phẩm, không báo lỗi.
-- Khi một dòng để trống mã canonical, thì vẫn nhập được, không báo lỗi. Chỉ cảnh báo khi trùng mã (chốt lại 21/12/2026).
+- Khi một dòng có cùng Item ID và cùng mã canonical với sản phẩm đã có nhưng khác thông tin, thì hệ thống ghi đè bằng dữ liệu của file mới và ghi giá trị cũ vào nhật ký.
+- Trùng cả Item ID lẫn mã canonical mới là trùng (chốt lại 28/12/2026). Cùng mã canonical nhưng khác Item ID, hoặc cùng Item ID nhưng khác mã canonical, thì ra 2 sản phẩm, không báo lỗi, không ghi đè nhau.
+- Khi một dòng để trống mã canonical, thì vẫn nhập được, không báo lỗi (chốt lại 21/12/2026).
 - Khi PIC chính của một shop trong file khác với hiện tại, thì hệ thống cập nhật theo file; PIC phụ đi theo PIC chính, không gán riêng từng shop.
 - Mọi file gốc đều được lưu; có danh sách lịch sử nhập gồm tên file, người tải, thời gian, số tạo mới / ghi đè / không đổi / lỗi, và nút tải lại file gốc.
 

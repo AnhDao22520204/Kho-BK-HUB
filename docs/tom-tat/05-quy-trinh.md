@@ -32,7 +32,7 @@ Thứ tự này là bắt buộc: phải có kho thì mới gắn được ngư�
 2. Tải file lên trang ADMIN. Hệ thống **lưu file gốc** và đọc từng dòng.
 3. Hệ thống kiểm tra và cho xem trước kết quả:
    - **Tạo mới:** shop hoặc sản phẩm chưa có.
-   - **Ghi đè:** sản phẩm có cùng mã canonical nhưng khác dữ liệu, lấy theo file mới.
+   - **Ghi đè:** sản phẩm có cùng Item ID và cùng mã canonical nhưng khác dữ liệu, lấy theo file mới.
    - **Không đổi:** trùng hoàn toàn với dữ liệu đã có.
    - **Lỗi:** thiếu Shop ID hoặc Item ID, sai định dạng, kho không tồn tại. Để trống mã canonical thì vẫn nhập được.
 4. Nếu có dòng lỗi, Super Admin sửa file rồi tải lại.
