@@ -6,14 +6,48 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 
 ## 28/12/2026: flow gắn thẻ theo nhóm (thẻ chung) và chạy lại flow cũ
 
-Thử trên web thử nghiệm, tài khoản PIC phụ A và Admin.
+Thử trên web thử nghiệm, tài khoản PIC phụ A. App điện thoại chưa có bản mới nên không thử.
 
-- **Flow cũ:** nhập không thẻ, mang ra studio và mang về, mượn (yêu cầu, duyệt, bàn giao, nhận trả), tạo rồi huỷ phiếu vận chuyển đều cộng trừ tồn kho đúng. Trả brand, tặng, thanh lý, tiêu hủy chưa chạy lại.
-- **❌ Lỗi mới, việc 68:** hàng không thẻ bị đếm vào ô Thẻ riêng, ô Không thẻ luôn là 0. Lần thử 23/12 còn đếm đúng.
-- **Form Thẻ chung (chưa lưu):** báo thiếu sản phẩm, tên phân loại, HSD; Đã dùng thử bắt ghi chú; đếm số lượng và phân loại đúng; Áp dụng cho tất cả chép đúng HSD.
-- **⏳ Chưa thử:** lưu nhóm, nhập bổ sung, lấy hàng từ nhóm. Web không có chỗ gõ mã thẻ, app thử nghiệm bắt lên bản 0.0.10.
+**Kết luận: flow gắn thẻ theo nhóm chạy được từ đầu tới cuối, tồn kho cộng trừ đúng, nhưng có 5 lỗi.**
 
-**Đã ghi lên web thử nghiệm:** nhập 2 món TEST-AUTO không thẻ (…039, …03A), giữ lại trong Kho Lucky. Món …03A mang ra Stu 3 rồi mang về, cho mượn rồi nhận trả, phiếu PX-0075 đã huỷ. Tồn kho từ 3 thành 5.
+### Phần đạt
+
+- **Gắn thẻ nhóm:** 1 thẻ cho 10 món (7 hồng, 3 đỏ), tồn kho từ 5 lên 15. Báo thiếu sản phẩm, tên phân loại, HSD; Đã dùng thử bắt ghi chú.
+- **Nhập bổ sung:** quét lại thẻ thì vào đúng nhóm, khoá sẵn sản phẩm. Thêm 4 hồng, nhóm thành 14 món.
+- **Mang ra studio, mang về:** chọn được số lượng từng loại, không lấy quá số đang còn, lấy món HSD gần nhất trước. Mang về ghi Đã dùng thì đếm đúng.
+- **Mượn:** yêu cầu, duyệt, bàn giao, nhận trả đều đúng. Món đang giữ không còn tính là lấy được.
+- **Vận chuyển:** tạo phiếu từ nhóm rồi huỷ, món về lại nhóm đủ.
+- **Trong menu nhóm:** báo thất lạc, tìm thấy, xuất kho, hoàn về kho, tiêu hủy từng món đều đúng số.
+- **Phải bị chặn:** gỡ thẻ khi nhóm còn món; xuất kho mà chưa chọn lý do.
+- **Flow cũ với món lẻ:** nhập không thẻ, studio, mượn, vận chuyển, trả brand tới Đã giao, tặng, thanh lý, hoàn về kho, tiêu hủy đều đúng số.
+
+### Lỗi đã ghi lên Hub, nhãn web
+
+- **Việc 68:** hàng không thẻ bị đếm vào ô Thẻ riêng.
+- **Việc 69:** đang nhập Thẻ chung, bấm sang Không thẻ rồi quay lại thì mất dòng đã nhập.
+- **Việc 70:** món Đã dùng thử bị đếm là nguyên seal.
+- **Việc 71:** nhập bổ sung vẫn bắt chọn lại khu vực.
+- **Việc 72:** món đã trả rồi mới tiêu hủy thì trang nhóm ghi chưa trả 1.
+- **Việc 73:** tạo phiếu vận chuyển từ nhóm, đầu trang ghi 0 sản phẩm.
+
+### Cần chốt, chưa ghi lên Hub
+
+- Tiêu hủy món trong nhóm bắt ghi lý do, còn tiêu hủy món lẻ thì không. Quy tắc chốt 21/12 là không cần lý do.
+- Trang nhóm không hiện mã con (dạng SP-0301-01).
+- Lịch sử thẻ ghi mỗi món một dòng giống hệt nhau, không nói loại nào.
+- Lưu nhóm trên web khi máy quét đang có phiên chưa gửi xong: thông tin nhập dở của phiên đó bị ghi đè. Mới gặp 1 lần, cần thử lại.
+
+### Chưa thử
+
+Tài khoản PIC chính (phiên đăng nhập đã hết hạn), app điện thoại, và quét thẻ thật bằng máy.
+
+### Đã ghi lên web thử nghiệm (Kho Lucky, đều là món TEST-AUTO)
+
+- Nhóm thẻ 7E57A01228000000000000A1: nhập 14 món, tiêu hủy 1, còn 13 món trong kho.
+- Từ nhóm: 4 món ra Stu 3 rồi về; 3 món cho mượn rồi trả; phiếu PX-0076 đã huỷ; 1 món báo thất lạc rồi tìm thấy, xuất tặng rồi hoàn về, sau đó tiêu hủy.
+- Món …039 (không thẻ): phiếu PX-0077 trả brand, đã giao.
+- Món …03A (không thẻ): ra Stu 3 rồi về, cho mượn rồi trả, phiếu PX-0075 đã huỷ, xuất tặng và thanh lý rồi hoàn về, cuối cùng tiêu hủy.
+- Tồn kho từ 3 thành 16.
 
 ## 24/12/2026: việc 56, món đang giữ cho phiếu mượn
 

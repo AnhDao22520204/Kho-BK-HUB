@@ -48,7 +48,7 @@
 | PC-18 | Đúng | Đơn vị → **Nhập hàng không thẻ**: số lượng 3 | Tạo 3 đơn vị không thẻ; gắn thẻ sau ở từng dòng được | |
 | PC-19 | Chặn | Nhập hàng không thẻ với số lượng 0 hoặc âm | Bị chặn | |
 | PC-20 | Biên | Hàng **trả brand / event**: nhập tay, không dán tem (BR-16) | Làm được bằng Nhập hàng không thẻ; tồn kho đếm theo số lượng | |
-| PC-21 | Biên | Sản phẩm lớn có nhiều món con (BR-29: một thẻ chung, mã con tự sinh) | Ghi nhận hệ thống đã hỗ trợ chưa. Chưa có thì ghi **Không đạt** | |
+| PC-21 | Biên | Sản phẩm lớn có nhiều món con (BR-29: một thẻ chung, mã con tự sinh) | Web đã hỗ trợ từ 28/12/2026: một thẻ cho nhiều món, đếm đúng số. Trang nhóm phải hiện mã con | |
 | PC-22 | Chặn | Mục đích sử dụng chọn **Minigame** | Theo BR-31 quà minigame không nhập kho BK: lẽ ra không có lựa chọn này (ISS-20). Ngày 14/12/2026 có 1 đơn vị Dove mang nhãn Minigame | |
 
 ## 3. Xuất studio và mang về
@@ -63,7 +63,7 @@
 | PC-28 | Biên | Mang về **1 trong 2** đơn vị | Đơn vị còn lại vẫn ở studio; số "chưa về" đúng 1 | |
 | PC-29 | Biên | Để quá hạn mang về | Đơn vị sang tab **Quá hạn**; Quản kho thấy ở Cần chú ý | |
 | PC-30 | Đúng | **Báo thất lạc** 1 đơn vị ở studio, sau đó **Báo đã tìm thấy** | Thất lạc: trừ khỏi tồn, hiện ở tab Thất lạc; tìm thấy: về lại đúng trạng thái | |
-| PC-31 | Biên | Thẻ chung có món con (son gom nhóm): mang về, ghi tình trạng từng món (BR-29) | Ghi nhận hệ thống đã hỗ trợ chưa | |
+| PC-31 | Biên | Thẻ chung có món con (son gom nhóm): mang về, ghi tình trạng từng món (BR-29) | Web đã hỗ trợ từ 28/12/2026: mang về đủ món, ghi được tình trạng cho món đã chọn | |
 
 ### 3b. Luân chuyển giữa các studio
 
