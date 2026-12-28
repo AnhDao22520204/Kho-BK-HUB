@@ -27,6 +27,8 @@ def access(page, account):
         leaked = []
         for p in paths:
             final = goto(page, p, wait=1200)
+            if final.rstrip('/') == p.rstrip('/'):      # web tải chậm thì chưa kịp đẩy đi: mở lại, chờ lâu hơn rồi mới kết luận (28/12: việc 76 báo nhầm)
+                final = goto(page, p, wait=4000)
             if final.rstrip('/') == p.rstrip('/'):
                 leaked.append(p)
         ok = not leaked

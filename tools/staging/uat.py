@@ -744,7 +744,7 @@ def canon():
         with f.open('w', encoding='utf-8-sig', newline='') as h:
             csv.writer(h).writerows([['brand', 'name', 'shop_name', 'item_id', 'canonical_id']] + [[cu['brand']['name'], f'{TAG} SP file {n}', cu['shopName'], i, c] for n, (i, c) in enumerate(rows, 1)])
         if tick:
-            a.get_by_text('Cập nhật sản phẩm đã có canonical id của dòng', exact=False).last.click(); a.wait_for_timeout(400)
+            a.get_by_text(re.compile('Cập nhật sản phẩm đã có (Item ID|canonical id) của dòng')).last.click(); a.wait_for_timeout(400)
         a.locator('input[type=file]').first.set_input_files(str(f)); a.wait_for_timeout(700)
         a.get_by_role('button', name=re.compile('^Kiểm tra (file|tệp)')).click(); a.wait_for_timeout(3500)
         b, t = a.get_by_role('button', name=re.compile(r'^Nhập \d+')), one(main_text(a), 6000)

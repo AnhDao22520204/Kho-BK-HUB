@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | QK-01 | Đúng | Đăng nhập, vào `/head` | Menu có: Tổng quan, Tồn kho, Tra cứu, Sản phẩm, Tạo sản phẩm, Đơn vị, Xuất studio, Khoản mượn, Vận chuyển, Người mượn, Shop, Thương hiệu | |
 | QK-02 | Quyền | Mở `/panel` | Ngày 14/12/2026 vào được, menu rút gọn (Shop, Thương hiệu, Mục đích sử dụng, Vị trí kho, Vị trí studio, Nhật ký thao tác và các mục nghiệp vụ). Hỏi lại người chốt: Quản kho có nên dùng cả 2 giao diện không | |
-| QK-03 | Quyền | Mở `/panel/config`, `/panel/team`, `/panel/import`, `/panel/samples/exit-reasons` | Không vào được (bị chuyển về `/panel`). Ngày 14/12/2026: `/panel/config` đúng là bị chuyển về | |
+| QK-03 | Quyền | Mở `/panel/config`, `/panel/team`, `/panel/import`, `/panel/samples/exit-reasons` | Không vào được, bị đẩy về trang của Quản kho. Chỉ Admin được cấu hình (chốt 28/12/2026). Ngày 28/12/2026: cả 4 trang đều bị đẩy về `/head` | |
 | QK-04 | Quyền | Ở trang `/panel`, thử sửa **Mục đích sử dụng**, **Vị trí kho** | Ghi nhận Quản kho có sửa / xoá được danh mục không, và việc đó có đúng ý không | |
 | QK-05 | Quyền | Trang Sản phẩm của `/head`: chọn một sản phẩm | Không có nút **Xoá** sản phẩm (Admin mới có). Ngày 14/12/2026: đúng là không có | |
 | QK-06 | Số liệu | Trang Đơn vị, lọc Kho: Lucky / Min / Mit / Mọi kho | Thấy đơn vị của cả 3 kho; tổng 3 kho bằng "Mọi kho" | |

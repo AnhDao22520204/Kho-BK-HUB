@@ -4,6 +4,29 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 28/12/2026 (15 giờ): thử lại sau khi dev cập nhật web
+
+**Đạt, đã chuyển Done**
+
+- **Việc 68:** 5 món không thẻ nằm đúng ô Không thẻ, bấm vào thấy đủ.
+- **Việc 70:** trang nhóm ghi 3 Đã dùng thử, 11 Còn nguyên, đúng với lúc nhập.
+- **Việc 72:** tiêu hủy 1 món đỏ của nhóm, phần Khoản mượn và Xuất studio vẫn ghi Đã trả, chưa trả 0.
+- **Việc 73:** lấy 2 hồng và 1 đỏ, đầu trang ghi 3 đơn vị · 1 sản phẩm.
+- **Việc 74:** tiêu hủy món trong nhóm, để trống ghi chú vẫn xác nhận được.
+
+**Còn lỗi, đã thêm ảnh vào việc**
+
+- **Việc 69:** sang Không thẻ rồi quay lại Thẻ chung vẫn mất dòng đã nhập.
+- **Việc 71:** nhập bổ sung vào nhóm cũ, ô Khu vực vẫn trống.
+- **Việc 31:** menu của studio chỉ có Sửa và Xóa, chưa có Ngừng dùng.
+- **Việc 77 (mới):** nhập file, dòng trùng cả Item ID lẫn mã canonical vẫn ra sản phẩm mới. Bật ô Cập nhật thì web chỉ nhìn Item ID, khác mã canonical vẫn ghi đè. Phần đã đúng: cùng mã canonical, khác Item ID thì ra 2 sản phẩm; để trống mã canonical vẫn nhập được.
+
+**Chưa làm:** việc 60 và 61 (chưa có lựa chọn "Khác", đã xem cả 3 kiểu thẻ), 63 (còn 35 sản phẩm), 64, 65 (vẫn Stu 1, 2, 3). Việc 51 chờ app mới. Việc 9 để mở tới khi xong 69 và 71.
+
+**Việc 76, quản kho vào được Cấu hình: báo nhầm, đã xoá.** Mở lại thì cả 4 trang Cấu hình, Nhân sự, Nhập file, Lý do xuất kho đều đẩy quản kho về trang của mình. Đã chốt: chỉ Admin được cấu hình. Bộ test giờ mở lại lần hai trước khi kết luận.
+
+**Đã ghi lên web thử nghiệm:** tiêu hủy 1 món TEST-AUTO đỏ của nhóm thẻ …00A1 lúc 15:15. Nhóm từ 14 còn 13 món.
+
 ## 28/12/2026 (chiều): xem lại 8 việc đang mở và việc 75
 
 - **Việc 9, ba hình thức quản lý tem: chạy được,** còn các lỗi 68 đến 74. Thử thêm: 2 đỏ của nhóm ra Stu 2, chuyển 1 sang Stu 3, tồn kho không đổi, mang về đủ.
