@@ -8,7 +8,7 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 
 Thử trên web thử nghiệm, tài khoản PIC phụ A. App điện thoại chưa có bản mới nên không thử.
 
-**Kết luận: flow gắn thẻ theo nhóm chạy được từ đầu tới cuối, tồn kho cộng trừ đúng, nhưng có 5 lỗi.**
+**Kết luận: flow gắn thẻ theo nhóm chạy được từ đầu tới cuối, tồn kho cộng trừ đúng, nhưng có 6 lỗi.**
 
 ### Phần đạt
 
@@ -29,10 +29,10 @@ Thử trên web thử nghiệm, tài khoản PIC phụ A. App điện thoại ch
 - **Việc 71:** nhập bổ sung vẫn bắt chọn lại khu vực.
 - **Việc 72:** món đã trả rồi mới tiêu hủy thì trang nhóm ghi chưa trả 1.
 - **Việc 73:** tạo phiếu vận chuyển từ nhóm, đầu trang ghi 0 sản phẩm.
+- **Việc 74:** tiêu hủy món trong nhóm vẫn bắt ghi lý do. Chốt 28/12: không cần, giống món lẻ.
 
 ### Cần chốt, chưa ghi lên Hub
 
-- Tiêu hủy món trong nhóm bắt ghi lý do, còn tiêu hủy món lẻ thì không. Quy tắc chốt 21/12 là không cần lý do.
 - Trang nhóm không hiện mã con (dạng SP-0301-01).
 - Lịch sử thẻ ghi mỗi món một dòng giống hệt nhau, không nói loại nào.
 - Lưu nhóm trên web khi máy quét đang có phiên chưa gửi xong: thông tin nhập dở của phiên đó bị ghi đè. Mới gặp 1 lần, cần thử lại.
