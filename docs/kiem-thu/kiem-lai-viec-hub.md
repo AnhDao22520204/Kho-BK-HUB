@@ -4,6 +4,19 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## Ưu tiên sửa trước: quy trình nhập kho (28/12/2026)
+
+Đã ghi chú vào từng việc trên Hub, theo thứ tự:
+
+1. **Việc 77:** nhập file, dòng trùng cả hai mã vẫn ra sản phẩm mới.
+2. **Việc 63:** xoá sản phẩm test và sản phẩm nhập đợt cũ.
+3. **Việc 64:** nhập file 83 sản phẩm, làm sau việc 77 và 63.
+4. **Việc 69:** Thẻ chung, bấm sang Không thẻ rồi quay lại thì mất dòng đã nhập.
+5. **Việc 71:** nhập bổ sung vào nhóm cũ vẫn phải chọn lại khu vực.
+6. **Việc 61:** thêm lựa chọn "Khác" ở Mục đích sử dụng.
+
+Không thuộc nhập kho: việc 31, 65 (studio), 51 (mượn và studio, trên app), 60 (vận chuyển).
+
 ## 28/12/2026 (15 giờ): thử lại sau khi dev cập nhật web
 
 **Đạt, đã chuyển Done**
