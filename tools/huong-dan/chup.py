@@ -16,7 +16,7 @@ ANH = HUB / 'docs' / 'huong-dan' / 'anh'
 LOCK = AUTH.parent / 'staging.lock'
 UNIT = '534600000000000000000018'
 DUNG = '534600000000000000000012'                        # món TEST-AUTO luôn nằm trong kho, để mở hộp thoại mà không lưu
-CLEAN = r'''()=>{const R=[[/TEST-AUTO Sản phẩm kiểm thử harness/g,'Son dưỡng Dove (hàng mẫu)'],[/TEST-AUTO Người mượn kiểm thử/g,'Người mượn A'],
+CLEAN = r'''()=>{const R=[[/TEST-AUTO hồng/g,'Son hồng'],[/TEST-AUTO đỏ/g,'Son đỏ'],[/TEST-AUTO Sản phẩm kiểm thử harness/g,'Son dưỡng Dove (hàng mẫu)'],[/TEST-AUTO Người mượn kiểm thử/g,'Người mượn A'],
 __TEN__,[/TEST-AUTO Người nhận kiểm thử/g,'Kho brand Dove'],[/TEST-AUTO: kiểm thử luồng cho mượn/g,'Quay review'],
 [/TEST-AUTO: mang ra studio bởi harness test/g,'Live tối'],[/Dữ liệu do harness test tự động tạo\. Không dùng cho hàng thật\./g,'Hàng mẫu'],[/TEST-AUTO: [^\n]*/g,'Ghi chú mẫu'],
 [/TEST-AUTO-VD-/g,'VD-'],[/TEST-AUTO-(\d+)-(\d+)/g,'VD$1$2'],[/[\w.]+@sampleflow\.local/g,'ten@congty.vn'],[/\b0\d{3}[ .]?\d{3}[ .]?\d{3}\b/g,'09xx xxx xxx'],
@@ -93,7 +93,75 @@ class May:
         print('ảnh', ten, flush=True)
 
 
+def the_moi(k, *epcs):
+    """Giả lập thẻ máy quét vừa gửi lên: chỉ sửa câu trả lời trong trình duyệt này, không ghi gì lên web."""
+    def sua(r):
+        if r.request.method != 'GET' or '/files/' in r.request.url:
+            return r.fallback()
+        x = r.fetch(); d = x.json()
+        for s in d['data'] if isinstance(d['data'], list) else [d['data']]:
+            s['info'] = {**s.get('info', {}), 'name': '', 'sampleId': None, 'brandId': None, 'categoryId': None, 'details': {}}; s['files'] = []
+            m = s['members'][0]
+            s['members'] = [{**m, 'id': m['id'][:-1] + str(i), 'epc': e, 'status': 'waiting', 'sample': None} for i, e in enumerate(epcs)]
+        r.fulfill(response=x, json=d)
+    k.p.route('**/api/v1/tag-registration-sessions**', sua)
+
+
 # ------------------------------------------------------------ các bài chỉ xem
+NHOM = '7E57A01228000000000000A1'                       # thẻ chung TEST-AUTO: 2 đỏ, 11 hồng
+
+
+def _form_gan_the(B, cach, cao, *epcs):
+    k = B('pic_phu', cao); the_moi(k, *epcs); k.mo('/staff/waiting/new', 3500)
+    k.chu(cach).click(); k.p.wait_for_timeout(1500)
+    return k
+
+
+def nhap_kho(B):
+    """Ba cách gắn thẻ (từ 28/12/2026)."""
+    k = B('pic_phu', 900); k.mo('/staff/mine/units', 3000)
+    k.p.locator('main').evaluate("()=>document.querySelectorAll('main tbody tr').forEach(r=>{if(!r.textContent.includes('TEST-AUTO'))r.remove()})")
+    k.chup('don-vi-1', [k.chu('Gắn thẻ'), k.p.get_by_placeholder(re.compile('Dán hoặc nhập EPC')), k.nut(re.compile('^Thẻ riêng')), k.nut(re.compile('^Thẻ chung')), k.nut(re.compile('^Không thẻ')),
+                        k.chu('Mọi trạng thái'), k.chu('NHÓM')], cao=800)
+    k.mo('/staff/mine/units', 3000)                          # menu Xuất: đánh dấu một món riêng đang trong kho, nằm ngoài khung ảnh
+    k.p.locator('main tbody tr').filter(has_text='Trong kho').filter(has_not_text='NHÓM').first.locator('[role=checkbox], input[type=checkbox]').first.click(); k.p.wait_for_timeout(400)
+    k.p.evaluate('scrollTo(0,0)'); k.nut('Xuất').click(); k.p.wait_for_timeout(700); m = k.p.locator('[role=menu]').last
+    k.chup('don-vi-2-xuat', [m.get_by_role('menuitem', name=t) for t in ('Phiếu vận chuyển', 'Mang ra studio', 'Cho mượn', 'Xuất kho')], cat='main', cao=620)
+    k = _form_gan_the(B, 'Thẻ riêng', 900, 'E28068940000501234567801', 'E28068940000501234567802')
+    k.chup('don-vi-8-gan-the', [k.chu('Thẻ riêng'), k.chu('Thẻ chung'), k.chu('Không thẻ'), k.chu('Đang gán thông tin cho 2 thẻ'), k.nut('Chọn lại thẻ'), k.chu('Chọn từ danh sách')], cat='main', cao=560)
+    k = _form_gan_the(B, 'Không thẻ', 1340)
+    k.p.set_viewport_size({'width': 1360, 'height': 1340}); c = k.chu
+    k.chup('don-vi-3-nhap-khong-the', [c('Số lượng'), k.chu('Chọn từ danh sách'), k.nut('Chụp ảnh'), c('Phân loại size, màu...'), c('Ngày nhận'), c('Mã vận đơn nhận'),
+                                       c('Khu vực'), c('Mục đích sử dụng'), c('Tình trạng nhận'), c('Hạn sử dụng'), c('Ngày mở bao bì / bóc seal'), c('Thời hạn sau mở (PAO)'), k.nut('Thêm đơn vị')], cat='main', cao=1330)
+
+
+def nhom(B):
+    """Thẻ chung: gắn, nhập bổ sung, trang nhóm, lấy món. Chỉ mở form, không lưu."""
+    k = _form_gan_the(B, 'Thẻ chung', 2520, 'E28068940000501234567801'); p = k.p; c = k.chu
+    c('Chọn từ danh sách').click(); p.wait_for_timeout(700); p.keyboard.type('TEST-AUTO'); p.wait_for_timeout(1800)
+    p.locator('[role=option]').filter(has_text='TEST-AUTO').first.click(); p.wait_for_timeout(1200)
+    k.nut('Thêm dòng').click(); p.wait_for_timeout(500)
+    for i, (ten, sl) in enumerate((('Son hồng', '7'), ('Son đỏ', '3'))):
+        o = p.get_by_placeholder('vd: Son hồng').nth(i); o.fill(ten)
+        o.locator('xpath=following::input[1]').fill(sl)
+    p.wait_for_timeout(500)
+    k.chup('nhom-1-gan-the', [c('Thẻ chung'), c('Đang gán thông tin cho 1 nhóm mới'), c('Chọn sản phẩm của nhóm'), c('Tên phân loại'), c('Số lượng'), c('Tình trạng nhập hàng'), c('Hạn sử dụng'),
+                              k.nut('Thêm dòng'), c('Phân loại'), c('Khu vực')], cat='main', cao=2515)
+    from PIL import Image                                       # form dài: tách phần đầu và phần Sản phẩm con
+    f = ANH / 'nhom-1-gan-the.png'; i = Image.open(f)
+    i.crop((0, 0, i.width, 830)).save(ANH / 'nhom-1a-gan-the.png'); i.crop((0, 1118, 660, i.height)).save(ANH / 'nhom-1b-san-pham-con.png'); i.close(); f.unlink()
+    k = _form_gan_the(B, 'Thẻ chung', 900, NHOM)
+    k.chup('nhom-2-bo-sung', [k.p.locator('main').get_by_text(re.compile('^Nhập bổ sung vào')).first], cat='main', cao=520)
+    k = B('pic_phu', 1260); p = k.p; k.mo('/staff/mine/units'); p.locator('tr').filter(has_text=NHOM).first.get_by_text(NHOM).first.click(); p.wait_for_timeout(3000)
+    k.chup('nhom-3-chi-tiet', [k.chu('Sửa thông tin'), k.nut('Thao tác'), k.chu('Đang trong kho'), k.chu('Đã ra ngoài kho'), k.chu('HSD lấy trước'), k.chu('SẢN PHẨM CON'), k.chu('Đợt nhập')], cat='main', cao=1255)
+    k.nut('Thao tác').click(); p.wait_for_timeout(500); p.get_by_role('menuitem', name='Tiêu hủy', exact=True).click(); p.wait_for_timeout(1200)
+    k.chup('nhom-5-tieu-huy', [], cat='hop')
+    k = B('pic_phu', 1000); k.mo('/staff/mine/studio-checkouts'); k.p.locator('main').get_by_text(re.compile('^Mang ra')).first.click(); k.p.wait_for_timeout(2000)
+    x = k.p.locator('main textarea, main input').first; x.fill(NHOM); x.press('Enter'); k.p.wait_for_timeout(2000)
+    k.nut(re.compile('Thêm 1 .*hồng')).click(); k.nut(re.compile('Thêm 1 .*hồng')).click(); k.p.wait_for_timeout(500)
+    k.chup('nhom-4-lay-mon', [k.chu('Vị trí studio'), x, k.nut(re.compile('Thêm 1 .*hồng')), k.nut(re.compile('^Mang ra'))], cat='main', cao=980)
+
+
 def tong_quan(B):
     k = B('pic_phu', 1080); k.mo('/staff', 4000)
     c = k.chu
@@ -372,7 +440,7 @@ def luot_quet(B):
     k.chup('luot-quet-1', [k.p.locator('main input').first] + [th(t) for t in ('Thời điểm quét', 'Người quét', 'Lượt quét', 'Thẻ', 'Lần đọc')], cao=620)
 
 
-BAI = {f.__name__.replace('_', '-'): f for f in (tong_quan, ton_kho, tra_cuu, san_pham, tao_san_pham, don_vi, khoan_muon, van_chuyen, nguoi_muon, shop, thuong_hieu, nhan_vien,
+BAI = {f.__name__.replace('_', '-'): f for f in (nhap_kho, nhom, tong_quan, ton_kho, tra_cuu, san_pham, tao_san_pham, don_vi, khoan_muon, van_chuyen, nguoi_muon, shop, thuong_hieu, nhan_vien,
        nhap_du_lieu, nganh_hang, don_vi_tinh, muc_dich_su_dung, tinh_trang_nhap_hang, tinh_trang_su_dung, ly_do_xuat_kho, don_vi_van_chuyen, danh_sach_dia_chi, vi_tri_kho,
        vi_tri_studio, nhan_su, nhat_ky_thao_tac, cau_hinh, yeu_cau_muon, phien_live, the_rfid, luot_quet)}
 
