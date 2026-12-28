@@ -785,7 +785,7 @@ Dùng khi hàng rời kho ngay tại chỗ, không cần người giao. Ví dụ
 
 ![Form Xuất kho](anh/don-vi-5-xuat-kho.png)
 
-3. Chọn **Lý do** (1): Trả brand, Tặng / tiêu hao, hoặc Thanh lý.
+3. Chọn **Lý do** (1): Trả brand, Tặng / tiêu hao, Thanh lý, hoặc Từ thiện.
 4. Viết **Ghi chú** (2). Có lý do bắt buộc phải ghi.
 5. Đọc lại danh sách, bấm **Xuất** (3).
 
@@ -827,7 +827,7 @@ Thẻ dán trên hộp **ở lại kho**, chỉ mang món đi. Cách chọn gi�
 
 **Cho mượn từ nhóm:** mỗi yêu cầu chỉ chọn món từ **1 nhóm**. Cần món ở 2 hộp thì tạo 2 yêu cầu. Gửi yêu cầu thì kho chưa trừ, đến lúc bàn giao mới trừ.
 
-**Xuất kho từ nhóm** (tặng tại chỗ, thanh lý): mở trang nhóm, bấm **⋯**, chọn **Xuất kho**. Xuất nhầm thì bấm **⋯**, chọn **Hoàn về kho**.
+**Xuất kho từ nhóm** (tặng tại chỗ, thanh lý): mở trang nhóm, bấm **⋯**, chọn **Xuất kho**. Đang ở sẵn form Xuất kho ([3.4](#3-4)) thì quét thẻ hộp vào ô **Thẻ của nhóm**, chọn số lượng, bấm **Thêm các món đã chọn**. Xuất nhầm thì bấm **⋯**, chọn **Hoàn về kho**.
 
 <a id="3-6"></a>
 
