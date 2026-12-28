@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 CSS = '''body{font:11pt/1.5 "Segoe UI",Arial,sans-serif;color:#1d1d1f}h1{font-size:22pt;border-bottom:4px solid #f5c400;padding-bottom:6px}
 h2{font-size:15pt;margin-top:22px;break-after:avoid}h3{break-after:avoid}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #ddd;padding:5px 8px;text-align:left;vertical-align:top}
 th{background:#faf3d3}tr,img,blockquote{break-inside:avoid}img{max-width:100%;max-height:150mm;zoom:.72;border:1px solid #ddd;border-radius:6px}
-p:has(+table),p:has(+p>img),ol:has(+p>img){break-after:avoid}ol{break-inside:avoid}blockquote{margin:10px 0;padding:6px 12px;background:#f6f5f1;border-left:4px solid #f5c400}'''
+p:has(+table),p:has(+ol),p:has(+p>img),ol:has(+p>img){break-after:avoid}ol{break-inside:avoid}blockquote{margin:10px 0;padding:6px 12px;background:#f6f5f1;border-left:4px solid #f5c400}'''
 
 
 def in_pdf(tmp, out):
