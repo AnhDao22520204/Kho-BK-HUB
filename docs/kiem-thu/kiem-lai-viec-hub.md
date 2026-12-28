@@ -4,6 +4,17 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 28/12/2026: flow gắn thẻ theo nhóm (thẻ chung) và chạy lại flow cũ
+
+Thử trên web thử nghiệm, tài khoản PIC phụ A và Admin.
+
+- **Flow cũ:** nhập không thẻ, mang ra studio và mang về, mượn (yêu cầu, duyệt, bàn giao, nhận trả), tạo rồi huỷ phiếu vận chuyển đều cộng trừ tồn kho đúng. Trả brand, tặng, thanh lý, tiêu hủy chưa chạy lại.
+- **❌ Lỗi mới, việc 68:** hàng không thẻ bị đếm vào ô Thẻ riêng, ô Không thẻ luôn là 0. Lần thử 23/12 còn đếm đúng.
+- **Form Thẻ chung (chưa lưu):** báo thiếu sản phẩm, tên phân loại, HSD; Đã dùng thử bắt ghi chú; đếm số lượng và phân loại đúng; Áp dụng cho tất cả chép đúng HSD.
+- **⏳ Chưa thử:** lưu nhóm, nhập bổ sung, lấy hàng từ nhóm. Web không có chỗ gõ mã thẻ, app thử nghiệm bắt lên bản 0.0.10.
+
+**Đã ghi lên web thử nghiệm:** nhập 2 món TEST-AUTO không thẻ (…039, …03A), giữ lại trong Kho Lucky. Món …03A mang ra Stu 3 rồi mang về, cho mượn rồi nhận trả, phiếu PX-0075 đã huỷ. Tồn kho từ 3 thành 5.
+
 ## 24/12/2026: việc 56, món đang giữ cho phiếu mượn
 
 **Việc 56 (web): món đang giữ cho người mượn vẫn mang ra studio được. ✅ Đạt trên web, đã chuyển Done.**

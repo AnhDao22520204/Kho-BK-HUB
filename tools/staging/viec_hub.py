@@ -14,6 +14,15 @@ PHAN = ('Vấn đề', 'Ví dụ', 'Vì sao cần sửa', 'Nên sửa thế nào
 
 # mã test: (tiêu đề, Vấn đề, Ví dụ, Vì sao cần sửa, Nên sửa thế nào, Cách thử lại). Danh sách = các bước đánh số.
 VIEC = {
+    'PP-10b': ('Hàng không thẻ bị đếm nhầm vào ô Thẻ riêng',
+        'Ở trang Đơn vị, hàng nhập theo cách Không thẻ lại nằm trong ô Thẻ riêng. Ô Không thẻ luôn là 0. Trước khi có flow gắn thẻ theo nhóm, chỗ này đếm đúng.',
+        'Nhập 2 chai không dán thẻ. Hai chai có nhãn MÃ TẠO, tồn kho tăng đúng 2. Nhưng ô Thẻ riêng tăng từ 4 lên 6, ô Không thẻ vẫn là 0, bấm vào thì trống.',
+        'Nhân viên tưởng món nào cũng có thẻ để quét, và không lọc ra được hàng không thẻ để đếm tay.',
+        ['Món nhãn MÃ TẠO tính vào ô Không thẻ, món nhãn EPC tính vào ô Thẻ riêng.',
+         'Dòng đầu trang "N thẻ đã gán · M hàng không thẻ" cũng đếm theo cách này.',
+         'Sửa cả những món không thẻ đã nhập trước đó.'],
+        ['Trang Đơn vị, nhớ số ở ô Thẻ riêng và Không thẻ.', 'Bấm Gắn thẻ, chọn Không thẻ, nhập 1 món rồi lưu.',
+         'Quay lại trang Đơn vị: ô Không thẻ phải tăng 1, ô Thẻ riêng giữ nguyên.', 'Bấm ô Không thẻ: phải thấy món vừa nhập.']),
     'ST-13': ('Huỷ phiếu trả brand thì món ở studio bị tính nhầm là đã về kho',
         'Món đang ở studio, vừa cho vào phiếu vận chuyển là hệ thống tự ghi "Đã mang về từ studio → Kho Lucky", dù không ai mang về. Huỷ phiếu xong, món vẫn bị tính là đang trong kho.',
         'Trên kệ có 3 món, món A đang ở Stu 3. Cho A vào phiếu trả brand rồi huỷ phiếu. A vẫn nằm ở Stu 3, nhưng hệ thống đếm trong kho là 4 món.',
