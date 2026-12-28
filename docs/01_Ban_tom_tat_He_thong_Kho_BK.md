@@ -337,6 +337,8 @@ Super Admin thiết lập sẵn các danh sách để mọi người **chọn** 
 
 Mỗi quy trình dưới đây ghi rõ: ai thực hiện, các bước theo thứ tự, và hệ thống ghi lại những gì.
 
+Sơ đồ chi tiết từng quy trình: [BPMN Kho BK](../diagrams/bpmn/README.md).
+
 ---
 
 ## 5.1. Thiết lập ban đầu

@@ -149,6 +149,7 @@ Mỗi bản có nhiều chương nhỏ, và một file gộp để đọc liền
 <p align="center"><img src="diagrams/flow/0-tong-quan.png" alt="Quy trình tổng quan kho BK: nhập kho, đi live, cho mượn, rời kho" width="720"></p>
 
 - [ERD_Kho_BK.drawio](diagrams/ERD_Kho_BK.drawio): sơ đồ quan hệ dữ liệu đầy đủ (mở bằng diagrams.net).
+- **[Sơ đồ BPMN 11 quy trình](diagrams/bpmn/README.md)**: ai làm bước nào, rẽ nhánh ra sao. File sửa được: [BPMN_Kho_BK.drawio](diagrams/BPMN_Kho_BK.drawio).
 - [User_flow_Kho_BK.drawio](diagrams/User_flow_Kho_BK.drawio): luồng người dùng.
 - Ảnh quy trình dễ đọc, gửi được ngay: [Tổng quan](diagrams/flow/0-tong-quan.png) · [Nhập kho](diagrams/flow/1-nhap-kho.png) · [Xuất live và nhận lại](diagrams/flow/2-xuat-live.png) · [Cho KOL mượn](diagrams/flow/3-cho-muon.png) · [Cận date và trả brand](diagrams/flow/4-can-date-tra-brand.png).
 - [Tu_dien_du_lieu_ERD_Kho_BK.docx](diagrams/Tu_dien_du_lieu_ERD_Kho_BK.docx): từ điển dữ liệu dạng Word.
@@ -186,7 +187,7 @@ Kho-BK-HUB/
 │   ├── phan-tich/     báo cáo phân tích từng trang
 │   └── harness/       giải thích các script tự động
 ├── issues/            các vấn đề còn chờ chốt
-├── diagrams/          ERD, user flow, từ điển dữ liệu
+├── diagrams/          ERD, BPMN, user flow, từ điển dữ liệu
 ├── prototype/         prototype HTML, mở index.html để xem
 └── tools/             script ghép tài liệu, đồng bộ, test staging
 ```

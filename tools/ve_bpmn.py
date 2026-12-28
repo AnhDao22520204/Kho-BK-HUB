@@ -39,7 +39,7 @@ def kieu(t):
         return ('shape=mxgraph.bpmn.gateway2;html=1;verticalLabelPosition=top;verticalAlign=bottom;align=center;'
                 f'perimeter=rhombusPerimeter;outlineConnect=0;{g}labelBackgroundColor=#FFFFFF;fillColor=#FFFBEA;strokeColor=#B26A00;' + F)
     if t == 'N':
-        return 'shape=mxgraph.flowchart.annotation_2;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=18;fillColor=none;strokeColor=#7A8194;' + F.replace('12', '11').replace('#1E2433', '#4A5163')
+        return 'shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FAFBFC;strokeColor=#7A8194;' + F.replace('12', '11').replace('#1E2433', '#4A5163')
     s = 'shape=mxgraph.bpmn.task2;html=1;whiteSpace=wrap;rectStyle=rounded;size=10;spacing=6;' + F + f'fillColor={MAU[t]};strokeColor=#3B5B92;'
     if t == 'C': return s.replace('#3B5B92', '#2E7D32') + 'bpmnShapeType=call;isLoopSub=1;spacingBottom=14;'
     return s + f'taskMarker={MARK[t]};spacingTop=12;'
@@ -150,7 +150,6 @@ class Trang:
         for i, (m, a) in enumerate(ds):
             for k, b in ds[i + 1:]:
                 if abs(a['cx'] - b['cx']) < (a['w'] + b['w']) / 2 + 10 and abs(a['cy'] - b['cy']) < (a['h'] + b['h']) / 2 + 10: loi.append(f'ô đè nhau {m} {k}')
-        S = {c[1] for c in t.canh if c[4] == 'S'}; R = {c[0 + 1] for c in t.canh if c[4] == 'S'}
         for m, a in ds:
             if a['t'] == 'N': continue
             co_ra = any(c[1] == m and c[4] == 'S' for c in t.canh); co_vao = any(c[2] == m and c[4] == 'S' for c in t.canh)
@@ -172,10 +171,18 @@ class Trang:
         def v(ma, chu, st, cha, x, y, w, h): o.append(f'<mxCell id="{ma}" value="{e(chu)}" style="{st}" vertex="1" parent="{cha}"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
         v(pre + 'td', f'<b>{t.sp["ten"]}</b>', 'text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#1E2433;', '1', X0, 0, t.W, 34)
         for j, (ten, y, h, lans) in enumerate(t.pool):
-            v(f'{pre}b{j}', ten, 'swimlane;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=30;horizontalStack=0;collapsible=0;fontStyle=1;fillColor=#DCE6F5;strokeColor=#5B6B88;swimlaneFillColor=#FFFFFF;' + F, '1', X0, y, t.W, h)
-            for l in lans: v(f'{pre}l_{l}', t.lan[l][3], 'swimlane;html=1;startSize=30;horizontal=0;collapsible=0;fontStyle=0;fillColor=#F3F6FB;strokeColor=#5B6B88;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;' + F, f'{pre}b{j}', 30, t.lan[l][0] - y, t.W - 30, t.lan[l][1])
+            v(f'{pre}be_{j}', ten, 'swimlane;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=30;horizontalStack=0;collapsible=0;fontStyle=1;fillColor=#DCE6F5;strokeColor=#5B6B88;swimlaneFillColor=#FFFFFF;' + F, '1', X0, y, t.W, h)
+            for l in lans: v(f'{pre}l_{l}', t.lan[l][3] if len(lans) > 1 else '', f'swimlane;html=1;startSize={30 if len(lans) > 1 else 0};horizontal=0;collapsible=0;fontStyle=0;fillColor=#F3F6FB;strokeColor=#5B6B88;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;' + F, f'{pre}be_{j}', 30, t.lan[l][0] - y, t.W - 30, t.lan[l][1])
+        canh = {}
+        for _, a, b, nh, k, sr, sv, Q in t.canh: canh.setdefault(a, []).append(sr); canh.setdefault(b, []).append(sv); canh.setdefault(a, []).append('r' + sr)
         for ma, n in t.n.items():
-            v(pre + ma, n['c'], kieu(n['t']), f'{pre}l_{n["l"]}', n['cx'] - n['w'] // 2 - X0 - 30, n['cy'] - n['h'] // 2 - t.lan[n['l']][0], n['w'], n['h'])
+            st = kieu(n['t'])
+            if n['t'] == 'X' and 'T' in canh[ma] and 'rL' in canh[ma] and 'B' not in canh[ma]:
+                st = st.replace('verticalLabelPosition=top;verticalAlign=bottom;', 'verticalLabelPosition=bottom;verticalAlign=top;')
+            elif n['t'] in ('X', 'P', 'EG') and 'T' in canh[ma]:
+                n['c'] = gay(n['c'].replace('<br>', ' '), 13); st = st.replace('align=center;', 'labelPosition=left;align=right;')
+            if n['t'] in SK and 'B' in canh[ma]: st = st.replace('verticalLabelPosition=bottom;verticalAlign=top;', 'verticalLabelPosition=top;verticalAlign=bottom;')
+            v(pre + ma, n['c'], st, f'{pre}l_{n["l"]}', n['cx'] - n['w'] // 2 - X0 - 30, n['cy'] - n['h'] // 2 - t.lan[n['l']][0], n['w'], n['h'])
         ST = {'S': 'endArrow=block;endFill=1;strokeColor=#1E2433;', 'M': 'dashed=1;dashPattern=8 4;endArrow=block;endFill=0;startArrow=oval;startFill=0;startSize=7;strokeColor=#5B6B88;', 'N': 'dashed=1;dashPattern=1 3;endArrow=none;strokeColor=#7A8194;'}
         PT = {'R': (1, .5), 'L': (0, .5), 'T': (.5, 0), 'B': (.5, 1)}
         for j, a, b, nh, k, sr, sv, Q in t.canh:
@@ -184,9 +191,10 @@ class Trang:
             if k == 'M': d, ox, oy = L / 2, 0, 0
             elif sr in 'RL': d, ox, oy = w / 2 + 6, 0, -9
             else: d, ox, oy = 14, w / 2 + 6, 0
+            if k == 'S' and sum(c[1] == a and c[5] == sr for c in t.canh) > 1 and Q[-1][1] == Q[-2][1] and abs(Q[-1][0] - Q[-2][0]) > w + 20: d, ox, oy = L - 16 - w / 2, 0, -9
             st = (f'html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX={ax};exitY={ay};exitDx=0;exitDy=0;entryX={bx};entryY={by};entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;fontFamily=Arial;fontSize=11;fontColor=#1E2433;' + ST[k])
             pts = ''.join(f'<mxPoint x="{x}" y="{y}"/>' for x, y in Q[1:-1])
-            o.append(f'<mxCell id="{pre}e{j}" value="{e(nh)}" style="{st}" edge="1" parent="1" source="{pre}{a}" target="{pre}{b}"><mxGeometry x="{-1 + 2 * d / L:.3f}" relative="1" as="geometry"><mxPoint x="{ox:.0f}" y="{oy}" as="offset"/>' + (f'<Array as="points">{pts}</Array>' if pts else '') + '</mxGeometry></mxCell>')
+            o.append(f'<mxCell id="{pre}noi_{j}" value="{e(nh)}" style="{st}" edge="1" parent="1" source="{pre}{a}" target="{pre}{b}"><mxGeometry x="{-1 + 2 * d / L:.3f}" relative="1" as="geometry"><mxPoint x="{ox:.0f}" y="{oy}" as="offset"/>' + (f'<Array as="points">{pts}</Array>' if pts else '') + '</mxGeometry></mxCell>')
         return boc(t.sp['ma'], t.sp['ten'], o)
 
 
@@ -207,18 +215,25 @@ def chu_giai():
     return boc('chu-giai', 'Chú giải ký hiệu', o)
 
 
-def anh(ma):
+def mot_anh(v):
+    """Nhờ trình xem của draw.io vẽ một trang rồi chụp lại (cần mạng)."""
     from playwright.sync_api import sync_playwright
     xml = (GOC / 'BPMN_Kho_BK.drawio').read_text(encoding='utf-8')
     with sync_playwright() as p:
         b = p.chromium.launch(channel='msedge')
-        for i, m in enumerate(ma):
+        for i, m in v:
             P = b.new_page(viewport={'width': 3600, 'height': 2000}, device_scale_factor=1.5)
             cfg = json.dumps({'xml': xml, 'page': i, 'nav': False, 'toolbar': '', 'resize': True, 'border': 20, 'auto-fit': False, 'lightbox': False})
             P.set_content('<body style="margin:0;background:#fff"><div class="mxgraph" data-mxgraph="%s"></div><script src="https://viewer.diagrams.net/js/viewer-static.min.js"></script>' % html.escape(cfg, quote=True))
             P.wait_for_selector('.mxgraph svg', timeout=60000); P.wait_for_timeout(1200)
             P.locator('.mxgraph svg').first.screenshot(path=str(GOC / 'bpmn' / f'{m}.png')); P.close()
         b.close()
+
+
+def anh(ma):
+    from concurrent.futures import ThreadPoolExecutor
+    v = list(enumerate(ma)); (GOC / 'bpmn').mkdir(exist_ok=True)
+    with ThreadPoolExecutor(4) as x: list(x.map(mot_anh, [v[i::4] for i in range(4)]))
 
 
 if __name__ == '__main__':
