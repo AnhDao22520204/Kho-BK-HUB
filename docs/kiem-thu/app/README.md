@@ -2,7 +2,7 @@
 
 [← Về bộ kịch bản kiểm thử](../README.md)
 
-**Trạng thái:** ngày 29/12/2026 đã chạy 24 bước máy ảo trên bản 0.0.10: 21 đạt, 2 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
+**Trạng thái:** ngày 29/12/2026 đã chạy 24 bước máy ảo trên bản 0.0.10: 22 đạt, 1 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
 
 **App thử:** bản 0.0.10-dev, nối vào web thử nghiệm (staging).
 **Người dùng:** PIC phụ A, PIC phụ Kho Lucky.
@@ -150,7 +150,7 @@ Phải thấy: app báo món đã ở studio, không ghi hai lần.
 ## Phần D. Ảnh và thẻ chung (có từ bản 0.0.10)
 
 **APP-31 [Máy ảo]** Chụp ảnh, nhập thẻ A, bấm Gửi. Tắt app, mở lại, đổi sang thẻ B rồi bấm Thêm đơn vị.
-Phải thấy: món B trên web có đúng ảnh đang hiện trên app.
+Phải thấy: món B lưu được, không kèm ảnh của bản nháp cũ (chốt 29/12/2026). Muốn món B có ảnh thì chụp hoặc tải ảnh mới.
 
 **APP-32 [Máy ảo]** Gõ mã thẻ chung của một nhóm ở Tra thẻ.
 Phải thấy: app ghi NHÓM, tên sản phẩm và số món còn trong kho.

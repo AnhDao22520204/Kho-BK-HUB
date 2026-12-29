@@ -4,10 +4,10 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
-## 29/12/2026: app bản 0.0.10 (việc 51, 83)
+## 29/12/2026: app bản 0.0.10 (việc 51)
 
 - **Việc 51, đạt trên app, đã chuyển Done.** Món đang giữ cho phiếu mượn không còn mang ra studio được.
-- **Việc 83, lỗi mới.** Ảnh trong bản nháp hiện trên app nhưng không lưu vào món. Thử lại bằng APP-31.
+- **Việc 83, đã xoá theo yêu cầu.** Đổi sang thẻ khác thì món mới không kèm ảnh của bản nháp cũ: đúng logic hiện tại, không log lại.
 - Đủ các bước: [kết quả test app 29/12](app/ket-qua-2026-12-29.md).
 
 ## 29/12/2026: web bản mới, thử lại các việc đang mở
