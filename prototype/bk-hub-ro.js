@@ -543,6 +543,7 @@ function sau(u,q){
   S.ro.forEach(r=>{const m=dongCung(tb,r.ten)[0]||{},co=k=>m[k]||GACH;
    hang(tb,{'Sản phẩm':oNhom(r),'Mục đích sử dụng':nhanMuc(r),'Trạng thái':ttNhom(r),'Kho':'Kho Lucky','PIC chính':'LUCKY','PIC phụ':nhan1(r.ls.at(-1).ai),'Mã vận đơn':t(r.nh?.vd)||GACH,'Tên shop':co('Tên shop'),'Shop ID':co('Shop ID'),'Item ID':co('Item ID'),'Ngành':co('Ngành'),'Phân loại':mon(r).map(i=>t(tenMon(r,i))).join(', '),'Thương hiệu':[...new Set(mon(r).map(i=>hieu(r.ten2[i].sp)))].join(', '),'Đơn vị':`<b>${tong(r.kho)} món</b>`,'HSD':hanNhom(r)||GACH,'Ghi chú tình trạng':`${tong(r.kho,x=>x.tt===TT[0])} nguyên seal, ${tong(r.kho,x=>x.tt===TT[1])} đã dùng`,'Người gán':t(r.ls.at(-1).ai),'Ghi chú':t(r.nh?.gc)||GACH,'Thao tác':'<span class="rfc ro-mui">›</span>'},'di|/ro/'+r.id); ganTich(tb,r.epc)});
   if(nC)tabLoc(V,tb,nC,[eT,nC,loc('Không thẻ')],dang);
+  if(nC&&tabLoc.muon){const m=tabLoc.muon;tabLoc.muon='';if(m==='chung'){tabLoc.chung=true;tabLoc.ve()}else setTimeout(()=>(m==='Có thẻ'?nC:loc(m))?.click(),0)}
   const h=$('h1',V)?.parentElement,c=h&&$$('p,span',h).find(x=>/thẻ đã gán|\d+ thẻ/.test(chu(x)));if(c&&!/trong nhóm/.test(c.textContent))c.textContent+=` · ${S.ro.reduce((a,r)=>a+tong(r.kho),0)} món trong ${S.ro.length} nhóm`;return}
  if(/\/audit$/.test(u)){const tb=$('table',V);if(tb)nhatKy().forEach(({r,x,n},i)=>hang(tb,{'Thời gian':`<b style="font-weight:400">${x.t}</b><br><small>${x.den===KHO?'vào kho':x.tu===KHO?'ra kho':'tồn không đổi'}</small>`,'Người':`<b style="font-weight:500">${t(x.ai)}</b>`,'Nội dung':`<div class="rfc"><b style="font-weight:500">Nhóm thẻ chung · ${x.nv}</b><small>${t(r.ten)} · ${r.id}</small></div>`,'Yêu cầu':`<div class="rfc"><details class="ro-dt"${i?'':' open'}><summary>${n} món: ${t(x.tu)} → ${t(x.den)}</summary>${bangCt(r,x)}</details></div>`}));return}
  const dl=Object.keys(LOAI).find(k=>new RegExp('/'+LOAI[k][2]+'$').test(u));
@@ -572,10 +573,45 @@ function sau(u,q){
   const os=la(/^\d+ ở studio ·/);if(os){const d=l=>S.px.filter(p=>p.l===l).reduce((a,p)=>a+tong(p.con),0),m=[d('studio'),d('muon'),d('vc')];let i=0;os.textContent=os.textContent.replace(/\d+/g,x=>+x+m[i++])}
   const l4=a.closest('button')?.parentElement;if(l4)cho(`<div class="rfc"><section class="ro-the"><header class="ro-dau"><div><h2>Đếm theo món, không đếm theo thẻ</h2><p>${cu} món có thẻ riêng hoặc không thẻ + ${k} món trong ${S.ro.length} nhóm = <b>${cu+k} món</b></p></div></header><div class="ro-cuon"><table class="ro-t"><thead><tr><th>Nhóm thẻ chung</th><th class="n">Món con</th><th class="n">Trong kho</th><th class="n">Ở ngoài</th><th class="n">Thẻ RFID</th></tr></thead><tbody>${S.ro.map(r=>`<tr class="ro-bam" data-ro="di|/ro/${r.id}"><td data-l="Nhóm"><b>${t(r.ten)}</b><small>${r.id}</small></td><td class="n" data-l="Món con">${mon(r).length}</td><td class="n" data-l="Trong kho"><b>${tong(r.kho)}</b></td><td class="n" data-l="Ở ngoài">${tong(ngoai(r))}</td><td class="n" data-l="Thẻ RFID">1</td></tr>`).join('')}</tbody></table></div></section></div>`,l4).style.marginTop='16px';
   const tb=$$('table',V).filter(x=>!x.closest('.rfc')).pop();if(tb)nhatKy().filter(y=>y.dau).slice(0,6).forEach(({r,x,n,dau})=>hang(tb,{'Thời gian':`<b class="font-semibold">${x.t}</b><div class="text-caption text-ov-mute">Kho Lucky</div>`,'Sản phẩm':`<div class="flex items-center gap-2.5">${anhNho(r,'size-9 rounded-lg bg-ov-chip')}<div class="min-w-0"><div class="max-w-md truncate font-medium">${t(r.ten)}</div><div class="text-caption text-ov-mute"><span class="font-mono">…${r.epc.slice(-8)}</span><br>${bangCt(r,x,1)}</div></div></div>`,'Nghiệp vụ':nhanNV(x.nv),'Từ':`${t(x.tu===NGOAI&&x.nv==='Nhập mới'?'Nhận hàng':x.tu)} <span class="text-ov-mute">→</span> ${t(x.den)}`,'Thay đổi':`<span class="${dau>0?'text-ov-good':'text-ov-crit'}">${dau>0?'+':'−'}${n}</span>`,'Tồn trước':`${x.sau-dau*n} <span class="text-ov-mute">→</span> <b>${x.sau}</b>`,'Người thực hiện':t(x.ai)},'di|/ro/'+r.id));return}
- if(u===VAI[vai]){const e=$$('*',V).find(x=>/^thẻ ?đang có trong kho|^đang có trong kho/.test(chu(x))&&x.children.length<3)||la(/đang có trong kho/);let h=e;while(h&&!/^\d+/.test(chu(h)))h=h.parentElement;if(!h)return;
-  const c=$$('*',h).find(x=>!x.children.length&&/^\d+$/.test(chu(x)));if(!c)return;const cu=+chu(c);c.textContent=cu+k;$$('*',h).forEach(x=>{if(!x.children.length&&chu(x)==='thẻ')x.textContent='món'});
-  const g=la(/^Thẻ RFID đã gán$/);if(g)cong($('b',g.parentElement)||g.nextElementSibling,S.ro.length);
-  cho(`<div class="rfc"><button type="button" class="ro-dong" data-ro="di|/stock">${cu} món thẻ riêng + ${k} món trong ${S.ro.length} nhóm${n?` · ${n} món của nhóm đang ở ngoài`:''} ›</button></div>`,h.closest('.flex')||h)}
+ if(u===VAI[vai])tongQuan(V)
+}
+
+/* ---------- Tổng quan: đếm theo món, không đếm theo thẻ (chốt 29/12/2026) ----------
+   Số chụp từ hệ thống chỉ có món thẻ riêng và không thẻ; món trong nhóm (Thẻ chung) cộng thêm ở đây. Nhóm mẫu nằm ở Kho Lucky nên MIN, MIT không cộng. */
+const KHONGTHE={'Toàn kho':9,LUCKY:7,MIN:0,MIT:1};
+function tongQuan(V){const g0=la(/^Thẻ RFID đã gán$/);if(!g0)return;const so=e=>+chu(e).replace(/\D/g,'');
+ const nutKho=$$('button,a,span',V).filter(e=>!e.children.length&&KHONGTHE[chu(e)]!=null),kho=chu(nutKho.length===1?nutKho[0]:nutKho.find(e=>e.closest('[aria-pressed=true],[aria-selected=true],[aria-current],[data-state=on],[data-state=active]')||/bg-(ov-ink|foreground)\b/.test(e.className))||nutKho[0]);
+ const ro=/^MI[NT]$/.test(kho)?[]:S.ro,d=l=>ro.length?S.px.filter(p=>p.l===l).reduce((a,p)=>a+tong(p.con),0):0,cg=x=>ro.reduce((a,r)=>a+r[x],0);
+ const nh={in:ro.reduce((a,r)=>a+tong(r.kho),0),st:d('studio'),mu:d('muon'),vc:d('vc'),mat:cg('mat')},chung=nh.in+nh.st+nh.mu+nh.vc+nh.mat;
+ // Hàng theo trạng thái (lấy tổng gốc trước khi cộng)
+ const h3=la(/^Thẻ theo trạng thái$/),sec=h3.closest('section'),tongG=la(/^\d+ thẻ$/,h3.parentElement),goc=so(tongG),T=goc+chung,li=x=>$$('li',sec).find(e=>chu(e).startsWith(x));
+ h3.textContent='Hàng theo trạng thái';tongG.textContent=T+' món';
+ const tt=[['Trong kho',nh.in,'bg-ov-st-in'],['Đang ở studio',nh.st,'bg-ov-y1'],['Đang mượn',nh.mu,'bg-ov-st-out'],['Thất lạc',nh.mat,'bg-ov-st-lost'],['Đang vận chuyển / khác',nh.vc,'bg-ov-mute']].map(([n,c,m])=>{const e=li(n),v=+chu(e).match(/\d+$/)[0]+c;e.lastChild.textContent=n+' '+v;return[n,v,m]});
+ const thanh=$('[role=img]',sec);thanh.setAttribute('aria-label','Hàng theo trạng thái');thanh.innerHTML=tt.filter(x=>x[1]).map(([n,v,m])=>`<i class="block h-full ${m}" title="${n}: ${v} món" style="width:${v/T*100}%"></i>`).join('');
+ // 4 thẻ số
+ const the=x=>{const e=la(x);return e&&{ten:e,so:$('b',e.parentElement),phu:$('small',e.closest('a,button'))}},moi=so($('em',g0.closest('a')))+cg('vao');
+ const sp=the(/^Sản phẩm$/);if(sp?.phu)sp.phu.textContent=T+' món đang quản lý';
+ const mu=the(/^Thẻ đang mượn$/);if(mu){mu.ten.textContent='Đang mượn';mu.so.textContent=tt[2][1]+' món';mu.phu.textContent=tt[3][1]+' món thất lạc'}
+ const kt=Math.min(KHONGTHE[kho]??0,goc),rieng=goc-kt,a=g0.closest('a'),luoi=a.parentElement;luoi.classList.add('tq-luoi');
+ const o=document.createElement('div');o.className='tq-hang';
+ o.innerHTML=`<button type="button" class="tq-tong" data-ro="di|${dsDonVi()}"><span>Hàng đang quản lý</span><b>${T} món</b><small>+${moi} món trong 7 ngày</small></button><div class="tq-kieu"><div class="tq-thanh" aria-hidden="true">${[[rieng,'r'],[chung,'c'],[kt,'k']].filter(x=>x[0]).map(([n,c])=>`<i class="${c}" style="flex:${n}"></i>`).join('')}</div>${[['r','Có thẻ','Thẻ riêng',rieng+' thẻ',rieng],['c','chung','Thẻ chung',ro.length+' nhóm · '+ro.length+' thẻ',chung],['k','Không thẻ','Không thẻ','0 thẻ',kt]].map(([c,k,n,p,v])=>`<button type="button" data-ro="locdv|${k}" aria-label="${n}: ${v} món, mở danh sách đơn vị"><i class="${c}"></i><span>${n}</span><small>${p}</small><b>${v} món</b></button>`).join('')}</div>`;
+ a.replaceWith(o);
+ // Tồn kho
+ const e=$$('*',V).find(x=>/^thẻ ?đang có trong kho|^đang có trong kho/.test(chu(x))&&x.children.length<3)||la(/đang có trong kho/);let h=e;while(h&&!/^\d+/.test(chu(h)))h=h.parentElement;
+ const c=h&&$$('*',h).find(x=>!x.children.length&&/^\d+$/.test(chu(x)));if(c){const cu=+chu(c);c.textContent=cu+nh.in;$$('*',h).forEach(x=>{if(!x.children.length&&chu(x)==='thẻ')x.textContent='món'});
+  const n=chung-nh.in;if(ro.length)cho(`<div class="rfc"><button type="button" class="ro-dong" data-ro="di|/stock">${cu} món thẻ riêng, không thẻ + ${nh.in} món trong ${ro.length} nhóm${n?` · ${n} món của nhóm đang ở ngoài`:''} ›</button></div>`,h.closest('.flex')||h)}
+ // Mục đích sử dụng: mỗi nhóm tính vào mục đích đầu tiên của nhóm
+ const nhan=la(/^thẻ có nhãn$/),svg=nhan?.closest('svg'),ul=svg?.parentElement.querySelector('ul');
+ if(ul){const D=$$('li',ul).map(x=>{const y=$$('span',x);return{x,mau:y[0],ten:y[1],so:y[2],pt:y[3],n:+chu(y[2])}});
+  ro.forEach(r=>{const m=r.nh?.muc?.[0],q=tong(r.kho)+tong(ngoai(r))+r.mat;if(!m)return;let z=D.find(y=>chu(y.ten)===m);if(!z&&(z=D.filter(y=>!y.n).pop()))z.ten.textContent=m;if(z)z.n+=q});
+  const tg=D.reduce((a,y)=>a+y.n,0),C=2*Math.PI*48;$$('circle',svg).slice(1).forEach(x=>x.remove());let dau=0,mi=0;nhan.textContent='món có nhãn';nhan.previousElementSibling.textContent=tg;
+  D.sort((a,b)=>b.n-a.n).forEach(y=>{ul.append(y.x);y.so.textContent=y.n;y.pt.textContent=(tg?Math.round(y.n/tg*100):0)+'%';y.mau.className=y.mau.className.replace(/bg-ov-(m-\d+|track)/,y.n?'bg-ov-m-'+mi:'bg-ov-track');if(!y.n)return;
+   const dai=y.n/tg*C,v=document.createElementNS('http://www.w3.org/2000/svg','circle');Object.entries({cx:65,cy:65,r:48,fill:'none','stroke-width':18,'stroke-dasharray':`${Math.max(dai-2,1)} ${C}`,'stroke-dashoffset':-dau,transform:'rotate(-90 65 65)',class:'stroke-ov-m-'+mi++}).forEach(([k,w])=>v.setAttribute(k,w));
+   const ti=document.createElementNS('http://www.w3.org/2000/svg','title');ti.textContent=`${chu(y.ten)}: ${y.n} món`;v.append(ti);svg.insertBefore(v,$('text',svg));dau+=dai})}
+ // khung từng kho (Quản kho, Admin)
+ $$('dt',V).filter(x=>chu(x)==='Thẻ RFID').forEach(x=>{x.textContent='Số món';const s=x.closest('section'),dd=x.nextElementSibling;if(!ro.length||!/^Kho Lucky/.test(chu($('h3',s))))return;
+  const cu=+chu(dd),v=$('svg',s),t0=$('text',v),trong=Math.round(cu*parseInt(chu(t0))/100)+nh.in,moiT=cu+chung,pt=Math.round(trong/moiT*100),vong=$$('circle',v)[1];dd.textContent=moiT;t0.textContent=pt+'%';vong.setAttribute('stroke-dasharray',`${trong/moiT*292.168} 292.168`);v.setAttribute('aria-label',`Kho Lucky: tỉ lệ món trong kho: ${pt}%`);
+  cong($$('dt',s).find(y=>chu(y)==='Đang mượn')?.nextElementSibling,nh.mu)});
 }
 
 function trang(u,q){if(q&&q.get('canh'))canh(q.get('canh'));
@@ -644,6 +680,7 @@ function excelRo(r){const rows=[...r.kho.map(x=>({...x,noi:KHO})),...ngoai(r)].s
 /* ---------- thao tác ---------- */
 const xong=(u,m)=>{luu();di2(u);setTimeout(()=>nhan(m),250)};
 const A={
+ locdv:k=>{tabLoc.chung=false;tabLoc.muon=k;di2(dsDonVi())},
  locchung:()=>{tabLoc.chung=true;tabLoc.ve()},excel:id=>excelRo(roi(id)),di:u=>di2(u),dong:()=>{trave=false;dongHop()},tab:k=>{tab=k;trangRo(sau.hien)},mtab:k=>{mtab=k;trangRo(sau.hien)},
  buoc:(...a)=>{const d=+a.pop(),k=a.join('|');datSo(k,(Q[k]||0)+d)},
  kieu:c=>{const k=c==='khong',dang=/untagged$/.test(trU);if(k&&dang)return;if(k!==dang){GIU=chup();return di(trU.replace(/(new|untagged)$/,k?'untagged':'new')+(c==='1'?'?kieu=chung':''))}sau.chung=!!c;THE=[];cu='';$$('.ro-chen',vung()).forEach(e=>e.remove());PL=PL.map(x=>({...x}));khungPL();sau(trU,null);veThe();kiemThe()},
@@ -691,6 +728,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&WEB&&coLe()&&$('#roC
 
 const st=document.createElement('style');st.textContent=`
 .rfc{--p:#f2c200;--ink:#15181b;--mu:#59616a;--li:#e1dfd9;--ne:#f5f4f0;font-family:Roboto,sans-serif;color:var(--ink);font-size:14px;line-height:1.45;letter-spacing:normal}
+.tq-hang{--p:#f2c200;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:18px;align-items:center;background:#fff;border-radius:18px;padding:14px 18px;color:#15181b;font-family:inherit;box-shadow:0 6px 20px rgba(30,28,22,.05)}
+.tq-hang button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:8px}.tq-hang small{color:#59616a;font-size:13px}
+.tq-tong{display:grid;gap:4px;padding:0}.tq-tong span{font-size:13px;color:#59616a}.tq-tong b{font-size:22px;line-height:1.25;font-weight:700;white-space:nowrap}
+.tq-thanh{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;margin-bottom:6px}.tq-hang i.r{background:#232325}.tq-hang i.c{background:#f2c200}.tq-hang i.k{background:#b9b3a6}
+.tq-kieu button{display:grid;grid-template-columns:10px minmax(0,1fr) auto 58px;gap:8px;align-items:center;width:100%;padding:4px 6px;margin:0;font-size:14px}.tq-kieu button:hover{background:#f5f4f0}.tq-kieu button i{width:10px;height:10px;border-radius:3px}.tq-kieu button b{font-weight:600;text-align:right;white-space:nowrap}
+@media(min-width:1024px){.tq-luoi{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))!important}}@media(min-width:640px) and (max-width:1023px){.tq-hang{grid-column:1/-1}}
+@media(max-width:639px){.tq-hang{grid-template-columns:minmax(0,1fr);gap:12px}.tq-kieu button{min-height:44px;padding:4px 0}}
 main>.rfc{display:grid;gap:16px}.rfc *{box-sizing:border-box}.rfc svg{display:block}
 .rfc h1,.rfc h2,.rfc p{margin:0}.rfc h1{font-size:18px;font-weight:600}.rfc h2{font-size:15px;font-weight:600}.rfc small{display:block;color:var(--mu);font-size:12px;font-weight:400}.rfc a{text-decoration:underline;cursor:pointer}
 .ro-tra1{display:grid;gap:8px;border:1px solid var(--bd,#e5e7ea);border-radius:10px;padding:10px 12px}.ro-tra1 small{display:block;color:var(--mu)}
