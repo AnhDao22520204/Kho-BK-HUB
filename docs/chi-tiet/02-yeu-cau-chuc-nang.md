@@ -492,6 +492,7 @@ Hàng brand gửi tới nhưng không có trong deal list.
 **Tiêu chí chấp nhận:**
 - Lọc theo kho (Quản kho, Super Admin).
 - Hiện: số món trong kho, ở studio, đang cho mượn; hàng cận date; hàng lưu quá hạn; khoản mượn quá hạn; yêu cầu chờ duyệt; shop chưa có PIC chính; sản phẩm thiếu thông tin; lần nhập file gần nhất.
+- Khối *Sản phẩm theo shop* chỉ liệt kê shop **đã có hàng nhập kho** (ít nhất một món đã gắn thẻ hoặc nhập không thẻ), không liệt kê shop mới chỉ có trong file import (chốt 29/12/2026).
 - Trang ADMIN có nút vào nhanh "Nhập file phiên live".
 - Có các tab theo dõi **Tồn kho**, **Vận chuyển**, **Đang ở Studio** (chốt ngày 04/12). Tab Tồn kho dẫn sang trang Tồn kho (FR-44).
 

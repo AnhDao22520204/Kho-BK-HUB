@@ -4,6 +4,12 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 29/12/2026: Tổng quan, Sản phẩm theo shop (việc 81)
+
+**Còn lỗi.** Khối này tính cả 15 shop trong file import và hiện 4 shop chưa có món nào trong kho.
+
+- **Đúng ra:** chỉ liệt kê shop đã có hàng nhập kho.
+
 ## 29/12/2026: ảnh đơn vị khác ảnh sản phẩm (việc 80)
 
 **Còn lỗi.** Gắn thẻ có kèm ảnh chụp thì web lấy ảnh chụp làm ảnh chính của đơn vị, ở cả danh sách Đơn vị và trang của đơn vị. Đã thấy ở 2 đơn vị; các đơn vị khác đều thuộc sản phẩm chưa có ảnh nên không so được.

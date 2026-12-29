@@ -34,6 +34,7 @@ Menu được xếp theo thứ tự công việc:
 - Bộ lọc kho (chọn nhóm theo tòa / tầng).
 - Thẻ số liệu: số shop, sản phẩm, món trong kho, ở studio, đang cho mượn.
 - Danh sách "Cần chú ý": hàng cận date, lưu kho quá hạn, khoản mượn quá hạn, yêu cầu chờ duyệt lâu, shop chưa có PIC chính, sản phẩm thiếu thông tin.
+- Sản phẩm theo shop: chỉ gồm shop đã có hàng nhập kho.
 - Lần nhập file gần nhất và kết quả.
 - Nút vào nhanh **Nhập file phiên live**.
 
