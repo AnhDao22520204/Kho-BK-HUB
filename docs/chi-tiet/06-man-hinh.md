@@ -32,7 +32,8 @@ Menu được xếp theo thứ tự công việc:
 **Yêu cầu:** FR-41
 
 - Bộ lọc kho (chọn nhóm theo tòa / tầng).
-- Thẻ số liệu: số shop, sản phẩm, món trong kho, ở studio, đang cho mượn.
+- Khung **Hàng đang quản lý**: tổng số món, chia thành Thẻ riêng, Thẻ chung (kèm số nhóm), Không thẻ; bấm dòng nào mở trang Đơn vị lọc theo dòng đó.
+- Thẻ số liệu: số shop, sản phẩm, món trong kho, ở studio, đang cho mượn. Đếm theo món, không đếm theo thẻ.
 - Danh sách "Cần chú ý": hàng cận date, lưu kho quá hạn, khoản mượn quá hạn, yêu cầu chờ duyệt lâu, shop chưa có PIC chính, sản phẩm thiếu thông tin.
 - Sản phẩm theo shop: chỉ gồm shop đã có hàng nhập kho.
 - Lần nhập file gần nhất và kết quả.

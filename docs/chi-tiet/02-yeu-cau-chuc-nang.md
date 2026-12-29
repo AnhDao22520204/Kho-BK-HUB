@@ -492,6 +492,8 @@ Hàng brand gửi tới nhưng không có trong deal list.
 
 **Tiêu chí chấp nhận:**
 - Lọc theo kho (Quản kho, Super Admin).
+- Khung đầu tiên là **Hàng đang quản lý**: tổng số **món** (không đếm theo thẻ), chia thành Thẻ riêng, Thẻ chung, Không thẻ. Ví dụ 80 món thẻ riêng + 40 món trong 4 nhóm + 8 món không thẻ = 128 món. Bấm một dòng thì mở trang Đơn vị đã lọc sẵn đúng kiểu đó (chốt 29/12/2026).
+- Mọi con số về hàng đều đếm theo món, kể cả món trong nhóm: Đang mượn, Tồn kho, Mục đích sử dụng, Hàng theo trạng thái (theo BR-33).
 - Hiện: số món trong kho, ở studio, đang cho mượn; hàng cận date; hàng lưu quá hạn; khoản mượn quá hạn; yêu cầu chờ duyệt; shop chưa có PIC chính; sản phẩm thiếu thông tin; lần nhập file gần nhất.
 - Khối *Sản phẩm theo shop* chỉ liệt kê shop **đã có hàng nhập kho** (ít nhất một món đã gắn thẻ hoặc nhập không thẻ), không liệt kê shop mới chỉ có trong file import (chốt 29/12/2026).
 - Trang ADMIN có nút vào nhanh "Nhập file phiên live".
