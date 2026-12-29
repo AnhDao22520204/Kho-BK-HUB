@@ -4,6 +4,14 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 29/12/2026: ảnh đơn vị khác ảnh sản phẩm (việc 79 và 80)
+
+**Còn lỗi.** Gắn thẻ có kèm ảnh chụp thì web lấy ảnh chụp làm ảnh chính của đơn vị, ở cả danh sách Đơn vị và trang của đơn vị. Đã thấy ở 2 đơn vị; các đơn vị khác đều thuộc sản phẩm chưa có ảnh nên không so được.
+
+- **Đúng ra:** ảnh chính của đơn vị giống ảnh sản phẩm.
+- **Đề xuất:** ảnh chụp lúc nhận hàng vẫn giữ, để ở mục riêng.
+- Việc 80 trùng với việc 79 có sẵn trên Hub.
+
 ## Ưu tiên sửa trước: quy trình nhập kho (28/12/2026)
 
 Đã ghi chú vào từng việc trên Hub, theo thứ tự:
