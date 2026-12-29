@@ -96,7 +96,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản PIC phụ A
 | ST-11 | Đạt | Nhật ký ra / vào kho ghi "Nhập lại kho · Stu 2 → Kho Lucky" |
 | ST-11b | Cần xem | Nhật ký ra / vào kho không có dòng nào cho các lần chuyển studio |
 | ST-12 | Đạt (chốt 15/12/2026: không cần nhắc) | Quét món đang ở Stu 3 vào phiếu Trả brand: thêm được. Riêng Lịch sử thẻ **không đạt** (ST-12d): tự ghi "Đã mang về từ studio → Kho Lucky" dù không ai mang về |
-| ST-13 | **Không đạt** | Huỷ phiếu (PX-0009, PX-0019): món ở studio bị đếm là trong kho. **Ví dụ:** trong kho 3 món, ở studio 1 món. Cho món ở studio vào phiếu rồi huỷ: đúng ra trong kho vẫn là 3, hệ thống lại đếm thành 4. (Món đang trong kho thì tạo phiếu rồi huỷ vẫn đúng: 4 → 4) (G12) |
+| ST-13 | **Đạt** (29/12/2026) | Huỷ phiếu PX-0081: món vẫn ở Stu 3, trong kho 19 → 19. Trước đó không đạt: Huỷ phiếu (PX-0009, PX-0019): món ở studio bị đếm là trong kho. **Ví dụ:** trong kho 3 món, ở studio 1 món. Cho món ở studio vào phiếu rồi huỷ: đúng ra trong kho vẫn là 3, hệ thống lại đếm thành 4. (Món đang trong kho thì tạo phiếu rồi huỷ vẫn đúng: 4 → 4) (G12) |
 
 ## 4. Cho mượn
 

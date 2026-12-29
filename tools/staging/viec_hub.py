@@ -14,6 +14,14 @@ PHAN = ('Vấn đề', 'Ví dụ', 'Vì sao cần sửa', 'Nên sửa thế nào
 
 # mã test: (tiêu đề, Vấn đề, Ví dụ, Vì sao cần sửa, Nên sửa thế nào, Cách thử lại). Danh sách = các bước đánh số.
 VIEC = {
+    'APP-35': ('App điện thoại: tiêu hủy vẫn bắt nhập ghi chú, trong khi trên web thì không',
+        'Trên app, form Tiêu hủy có ô "Ghi chú (bắt buộc)". Để trống rồi bấm Tiêu hủy thì app báo "Hãy nhập ghi chú trước." và không làm gì. Món thẻ riêng và món của nhóm đều có ô bắt buộc này. Trên web để trống vẫn tiêu hủy được. Đã chốt là tiêu hủy không cần lý do.',
+        'Nhóm son có 1 cây đỏ hết hạn. Trên web: chọn Tiêu hủy, nhập 1, bấm xác nhận là xong. Trên app: cũng nhập 1 nhưng bị chặn, phải gõ thêm ghi chú.',
+        'Cùng một việc mà app và web làm khác nhau. Nhân viên đứng ở kho, gõ chữ trên máy quét rất chậm.',
+        ['Ô Ghi chú khi tiêu hủy trên app là không bắt buộc, để trống vẫn bấm Tiêu hủy được.',
+         'Sửa cho cả món thẻ riêng và món của nhóm.', 'Ai muốn ghi thì vẫn ghi được.'],
+        ['Mở app, vào Tra thẻ, gõ mã một nhóm thử, bấm vào nhóm, chọn Thao tác món trong nhóm, Tiêu hủy.',
+         'Nhập số lượng 1, để trống Ghi chú, bấm Tiêu hủy: phải xong ngay, nhóm giảm 1 món.', 'Làm lại với một món thẻ riêng.']),
     'PP-10b': ('Hàng không thẻ bị đếm nhầm vào ô Thẻ riêng',
         'Ở trang Đơn vị, hàng nhập theo cách Không thẻ lại nằm trong ô Thẻ riêng. Ô Không thẻ luôn là 0. Trước khi có flow gắn thẻ theo nhóm, chỗ này đếm đúng.',
         'Nhập 2 chai không dán thẻ. Hai chai có nhãn MÃ TẠO, tồn kho tăng đúng 2. Nhưng ô Thẻ riêng tăng từ 4 lên 6, ô Không thẻ vẫn là 0, bấm vào thì trống.',

@@ -2,14 +2,14 @@
 
 [← Về bộ kịch bản kiểm thử](../README.md)
 
-**Trạng thái:** ngày 29/12/2026 đã chạy 24 bước máy ảo trên bản 0.0.10: 22 đạt, 1 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
+**Trạng thái:** ngày 29/12/2026 đã chạy 29 bước máy ảo trên bản 0.0.10: 26 đạt, 2 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
 
 **App thử:** bản 0.0.10-dev, nối vào web thử nghiệm (staging).
 **Người dùng:** PIC phụ A, PIC phụ Kho Lucky.
 
 ## Vì sao không dùng luôn UAT của web
 
-Kết quả mong đợi thì giống, nên phần nghiệp vụ lấy lại từ web. Nhưng app có những chuyện mà web không có: quét nhiều thẻ một lúc, kho yếu sóng, tắt app giữa chừng. Vì vậy app có bộ riêng, ngắn hơn: 34 bước thay vì 133.
+Kết quả mong đợi thì giống, nên phần nghiệp vụ lấy lại từ web. Nhưng app có những chuyện mà web không có: quét nhiều thẻ một lúc, kho yếu sóng, tắt app giữa chừng. Vì vậy app có bộ riêng, ngắn hơn: 39 bước thay vì 133.
 
 ## Ai test bước nào
 
@@ -161,6 +161,21 @@ Phải thấy: app cho chọn số món theo từng loại. Nhóm giảm 2 rồi
 **APP-34 [Máy ảo]** Báo thất lạc 1 món của nhóm, rồi báo đã tìm thấy. Thử nhập quá số đang có.
 Phải thấy: số món giảm 1 rồi tăng lại 1. Nhập quá số thì app chặn và nói tối đa bao nhiêu.
 
+**APP-35 [Máy ảo]** Tiêu hủy 1 món của nhóm, để trống ghi chú. Làm lại với một món thẻ riêng.
+Phải thấy: tiêu hủy được ngay, tồn kho giảm 1. Không bắt ghi chú, giống trên web.
+
+**APP-36 [Máy ảo]** Hoàn về kho món của nhóm vừa tiêu hủy hoặc vừa trả brand.
+Phải thấy: app liệt kê đúng các món đã rời kho. Hoàn xong nhóm đủ số như cũ.
+
+**APP-37 [Máy ảo]** Cho mượn 2 món của nhóm, duyệt, bàn giao, rồi nhận trả.
+Phải thấy: tạo 2 lượt mượn, mỗi lượt giữ đúng 1 món. Nhóm giảm 2, trả xong tăng lại 2.
+
+**APP-38 [Máy ảo]** Tạo phiếu Trả brand với 2 món của nhóm. Bấm giao khi chưa có ảnh, rồi khi chưa có mã vận đơn. Bổ sung đủ rồi đi tới Đã giao.
+Phải thấy: thiếu ảnh hoặc mã vận đơn thì app chặn và nói rõ thiếu gì. Giao xong nhóm giảm đúng 2.
+
+**APP-39 [Máy ảo]** Xuất kho một món thẻ riêng với lý do Tặng / tiêu hao, rồi Hoàn về kho.
+Phải thấy: tồn kho giảm 1 rồi tăng lại 1, lịch sử ghi đủ hai bước.
+
 ---
 
 ## Chỗ cần bạn cho ý kiến
@@ -174,5 +189,6 @@ Phải thấy: số món giảm 1 rồi tăng lại 1. Nhập quá số thì app
 - Chỉ dùng hàng và người mượn có tên bắt đầu bằng `TEST-AUTO`.
 - APP-01, APP-21 và APP-31 tạo thêm vài món thử, sẽ còn lại trên web.
 - Món mang ra studio hoặc cho mượn đều được mang về, trả lại.
-- Không gửi link cho người mượn, không tạo phiếu quá hạn, không tiêu hủy, không xuất kho.
+- Không gửi link cho người mượn, không tạo phiếu quá hạn.
+- APP-35 đến APP-39 có tiêu hủy, trả brand, xuất kho. Làm xong thì hoàn về kho.
 - Chạy xong có danh sách mọi thứ đã ghi để bạn xem lại.

@@ -201,19 +201,19 @@
    "luc": "15/12 16:07"
   },
   "PC-03.12": {
-   "ok": false,
-   "note": "Món sang Chờ xuất kho, nhưng trong kho 7 → 8: hệ thống tự ghi \"Đã mang về từ studio → Kho Lucky\" dù món chưa về kho",
-   "luc": "15/12 16:07"
+   "ok": true,
+   "note": "Tạo phiếu xong món vẫn ghi đang ở Stu 3, được giữ cho phiếu; tồn kho không tăng khống, lịch sử không có dòng mang về khống",
+   "luc": "29/12 16:54"
   },
   "PC-03.13": {
-   "ok": false,
-   "note": "Giao xong món Đã rời kho, có dòng \"Đã trả về thương hiệu\". Nhưng lịch sử không cho thấy món đi thẳng từ Stu 3: có dòng mang về kho khống",
-   "luc": "15/12 16:07"
+   "ok": true,
+   "note": "Giao xong món Đã rời kho (Trả brand); lịch sử đi thẳng từ Stu 3 sang phiếu, không có dòng mang về kho khống",
+   "luc": "29/12 16:55"
   },
   "PP-03.6": {
-   "ok": false,
-   "note": "Không nhắc là đúng (chốt 15/12/2026); nhưng lịch sử ghi khống \"Đã mang về từ studio → Kho Lucky\" dù món chưa về kho",
-   "luc": "15/12 16:07"
+   "ok": true,
+   "note": "Không nhắc là đúng (chốt 15/12/2026); lịch sử không còn dòng mang về kho khống",
+   "luc": "29/12 16:55"
   },
   "AD-04.3": {
    "ok": true,

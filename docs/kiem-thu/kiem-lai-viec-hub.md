@@ -4,6 +4,12 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 29/12/2026: chạy lại xuất, hoàn, trả brand trên web mới
+
+- **Đạt cả 7:** xuất kho (tặng), hoàn về kho, thanh lý, tiêu hủy, trả brand từ kho, trả brand thẳng từ studio, huỷ phiếu của món đang ở studio.
+- **Lỗi cũ G12 đã hết.** Món ở Stu 3 cho vào phiếu thì vẫn là đang ở studio, tồn kho không tăng khống. Huỷ phiếu thì món vẫn ở Stu 3.
+- **App, thẻ chung của nhóm:** cho mượn, trả, vận chuyển, hoàn về kho đều đạt. Tiêu hủy còn bắt ghi chú (**việc 84**, mới).
+
 ## 29/12/2026: app bản 0.0.10 (việc 51)
 
 - **Việc 51, đạt trên app, đã chuyển Done.** Món đang giữ cho phiếu mượn không còn mang ra studio được.
