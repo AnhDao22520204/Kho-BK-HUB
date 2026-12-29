@@ -14,6 +14,16 @@ PHAN = ('Vấn đề', 'Ví dụ', 'Vì sao cần sửa', 'Nên sửa thế nào
 
 # mã test: (tiêu đề, Vấn đề, Ví dụ, Vì sao cần sửa, Nên sửa thế nào, Cách thử lại). Danh sách = các bước đánh số.
 VIEC = {
+    'APP-40': ('App điện thoại: chưa Xuất kho được món của nhóm, trên web thì được',
+        'Trên app, chọn một nhóm (thẻ chung) rồi mở menu thì mục Xuất kho ghi (0) và không dùng được, dù nhóm còn hàng trong kho. Ba cách xuất còn lại (Phiếu vận chuyển, Mang ra studio, Cho mượn) đều dùng được với nhóm. Trên web, trang nhóm có Xuất kho.',
+        'Nhóm có 13 món trong kho. Menu trên app ghi Phiếu vận chuyển (13), Mang ra studio (13), Cho mượn (13), nhưng Xuất kho (0). Muốn tặng 1 cây son trong nhóm thì phải mở máy tính làm trên web.',
+        'Nhân viên cầm máy quét đứng ở kho không ghi được món tặng hay thanh lý ngay, dễ quên và lệch tồn kho.',
+        ['Cho Xuất kho món của nhóm trên app, chọn số lượng theo từng loại như form Cho mượn.',
+         'Chọn lý do như khi xuất món thẻ riêng: Trả brand, Tặng / tiêu hao, Thanh lý, Từ thiện.',
+         'Số trong ngoặc ở menu là số món của nhóm đang trong kho.'],
+        ['Mở app, vào Tra thẻ, gõ mã một nhóm thử, chọn nhóm rồi mở menu ba chấm: Xuất kho phải ghi đúng số món trong kho.',
+         'Bấm Xuất kho, chọn 1 món, lý do Tặng / tiêu hao, xác nhận: nhóm giảm 1 món, web khớp.',
+         'Bấm vào nhóm, chọn Thao tác món trong nhóm, Hoàn về kho: nhóm đủ lại như cũ.']),
     'APP-35': ('App điện thoại: tiêu hủy vẫn bắt nhập ghi chú, trong khi trên web thì không',
         'Trên app, form Tiêu hủy có ô "Ghi chú (bắt buộc)". Để trống rồi bấm Tiêu hủy thì app báo "Hãy nhập ghi chú trước." và không làm gì. Món thẻ riêng và món của nhóm đều có ô bắt buộc này. Trên web để trống vẫn tiêu hủy được. Đã chốt là tiêu hủy không cần lý do.',
         'Nhóm son có 1 cây đỏ hết hạn. Trên web: chọn Tiêu hủy, nhập 1, bấm xác nhận là xong. Trên app: cũng nhập 1 nhưng bị chặn, phải gõ thêm ghi chú.',

@@ -2,14 +2,14 @@
 
 [← Về bộ kịch bản kiểm thử](../README.md)
 
-**Trạng thái:** ngày 29/12/2026 đã chạy 29 bước máy ảo trên bản 0.0.10: 26 đạt, 2 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
+**Trạng thái:** ngày 29/12/2026 đã chạy 30 bước máy ảo trên bản 0.0.10: 26 đạt, 3 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
 
 **App thử:** bản 0.0.10-dev, nối vào web thử nghiệm (staging).
 **Người dùng:** PIC phụ A, PIC phụ Kho Lucky.
 
 ## Vì sao không dùng luôn UAT của web
 
-Kết quả mong đợi thì giống, nên phần nghiệp vụ lấy lại từ web. Nhưng app có những chuyện mà web không có: quét nhiều thẻ một lúc, kho yếu sóng, tắt app giữa chừng. Vì vậy app có bộ riêng, ngắn hơn: 39 bước thay vì 133.
+Kết quả mong đợi thì giống, nên phần nghiệp vụ lấy lại từ web. Nhưng app có những chuyện mà web không có: quét nhiều thẻ một lúc, kho yếu sóng, tắt app giữa chừng. Vì vậy app có bộ riêng, ngắn hơn: 40 bước thay vì 133.
 
 ## Ai test bước nào
 
@@ -176,6 +176,9 @@ Phải thấy: thiếu ảnh hoặc mã vận đơn thì app chặn và nói rõ
 **APP-39 [Máy ảo]** Xuất kho một món thẻ riêng với lý do Tặng / tiêu hao, rồi Hoàn về kho.
 Phải thấy: tồn kho giảm 1 rồi tăng lại 1, lịch sử ghi đủ hai bước.
 
+**APP-40 [Máy ảo]** Chọn một nhóm, mở menu, Xuất kho 1 món với lý do Tặng / tiêu hao, rồi Hoàn về kho.
+Phải thấy: menu ghi đúng số món đang trong kho. Xuất xong nhóm giảm 1, hoàn về thì đủ như cũ (chốt 29/12/2026: app cần làm được như web).
+
 ---
 
 ## Chỗ cần bạn cho ý kiến
@@ -190,5 +193,5 @@ Phải thấy: tồn kho giảm 1 rồi tăng lại 1, lịch sử ghi đủ hai
 - APP-01, APP-21 và APP-31 tạo thêm vài món thử, sẽ còn lại trên web.
 - Món mang ra studio hoặc cho mượn đều được mang về, trả lại.
 - Không gửi link cho người mượn, không tạo phiếu quá hạn.
-- APP-35 đến APP-39 có tiêu hủy, trả brand, xuất kho. Làm xong thì hoàn về kho.
+- APP-35 đến APP-40 có tiêu hủy, trả brand, xuất kho. Làm xong thì hoàn về kho.
 - Chạy xong có danh sách mọi thứ đã ghi để bạn xem lại.
