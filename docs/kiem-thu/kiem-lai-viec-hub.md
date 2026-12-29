@@ -10,6 +10,13 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 - **Việc 83, lỗi mới.** Ảnh trong bản nháp hiện trên app nhưng không lưu vào món. Thử lại bằng APP-31.
 - Đủ các bước: [kết quả test app 29/12](app/ket-qua-2026-12-29.md).
 
+## 29/12/2026: web bản mới, thử lại các việc đang mở
+
+- **Việc 78, đạt.** Tra cứu mã thẻ chung thì hiện nhóm, "Còn 13 món trong kho" và link Xem nhóm.
+- **Việc 81, đạt.** Khối này đổi tên thành "Đơn vị theo shop", chỉ còn 3 shop có hàng nhập kho và đếm theo món.
+- **Vẫn còn:** việc 60 (Lý do chưa có Khác), 61 (Mục đích sử dụng chưa có Khác), 65 (chưa có Studio 5), 69 (đổi sang Không thẻ rồi quay lại vẫn mất món đã nhập), 71 (nhập bổ sung vẫn bắt chọn khu vực), 80 (đơn vị cũ vẫn hiện ảnh chụp), 82 (chưa chia 3 kiểu gắn thẻ).
+- **Chưa thử lại lần này:** việc 31, 63, 64, 77.
+
 ## 29/12/2026: Tổng quan, đếm theo món và chia 3 kiểu gắn thẻ (việc 82)
 
 **Chưa làm.** Web vẫn có một ô "Thẻ RFID đã gán" ghi 21. Số này thật ra là số món: riêng Kho Lucky có 13 món nằm chung một nhóm, chỉ dán 1 thẻ.
@@ -20,7 +27,7 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 
 ## 29/12/2026: Tổng quan, Sản phẩm theo shop (việc 81)
 
-**Còn lỗi.** Khối này tính cả 15 shop trong file import và hiện 4 shop chưa có món nào trong kho.
+**Đã sửa, thử lại đạt trên bản web mới cùng ngày.** Trước đó: Khối này tính cả 15 shop trong file import và hiện 4 shop chưa có món nào trong kho.
 
 - **Đúng ra:** chỉ liệt kê shop đã có hàng nhập kho.
 
