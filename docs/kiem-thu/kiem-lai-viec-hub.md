@@ -4,6 +4,14 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 29/12/2026: Tổng quan, đếm theo món và chia 3 kiểu gắn thẻ (việc 82)
+
+**Chưa làm.** Web vẫn có một ô "Thẻ RFID đã gán" ghi 21. Số này thật ra là số món: riêng Kho Lucky có 13 món nằm chung một nhóm, chỉ dán 1 thẻ.
+
+- **Đúng ra:** ô "Hàng đang quản lý" ghi tổng số món, chia Thẻ riêng, Thẻ chung, Không thẻ; bấm dòng nào thì mở trang Đơn vị lọc theo dòng đó.
+- **Thiết kế:** [Quản kho](https://claude.ai/artifact/CYww8QimdoLhdzDwQvEkiC#qtq), [điện thoại](https://claude.ai/artifact/CYww8QimdoLhdzDwQvEkiC#qtq-1).
+- **Thử lại bằng:** QK-07, QK-50 đến QK-54, AD-85, PP-27.
+
 ## 29/12/2026: Tổng quan, Sản phẩm theo shop (việc 81)
 
 **Còn lỗi.** Khối này tính cả 15 shop trong file import và hiện 4 shop chưa có món nào trong kho.

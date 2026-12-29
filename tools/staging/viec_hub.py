@@ -23,6 +23,16 @@ VIEC = {
          'Sửa cả những món không thẻ đã nhập trước đó.'],
         ['Trang Đơn vị, nhớ số ở ô Thẻ riêng và Không thẻ.', 'Bấm Gắn thẻ, chọn Không thẻ, nhập 1 món rồi lưu.',
          'Quay lại trang Đơn vị: ô Không thẻ phải tăng 1, ô Thẻ riêng giữ nguyên.', 'Bấm ô Không thẻ: phải thấy món vừa nhập.']),
+    'TC-10': ('Tổng quan: đếm theo món và chia 3 kiểu gắn thẻ',
+        'Hệ thống có 3 cách gắn thẻ: Thẻ riêng, Thẻ chung, Không thẻ. Trang Tổng quan vẫn chỉ có một ô "Thẻ RFID đã gán" và gọi mọi món là "thẻ", nên không biết có bao nhiêu món thuộc mỗi kiểu.',
+        'Ngày 29/12 ô này ghi 21 thẻ, trong đó Kho Lucky 16. Nhưng 13 trong 16 món đó nằm chung một nhóm, cả nhóm chỉ dán 1 thẻ. Số 21 là số món, không phải số thẻ.',
+        'Người xem tưởng kho đã dán 21 thẻ. Kiểm kê bằng máy quét sẽ thấy ít thẻ hơn và tưởng mất hàng.',
+        ['Đổi ô "Thẻ RFID đã gán" thành "Hàng đang quản lý", ghi tổng số món.',
+         'Trong ô đó chia 3 dòng: Thẻ riêng, Thẻ chung (kèm số nhóm), Không thẻ. Cộng 3 dòng phải bằng tổng.',
+         'Bấm một dòng thì mở trang Đơn vị đã lọc sẵn đúng kiểu gắn thẻ đó.',
+         'Đổi chữ "thẻ" thành "món" ở các ô: Đang mượn, Tồn kho, Mục đích sử dụng, Hàng theo trạng thái, khung từng kho.',
+         'Đổi bộ lọc kho thì cả 3 dòng đổi theo. Làm cho cả 4 vai, trên máy tính và điện thoại.'],
+        ['Mở Tổng quan: thấy ô Hàng đang quản lý, cộng 3 dòng bằng tổng số món.', 'Nhập một nhóm Thẻ chung 10 món: dòng Thẻ chung tăng 10 món và 1 nhóm, tổng tăng 10.', 'Nhập 2 món Không thẻ: dòng Không thẻ tăng 2.', 'Bấm từng dòng: trang Đơn vị mở ra, lọc đúng kiểu đó.', 'Mở bằng điện thoại: chữ không đè nhau, không phải kéo ngang.']),
     'TC-09': ('Tổng quan: Sản phẩm theo shop liệt kê cả shop chưa có hàng nhập kho',
         'Ở trang Tổng quan, khối Sản phẩm theo shop đang tính tất cả shop có trong file import. Khối này chỉ nên liệt kê shop đã có hàng nhập kho, tức là có ít nhất một món đã gắn thẻ hoặc nhập không thẻ.',
         'File import có 15 shop, nhưng chỉ vài shop đã nhập hàng, như dove_store, vanish_official, Chando Himalaya. Khối này lại hiện Clio 4, Rohto 4, Skechers 3, Sunplay 2 và ghi "Xem tất cả 15 shop". Bốn shop đó chưa có món nào trong kho.',
@@ -166,6 +176,9 @@ VIEC = {
 }
 TAI_KHOAN = {'ST-13': 'pic_phu', 'ST-06': 'pic_phu', 'UAT-AD-01.3': 'admin'}
 
+MAU = 'https://claude.ai/artifact/CYww8QimdoLhdzDwQvEkiC'       # bản thiết kế công khai; #mã-màn mở thẳng đúng trang
+THIET_KE = {'TC-10': [('Quản kho, máy tính', '#qtq'), ('Quản kho, điện thoại', '#qtq-1'), ('Admin', '#atq'), ('PIC chính', '#ctq'), ('PIC phụ', '#ptq')]}
+
 
 def _p(v):
     if isinstance(v, str):
@@ -178,6 +191,9 @@ def than(tc, tai_khoan='', anh=''):
     out = ''
     for ten, v in zip(PHAN, VIEC[tc][1:]):
         out += f'<p><strong>{ten}</strong></p>' + _p(v) + (anh if ten == 'Ví dụ' else '')
+        if ten == 'Nên sửa thế nào' and tc in THIET_KE:
+            out += '<p><strong>Link thiết kế</strong></p><ul>' + ''.join(
+                f'<li><p><a target="_blank" rel="noopener noreferrer nofollow" href="{MAU}{h}">{t}</a></p></li>' for t, h in THIET_KE[tc]) + '</ul>'
     return out + (f'<p>Thử bằng tài khoản: {html.escape(tai_khoan)} · Mã bước test: {tc}</p>' if tai_khoan else '')
 
 

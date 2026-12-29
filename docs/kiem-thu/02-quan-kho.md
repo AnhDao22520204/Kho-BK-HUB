@@ -34,8 +34,13 @@
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
-| QK-07 | Số liệu | So thẻ **Thẻ RFID đã gán** với trang Đơn vị → Có thẻ | Bằng nhau (ngày 14/12/2026: 8 và 8) | |
-| QK-08 | Số liệu | So số món đang trong kho ở 3 chỗ: (1) **Tổng quan › ô Tồn kho** ("… thẻ đang có trong kho"); (2) **Tổng quan › khung Thẻ theo trạng thái › Trong kho** (cột phải, dưới "Sản phẩm theo shop"); (3) **trang Tồn kho › ô Đang trong kho** | Ba số bằng nhau | 14/12 trước 17:15: **Không đạt** ((1) = 7, (2) = 8, (3) = 7). 17:37 sau bản mới: **Đạt** (8 = 8 = 8) |
+| QK-07 | Số liệu | Tổng quan, xem ô đầu tiên **Hàng đang quản lý** (tên cũ: Thẻ RFID đã gán) | Đếm theo món. Có 3 dòng Thẻ riêng, Thẻ chung (kèm số nhóm), Không thẻ; cộng 3 dòng bằng tổng. Ví dụ 6 + 15 + 9 = 30 món | 29/12: **Không đạt**, web chưa làm (việc 82) |
+| QK-50 | Đúng | Bấm lần lượt dòng Thẻ riêng, Thẻ chung, Không thẻ ở ô Hàng đang quản lý | Mở trang Đơn vị, đã lọc sẵn đúng kiểu gắn thẻ đó | Chờ việc 82 |
+| QK-51 | Số liệu | Nhập một nhóm Thẻ chung 10 món, xem lại Tổng quan | Thẻ chung tăng 10 món và 1 nhóm; tổng tăng 10, không phải tăng 1 | Chờ việc 82 |
+| QK-52 | Số liệu | Nhập 2 món Không thẻ, xem lại Tổng quan | Không thẻ tăng 2 món; Thẻ riêng không đổi | Chờ việc 82 |
+| QK-53 | Số liệu | Lấy 3 món từ nhóm cho mượn, xem lại Tổng quan | Đang mượn tăng 3 món; Tồn kho giảm 3; tổng Hàng đang quản lý không đổi | Chờ việc 82 |
+| QK-54 | Đúng | Mở Tổng quan trên điện thoại | Ô Hàng đang quản lý chiếm cả hàng, chữ không đè nhau, không phải kéo ngang | Chờ việc 82 |
+| QK-08 | Số liệu | So số món đang trong kho ở 3 chỗ: (1) **Tổng quan › ô Tồn kho** ("… thẻ đang có trong kho"); (2) **Tổng quan › khung Thẻ theo trạng thái › Trong kho** (cột phải, dưới "Sản phẩm theo shop"); (3) **trang Tồn kho › ô Đang trong kho** | Ba số bằng nhau. Tên ô sẽ đổi theo [việc 82](kiem-lai-viec-hub.md): "món đang có trong kho" và "Hàng theo trạng thái" | 14/12 trước 17:15: **Không đạt** ((1) = 7, (2) = 8, (3) = 7). 17:37 sau bản mới: **Đạt** (8 = 8 = 8) |
 | QK-09 | Số liệu | So **Đang ở studio 2** (Tổng quan) với trang Xuất studio | Phải bằng nhau. Ngày 14/12/2026 trang Xuất studio trống: ghi lại | |
 | QK-10 | Số liệu | Bấm lần lượt Toàn kho / LUCKY / MIN / MIT | Mọi thẻ số liệu, biểu đồ, danh sách Cần chú ý đổi theo kho; cộng 3 kho = Toàn kho | |
 | QK-11 | Số liệu | Thẻ từng kho (Kho Lucky, Min, Mit): % trong kho, sản phẩm, thẻ, đang mượn, sắp hết hạn, PIC chính, PIC phụ | Đúng với dữ liệu thật; PIC đúng người (Lucky: LUCKY / PIC phụ A; Min: MIN; Mit: MIT) | |

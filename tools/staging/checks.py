@@ -4,7 +4,7 @@ Các tool kiểm tra CHỈ XEM (không ghi dữ liệu) trên staging.
 Mỗi tool nhận (page) đã đăng nhập đúng tài khoản và trả về danh sách Result.
 """
 import re
-from common import goto, main_text, num_after, Result
+from common import goto, main_text, num_after, tong_mon, Result
 
 # ------------------------------------------------------------------ 1. quyền vào trang
 # (mã TC, tài khoản, đường dẫn, mong đợi, nội dung). mong đợi: 'chan' = phải bị chuyển đi nơi khác
@@ -113,8 +113,8 @@ def numbers(page, account):
         goto(page, home + '/stock', wait=2500)
         s = main_text(page)
         studio_stock = (lambda m: int(m.group(1)) if m else None)(re.search(r'(\d+) ở studio', s))
-        chart = (lambda m: int(m.group(1)) if m else None)(re.search(r'(\d+)\s*\n?\s*thẻ\s*\n?\s*đang có trong kho', d))
-        by_state = d[d.find('Thẻ theo trạng thái'):]
+        chart = (lambda m: int(m.group(1)) if m else None)(re.search(r'(\d+)\s*\n?\s*(?:thẻ|món)\s*\n?\s*đang có trong kho', d))
+        by_state = d[max(d.find('Thẻ theo trạng thái'), d.find('Hàng theo trạng thái')):]
         out.append(_cmp(f'{pre}-08' if pre == 'QK' else 'AD-80', account,
                         'Số món đang trong kho khớp nhau ở 3 chỗ: Tổng quan (ô Tồn kho và khung Thẻ theo trạng thái) và trang Tồn kho',
                         'Tổng quan › ô Tồn kho "… thẻ đang có trong kho"', chart,
@@ -141,7 +141,7 @@ def numbers(page, account):
         one_page = 'Trang 1/1' in u
         r = _cmp('PC-56' if account == 'lucky' else 'PP-24a', account,
                  'Tổng quan "Thẻ RFID đã gán" bằng số món chưa rời kho ở trang Đơn vị',
-                 'Tổng quan › ô Thẻ RFID đã gán', num_after(d, 'Thẻ RFID đã gán'),
+                 'Tổng quan › ô Thẻ RFID đã gán', tong_mon(d),
                  'Đơn vị của tôi › số món chưa rời kho / tiêu hủy', len(live) + in_group if one_page else None)
         r.note += f' (trong đó {in_group} món trong thẻ chung, {tagless} món không có thẻ RFID)'
         out.append(r)

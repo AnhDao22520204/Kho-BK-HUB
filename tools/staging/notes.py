@@ -58,6 +58,8 @@ NOTES = {
     'ST-06b': ('Chuyển món qua Stu 3 → Stu 1 → Stu 2, mở món đó, xem Lịch sử thẻ.', 'Lịch sử thẻ có đủ Stu 3, Stu 1, Stu 2 và lần mang về kho.'),
     'ST-09': ('Sửa dòng xuất studio, đặt hạn mang về là hôm qua, xem tab Quá hạn.',
               'Món hiện ở tab Quá hạn, hoặc form báo không nhận ngày đã qua. Cần thử tay để biết là trường hợp nào.'),
+    'TC-10': ('Mở Tổng quan, xem ô đầu tiên.',
+              'Ô tên Hàng đang quản lý, đếm theo món, chia Thẻ riêng, Thẻ chung, Không thẻ; cộng 3 dòng bằng tổng (chốt 29/12, việc 82).'),
     'PC-57': ('Mở trang Tồn kho, xem dải "Trong 30 ngày qua".',
               'Không còn dòng "Trong các lượt xuất: … đã về · … chưa về · … thất lạc" (chốt bỏ 15/12). "Chưa về" ở đó tính cả món đã xuất hẳn nên lệch với ô "Đã xuất, chưa về" (G23).'),
     'MF-12d': ('(1) Khoản mượn → tạo yêu cầu, quét một thẻ, Gửi yêu cầu. (2) Duyệt. (3) Bàn giao, mở ô "Chọn đơn vị…".',

@@ -64,6 +64,7 @@ Các nghiệp vụ nhập / xuất giống PIC chính đã viết chi tiết ở
 |---|---|---|---|---|
 | PP-23 | Đúng | Thông báo (10 mới) | Chỉ có thông báo liên quan hàng PIC phụ A phụ trách | |
 | PP-24 | Số liệu | Dashboard PIC phụ A so với dashboard Lucky | Giống nhau nếu PIC phụ A phụ trách toàn bộ shop của Lucky; khác nhau thì giải thích được | |
+| PP-27 | Số liệu | Tổng quan, ô **Hàng đang quản lý** | Chỉ đếm món của shop mình phụ trách, chia Thẻ riêng, Thẻ chung, Không thẻ; giống số của Lucky | Chờ [việc 82](kiem-lai-viec-hub.md) |
 | PP-25 | Đúng | **Tra cứu**: dán nhiều EPC (mỗi dòng một mã) | Hiện đúng từng đơn vị; mã không tồn tại báo "không xác định" | |
 | PP-26 | Số liệu | Sau mỗi thao tác ở phần 2, 3 | Nhật ký ra / vào kho ghi đúng tên PIC phụ A; Lucky và Quản kho A thấy cùng số | |
 

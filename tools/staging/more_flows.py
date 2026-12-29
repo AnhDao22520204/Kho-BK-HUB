@@ -148,8 +148,8 @@ def lost_found(pic_phu, quan_kho, log, code):
       f'Trạng thái {st}; trong kho {c0["trong_kho"]} → {c1["trong_kho"]}; Thất lạc {lost0} → {lost1}; lịch sử: ' + ' | '.join(ev[:2]))
     goto(quan_kho, '/head', wait=2500)
     t = main_text(quan_kho)
-    R('MF-08', 'quan_kho', 'Đúng', 'Quản kho thấy món thất lạc ở Tổng quan / Cần chú ý', int((re.search(r'(\d+) thẻ thất lạc', t) or [0, 0])[1]) > 0,
-      'Tổng quan: ' + ((re.search(r'\d+ thẻ thất lạc', t) or ['không thấy'])[0]))
+    R('MF-08', 'quan_kho', 'Đúng', 'Quản kho thấy món thất lạc ở Tổng quan / Cần chú ý', int((re.search(r'(\d+) (?:thẻ|món) thất lạc', t) or [0, 0])[1]) > 0,
+      'Tổng quan: ' + ((re.search(r'\d+ (?:thẻ|món) thất lạc', t) or ['không thấy'])[0]))
     # báo đã tìm thấy: chọn dòng ở Đơn vị của tôi rồi bấm nút trên thanh thao tác
     goto(pic_phu, '/staff/mine/units', wait=2500)
     pick = pic_phu.get_by_role('checkbox', name=f'Chọn {code}')

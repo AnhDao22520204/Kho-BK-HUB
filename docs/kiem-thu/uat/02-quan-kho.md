@@ -19,7 +19,7 @@
 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
-| 1 | Tổng quan: ghi Trong kho, Đang ở studio, Đang mượn, Đang vận chuyển, Sắp hết hạn, Lưu kho lâu | — |
+| 1 | Tổng quan: ghi Hàng đang quản lý (Thẻ riêng, Thẻ chung, Không thẻ), Trong kho, Đang ở studio, Đang mượn, Đang vận chuyển, Sắp hết hạn, Lưu kho lâu | — |
 | 2 | So từng số với trang Tồn kho, Xuất studio, Khoản mượn, Vận chuyển | Bằng nhau |
 | 3 | Lọc theo từng kho (Lucky, Min, Mit) | Tổng 3 kho bằng số "tất cả" |
 | 4 | Đối soát tồn | Tồn đầu + Nhập − Xuất = Tồn cuối |

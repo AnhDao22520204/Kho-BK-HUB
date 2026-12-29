@@ -163,7 +163,7 @@ Harness (`warnings_flow.py`) dùng Admin sửa ngày trên một món TEST-AUTO 
 
 | Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
 |---|---|---|---|---|
-| PC-56 | Số liệu | So **Tổng quan › ô Thẻ RFID đã gán** với số dòng chưa rời kho / chưa tiêu hủy ở **Đơn vị của tôi** | Bằng nhau. Không so với dòng "… thẻ đã gán" dưới tiêu đề: dòng đó chỉ đếm món có thẻ thật và tính cả món đã rời kho | 15/12: **Đạt** (5 = 5). Góp ý G22: 4 trong 5 món không có thẻ RFID, tên ô dễ hiểu nhầm |
+| PC-56 | Số liệu | So **Tổng quan › ô Hàng đang quản lý** (tên cũ: Thẻ RFID đã gán) với số dòng chưa rời kho / chưa tiêu hủy ở **Đơn vị của tôi** | Bằng nhau. Không so với dòng "… thẻ đã gán" dưới tiêu đề: dòng đó chỉ đếm món có thẻ thật và tính cả món đã rời kho | 15/12: **Đạt** (5 = 5). Góp ý G22: 4 trong 5 món không có thẻ RFID, tên ô dễ hiểu nhầm |
 | PC-57 | Đúng | Mở trang Tồn kho, xem dải "Trong 30 ngày qua" | **Không còn** dòng "Trong các lượt xuất: … đã về · … chưa về · … thất lạc" (chốt bỏ 15/12/2026, vì "chưa về" ở đó tính cả món đã xuất hẳn, dễ hiểu nhầm) | |
 | PC-58 | Số liệu | Đối soát tồn: Tồn đầu + Nhập mới + Nhập lại − Xuất − Tiêu huỷ = Tồn cuối (ngày 14/12/2026: 0 + 2 + 4 − 5 = 1) | Đúng sau mỗi thao tác ở các phần trên | |
 | PC-59 | Đúng | Cần chú ý → Sắp hết hạn / Lưu kho lâu | Chỉ món của Kho Lucky; món Lotion Kho Mit **không** hiện | |

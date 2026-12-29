@@ -15,7 +15,7 @@ SCRIPTS = [('Admin', '01-admin.md', 'AD'), ('Quản kho', '02-quan-kho.md', 'QK'
 # mã trong kịch bản: (các) mã trong báo cáo đã kiểm đúng việc đó
 COVERED = {
     'AD-14': 'PC-05', 'AD-20': 'CB-03', 'AD-21': 'CB-04', 'AD-26': 'CB-09', 'AD-27': 'CB-12', 'AD-29': 'CB-11', 'AD-83': 'MF-15',
-    'QK-18': 'CB-03', 'QK-24': 'MF-04', 'QK-25': 'MF-01', 'QK-27': 'MF-04', 'QK-28': 'MF-13', 'QK-34': 'PP-16a', 'QK-34s': 'ST-10',
+    'QK-07': 'TC-10', 'QK-18': 'CB-03', 'QK-24': 'MF-04', 'QK-25': 'MF-01', 'QK-27': 'MF-04', 'QK-28': 'MF-13', 'QK-34': 'PP-16a', 'QK-34s': 'ST-10',
     'QK-40': 'PP-16a', 'QK-42': 'MF-15', 'QK-49': 'PC-60',
     'PC-08': 'PC-07', 'PC-18': 'PP-10*', 'PC-23': 'MF-10', 'PC-26': 'MF-11', 'PC-29': 'ST-09', 'PC-30': 'MF-09', 'PC-32': 'MF-12a',
     'PC-35': 'MF-12b', 'PC-36': 'MF-13', 'PC-39': 'MF-01', 'PC-41': 'PP-20a', 'PC-42': 'BR-ảnh', 'PC-43': 'RK-05b', 'PC-47': 'PP-20b',

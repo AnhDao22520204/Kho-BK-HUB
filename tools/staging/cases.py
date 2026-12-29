@@ -9,7 +9,7 @@ import datetime as dt
 import re
 import tempfile
 from pathlib import Path
-from common import PIC_PHU, QUAN_KHO, Result, goto, main_text, num_after, TAG
+from common import PIC_PHU, QUAN_KHO, Result, goto, main_text, num_after, tong_mon, TAG
 
 CASES = []                                     # (mã, tài khoản, loại, nội dung, hàm)
 MIT_EPC = '534600000000000000000011'           # món thật của Kho Mit: chỉ xem, không bấm nút ghi dữ liệu
@@ -96,8 +96,8 @@ def dash(page, home, store=None):
         pick_tab(page, store, last=False)
         page.wait_for_timeout(800)
     t = main_text(page)
-    m = re.search(r'(\d+)\s*thẻ\s*đang có trong kho', t)
-    return {'Thẻ RFID đã gán': num_after(t, 'Thẻ RFID đã gán'), 'Đang mượn': num_after(t, 'Thẻ đang mượn'),
+    m = re.search(r'(\d+)\s*(?:thẻ|món)\s*đang có trong kho', t)
+    return {'Món đang quản lý': tong_mon(t), 'Đang mượn': num_after(t, 'Thẻ đang mượn', num_after(t, 'Đang mượn')),
             'Trong kho': int(m.group(1)) if m else None}
 
 
@@ -361,6 +361,22 @@ def _(p):
     return store_sum(p, '/head')
 
 
+@case('TC-10', 'quan_kho', 'Số liệu', 'Tổng quan chia 3 kiểu gắn thẻ, cộng lại bằng tổng số món')
+def _(p):
+    goto(p, '/head', 2200)
+    t = main_text(p)
+    if 'Hàng đang quản lý' not in t:
+        return False, f'Chưa có ô Hàng đang quản lý, vẫn là một ô "Thẻ RFID đã gán" = {num_after(t, "Thẻ RFID đã gán")}'
+    o = t[t.find('Hàng đang quản lý'):]
+    n = {}
+    for k in ('Thẻ riêng', 'Thẻ chung', 'Không thẻ'):
+        m = re.search(re.escape(k) + r'.*?(\d+)\s*món', o, re.S)
+        n[k] = int(m.group(1)) if m else None
+    if None in n.values():
+        return False, f'Thiếu dòng: {n}'
+    return sum(n.values()) == tong_mon(t), ' + '.join(f'{k} {v}' for k, v in n.items()) + f' = {sum(n.values())}; tổng ghi {tong_mon(t)}'
+
+
 @case('QK-11', 'quan_kho', 'Số liệu', 'Thẻ từng kho ghi đúng PIC: Lucky / PIC phụ, MIN, MIT')
 def _(p):
     goto(p, '/head', 2200)
@@ -459,7 +475,7 @@ def _(p):
 def _(p):
     b = total(attention(p, '/head', 'Đang mượn / thất lạc'))
     d = main_text(p)
-    a = (num_after(d, 'Thẻ đang mượn') or 0) + int((re.search(r'(\d+) thẻ thất lạc', d) or [0, 0])[1])
+    a = (num_after(d, 'Thẻ đang mượn', num_after(d, 'Đang mượn')) or 0) + int((re.search(r'(\d+) (?:thẻ|món) thất lạc', d) or [0, 0])[1])
     return (None if b is None else a == b), f'Tổng quan: đang mượn + thất lạc = {a}; danh sách = {b}'
 
 

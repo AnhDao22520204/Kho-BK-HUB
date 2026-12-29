@@ -39,6 +39,11 @@ def main_text(page):
     return page.evaluate("(document.querySelector('main')||document.body).innerText")
 
 
+def tong_mon(text):
+    """Tổng số món ở ô đầu trang Tổng quan: tên cũ "Thẻ RFID đã gán", tên mới "Hàng đang quản lý" (việc 82)."""
+    return num_after(text, 'Hàng đang quản lý', num_after(text, 'Thẻ RFID đã gán'))
+
+
 def num_after(text, label, default=None):
     """Số nguyên đầu tiên nằm sau nhãn `label` (bỏ qua dòng trống)."""
     i = text.find(label)
