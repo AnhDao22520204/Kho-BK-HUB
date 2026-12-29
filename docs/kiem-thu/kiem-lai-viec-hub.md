@@ -11,9 +11,10 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 - **Để trống ô bắt buộc, đạt.** Báo thiếu sản phẩm, tên phân loại, HSD; không lưu gì.
 - **Thẻ đang gắn món lẻ, đạt.** Không tạo được nhóm trên thẻ đó, món cũ giữ nguyên.
 - **Vẫn còn việc 71:** nhập bổ sung vẫn phải chọn lại khu vực.
-- **App:** chưa có chỗ chọn Thẻ chung, nên nhóm chỉ nhập được trên web.
+- **App gửi thẻ, web nhập nhóm, đạt.** Đúng luồng đã chốt 29/12/2026: app chỉ quét và gửi, món trong nhóm nhập trên web. Thử 2 thẻ, mỗi thẻ 3 món, tồn kho 27 lên 33.
+- **Không đạt (việc 86, mới):** ảnh gửi kèm từ app có trong form nhưng lưu xong không vào nhóm, web báo "1 ảnh chưa tải lên được". Lặp lại 2 trên 2 lần.
 - **Ghi nhận, không log:** mở form bằng đường link tự ghép với thẻ đã gắn món khác thì bị chặn mà không có câu báo, form tự chuyển sang thẻ khác đang chờ. Người dùng không có chỗ gõ mã thẻ vào form này nên không gặp.
-- **Đã ghi lên web thử nghiệm:** nhóm TEST-AUTO mã 7E57A01229000000000000B1, còn 7 món trong Kho Lucky.
+- **Đã ghi lên web thử nghiệm:** 3 nhóm TEST-AUTO trong Kho Lucky: 7E57A01229000000000000B1 (7 món), …B2 (3 món), 7E57A0122900000000000009 (3 món).
 
 ## 29/12/2026: chạy lại xuất, hoàn, trả brand trên web mới
 

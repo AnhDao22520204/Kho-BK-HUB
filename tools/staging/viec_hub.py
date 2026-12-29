@@ -14,6 +14,14 @@ PHAN = ('Vấn đề', 'Ví dụ', 'Vì sao cần sửa', 'Nên sửa thế nào
 
 # mã test: (tiêu đề, Vấn đề, Ví dụ, Vì sao cần sửa, Nên sửa thế nào, Cách thử lại). Danh sách = các bước đánh số.
 VIEC = {
+    'TC-11': ('Thẻ chung: ảnh chụp trên app không lưu vào nhóm khi nhập thông tin trên web',
+        'App quét thẻ, chụp ảnh rồi gửi lên web. Trên web mở thẻ đó, chọn Thẻ chung, ảnh có sẵn trong form. Nhưng lưu xong thì nhóm không có ảnh. Web báo "1 ảnh chưa tải lên được; thêm lại ở đơn vị." Thử 2 lần với 2 thẻ, cả hai đều mất ảnh.',
+        'Nhân viên quét thẻ dán trên hộp son, chụp 1 ảnh rồi bấm Gửi. Lên web nhập 2 cây hồng, 1 cây đỏ và lưu. Nhóm có đủ 3 cây, nhưng ô ảnh của nhóm trống.',
+        'Ảnh chụp ở kho bị bỏ, nhân viên phải chụp và tải lại. Câu báo nằm lẫn giữa các câu báo thành công nên dễ bỏ qua.',
+        ['Ảnh gửi từ app được lưu vào nhóm khi lưu Thẻ chung.', 'Trang nhóm hiện các ảnh đó.',
+         'Nếu vẫn có ảnh không lưu được thì nói rõ lý do và cho thử lại ngay.'],
+        ['Mở app, vào Gắn thẻ, nhập 1 mã thẻ mới, thêm 1 ảnh rồi bấm Gửi.', 'Trên web, vào Đơn vị, bấm Gắn thẻ, chọn Thẻ chung: phải thấy ảnh vừa gửi.',
+         'Chọn sản phẩm TEST-AUTO, nhập 2 món rồi lưu.', 'Mở trang nhóm: phải có ảnh, và không có câu báo ảnh chưa tải lên được.']),
     'APP-40': ('App điện thoại: chưa Xuất kho được món của nhóm, trên web thì được',
         'Trên app, chọn một nhóm (thẻ chung) rồi mở menu thì mục Xuất kho ghi (0) và không dùng được, dù nhóm còn hàng trong kho. Ba cách xuất còn lại (Phiếu vận chuyển, Mang ra studio, Cho mượn) đều dùng được với nhóm. Trên web, trang nhóm có Xuất kho.',
         'Nhóm có 13 món trong kho. Menu trên app ghi Phiếu vận chuyển (13), Mang ra studio (13), Cho mượn (13), nhưng Xuất kho (0). Muốn tặng 1 cây son trong nhóm thì phải mở máy tính làm trên web.',
