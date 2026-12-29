@@ -15,7 +15,7 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 **Còn lỗi.** Gắn thẻ có kèm ảnh chụp thì web lấy ảnh chụp làm ảnh chính của đơn vị, ở cả danh sách Đơn vị và trang của đơn vị. Đã thấy ở 2 đơn vị; các đơn vị khác đều thuộc sản phẩm chưa có ảnh nên không so được.
 
 - **Đúng ra:** ảnh chính của đơn vị giống ảnh sản phẩm.
-- **Đề xuất:** ảnh chụp lúc nhận hàng vẫn giữ, để ở mục riêng.
+- **Đã chốt:** ảnh sản phẩm nằm đầu album và luôn là ảnh mặc định; ảnh chụp hoặc thêm xếp lần lượt phía sau.
 - Việc 79 trùng nội dung, đã xoá theo yêu cầu, chỉ còn việc 80.
 
 ## Ưu tiên sửa trước: quy trình nhập kho (28/12/2026)
