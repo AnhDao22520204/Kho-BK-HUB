@@ -4,6 +4,17 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 29/12/2026: nhập thẻ nhóm trên web mới
+
+- **Tạo nhóm mới, đạt.** 1 thẻ cho 5 món (3 hồng còn nguyên, 2 đỏ đã dùng thử), tồn kho 20 lên 25.
+- **Nhập bổ sung, đạt.** Mở lại đúng nhóm, thêm 2 hồng: nhóm 5 lên 7, tồn kho 25 lên 27. Đếm đúng 5 còn nguyên, 2 đã dùng thử.
+- **Để trống ô bắt buộc, đạt.** Báo thiếu sản phẩm, tên phân loại, HSD; không lưu gì.
+- **Thẻ đang gắn món lẻ, đạt.** Không tạo được nhóm trên thẻ đó, món cũ giữ nguyên.
+- **Vẫn còn việc 71:** nhập bổ sung vẫn phải chọn lại khu vực.
+- **App:** chưa có chỗ chọn Thẻ chung, nên nhóm chỉ nhập được trên web.
+- **Ghi nhận, không log:** mở form bằng đường link tự ghép với thẻ đã gắn món khác thì bị chặn mà không có câu báo, form tự chuyển sang thẻ khác đang chờ. Người dùng không có chỗ gõ mã thẻ vào form này nên không gặp.
+- **Đã ghi lên web thử nghiệm:** nhóm TEST-AUTO mã 7E57A01229000000000000B1, còn 7 món trong Kho Lucky.
+
 ## 29/12/2026: chạy lại xuất, hoàn, trả brand trên web mới
 
 - **Đạt cả 7:** xuất kho (tặng), hoàn về kho, thanh lý, tiêu hủy, trả brand từ kho, trả brand thẳng từ studio, huỷ phiếu của món đang ở studio.
