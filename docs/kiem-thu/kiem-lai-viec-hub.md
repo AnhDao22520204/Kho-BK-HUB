@@ -20,7 +20,7 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 
 - **Việc 78, đạt, đã chuyển Done.** Tra cứu mã thẻ chung thì hiện nhóm, "Còn 13 món trong kho" và link Xem nhóm.
 - **Việc 81, đạt, đã chuyển Done.** Khối này đổi tên thành "Đơn vị theo shop", chỉ còn 3 shop có hàng nhập kho và đếm theo món.
-- **Vẫn còn:** việc 60 (Lý do chưa có Khác), 61 (Mục đích sử dụng chưa có Khác), 65 (chưa có Studio 5), 69 (đổi sang Không thẻ rồi quay lại vẫn mất món đã nhập), 71 (nhập bổ sung vẫn bắt chọn khu vực), 80 (đơn vị cũ vẫn hiện ảnh chụp), 82 (chưa chia 3 kiểu gắn thẻ).
+- **Vẫn còn:** việc 60 (Lý do chưa có Khác), 61 (Mục đích sử dụng chưa có Khác), 65 (chưa có Studio 5), 71 (nhập bổ sung vẫn bắt chọn khu vực), 80 (đơn vị cũ vẫn hiện ảnh chụp), 82 (chưa chia 3 kiểu gắn thẻ).
 - **Chưa thử lại lần này:** việc 31, 63, 64, 77.
 
 ## 29/12/2026: Tổng quan, đếm theo món và chia 3 kiểu gắn thẻ (việc 82)
@@ -52,7 +52,7 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 1. **Việc 77:** nhập file, dòng trùng cả hai mã vẫn ra sản phẩm mới.
 2. **Việc 63:** xoá sản phẩm test và sản phẩm nhập đợt cũ.
 3. **Việc 64:** nhập file 83 sản phẩm, làm sau việc 77 và 63.
-4. **Việc 69:** Thẻ chung, bấm sang Không thẻ rồi quay lại thì mất dòng đã nhập.
+4. ~~Việc 69~~: đã xoá 29/12/2026, không phải lỗi.
 5. **Việc 71:** nhập bổ sung vào nhóm cũ vẫn phải chọn lại khu vực.
 6. **Việc 61:** thêm lựa chọn "Khác" ở Mục đích sử dụng.
 
@@ -70,12 +70,12 @@ Không thuộc nhập kho: việc 31, 65 (studio), 51 (mượn và studio, trên
 
 **Còn lỗi, đã thêm ảnh vào việc**
 
-- **Việc 69:** sang Không thẻ rồi quay lại Thẻ chung vẫn mất dòng đã nhập.
+- **Việc 69: ❎ đã xoá 29/12/2026.** Đổi sang Không thẻ thì xoá phần đang nhập: chấp nhận được, không log lại.
 - **Việc 71:** nhập bổ sung vào nhóm cũ, ô Khu vực vẫn trống.
 - **Việc 31:** menu của studio chỉ có Sửa và Xóa, chưa có Ngừng dùng.
 - **Việc 77 (mới):** nhập file, dòng trùng cả Item ID lẫn mã canonical vẫn ra sản phẩm mới. Bật ô Cập nhật thì web chỉ nhìn Item ID, khác mã canonical vẫn ghi đè. Phần đã đúng: cùng mã canonical, khác Item ID thì ra 2 sản phẩm; để trống mã canonical vẫn nhập được.
 
-**Chưa làm:** việc 60 và 61 (chưa có lựa chọn "Khác", đã xem cả 3 kiểu thẻ), 63 (còn 35 sản phẩm), 64, 65 (vẫn Stu 1, 2, 3). Việc 51 chờ app mới. Việc 9 để mở tới khi xong 69 và 71.
+**Chưa làm:** việc 60 và 61 (chưa có lựa chọn "Khác", đã xem cả 3 kiểu thẻ), 63 (còn 35 sản phẩm), 64, 65 (vẫn Stu 1, 2, 3). Việc 51 chờ app mới. Việc 9 để mở tới khi xong 71.
 
 **Việc 76, quản kho vào được Cấu hình: báo nhầm, đã xoá.** Mở lại thì cả 4 trang Cấu hình, Nhân sự, Nhập file, Lý do xuất kho đều đẩy quản kho về trang của mình. Đã chốt: chỉ Admin được cấu hình. Bộ test giờ mở lại lần hai trước khi kết luận.
 
@@ -115,7 +115,7 @@ Thử trên web thử nghiệm, tài khoản PIC phụ A. App điện thoại ch
 ### Lỗi đã ghi lên Hub, nhãn web
 
 - **Việc 68:** hàng không thẻ bị đếm vào ô Thẻ riêng.
-- **Việc 69:** đang nhập Thẻ chung, bấm sang Không thẻ rồi quay lại thì mất dòng đã nhập.
+- **Việc 69:** đang nhập Thẻ chung, bấm sang Không thẻ rồi quay lại thì mất dòng đã nhập. Đã xoá 29/12/2026, không coi là lỗi.
 - **Việc 70:** món Đã dùng thử bị đếm là nguyên seal.
 - **Việc 71:** nhập bổ sung vẫn bắt chọn lại khu vực.
 - **Việc 72:** món đã trả rồi mới tiêu hủy thì trang nhóm ghi chưa trả 1.

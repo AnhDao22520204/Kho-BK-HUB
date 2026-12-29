@@ -465,7 +465,7 @@ Sau này lấy son hồng ra, hệ thống tự lấy cây **hạn gần nhất 
 **Cần nhớ:**
 
 - **Mỗi nhóm chỉ chứa 1 sản phẩm.** Hộp có son và kem dưỡng thì tách thành 2 hộp, 2 thẻ.
-- Đang nhập Thẻ chung thì **đừng bấm sang Không thẻ**: quay lại là mất các dòng đã nhập (lỗi QUNLKHOBK-69, đã báo).
+- Đang nhập Thẻ chung thì **đừng bấm sang Không thẻ**: quay lại thì các dòng đã nhập bị xoá, phải gõ lại.
 
 <a id="2-3"></a>
 
