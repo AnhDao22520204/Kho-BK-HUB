@@ -6,14 +6,14 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 
 ## 29/12/2026: app bản 0.0.10 (việc 51, 83)
 
-- **Việc 51, đạt trên app.** Món đang giữ cho phiếu mượn không còn mang ra studio được.
+- **Việc 51, đạt trên app, đã chuyển Done.** Món đang giữ cho phiếu mượn không còn mang ra studio được.
 - **Việc 83, lỗi mới.** Ảnh trong bản nháp hiện trên app nhưng không lưu vào món. Thử lại bằng APP-31.
 - Đủ các bước: [kết quả test app 29/12](app/ket-qua-2026-12-29.md).
 
 ## 29/12/2026: web bản mới, thử lại các việc đang mở
 
-- **Việc 78, đạt.** Tra cứu mã thẻ chung thì hiện nhóm, "Còn 13 món trong kho" và link Xem nhóm.
-- **Việc 81, đạt.** Khối này đổi tên thành "Đơn vị theo shop", chỉ còn 3 shop có hàng nhập kho và đếm theo món.
+- **Việc 78, đạt, đã chuyển Done.** Tra cứu mã thẻ chung thì hiện nhóm, "Còn 13 món trong kho" và link Xem nhóm.
+- **Việc 81, đạt, đã chuyển Done.** Khối này đổi tên thành "Đơn vị theo shop", chỉ còn 3 shop có hàng nhập kho và đếm theo món.
 - **Vẫn còn:** việc 60 (Lý do chưa có Khác), 61 (Mục đích sử dụng chưa có Khác), 65 (chưa có Studio 5), 69 (đổi sang Không thẻ rồi quay lại vẫn mất món đã nhập), 71 (nhập bổ sung vẫn bắt chọn khu vực), 80 (đơn vị cũ vẫn hiện ảnh chụp), 82 (chưa chia 3 kiểu gắn thẻ).
 - **Chưa thử lại lần này:** việc 31, 63, 64, 77.
 
