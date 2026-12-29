@@ -4,6 +4,12 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 29/12/2026: app bản 0.0.10 (việc 51, 83)
+
+- **Việc 51, đạt trên app.** Món đang giữ cho phiếu mượn không còn mang ra studio được.
+- **Việc 83, lỗi mới.** Ảnh trong bản nháp hiện trên app nhưng không lưu vào món. Thử lại bằng APP-31.
+- Đủ các bước: [kết quả test app 29/12](app/ket-qua-2026-12-29.md).
+
 ## 29/12/2026: Tổng quan, đếm theo món và chia 3 kiểu gắn thẻ (việc 82)
 
 **Chưa làm.** Web vẫn có một ô "Thẻ RFID đã gán" ghi 21. Số này thật ra là số món: riêng Kho Lucky có 13 món nằm chung một nhóm, chỉ dán 1 thẻ.

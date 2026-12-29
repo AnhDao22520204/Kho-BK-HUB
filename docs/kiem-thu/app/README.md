@@ -2,21 +2,21 @@
 
 [← Về bộ kịch bản kiểm thử](../README.md)
 
-**Trạng thái:** ngày 18/12/2026 đã chạy 20 bước máy ảo: 15 đạt, 4 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-18.md).
+**Trạng thái:** ngày 29/12/2026 đã chạy 24 bước máy ảo trên bản 0.0.10: 21 đạt, 2 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
 
-**App thử:** bản 0.0.9-dev, nối vào web thử nghiệm (staging).
+**App thử:** bản 0.0.10-dev, nối vào web thử nghiệm (staging).
 **Người dùng:** PIC phụ A, PIC phụ Kho Lucky.
 
 ## Vì sao không dùng luôn UAT của web
 
-Kết quả mong đợi thì giống, nên phần nghiệp vụ lấy lại từ web. Nhưng app có những chuyện mà web không có: quét nhiều thẻ một lúc, kho yếu sóng, tắt app giữa chừng. Vì vậy app có bộ riêng, ngắn hơn: 30 bước thay vì 133.
+Kết quả mong đợi thì giống, nên phần nghiệp vụ lấy lại từ web. Nhưng app có những chuyện mà web không có: quét nhiều thẻ một lúc, kho yếu sóng, tắt app giữa chừng. Vì vậy app có bộ riêng, ngắn hơn: 34 bước thay vì 133.
 
 ## Ai test bước nào
 
 - **[Máy ảo]**: Claude tự làm trên điện thoại ảo, gõ mã thẻ bằng tay thay cho quét.
 - **[Chainway]**: cần người cầm máy quét thật, vì điện thoại ảo không có đầu đọc thẻ.
 
-Có 20 bước máy ảo và 10 bước cần máy Chainway.
+Có 24 bước máy ảo và 10 bước cần máy Chainway.
 
 ## Các màn đã xem
 
@@ -147,6 +147,22 @@ Phải thấy: app báo món đã ở studio, không ghi hai lần.
 
 ---
 
+## Phần D. Ảnh và thẻ chung (có từ bản 0.0.10)
+
+**APP-31 [Máy ảo]** Chụp ảnh, nhập thẻ A, bấm Gửi. Tắt app, mở lại, đổi sang thẻ B rồi bấm Thêm đơn vị.
+Phải thấy: món B trên web có đúng ảnh đang hiện trên app.
+
+**APP-32 [Máy ảo]** Gõ mã thẻ chung của một nhóm ở Tra thẻ.
+Phải thấy: app ghi NHÓM, tên sản phẩm và số món còn trong kho.
+
+**APP-33 [Máy ảo]** Chọn nhóm đó, mang 2 món ra studio rồi mang về.
+Phải thấy: app cho chọn số món theo từng loại. Nhóm giảm 2 rồi trở lại như cũ, web khớp.
+
+**APP-34 [Máy ảo]** Báo thất lạc 1 món của nhóm, rồi báo đã tìm thấy. Thử nhập quá số đang có.
+Phải thấy: số món giảm 1 rồi tăng lại 1. Nhập quá số thì app chặn và nói tối đa bao nhiêu.
+
+---
+
 ## Chỗ cần bạn cho ý kiến
 
 1. **PIC phụ có nên thấy mục "Vô hiệu hóa thẻ" không?** Mục này ở màn Công cụ, làm hỏng thẻ vĩnh viễn. PIC phụ A đang thấy nó. Chưa bấm vào nên chưa biết app có chặn theo quyền không. Bộ UAT này không test mục đó.
@@ -156,7 +172,7 @@ Phải thấy: app báo món đã ở studio, không ghi hai lần.
 ## Dữ liệu sẽ ghi lên web thử nghiệm khi chạy
 
 - Chỉ dùng hàng và người mượn có tên bắt đầu bằng `TEST-AUTO`.
-- APP-01 và APP-21 tạo thêm 5 món thử, sẽ còn lại trên web.
+- APP-01, APP-21 và APP-31 tạo thêm vài món thử, sẽ còn lại trên web.
 - Món mang ra studio hoặc cho mượn đều được mang về, trả lại.
 - Không gửi link cho người mượn, không tạo phiếu quá hạn, không tiêu hủy, không xuất kho.
 - Chạy xong có danh sách mọi thứ đã ghi để bạn xem lại.

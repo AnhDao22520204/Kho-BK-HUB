@@ -1191,7 +1191,7 @@ Bấm **☰** ở góc trên bên trái để mở menu.
 
 Quét một thẻ 2 lần, app chỉ tính 1 lần.
 
-> **Thẻ chung (thẻ của nhóm) trên app:** bản 0.0.9 chưa có, bản 0.0.10 chưa kiểm tra. Cách chắc chắn làm được: dùng máy **quét rồi Gửi**, phần còn lại điền trên web ([2.2](#2-2)). Lấy món từ nhóm cũng làm trên web ([3.5](#3-5)).
+> **Thẻ chung (thẻ của nhóm) trên app:** bản 0.0.10 tra được nhóm và lấy món từ nhóm ra studio theo số lượng. Tạo nhóm mới thì vẫn làm trên web: dùng máy **quét rồi Gửi**, phần còn lại điền trên web ([2.2](#2-2)). Cho mượn món từ nhóm trên app chưa kiểm tra, nên làm trên web ([3.5](#3-5)).
 
 <a id="6-1"></a>
 
@@ -1438,7 +1438,7 @@ Cách này chỉ gõ được chữ không dấu, số và ký hiệu.
 | Bấm Gửi ra studio mà không gửi | Chưa chọn vị trí studio | Chọn Vị trí rồi bấm lại |
 | Không thấy nút Gửi yêu cầu khi cho mượn | Nút nằm cuối form | Vuốt lên |
 | Mở lại app thì mất phần đang nhập | Đã tắt hẳn app | Gửi hoặc lưu trước khi tắt |
-| Món đang giữ cho phiếu mượn vẫn mang ra studio được | Bản 0.0.9 chưa chặn (web đã chặn) | Trước khi mang ra, xem món có đang giữ cho ai không |
+| Món đang giữ cho phiếu mượn vẫn mang ra studio được | Chỉ còn ở bản 0.0.9, bản 0.0.10 đã chặn | Xem số bản ở menu app |
 | Không thấy lượt vừa quét ở trang Lượt quét trên web | Chưa bấm Dừng, hoặc máy mất mạng | Bấm Dừng, kiểm tra mạng |
 
 [↑ Về mục lục](#muc-luc)
