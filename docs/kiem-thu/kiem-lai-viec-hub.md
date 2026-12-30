@@ -6,7 +6,7 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 
 ## 30/12/2026: chạy các trường hợp mới bổ sung
 
-- **Việc 77, đạt.** Nhập file thật: trùng cả Item ID lẫn mã canonical thì sửa sản phẩm cũ, chỉ trùng Item ID thì ra sản phẩm mới. Phải bật ô "Cập nhật sản phẩm trùng cả Item ID lẫn mã canonical", không bật thì web báo lỗi và nhắc bật. Chờ người dùng đồng ý mới chuyển Done.
+- **Việc 77, đạt, đã chuyển Done.** Nhập file thật: trùng cả Item ID lẫn mã canonical thì sửa sản phẩm cũ, chỉ trùng Item ID thì ra sản phẩm mới. Phải bật ô "Cập nhật sản phẩm trùng cả Item ID lẫn mã canonical", không bật thì web báo lỗi và nhắc bật.
 - **Không đạt, 3 lỗi mới:** việc 87 (thẻ đang chờ bị điền sẵn sản phẩm của nhóm vừa lưu), việc 88 (báo lỗi tiếng Anh khi món của nhóm vừa bị lấy), việc 89 (app không gửi lại được thẻ của nhóm đang có).
 - **Web, đạt:** AD-87, AD-88, AD-90 đến AD-93, QK-55 đến QK-57, PC-65, PC-66, PC-70, TN-15, TN-17, TN-22, TN-23.
 - **App, đạt:** APP-42, APP-43.
