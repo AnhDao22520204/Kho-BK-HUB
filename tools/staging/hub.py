@@ -33,7 +33,7 @@ REPORT_URL = 'https://github.com/AnhDao22520204/Kho-BK-HUB/blob/main/docs/kiem-t
 API = f'/api/workspaces/{WS}/projects/{PROJECT}/'
 NAMES = {'admin': 'Admin', 'quan_kho': 'Quản kho', 'lucky': 'PIC chính (Lucky)', 'pic_phu': 'PIC phụ'}
 MERGED = {'ST-12d': 'ST-13', 'UAT-PC-03.12': 'ST-13', 'UAT-PC-03.13': 'ST-13', 'UAT-PP-03.6': 'ST-13',
-          'UAT-QK-05.4': 'UAT-QK-07.2'}  # mã nằm chung việc với mã khác
+          'UAT-QK-05.4': 'UAT-QK-07.2', 'UAT-PC-10.2': 'TC-03', 'UAT-PP-07.3': 'TC-11', 'UAT-AD-05.3': 'UAT-AD-05.3c'}  # mã nằm chung việc với mã khác
 LOGGED = AUTH.parent / 'hub-da-log.json'   # {mã test: số việc} đã từng tạo
 CODE = re.compile(r'^\[Test ([^\]]+)\]')
 

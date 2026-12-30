@@ -151,9 +151,9 @@
    "luc": "15/12 15:51"
   },
   "AD-05.3": {
-   "ok": true,
-   "note": "Để trống mã canonical vẫn nhập được, trùng mã thì chặn và báo dòng (chốt lại 21/12/2026). để trống mã: đúng; khác mã: đúng; trùng trong file: đúng; trùng mã đã có: đúng; trùng, bật ô Cập nhật: đúng",
-   "luc": "21/12 12:13"
+   "ok": false,
+   "note": "Trùng cả Item ID lẫn mã canonical vẫn ra sản phẩm thứ 2 (việc 77). Phần đúng: chỉ trùng mã canonical thì ra sản phẩm mới; để trống mã canonical vẫn nhập được",
+   "luc": "28/12"
   },
   "PC-04.4": {
    "ok": true,
@@ -254,6 +254,71 @@
    "ok": null,
    "note": "Web đã bỏ lý do \"Xuất kho (lý do khác)\". Ba lý do còn lại (Trả brand, Tặng / tiêu hao, Thanh lý) đều không bắt ghi chú. Cần chốt có lý do nào phải ghi chú không",
    "luc": "21/12 13:20"
+  },
+  "PC-10.1": {
+   "ok": true,
+   "note": "1 thẻ cho 10 món (7 hồng, 3 đỏ), tồn kho 5 lên 15",
+   "luc": "28/12"
+  },
+  "PC-10.2": {
+   "ok": false,
+   "note": "Nhập thêm 4 hồng, nhóm thành 14 món, sản phẩm khoá sẵn. Nhưng ô Khu vực vẫn trống, phải chọn lại (việc 71)",
+   "luc": "29/12"
+  },
+  "PC-10.3": {
+   "ok": true,
+   "note": "Mang ra Stu 3 rồi mang về, món đã dùng đếm riêng đúng",
+   "luc": "28/12"
+  },
+  "PC-10.4": {
+   "ok": true,
+   "note": "Yêu cầu, duyệt, bàn giao, nhận trả đều đúng số",
+   "luc": "28/12"
+  },
+  "PC-10.5": {
+   "ok": null,
+   "note": "Trên web mới thử tạo phiếu rồi huỷ (đạt). Giao tới Đã giao thì mới thử trên app: PX-0080, nhóm giảm đúng 2",
+   "luc": "29/12"
+  },
+  "PC-10.6": {
+   "ok": true,
+   "note": "Số món giảm 1 rồi tăng lại 1",
+   "luc": "28/12"
+  },
+  "PC-10.7": {
+   "ok": true,
+   "note": "Xuất tặng rồi hoàn về đủ số; tiêu hủy để trống ghi chú được",
+   "luc": "28/12"
+  },
+  "PC-10.8": {
+   "ok": true,
+   "note": "Nhóm còn món thì bị chặn",
+   "luc": "28/12"
+  },
+  "PC-10.9": {
+   "ok": null,
+   "note": "Trang nhóm, Tra cứu và Tồn kho khớp nhau. Còn thiếu bước người thật đếm cây trong hộp",
+   "luc": "29/12"
+  },
+  "PP-07.1": {
+   "ok": true,
+   "note": "Web nhận đúng thẻ và ảnh (thử trên điện thoại ảo, gõ mã thay cho quét)",
+   "luc": "29/12"
+  },
+  "PP-07.2": {
+   "ok": true,
+   "note": "Thử 2 thẻ, mỗi thẻ 3 món, tồn kho 27 lên 33",
+   "luc": "29/12"
+  },
+  "PP-07.3": {
+   "ok": false,
+   "note": "Ảnh có trong form nhưng lưu xong không vào nhóm, web báo 1 ảnh chưa tải lên được (việc 86)",
+   "luc": "29/12"
+  },
+  "PP-07.4": {
+   "ok": true,
+   "note": "Không chọn được quá số đang còn",
+   "luc": "28/12"
   }
  },
  "ghi": [

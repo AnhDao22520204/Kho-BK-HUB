@@ -128,13 +128,15 @@ Chỉ thêm / sửa / xoá trên mục `TEST` tự tạo.
 | AD-55 | Đúng | **Tình trạng nhập hàng:** tick "Bắt buộc ghi chú" cho **Hư hỏng** | Ở form gắn thẻ, chọn Hư hỏng mà không ghi chú thì không lưu được | |
 | AD-56 | Số liệu | Đổi tên hoặc xoá một tình trạng nhập hàng `TEST` đã dùng | Sản phẩm đã chọn tình trạng đó vẫn giữ tên cũ (trang ghi rõ như vậy) | |
 | AD-57 | Đúng | **Tình trạng sử dụng:** thêm `TEST đã dùng 1 lần`, tick bắt buộc ghi chú | Khi mang hàng về kho, chọn tình trạng này mà không ghi chú thì bị chặn | |
-| AD-58 | Đúng | **Lý do xuất kho:** xem danh sách | Hiện có: Trả brand, Tặng / tiêu hao, Thanh lý. Không còn "Xuất kho (lý do khác)" (xem 21/12/2026) | |
+| AD-58 | Đúng | **Lý do xuất kho:** xem danh sách | Hiện có: Trả brand, Tặng / tiêu hao, Thanh lý, Từ thiện. Không còn "Xuất kho (lý do khác)" (xem 21/12/2026) | |
 | AD-59 | Chặn | Tìm lý do **Chuyển kho** | Chưa có (bộ lọc ở danh sách vận chuyển lại có). Ghi **Cần xem** vì ISS-19 chưa chốt | |
 | AD-60 | Đúng | Tắt một lý do xuất kho `TEST` | Không còn được đề xuất ở phiếu mới; phiếu và đơn vị đã dùng vẫn giữ | |
 | AD-61 | Chặn | **Danh sách địa chỉ:** xoá một tỉnh / phường đang có đơn vận chuyển dùng | Bị chặn | |
 | AD-62 | Đúng | **Vị trí kho:** xem 3 kho Lucky, Min, Mit với tòa, tầng, người phụ trách | Đúng thực tế; người phụ trách là PIC chính của kho | |
 | AD-63 | Chặn | Xoá một vị trí kho đang có đơn vị | Bị chặn | |
 | AD-64 | Đúng | **Vị trí studio:** thêm `TEST Stu`, xem số món | Hiện trong danh sách chọn khi mang ra studio; số món đếm đúng | |
+| AD-86 | Đúng | Studio từng có hàng, nay trống: mở nút ba chấm, bấm **Ngừng dùng** | Studio không còn hiện khi mang hàng ra; lịch sử cũ giữ nguyên | **Không đạt** (28/12/2026): chưa có nút này, [việc 31](kiem-lai-viec-hub.md) |
+| AD-87 | Quyền | Đổi PIC của một shop `TEST` từ Lucky sang Mit | Lucky không còn thấy hàng của shop đó, Mit thấy | |
 
 ## 5. Nhập dữ liệu từ file
 
@@ -148,6 +150,12 @@ Nhập theo thứ tự: **Người dùng → Vị trí → Thương hiệu → S
 | AD-68 | Biên | File người dùng 501 dòng | Bị chặn vì vượt 500 dòng | |
 | AD-69 | Chặn | Nhập file sản phẩm **trước** file thương hiệu, có thương hiệu chưa tồn tại | Báo lỗi không tìm thấy thương hiệu / PIC theo tên | |
 | AD-70 | Biên | File sản phẩm có dòng trùng cả Item ID lẫn mã canonical với sản phẩm đã có | Ghi đè theo file mới, không ra sản phẩm thứ 2. Chỉ trùng Item ID, hoặc chỉ trùng mã canonical, thì ra sản phẩm mới là đúng. Dòng để trống mã canonical vẫn nhập được, không báo lỗi; Item ID đã có thì cập nhật sản phẩm cũ, giữ mã canonical (BR-09, chốt lại 28/12/2026) | |
+| AD-88 | Đúng | Dòng trùng **cả** Item ID lẫn mã canonical | Cập nhật sản phẩm cũ, không ra sản phẩm thứ 2 | **Không đạt** (28/12/2026): ra sản phẩm mới, [việc 77](kiem-lai-viec-hub.md) |
+| AD-89 | Đúng | Dòng chỉ trùng mã canonical, khác Item ID | Ra sản phẩm mới (một mã canonical có nhiều Item ID) | **Đạt** (28/12/2026) |
+| AD-90 | Biên | Dòng chỉ trùng Item ID, khác mã canonical | Ra sản phẩm mới | **Không đạt** (28/12/2026): bật ô Cập nhật thì ghi đè sản phẩm cũ, [việc 77](kiem-lai-viec-hub.md) |
+| AD-91 | Biên | Dòng để trống mã canonical, Item ID **đã có** trên web | Cập nhật sản phẩm cũ, giữ mã canonical cũ | |
+| AD-92 | Chặn | Dòng để trống mã canonical, Item ID đang có ở **nhiều** sản phẩm | Báo lỗi dòng đó, vì không biết cập nhật sản phẩm nào | |
+| AD-93 | Chặn | File có 2 dòng giống hệt nhau | Báo trùng trong file | |
 | AD-71 | Biên | File có dấu tiếng Việt, dấu phẩy trong tên sản phẩm, giá có dấu chấm ngăn cách | Đọc đúng, không lỗi font, không tách sai cột | |
 | AD-72 | Chặn | Tải lên file không phải CSV (xlsx, ảnh) | Bị chặn ngay | |
 | AD-73 | Số liệu | Sau khi nhập xong | Số sản phẩm ở trang Sản phẩm, số shop, số thương hiệu tăng đúng bằng số dòng đã ghi; Nhật ký thao tác có dòng ghi nhận | |

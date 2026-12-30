@@ -2,21 +2,21 @@
 
 [← Về bộ kịch bản kiểm thử](../README.md)
 
-**Trạng thái:** ngày 29/12/2026 đã chạy 31 bước máy ảo trên bản 0.0.10: 26 đạt, 4 không đạt, 1 cần xem lại. 10 bước cần máy Chainway chưa làm. Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
+**Trạng thái:** ngày 29/12/2026 đã chạy 31 bước máy ảo trên bản 0.0.10: 27 đạt, 3 không đạt, 1 cần xem lại. Còn 14 bước chưa làm: 11 bước cần máy Chainway, 3 bước mới thêm 30/12 (APP-42 đến APP-44). Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
 
 **App thử:** bản 0.0.10-dev, nối vào web thử nghiệm (staging).
 **Người dùng:** PIC phụ A, PIC phụ Kho Lucky.
 
 ## Vì sao không dùng luôn UAT của web
 
-Kết quả mong đợi thì giống, nên phần nghiệp vụ lấy lại từ web. Nhưng app có những chuyện mà web không có: quét nhiều thẻ một lúc, kho yếu sóng, tắt app giữa chừng. Vì vậy app có bộ riêng, ngắn hơn: 41 bước thay vì 133.
+Kết quả mong đợi thì giống, nên phần nghiệp vụ lấy lại từ web. Nhưng app có những chuyện mà web không có: quét nhiều thẻ một lúc, kho yếu sóng, tắt app giữa chừng. Vì vậy app có bộ riêng, ngắn hơn: 45 bước thay vì 133.
 
 ## Ai test bước nào
 
 - **[Máy ảo]**: Claude tự làm trên điện thoại ảo, gõ mã thẻ bằng tay thay cho quét.
 - **[Chainway]**: cần người cầm máy quét thật, vì điện thoại ảo không có đầu đọc thẻ.
 
-Có 24 bước máy ảo và 10 bước cần máy Chainway.
+Có 34 bước máy ảo và 11 bước cần máy Chainway.
 
 ## Các màn đã xem
 
@@ -113,7 +113,7 @@ Phải thấy: app báo chưa gửi được. 3 mã vẫn còn.
 Phải thấy: gửi được đủ 3 mã, không bị gửi hai lần.
 
 **APP-22 [Máy ảo]** Đang nhập dở ở Gắn thẻ thì tắt hẳn app rồi mở lại.
-Phải thấy: vẫn đăng nhập, phần đang làm còn nguyên.
+Phải thấy: vẫn đăng nhập. Thẻ chưa bấm Gửi thì mất, đúng như đã chốt 18/12/2026. Chỉ đổi màn hoặc ra màn hình chính thì thẻ phải còn.
 
 **APP-23 [Chainway]** Quét ở góc kho sóng yếu nhất, rồi đi về chỗ có sóng.
 Phải thấy: các lần quét tự gửi lên, màn Quét báo "đã gửi tất cả lần quét".
@@ -183,6 +183,18 @@ Phải thấy: menu ghi đúng số món đang trong kho. Xuất xong nhóm gi�
 Phải thấy: nhóm đủ số món, tồn kho tăng đúng, ảnh gửi từ app nằm trong nhóm. App không cần chỗ chọn Thẻ chung (chốt 29/12/2026).
 
 ---
+
+**APP-42 [Máy ảo]** Gỡ một món thẻ riêng đang trong kho, rồi gắn lại đúng mã thẻ đó cho món khác.
+Phải thấy: tồn kho giảm 1, mã thẻ gắn lại được. Món đang ở studio thì không gỡ được.
+
+**APP-43 [Máy ảo]** Báo thất lạc một món thẻ riêng, rồi báo đã tìm thấy.
+Phải thấy: tồn kho giảm 1 rồi tăng lại 1, web khớp.
+
+**APP-44 [Máy ảo]** Gửi lại mã thẻ của một nhóm đang có, rồi nhập thêm 2 món trên web.
+Phải thấy: app không báo thẻ bị trùng. Web mở đúng nhóm cũ, nhóm tăng 2.
+
+**APP-45 [Chainway]** Bật Bàn phím Bluetooth, quét 5 thẻ vào Excel trên máy tính.
+Phải thấy: đủ 5 mã, mỗi mã một dòng, không mất ký tự.
 
 ## Chỗ cần bạn cho ý kiến
 

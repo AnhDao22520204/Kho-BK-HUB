@@ -624,7 +624,8 @@ Kéo xuống dưới có **Lịch sử thẻ**, và các lượt mượn, xuất
 | Quét nhiều thẻ nhưng các món khác màu | Cách Thẻ riêng mỗi lần chỉ một loại thông tin | Bỏ bớt thẻ (bấm ×), gắn thành nhiều lần |
 | Chọn Thẻ chung mà không lưu được | Thiếu tên phân loại, số lượng hoặc hạn dùng ở một dòng | Kéo lên xem dòng nào còn trống, điền đủ hoặc bấm × xoá dòng thừa |
 | Form ghi "Nhập bổ sung vào…" dù muốn tạo nhóm mới | Thẻ này đã dán cho một nhóm rồi | Lấy thẻ khác, quét lại |
-| Đang nhập Thẻ chung thì mất hết các dòng | Đã bấm sang Không thẻ | Nhập lại. Lỗi đã báo |
+| Đang nhập Thẻ chung thì mất hết các dòng | Đã bấm sang Không thẻ | Nhập lại. Web chạy như vậy, đừng đổi kiểu thẻ khi đang nhập |
+| Ảnh chụp trên máy không có trong nhóm sau khi lưu | Lỗi đã báo (QUNLKHOBK-86) | Mở trang nhóm xem lại, tạm giữ ảnh trên máy |
 | Không tìm thấy nút Nhập hàng không thẻ | Nút này đã bỏ | Bấm **Gắn thẻ**, chọn **Không thẻ** |
 | Món đã nhập không thẻ, giờ muốn dán thẻ | Hệ thống chưa có cách chuyển | Đang chờ đội phát triển chốt |
 
@@ -801,7 +802,7 @@ Người mượn phải có tên trong danh sách trước, xem [mục 1.6](#1-6
 
 **Giao rồi thì không huỷ được.** Đếm lại số món trước khi bấm Giao cho vận chuyển. Còn **Đang chuẩn bị** thì bấm **Huỷ phiếu**, món về lại Trong kho.
 
-**Món đang ở studio mà cần trả brand:** **mang về kho trước** ([3.1](#3-1)), rồi mới tạo phiếu. Quét thẳng vào phiếu thì hệ thống ghi nhầm là món đã về kho (lỗi QUNLKHOBK-13, đã báo).
+**Món đang ở studio mà cần trả brand:** quét thẳng vào phiếu, không cần mang về kho trước. Huỷ phiếu thì món vẫn ở studio cũ.
 
 <a id="3-4"></a>
 
@@ -1191,7 +1192,7 @@ Bấm **☰** ở góc trên bên trái để mở menu.
 
 Quét một thẻ 2 lần, app chỉ tính 1 lần.
 
-> **Thẻ chung (thẻ của nhóm) trên app:** bản 0.0.10 tra được nhóm và lấy món từ nhóm ra studio theo số lượng. Tạo nhóm mới thì vẫn làm trên web: dùng máy **quét rồi Gửi**, phần còn lại điền trên web ([2.2](#2-2)). Cho mượn món từ nhóm trên app chưa kiểm tra, nên làm trên web ([3.5](#3-5)).
+> **Thẻ chung (thẻ của nhóm) trên app:** bản 0.0.10 tra được nhóm, lấy món ra studio, cho mượn, vận chuyển, báo mất, tiêu hủy theo số lượng. Hai việc làm trên web: tạo nhóm (máy **quét rồi Gửi**, điền tiếp ở [2.2](#2-2)) và Xuất kho món của nhóm (QUNLKHOBK-85, đã báo).
 
 <a id="6-1"></a>
 
@@ -1355,7 +1356,7 @@ Quy định cho mượn giống trên web, xem [3.2](#3-2).
 
 **Xem phiếu:** mở **Vận chuyển**. Bấm tab (2) để lọc theo trạng thái, bấm vào phiếu (3) để xem chi tiết. Tìm được theo mã phiếu, người nhận, số điện thoại, mã vận đơn.
 
-Màn điền phiếu trên app chưa được chạy thử từ đầu đến cuối. Nếu vướng thì tạo phiếu trên web.
+Trước khi giao, app đòi **ảnh gói hàng** và **mã vận đơn**. Thiếu một trong hai thì app báo và không cho giao.
 
 <a id="6-6"></a>
 
@@ -1376,7 +1377,7 @@ Màn điền phiếu trên app chưa được chạy thử từ đầu đến cu
 
 Món bị mất thì không có thẻ để quét: bấm **bút chì** gõ mã, hoặc làm trên web cho nhanh.
 
-Menu này đã xem trên app, nhưng các việc trong bảng **chưa chạy thử trên app**. Trên web thì đã thử.
+**Tiêu hủy trên app** hiện vẫn bắt ghi chú (QUNLKHOBK-84, đã báo). Trên web thì để trống được.
 
 <a id="6-7"></a>
 

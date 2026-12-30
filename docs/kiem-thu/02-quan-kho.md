@@ -46,8 +46,11 @@
 | QK-11 | Số liệu | Thẻ từng kho (Kho Lucky, Min, Mit): % trong kho, sản phẩm, thẻ, đang mượn, sắp hết hạn, PIC chính, PIC phụ | Đúng với dữ liệu thật; PIC đúng người (Lucky: LUCKY / PIC phụ A; Min: MIN; Mit: MIT) | |
 | QK-12 | Đúng | Biểu đồ Tồn kho: đổi Ngày / Tuần / Tháng / Quý / Năm | Cột và đường tồn đổi đúng kỳ; di chuột vào cột thấy số; số không đè nhau | |
 | QK-13 | Số liệu | Khung **Mục đích sử dụng** | Tổng số thẻ có nhãn và % mỗi nhãn đúng; đơn vị không nhãn không bị tính | |
-| QK-14 | Đúng | Khung **Sản phẩm theo shop** → Xem tất cả | Mở trang Shop, số sản phẩm mỗi shop khớp | |
+| QK-14 | Đúng | Khung **Đơn vị theo shop** (tên cũ: Sản phẩm theo shop) | Chỉ có shop đã có hàng nhập kho, đếm theo món | **Đạt** (29/12/2026), việc 81 |
 | QK-15 | Số liệu | Khung **Hoạt động gần đây** sau khi Lucky làm 1 thao tác ở cửa sổ khác | Thao tác hiện ngay (hoặc sau khi tải lại), đúng tên người làm | |
+| QK-55 | Đúng | **Tạo sản phẩm** `TEST`: điền Tên, Thương hiệu, Đơn vị tính, Ngành hàng, Shop | Tạo được; PIC của shop đó thấy ngay khi Gắn thẻ | |
+| QK-56 | Chặn | Tạo sản phẩm thiếu ô có dấu *, hoặc gõ tên đã có | Thiếu ô thì không lưu; trùng tên thì hiện gợi ý sản phẩm cũ | |
+| QK-57 | Chặn | Người mượn `TEST`: Sửa, tắt **Đang hoạt động**, rồi tạo yêu cầu mượn | Không chọn được người này nữa; phiếu cũ vẫn xem được | |
 
 ## 3. Cần chú ý (cảnh báo)
 

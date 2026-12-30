@@ -19,8 +19,8 @@ Môi trường: staging (link staging nội bộ). Mật khẩu không ghi trong
 |---|---|---|---|---|---|
 | 1 | [Admin](01-admin.md) | Admin | `/panel` | 7 | Dựng hệ thống trước khi dùng: kho, người, danh mục, cấu hình, nhập file; truy vết |
 | 2 | [Quản kho](02-quan-kho.md) | Quản kho (Quản kho A) | `/head` | 7 | Nhìn toàn cảnh 3 kho, duyệt, xử lý cảnh báo, báo cáo cuối kỳ |
-| 3 | [PIC chính](03-pic-chinh.md) | PIC chính (Lucky) | `/staff` | 9 | Trọn vòng đời một món hàng ở Kho Lucky: nhận, live, luân chuyển studio, mượn, gửi đi, rời kho |
-| 4 | [PIC phụ](04-pic-phu.md) | PIC phụ | `/staff` | 6 | Việc tay chân hằng ngày nhanh, đúng, và không làm được việc ngoài quyền |
+| 3 | [PIC chính](03-pic-chinh.md) | PIC chính (Lucky) | `/staff` | 10 | Trọn vòng đời một món hàng ở Kho Lucky: nhận, live, luân chuyển studio, mượn, gửi đi, rời kho |
+| 4 | [PIC phụ](04-pic-phu.md) | PIC phụ | `/staff` | 7 | Việc tay chân hằng ngày nhanh, đúng, và không làm được việc ngoài quyền |
 
 Kết quả tự động trên staging: [ket-qua/moi-nhat.md](../ket-qua/moi-nhat.md). Kịch bản UAT nào có bước harness đã tự chạy thì ghi mã ở cột "Tự động".
 
@@ -55,6 +55,7 @@ flowchart LR
 | Thao tác | H1 Lịch sử thẻ | H3 Ra / vào kho | H4 Nhật ký thao tác | Hồ sơ nghiệp vụ |
 |---|---|---|---|---|
 | Nhập hàng (có thẻ / không thẻ) | Đã thêm đơn vị | Nhập mới +1 | `units · create` | — |
+| Nhập Thẻ chung N món | Dòng thêm món trên lịch sử của nhóm | Nhập mới, tổng +N | có | — |
 | Mang ra studio | Đã đưa lên studio → Stu N | Đi live studio −1 | `studio-checkouts · checkout` | H6 |
 | Luân chuyển sang studio khác | **Phải có**: từ Stu A → Stu B | Không đổi tồn, nên có dòng "Luân chuyển" số lượng 0 | `studio-checkouts · update` | H6 giữ cả 2 chặng |
 | Mang về từ studio | Đã mang về từ studio → kho | Nhập lại kho +1 | `studio-checkouts · return` | H6 |

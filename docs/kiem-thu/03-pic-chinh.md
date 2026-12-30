@@ -45,11 +45,49 @@
 | PC-15 | Đúng | Gõ dở form, đóng tab, mở lại phiên gắn thẻ | Bản nháp tự lưu sau 1,5 giây còn nguyên; chưa đăng ký sản phẩm | |
 | PC-16 | Đúng | Quét bằng máy cầm tay → thẻ vào **Đang chờ từ máy quét** → Đăng ký | Mở form gắn thẻ cho đúng thẻ đó; "Không đăng ký" thì thẻ rời danh sách chờ | |
 | PC-17 | Biên | Quét liên tục 20–50 thẻ một lần | Không mất thẻ, không trùng thẻ; tốc độ chấp nhận được (ghi số giây) | |
-| PC-18 | Đúng | Đơn vị → **Nhập hàng không thẻ**: số lượng 3 | Tạo 3 đơn vị không thẻ; gắn thẻ sau ở từng dòng được | |
-| PC-19 | Chặn | Nhập hàng không thẻ với số lượng 0 hoặc âm | Bị chặn | |
-| PC-20 | Biên | Hàng **trả brand / event**: nhập tay, không dán tem (BR-16) | Làm được bằng Nhập hàng không thẻ; tồn kho đếm theo số lượng | |
-| PC-21 | Biên | Sản phẩm lớn có nhiều món con (BR-29: một thẻ chung, mã con tự sinh) | Web đã hỗ trợ từ 28/12/2026: một thẻ cho nhiều món, đếm đúng số. Trang nhóm phải hiện mã con | |
+| PC-18 | Đúng | Đơn vị → **Gắn thẻ** → **Không thẻ**: số lượng 3 | Tạo 3 đơn vị nhãn MÃ TẠO, tồn kho +3. Web chưa có cách dán thẻ cho món đã nhập không thẻ | |
+| PC-19 | Chặn | Gắn thẻ → Không thẻ, số lượng 0 hoặc âm | Bị chặn | |
+| PC-20 | Biên | Hàng **trả brand / event**: nhập tay, không dán tem (BR-16) | Làm được bằng Gắn thẻ → Không thẻ; tồn kho đếm theo số lượng | |
+| PC-21 | Biên | Sản phẩm lớn có nhiều món con (BR-29: một thẻ chung, mã con tự sinh) | Web đã hỗ trợ từ 28/12/2026: một thẻ cho nhiều món, đếm đúng số. Trang nhóm phải hiện mã con (hiện chưa có, cần chốt). Chi tiết ở mục 2b | |
 | PC-22 | Chặn | Mục đích sử dụng chọn **Minigame** | Theo BR-31 quà minigame không nhập kho BK: lẽ ra không có lựa chọn này (ISS-20). Ngày 14/12/2026 có 1 đơn vị Dove mang nhãn Minigame | |
+| PC-65 | Đúng | Nhập nhầm 1 món đang trong kho: Đơn vị → đánh dấu → **Gỡ** | Tồn kho −1; mã thẻ dùng lại được cho món khác | |
+| PC-66 | Chặn | **Gỡ** hoặc **Tiêu hủy** món đang ở studio, đang cho mượn | Nút mờ hoặc bị chặn, báo phải mang về trước | |
+| PC-68 | Đúng | Gắn thẻ có kèm 1 ảnh chụp, cho sản phẩm đã có ảnh | Ảnh sản phẩm đứng đầu và là ảnh mặc định của đơn vị; ảnh chụp xếp phía sau | **Không đạt** (29/12/2026), [việc 80](kiem-lai-viec-hub.md) |
+| PC-69 | Đúng | Mở Mục đích sử dụng ở form Gắn thẻ, và Lý do ở phiếu vận chuyển | Cả hai có lựa chọn "Khác" | **Không đạt** (29/12/2026), [việc 60, 61](kiem-lai-viec-hub.md) |
+
+## 2b. Thẻ chung: một thẻ cho cả nhóm
+
+Một hộp nhiều món cùng sản phẩm, dán 1 thẻ. Ví dụ hộp son có 7 hồng, 3 đỏ. Tồn kho luôn đếm theo **món**, không theo thẻ.
+
+| Mã | Loại | Bước thực hiện | Kết quả mong đợi | Kết quả |
+|---|---|---|---|---|
+| TN-01 | Đúng | Quét 1 thẻ, Gắn thẻ → **Thẻ chung**, nhập 7 hồng và 3 đỏ | Đơn vị thêm 1 dòng NHÓM; tồn kho +10, không phải +1 | **Đạt** (28/12/2026); lại đạt 29/12 với 5 món |
+| TN-02 | Chặn | Bỏ trống sản phẩm, tên phân loại, hạn sử dụng | Báo đúng ô thiếu, không lưu gì | **Đạt** (29/12/2026) |
+| TN-03 | Chặn | Dùng thẻ đang gắn cho một món lẻ để làm thẻ nhóm | Không tạo được nhóm, món cũ giữ nguyên | **Đạt** (29/12/2026) |
+| TN-04 | Đúng | **Nhập bổ sung:** quét lại thẻ của nhóm, nhập 4 hồng | Form ghi "Nhập bổ sung vào…", khoá sẵn sản phẩm; nhóm và tồn kho +4 | **Đạt** (28/12/2026); lại đạt 29/12 |
+| TN-05 | Đúng | Như TN-04, xem ô Khu vực | Điền sẵn theo nhóm cũ | **Không đạt** (29/12/2026), [việc 71](kiem-lai-viec-hub.md) |
+| TN-06 | Đúng | App quét thẻ, chụp ảnh, bấm Gửi; web chọn Thẻ chung rồi nhập món | Nhóm đủ món **và có ảnh gửi từ app** | **Không đạt** (29/12/2026): đủ món nhưng mất ảnh, [việc 86](kiem-lai-viec-hub.md) |
+| TN-07 | Biên | Cùng màu, khác hạn: nhập 2 dòng hồng, hạn 12/2027 và 06/2027, rồi lấy 1 hồng ra | Lấy cây hạn 06/2027 trước | **Đạt** (28/12/2026) |
+| TN-08 | Biên | Đang nhập Thẻ chung, bấm sang Không thẻ rồi quay lại | Các dòng đã nhập bị xoá. Chấp nhận được (chốt 29/12/2026) | **Đạt** (29/12/2026) |
+| TN-09 | Đúng | Lấy 2 hồng ra Stu 3, rồi mang về | Nhóm −2 rồi đủ lại; thẻ hộp vẫn ở kho | **Đạt** (28/12/2026) |
+| TN-10 | Chặn | Lấy ra nhiều hơn số đang còn | Không tăng quá số ở cột Còn | **Đạt** (28/12/2026) |
+| TN-11 | Số liệu | Lấy 2 đỏ ra Stu 2, chuyển 1 đỏ sang Stu 3, mang về cả hai | Tồn kho không đổi khi chuyển; mang về thì đủ như đầu | **Đạt** (28/12/2026) |
+| TN-12 | Số liệu | Mang về 1 món, chọn tình trạng Đã dùng | Trang nhóm đếm riêng còn nguyên và đã dùng | **Đạt** (28/12/2026), việc 70 |
+| TN-13 | Đúng | Cho mượn món của nhóm: yêu cầu, duyệt, bàn giao, nhận trả | Kho chỉ trừ lúc bàn giao; trả xong nhóm đủ lại | **Đạt** (28/12/2026) |
+| TN-14 | Chặn | Nhóm còn 2 đỏ, 1 đỏ đang giữ cho phiếu mượn. Lấy 2 đỏ ra studio | Chỉ lấy được 1 đỏ | **Đạt** (28/12/2026) |
+| TN-15 | Chặn | Một yêu cầu mượn, quét thẻ của 2 nhóm | Chỉ nhận 1 nhóm, báo rõ | |
+| TN-16 | Đúng | Tạo phiếu vận chuyển từ nhóm, rồi **huỷ phiếu** | Món về lại nhóm đủ | **Đạt** (28/12/2026) |
+| TN-17 | Đúng | Phiếu Trả brand 2 món của nhóm, giao tới Đã giao | Nhóm −2; món ghi Đã rời kho · Trả brand | Trên web chưa thử. Trên app đạt 29/12 (APP-38) |
+| TN-18 | Đúng | Trang nhóm → ⋯ → **Xuất kho** 1 món, rồi **Hoàn về kho** | Nhóm −1 rồi đủ lại | **Đạt** (28/12/2026) |
+| TN-19 | Đúng | Trang nhóm → ⋯ → **Báo thất lạc** 1 đỏ, rồi **Báo đã tìm thấy** | Nhóm −1 rồi đủ lại; loại khác không đổi | **Đạt** (28/12/2026) |
+| TN-20 | Đúng | Trang nhóm → ⋯ → **Tiêu hủy** 1 đỏ, để trống ghi chú | Làm được; nhóm −1, thẻ vẫn dùng tiếp | **Đạt** (28/12/2026), việc 74 |
+| TN-21 | Chặn | **Gỡ thẻ** khi nhóm còn món | Bị chặn | **Đạt** (28/12/2026) |
+| TN-22 | Biên | Gỡ thẻ khi nhóm đã hết món, rồi dùng thẻ đó cho hộp khác | Gỡ được; thẻ gắn được cho nhóm mới | |
+| TN-23 | Đúng | **Sửa thông tin** nhóm: đổi hạn dùng, khu vực | Chỉ đổi món đang trong kho; số lượng không sửa được ở đây | |
+| TN-24 | Đúng | **Tra cứu** mã thẻ chung | Hiện nhóm, số món còn trong kho, link Xem nhóm | **Đạt** (29/12/2026), việc 78 |
+| TN-25 | Biên | Hai người cùng lấy món **cuối cùng** của một loại | Chỉ một người lấy được; số còn không âm | |
+| TN-26 | Biên | Lưu nhóm trên web khi máy quét đang có phiên nhập dở | Phiên nhập dở không bị ghi đè | Cần thử lại: mới gặp ghi đè 1 lần, 28/12/2026 |
+| TN-27 | Số liệu | Mở Lịch sử thẻ của nhóm sau khi lấy 2 hồng, 1 đỏ | Đọc là biết món nào đi, đi đâu | Cần chốt: hiện mỗi món một dòng giống nhau, không ghi hồng hay đỏ |
 
 ## 3. Xuất studio và mang về
 
@@ -57,13 +95,15 @@
 |---|---|---|---|---|
 | PC-23 | Đúng | Xuất studio → **Mang ra studio**: quét 2 đơn vị `TEST`, chọn Stu 1, đặt hạn | Đơn vị sang "Tại studio"; tồn kho: Đang trong kho −2, Đã xuất chưa về +2; nhật ký "Đi live studio" | |
 | PC-24 | Chặn | Mang ra studio một đơn vị đang mượn / đang trong phiếu vận chuyển / đã rời kho | Bị chặn, báo trạng thái hiện tại | |
+| PC-67 | Chặn | Mang ra studio 2 món, trong đó 1 món **đang giữ cho phiếu mượn đã duyệt** | Báo món đang giữ cho ai trước khi gửi; chỉ món còn lại đi | **Đạt** (24/12/2026), việc 56 |
+| PC-70 | Biên | Hai người cùng mở form, cùng mang **một món** ra studio | Người bấm sau bị báo món đã đi; tồn kho chỉ giảm 1 | |
 | PC-25 | Chặn | Quét EPC không tồn tại hoặc của kho khác | Báo không xác định / không thuộc kho mình | |
 | PC-26 | Đúng | **Mang về** 2 đơn vị, chọn Tình trạng sử dụng | Đơn vị về Trong kho; tồn kho cộng lại đủ; nhật ký "Nhập lại kho" | |
 | PC-27 | Chặn | Mang về, chọn tình trạng "Đã mở bao bì" (bắt buộc ghi chú) mà không ghi chú | Bị chặn | |
 | PC-28 | Biên | Mang về **1 trong 2** đơn vị | Đơn vị còn lại vẫn ở studio; số "chưa về" đúng 1 | |
 | PC-29 | Biên | Để quá hạn mang về | Đơn vị sang tab **Quá hạn**; Quản kho thấy ở Cần chú ý | |
 | PC-30 | Đúng | **Báo thất lạc** 1 đơn vị ở studio, sau đó **Báo đã tìm thấy** | Thất lạc: trừ khỏi tồn, hiện ở tab Thất lạc; tìm thấy: về lại đúng trạng thái | |
-| PC-31 | Biên | Thẻ chung có món con (son gom nhóm): mang về, ghi tình trạng từng món (BR-29) | Web đã hỗ trợ từ 28/12/2026: mang về đủ món, ghi được tình trạng cho món đã chọn | |
+| PC-31 | Biên | Thẻ chung có món con (son gom nhóm): mang về, ghi tình trạng từng món (BR-29) | Web đã hỗ trợ từ 28/12/2026: mang về đủ món, ghi được tình trạng cho món đã chọn. Chi tiết: TN-09, TN-12 | |
 
 ### 3b. Luân chuyển giữa các studio
 
@@ -134,7 +174,7 @@ Kết quả chạy tự động 14/12/2026 15:46 bằng tài khoản PIC phụ A
 | PC-51 | Đúng | Đơn vị → chọn 1 đơn vị `TEST` → **Xuất** lý do Tặng / tiêu hao, ghi chú | Đơn vị "Đã rời kho"; tồn −1 | **Đạt** (14/12, harness RK-01). Nhưng lịch sử thẻ ghi "Đã tặng / tiêu hao **(giao qua vận chuyển)**" dù món xuất thẳng tại kho (RK-01b, G13) |
 | PC-52 | Chặn | Xuất với lý do bắt buộc ghi chú mà không ghi chú | Bị chặn | **Đạt một phần** (RK-02): chỉ "Xuất kho (lý do khác)" bắt buộc ghi chú. Tặng / tiêu hao, Thanh lý, Trả brand xuất được khi để trống ghi chú: cần nhóm chốt **21/12:** web đã bỏ "Xuất kho (lý do khác)", nên không còn lý do nào bắt ghi chú |
 | PC-53 | Đúng | **Tiêu huỷ** 1 đơn vị | Tồn −1; Đối soát tồn có cột Tiêu huỷ +1 | **Đạt** (RK-03a/c): tồn −1; lịch sử thẻ "Đã tiêu hủy", nhật ký ra / vào kho "Tiêu hủy −1". PIC phụ cũng tiêu hủy được, đúng như chốt 15/12/2026 (RK-03b) **21/12:** chốt lại, để trống lý do vẫn tiêu hủy được |
-| PC-54 | Biên | **Trả về kho** một đơn vị đã rời kho do làm nhầm | Ghi nhận có hoàn tác được không và nhật ký ghi thế nào | **Đạt** (RK-04, bản 15/12/2026): menu Thao tác của món đã rời kho có **Hoàn về kho**, tồn +1, lịch sử ghi người hoàn (G15) |
+| PC-54 | Biên | **Hoàn về kho** một đơn vị đã rời kho do làm nhầm | Ghi nhận có hoàn tác được không và nhật ký ghi thế nào | **Đạt** (RK-04, bản 15/12/2026): menu Thao tác của món đã rời kho có **Hoàn về kho**, tồn +1, lịch sử ghi người hoàn (G15) |
 | PC-55 | Đúng | Thao tác hàng loạt trên nhiều đơn vị khác trạng thái | Chỉ xử lý đơn vị hợp lệ, báo đơn vị bị bỏ qua | Chưa test: món đã rời kho không có ô chọn nên không trộn được |
 | PC-55a | Đúng | Xuất kho lý do **Thanh lý** | Món rời kho, tồn −1, lịch sử ghi "Thanh lý" | **Đạt một phần** (RK-06): rời kho, tồn −1, nhưng lịch sử thẻ chỉ ghi "Đã xuất kho (khác)" (RK-06b, G13) |
 | PC-55b | Đúng | **Giao thật** phiếu Trả brand: Bàn giao shipper, chụp ảnh lúc đưa hàng → Xác nhận đã bàn giao → Đang giao → Đã giao | Món "Đã rời kho · Trả brand"; tồn −1; nhật ký "Gửi vận chuyển −1"; lịch sử phiếu ghi từng bước | **Đạt** (RK-05b → e, PX-0014). Bấm Giao khi chưa có **mã vận đơn** thì bị chặn, nhưng chỉ báo sau khi bấm, và phiếu đi "Tài xế riêng" vẫn bị đòi mã vận đơn (RK-05f, G16) |

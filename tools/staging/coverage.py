@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import HUB, RESULT_DIR
 
 SCRIPTS = [('Admin', '01-admin.md', 'AD'), ('Quản kho', '02-quan-kho.md', 'QK'),
-           ('PIC chính', '03-pic-chinh.md', 'PC|ST'), ('PIC phụ', '04-pic-phu.md', 'PP')]
+           ('PIC chính', '03-pic-chinh.md', 'PC|ST|TN'), ('PIC phụ', '04-pic-phu.md', 'PP')]
 
 # mã trong kịch bản: (các) mã trong báo cáo đã kiểm đúng việc đó
 COVERED = {
@@ -27,6 +27,7 @@ HAND = 'Cần người làm tay hoặc thiết bị thật: máy quét RFID, đi
 TODO = 'Máy làm được, chưa viết script'
 RARE = 'Đã có script, chỉ chạy khi staging có bản mới (món thử rời kho hẳn, không hoàn tác được)'
 EMPTY = 'Đã có script, lần này không chạy tới'
+TAY = 'Đã thử riêng, kết quả ghi ở cột cuối của kịch bản (bộ tự động không chạy lại)'
 
 
 def _codes(prefix, *nums):
@@ -53,10 +54,16 @@ def all_cases():
     return out
 
 
+def da_thu():
+    """Mã đã có kết quả kèm ngày ở cột cuối: **Đạt** (29/12/2026) …"""
+    t = '\n'.join((HUB / 'docs' / 'kiem-thu' / f).read_text(encoding='utf-8') for _, f, _ in SCRIPTS)
+    return set(re.findall(r'^\| (\w\w-\d+[a-z]?) \| (?:Đúng|Chặn|Biên|Quyền|Số liệu) \|.*\| \*\*(?:Đạt|Không đạt)\*\* \(\d\d/\d\d/2026\)[^|]*\|$', t, re.M))
+
+
 def split(done):
     """done: tập mã có trong báo cáo. Trả (số đã test theo vai, {lý do: [(mã, nội dung)]})."""
     base = {re.sub(r'\*$', '', d) for d in done} | set(done)
-    tested, left = {}, {}
+    tested, left, tay = {}, {}, da_thu()
     for role, c, text in all_cases():
         t = tested.setdefault(role, [0, 0])
         t[1] += 1
@@ -64,7 +71,7 @@ def split(done):
         if c in base or via in base:
             t[0] += 1
             continue
-        why = RARE if via and via.startswith('RK') else EMPTY if via else REASON.get(c, TODO)
+        why = RARE if via and via.startswith('RK') else EMPTY if via else TAY if c in tay else REASON.get(c, TODO)
         left.setdefault(why, []).append((c, text))
     return tested, left
 
@@ -74,7 +81,7 @@ def section(done):
     a, b = sum(t[0] for t in tested.values()), sum(t[1] for t in tested.values())
     L = ['## Chưa test', '', f'4 kịch bản có **{b}** trường hợp. Lần này máy kiểm **{a}**, còn **{b - a}** chưa kiểm.', '',
          '| Kịch bản | Đã kiểm | Tổng |', '|---|---|---|'] + [f'| {r} | {x} | {y} |' for r, (x, y) in tested.items()] + ['']
-    for why in (ASK, HAND, TODO, RARE, EMPTY):
+    for why in (ASK, HAND, TODO, RARE, EMPTY, TAY):
         if left.get(why):
             L += [f'<details><summary><b>{why}</b> ({len(left[why])})</summary>', '', '| Mã | Trường hợp |', '|---|---|']
             L += [f'| {c} | {t} |' for c, t in left[why]] + ['', '</details>', '']

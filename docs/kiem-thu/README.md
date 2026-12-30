@@ -15,22 +15,29 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 
 **Thêm:**
 - [UAT · nghiệm thu người dùng](uat/README.md): kịch bản nghiệp vụ trọn vẹn cho 4 tài khoản, có bản đồ **lịch sử lưu ở đâu, hiển thị ở đâu** và bảng ký nghiệm thu.
-- [UAT cho app trên điện thoại](app/README.md): 41 bước riêng cho app. [Kết quả 29/12/2026, bản 0.0.10](app/ket-qua-2026-12-29.md): 26 đạt, 4 không đạt, 1 cần xem lại, 10 bước chưa làm.
+- [UAT cho app trên điện thoại](app/README.md): 45 bước riêng cho app. [Kết quả 29/12/2026, bản 0.0.10](app/ket-qua-2026-12-29.md): 27 đạt, 3 không đạt, 1 cần xem lại, 14 bước chưa làm.
 - [Kiểm lại các việc trên Hub](kiem-lai-viec-hub.md): dev sửa xong thì thử lại, đạt mới chuyển Done.
 - [Kết quả test tự động mới nhất](ket-qua/moi-nhat.md): do harness `tools/staging/run.py` chạy trên staging ([cách hoạt động](../harness/staging.md)).
-- Luân chuyển giữa các studio: mục [3b trong kịch bản PIC chính](03-pic-chinh.md#3b-luân-chuyển-giữa-các-studio) (ST-01 → ST-11).
+- Thẻ chung, một thẻ cho cả nhóm: mục [2b trong kịch bản PIC chính](03-pic-chinh.md#2b-thẻ-chung-một-thẻ-cho-cả-nhóm) (TN-01 → TN-27).
+- Luân chuyển giữa các studio: mục [3b trong kịch bản PIC chính](03-pic-chinh.md#3b-luân-chuyển-giữa-các-studio) (ST-01 → ST-13).
 
-## Lỗi nặng nhất tìm được khi khảo sát (14/12/2026)
+## Lỗi còn mở (30/12/2026)
 
-| Mức | Nội dung | Kịch bản |
+| Lỗi | Trường hợp | Việc |
 |---|---|---|
-| Cao | PIC chính và PIC phụ mở `/panel/samples` thấy sản phẩm của cả 3 kho | PC-04, PP-04 |
-| Cao | Số liệu lệch giữa các trang: Tổng quan "Trong kho 6" và Tồn kho "5"; Tổng quan "Đang ở studio 2" nhưng trang Xuất studio trống | AD-80, AD-81, QK-08, QK-09 |
-| Cao | Đưa món đang ở studio vào phiếu vận chuyển rồi huỷ phiếu: món thành "Trong kho" dù vẫn ở studio | ST-13 |
-| Trung bình | Luân chuyển giữa các studio không để lại dấu "từ studio nào" | ST-06 |
-| Trung bình | PIC chính mở được `/head`; PIC phụ có nút Xoá phiếu mượn | PC-06, PP-19 |
-| Trung bình | Chưa có mốc cảnh báo 1 năm; còn Minigame trong mục đích sử dụng; chưa có lý do Chuyển kho; chưa đặt xe được | AD-29, AD-53, AD-59, AD-39 |
-| Thấp | Phiếu mượn quá hạn trả vẫn chờ duyệt; phiếu vận chuyển để 13 ngày không cảnh báo; thông báo cận date lặp mỗi ngày | QK-26, QK-22, QK-47 |
+| Nhập file: dòng trùng cả hai mã vẫn ra sản phẩm mới | AD-88, AD-90 | 77 |
+| Thẻ chung: ảnh gửi từ app không vào nhóm | TN-06, APP-41 | 86 |
+| App: chưa Xuất kho được món của nhóm | APP-40 | 85 |
+| App: tiêu hủy vẫn bắt nhập ghi chú | APP-35 | 84 |
+| Nhập bổ sung vào nhóm vẫn phải chọn lại khu vực | TN-05 | 71 |
+| Tổng quan chưa chia 3 kiểu gắn thẻ | QK-07, AD-85, PP-27 | 82 |
+| Ảnh đơn vị khác ảnh sản phẩm | PC-68 | 80 |
+| Chưa có lựa chọn "Khác" | PC-69 | 60, 61 |
+| Studio chưa có nút Ngừng dùng | AD-86 | 31 |
+
+**Chờ nhóm chốt:** mốc cảnh báo 1 năm (AD-29), Minigame (AD-53), lý do Chuyển kho (AD-59), khoá đặt xe (AD-39), PIC phụ có được xoá phiếu mượn không (PP-19), phiếu quá hạn trả vẫn duyệt được (QK-26).
+
+**Đã sửa từ đợt khảo sát 14/12:** PIC thấy hàng kho khác (PC-04, PP-04), số liệu lệch giữa các trang (AD-80, AD-81), huỷ phiếu làm món ở studio thành trong kho (ST-13), chuyển studio không ghi từ đâu (ST-06).
 
 ## Cách viết và cách ghi kết quả
 

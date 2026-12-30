@@ -39,7 +39,7 @@
 | 1 | Ghi lại số đầu buổi: Tồn kho "Đang trong kho", Đơn vị "N thẻ đã gán · M hàng không thẻ" | — |
 | 2 | Gắn thẻ 2 món `TEST`: quét thẻ, chọn sản phẩm, khu vực, mục đích **Daily**, tình trạng **Còn nguyên**, HSD | Lưu được; Đơn vị +2 thẻ; Tồn kho +2 |
 | 3 | Quét lại một thẻ vừa gắn | Báo thẻ đã gắn, không cho gắn trùng |
-| 4 | Nhập 1 món **không thẻ** (Nhập hàng không thẻ → Chọn từ danh sách), mục đích **Event** | Đơn vị "hàng không thẻ" +1; Tồn kho +1; hệ thống cấp mã đơn vị 24 số |
+| 4 | Nhập 1 món **không thẻ** (Gắn thẻ → Không thẻ → chọn sản phẩm), mục đích **Event** | Đơn vị "hàng không thẻ" +1; Tồn kho +1; hệ thống cấp mã đơn vị 24 số |
 | 5 | Chọn tình trạng **Hư hỏng** mà không ghi chú | Bị chặn nếu Admin đã bật "bắt buộc ghi chú" |
 | 6 | Mở danh sách Mục đích sử dụng | Theo chốt 04/12 không còn **Minigame** (ISS-20) |
 
@@ -78,7 +78,7 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 
 | Bước | Thao tác | Kết quả mong đợi |
 |---|---|---|
-| 11 | Vận chuyển → Tạo phiếu, quét món đang ở Stu 3, lý do **Trả brand** | Hệ thống nhắc món đang ở Stu 3, hỏi có trả thẳng từ studio không |
+| 11 | Vận chuyển → Tạo phiếu, quét món đang ở Stu 3, lý do **Trả brand** | Thêm vào phiếu được, không cần nhắc (chốt 15/12/2026) |
 | 12 | Tạo phiếu | Món rời "Đang ở studio", sang "Chờ xuất kho"; tồn kho **không** cộng lại (món chưa về kho) |
 | 13 | Bàn giao shipper: chụp ảnh lúc đưa hàng → Xác nhận → Đã giao | Món "Đã rời kho · Trả brand"; lịch sử ghi "Stu 3 → Trả brand" |
 | 14 | (Phiếu khác) Tạo rồi huỷ phiếu | Món về lại Stu 3, không tự thành "Trong kho" |
@@ -160,8 +160,8 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | 2 | PIC phụ thử tiêu hủy | Làm được, không cần duyệt (chốt 15/12/2026) |
 | 3 | Tìm lại món đã tiêu hủy | Vẫn tra cứu được, không dùng lại được |
 | 4 | **Xuất kho** lý do Tặng / tiêu hao, rồi lý do Thanh lý | Món "Đã rời kho" đúng lý do; tồn −1; lịch sử ghi đúng lý do |
-| 5 | Xuất với lý do cần ghi chú mà để trống | Bị chặn |
-| 6 | Món xuất nhầm: **Trả về kho** | Đưa về được, lịch sử ghi rõ |
+| 5 | Xuất với lý do cần ghi chú mà để trống | Bị chặn. Hiện không lý do nào bắt ghi chú: cần chốt |
+| 6 | Món xuất nhầm: **Hoàn về kho** | Đưa về được, lịch sử ghi rõ |
 
 **Kết quả 14/12/2026 (tự động):** Bước 1 đạt (tồn −1; lịch sử, nhật ký đủ). Bước 2 đạt: PIC phụ A tiêu hủy được, đúng như chốt 15/12/2026. Bước 3 đạt. Bước 4 đạt một phần: lịch sử ghi sai cách rời kho (G13). Bước 5: chỉ "lý do khác" bắt buộc ghi chú. Bước 6 **đạt** từ bản 15/12/2026: có Hoàn về kho (G15).
 
@@ -196,6 +196,29 @@ Tình huống thật: món hàng ra Stu 3 cho phiên live sáng, buổi chiều 
 | 2 | Mở trang Shop bằng Lucky, rồi bằng PIC phụ A | Hai người thấy cùng danh sách shop (quản lý chung, không gán từng shop) |
 
 **Lịch sử phải thấy:** không có, phần này chỉ xem.
+
+---
+
+## UAT-PC-10 · Hộp dán thẻ chung: nhận, lấy lẻ, cất lại
+
+| Mức | Bắt buộc · Chi tiết từng ô: TN-01 → TN-27 |
+|---|---|
+
+Tình huống thật: brand gửi một hộp son 7 hồng, 3 đỏ. Chỉ dán 1 thẻ lên hộp, rồi mỗi lần live lấy vài cây ra.
+
+| Bước | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| 1 | Quét thẻ trên hộp, web chọn **Thẻ chung**, nhập 7 hồng và 3 đỏ | Thêm 1 dòng NHÓM; tồn kho +10 |
+| 2 | Brand gửi thêm 4 hồng: quét lại thẻ đó, nhập 4 | Nhóm thành 14; sản phẩm và khu vực điền sẵn |
+| 3 | Lấy 2 hồng ra Stu 3, mang về 1 cây còn nguyên, 1 cây đã dùng | Nhóm −2 rồi đủ lại; đếm riêng cây đã dùng |
+| 4 | Cho mượn 2 cây, bàn giao, nhận trả | Chỉ trừ lúc bàn giao; trả xong đủ lại |
+| 5 | Trả brand 2 cây, giao tới Đã giao | Nhóm −2, thẻ hộp vẫn dùng tiếp |
+| 6 | Báo thất lạc 1 đỏ, rồi báo đã tìm thấy | Nhóm −1 rồi đủ lại |
+| 7 | Xuất tặng 1 cây rồi Hoàn về kho; tiêu hủy 1 cây đỏ gãy | Hoàn về thì đủ lại; tiêu hủy thì −1, không bắt ghi lý do |
+| 8 | Gỡ thẻ khi hộp còn hàng | Bị chặn |
+| 9 | Đếm cây trong hộp, so với trang nhóm, Tra cứu, Tồn kho | Bốn số bằng nhau |
+
+**Lịch sử phải thấy:** H1 của nhóm có đủ các lần lấy ra, cất lại, kèm người · H3 mỗi cây một dòng +1 hoặc −1 · H5, H6, H7 như món lẻ.
 
 ---
 
