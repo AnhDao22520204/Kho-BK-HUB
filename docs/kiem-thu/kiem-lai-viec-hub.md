@@ -11,7 +11,7 @@ Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) v
 - **Web, đạt:** AD-87, AD-88, AD-90 đến AD-93, QK-55 đến QK-57, PC-65, PC-66, PC-70, TN-15, TN-17, TN-22, TN-23.
 - **App, đạt:** APP-42, APP-43.
 - **Đã ghi lên web thử nghiệm, đều là TEST-AUTO:**
-  - Shop "TEST-AUTO Shop 3012" (PIC Mit) và 4 sản phẩm của shop này. Chưa xoá.
+  - Shop "TEST-AUTO Shop 3012" (PIC Mit) và 4 sản phẩm của shop này. Đã xoá hẳn 30/12/2026.
   - Nhóm 7E57A01230000000000000C1: tạo 2 món, tiêu hủy cả 2, gỡ thẻ, tạo lại, nay có 4 hồng.
   - Nhóm …B1: 2 hồng đã trả brand theo phiếu PX-0082, còn 5 món.
   - Món …03 và …08: gỡ rồi gắn lại. Món …02: mang ra Stu 3 rồi mang về.
