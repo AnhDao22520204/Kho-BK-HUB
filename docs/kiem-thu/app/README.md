@@ -2,7 +2,7 @@
 
 [← Về bộ kịch bản kiểm thử](../README.md)
 
-**Trạng thái:** ngày 29/12/2026 đã chạy 31 bước máy ảo trên bản 0.0.10: 27 đạt, 3 không đạt, 1 cần xem lại. Còn 14 bước chưa làm: 11 bước cần máy Chainway, 3 bước mới thêm 30/12 (APP-42 đến APP-44). Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
+**Trạng thái:** đến 30/12/2026 đã chạy 34 bước máy ảo trên bản 0.0.10: 29 đạt, 4 không đạt, 1 cần xem lại. Còn 11 bước chưa làm vì cần máy Chainway. Xem [kết quả chi tiết](ket-qua-2026-12-29.md). Lần trước: [18/12/2026](ket-qua-2026-12-18.md).
 
 **App thử:** bản 0.0.10-dev, nối vào web thử nghiệm (staging).
 **Người dùng:** PIC phụ A, PIC phụ Kho Lucky.

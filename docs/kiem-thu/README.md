@@ -15,7 +15,7 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 
 **Thêm:**
 - [UAT · nghiệm thu người dùng](uat/README.md): kịch bản nghiệp vụ trọn vẹn cho 4 tài khoản, có bản đồ **lịch sử lưu ở đâu, hiển thị ở đâu** và bảng ký nghiệm thu.
-- [UAT cho app trên điện thoại](app/README.md): 45 bước riêng cho app. [Kết quả 29/12/2026, bản 0.0.10](app/ket-qua-2026-12-29.md): 27 đạt, 3 không đạt, 1 cần xem lại, 14 bước chưa làm.
+- [UAT cho app trên điện thoại](app/README.md): 45 bước riêng cho app. [Kết quả 29/12/2026, bản 0.0.10](app/ket-qua-2026-12-29.md): chạy thêm 30/12, tổng 29 đạt, 4 không đạt, 1 cần xem lại, 11 bước chờ máy Chainway.
 - [Kiểm lại các việc trên Hub](kiem-lai-viec-hub.md): dev sửa xong thì thử lại, đạt mới chuyển Done.
 - [Kết quả test tự động mới nhất](ket-qua/moi-nhat.md): do harness `tools/staging/run.py` chạy trên staging ([cách hoạt động](../harness/staging.md)).
 - Thẻ chung, một thẻ cho cả nhóm: mục [2b trong kịch bản PIC chính](03-pic-chinh.md#2b-thẻ-chung-một-thẻ-cho-cả-nhóm) (TN-01 → TN-27).
@@ -25,7 +25,9 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 
 | Lỗi | Trường hợp | Việc |
 |---|---|---|
-| Nhập file: dòng trùng cả hai mã vẫn ra sản phẩm mới | AD-88, AD-90 | 77 |
+| Thẻ đang chờ bị điền sẵn sản phẩm của nhóm vừa lưu | TN-26 | 87 |
+| App: quét lại thẻ của nhóm đang có thì không gửi được | APP-44 | 89 |
+| Món của nhóm vừa bị người khác lấy: báo lỗi tiếng Anh | TN-25 | 88 |
 | Thẻ chung: ảnh gửi từ app không vào nhóm | TN-06, APP-41 | 86 |
 | App: chưa Xuất kho được món của nhóm | APP-40 | 85 |
 | App: tiêu hủy vẫn bắt nhập ghi chú | APP-35 | 84 |

@@ -136,7 +136,7 @@ Chỉ thêm / sửa / xoá trên mục `TEST` tự tạo.
 | AD-63 | Chặn | Xoá một vị trí kho đang có đơn vị | Bị chặn | |
 | AD-64 | Đúng | **Vị trí studio:** thêm `TEST Stu`, xem số món | Hiện trong danh sách chọn khi mang ra studio; số món đếm đúng | |
 | AD-86 | Đúng | Studio từng có hàng, nay trống: mở nút ba chấm, bấm **Ngừng dùng** | Studio không còn hiện khi mang hàng ra; lịch sử cũ giữ nguyên | **Không đạt** (28/12/2026): chưa có nút này, [việc 31](kiem-lai-viec-hub.md) |
-| AD-87 | Quyền | Đổi PIC của một shop `TEST` từ Lucky sang Mit | Lucky không còn thấy hàng của shop đó, Mit thấy | |
+| AD-87 | Quyền | Đổi PIC của một shop `TEST` từ Lucky sang Mit | Lucky không còn thấy hàng của shop đó, Mit thấy | **Đạt** (30/12/2026): PIC phụ của Lucky thấy sản phẩm khi shop thuộc Lucky, hết thấy khi đổi sang Mit. Chưa xem bằng tài khoản Mit |
 
 ## 5. Nhập dữ liệu từ file
 
@@ -150,12 +150,12 @@ Nhập theo thứ tự: **Người dùng → Vị trí → Thương hiệu → S
 | AD-68 | Biên | File người dùng 501 dòng | Bị chặn vì vượt 500 dòng | |
 | AD-69 | Chặn | Nhập file sản phẩm **trước** file thương hiệu, có thương hiệu chưa tồn tại | Báo lỗi không tìm thấy thương hiệu / PIC theo tên | |
 | AD-70 | Biên | File sản phẩm có dòng trùng cả Item ID lẫn mã canonical với sản phẩm đã có | Ghi đè theo file mới, không ra sản phẩm thứ 2. Chỉ trùng Item ID, hoặc chỉ trùng mã canonical, thì ra sản phẩm mới là đúng. Dòng để trống mã canonical vẫn nhập được, không báo lỗi; Item ID đã có thì cập nhật sản phẩm cũ, giữ mã canonical (BR-09, chốt lại 28/12/2026) | |
-| AD-88 | Đúng | Dòng trùng **cả** Item ID lẫn mã canonical | Cập nhật sản phẩm cũ, không ra sản phẩm thứ 2 | **Không đạt** (28/12/2026): ra sản phẩm mới, [việc 77](kiem-lai-viec-hub.md) |
+| AD-88 | Đúng | Dòng trùng **cả** Item ID lẫn mã canonical | Cập nhật sản phẩm cũ, không ra sản phẩm thứ 2 | **Đạt** (30/12/2026): bật ô "Cập nhật sản phẩm trùng cả Item ID lẫn mã canonical" thì sửa sản phẩm cũ. Không bật thì báo lỗi và nhắc bật |
 | AD-89 | Đúng | Dòng chỉ trùng mã canonical, khác Item ID | Ra sản phẩm mới (một mã canonical có nhiều Item ID) | **Đạt** (28/12/2026) |
-| AD-90 | Biên | Dòng chỉ trùng Item ID, khác mã canonical | Ra sản phẩm mới | **Không đạt** (28/12/2026): bật ô Cập nhật thì ghi đè sản phẩm cũ, [việc 77](kiem-lai-viec-hub.md) |
-| AD-91 | Biên | Dòng để trống mã canonical, Item ID **đã có** trên web | Cập nhật sản phẩm cũ, giữ mã canonical cũ | |
-| AD-92 | Chặn | Dòng để trống mã canonical, Item ID đang có ở **nhiều** sản phẩm | Báo lỗi dòng đó, vì không biết cập nhật sản phẩm nào | |
-| AD-93 | Chặn | File có 2 dòng giống hệt nhau | Báo trùng trong file | |
+| AD-90 | Biên | Dòng chỉ trùng Item ID, khác mã canonical | Ra sản phẩm mới | **Đạt** (30/12/2026): bật hay không bật ô Cập nhật đều ra sản phẩm mới |
+| AD-91 | Biên | Dòng để trống mã canonical, Item ID **đã có** trên web | Cập nhật sản phẩm cũ, giữ mã canonical cũ | **Đạt** (30/12/2026): đổi tên sản phẩm cũ, mã canonical cũ còn nguyên (có bật ô Cập nhật) |
+| AD-92 | Chặn | Dòng để trống mã canonical, Item ID đang có ở **nhiều** sản phẩm | Báo lỗi dòng đó, vì không biết cập nhật sản phẩm nào | **Đạt** (30/12/2026): báo Item ID đang có ở 2 sản phẩm, liệt kê cả hai, nhắc điền mã canonical |
+| AD-93 | Chặn | File có 2 dòng giống hệt nhau | Báo trùng trong file | **Đạt** (30/12/2026): chặn và chỉ rõ dòng. Hai dòng đều trống mã canonical thì chỉ cảnh báo "sẽ nhập hai lần" |
 | AD-71 | Biên | File có dấu tiếng Việt, dấu phẩy trong tên sản phẩm, giá có dấu chấm ngăn cách | Đọc đúng, không lỗi font, không tách sai cột | |
 | AD-72 | Chặn | Tải lên file không phải CSV (xlsx, ảnh) | Bị chặn ngay | |
 | AD-73 | Số liệu | Sau khi nhập xong | Số sản phẩm ở trang Sản phẩm, số shop, số thương hiệu tăng đúng bằng số dòng đã ghi; Nhật ký thao tác có dòng ghi nhận | |

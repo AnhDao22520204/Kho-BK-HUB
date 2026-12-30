@@ -236,7 +236,7 @@ Tab Sản phẩm có thêm các ô đánh dấu:
 | Ô đánh dấu | Bật khi |
 |---|---|
 | Nhập cả dòng không có thương hiệu | File còn thiếu thương hiệu |
-| Cập nhật sản phẩm đã có Item ID của dòng | Muốn sửa sản phẩm cũ. Chỉ ghi đè các ô có dữ liệu |
+| Cập nhật sản phẩm trùng cả Item ID lẫn mã canonical | Muốn sửa sản phẩm cũ. Chỉ ghi đè các ô có dữ liệu. Không bật mà gặp dòng trùng thì web báo lỗi |
 | Tạo thương hiệu chưa có trong danh mục | File có thương hiệu mới |
 | Tạo shop chưa có trong danh sách | File có shop mới. Nhớ gán PIC sau |
 

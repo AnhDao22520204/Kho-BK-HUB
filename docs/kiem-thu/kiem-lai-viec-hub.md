@@ -4,6 +4,19 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 30/12/2026: chạy các trường hợp mới bổ sung
+
+- **Việc 77, đạt.** Nhập file thật: trùng cả Item ID lẫn mã canonical thì sửa sản phẩm cũ, chỉ trùng Item ID thì ra sản phẩm mới. Phải bật ô "Cập nhật sản phẩm trùng cả Item ID lẫn mã canonical", không bật thì web báo lỗi và nhắc bật. Chờ người dùng đồng ý mới chuyển Done.
+- **Không đạt, 3 lỗi mới:** việc 87 (thẻ đang chờ bị điền sẵn sản phẩm của nhóm vừa lưu), việc 88 (báo lỗi tiếng Anh khi món của nhóm vừa bị lấy), việc 89 (app không gửi lại được thẻ của nhóm đang có).
+- **Web, đạt:** AD-87, AD-88, AD-90 đến AD-93, QK-55 đến QK-57, PC-65, PC-66, PC-70, TN-15, TN-17, TN-22, TN-23.
+- **App, đạt:** APP-42, APP-43.
+- **Đã ghi lên web thử nghiệm, đều là TEST-AUTO:**
+  - Shop "TEST-AUTO Shop 3012" (PIC Mit) và 4 sản phẩm của shop này. Chưa xoá.
+  - Nhóm 7E57A01230000000000000C1: tạo 2 món, tiêu hủy cả 2, gỡ thẻ, tạo lại, nay có 4 hồng.
+  - Nhóm …B1: 2 hồng đã trả brand theo phiếu PX-0082, còn 5 món.
+  - Món …03 và …08: gỡ rồi gắn lại. Món …02: mang ra Stu 3 rồi mang về.
+  - Người mượn thử: tắt rồi bật lại.
+
 ## 29/12/2026: nhập thẻ nhóm trên web mới
 
 - **Tạo nhóm mới, đạt.** 1 thẻ cho 5 món (3 hồng còn nguyên, 2 đỏ đã dùng thử), tồn kho 20 lên 25.

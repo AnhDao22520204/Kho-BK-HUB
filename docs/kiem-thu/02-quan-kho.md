@@ -48,9 +48,9 @@
 | QK-13 | Số liệu | Khung **Mục đích sử dụng** | Tổng số thẻ có nhãn và % mỗi nhãn đúng; đơn vị không nhãn không bị tính | |
 | QK-14 | Đúng | Khung **Đơn vị theo shop** (tên cũ: Sản phẩm theo shop) | Chỉ có shop đã có hàng nhập kho, đếm theo món | **Đạt** (29/12/2026), việc 81 |
 | QK-15 | Số liệu | Khung **Hoạt động gần đây** sau khi Lucky làm 1 thao tác ở cửa sổ khác | Thao tác hiện ngay (hoặc sau khi tải lại), đúng tên người làm | |
-| QK-55 | Đúng | **Tạo sản phẩm** `TEST`: điền Tên, Thương hiệu, Đơn vị tính, Ngành hàng, Shop | Tạo được; PIC của shop đó thấy ngay khi Gắn thẻ | |
-| QK-56 | Chặn | Tạo sản phẩm thiếu ô có dấu *, hoặc gõ tên đã có | Thiếu ô thì không lưu; trùng tên thì hiện gợi ý sản phẩm cũ | |
-| QK-57 | Chặn | Người mượn `TEST`: Sửa, tắt **Đang hoạt động**, rồi tạo yêu cầu mượn | Không chọn được người này nữa; phiếu cũ vẫn xem được | |
+| QK-55 | Đúng | **Tạo sản phẩm** `TEST`: điền Tên, Thương hiệu, Đơn vị tính, Ngành hàng, Shop | Tạo được; PIC của shop đó thấy ngay khi Gắn thẻ | **Đạt** (30/12/2026) |
+| QK-56 | Chặn | Tạo sản phẩm thiếu ô có dấu *, hoặc gõ tên đã có | Thiếu ô thì không lưu; trùng tên thì hiện gợi ý sản phẩm cũ | **Đạt** (30/12/2026): báo 5 ô bắt buộc; gõ tên cũ thì hiện sản phẩm đã đăng ký |
+| QK-57 | Chặn | Người mượn `TEST`: Sửa, tắt **Đang hoạt động**, rồi tạo yêu cầu mượn | Không chọn được người này nữa; phiếu cũ vẫn xem được | **Đạt** (30/12/2026); đã bật lại |
 
 ## 3. Cần chú ý (cảnh báo)
 

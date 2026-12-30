@@ -744,7 +744,7 @@ def canon():
         with f.open('w', encoding='utf-8-sig', newline='') as h:
             csv.writer(h).writerows([['brand', 'name', 'shop_name', 'item_id', 'canonical_id']] + [[cu['brand']['name'], f'{TAG} SP file {n}', cu['shopName'], i, c] for n, (i, c) in enumerate(rows, 1)])
         if tick:
-            a.get_by_text(re.compile('Cập nhật sản phẩm đã có (Item ID|canonical id) của dòng')).last.click(); a.wait_for_timeout(400)
+            a.get_by_text(re.compile('Cập nhật sản phẩm (trùng cả Item ID|đã có (Item ID|canonical id) của dòng)')).last.click(); a.wait_for_timeout(400)
         a.locator('input[type=file]').first.set_input_files(str(f)); a.wait_for_timeout(700)
         a.get_by_role('button', name=re.compile('^Kiểm tra (file|tệp)')).click(); a.wait_for_timeout(3500)
         b, t = a.get_by_role('button', name=re.compile(r'^Nhập \d+')), one(main_text(a), 6000)
@@ -758,10 +758,10 @@ def canon():
         'cùng canonical, khác Item ID (với sản phẩm đã có)': ([(iid, co)], False, 'mới'),
         'cùng Item ID với sản phẩm đã có, khác canonical, bật ô Cập nhật': ([(iid0, x)], True, 'mới'),
         'trùng cả hai trong file': ([(iid, x), (iid, x)], False, 'chặn'),
-        'trùng cả hai với sản phẩm đã có': ([(iid0, co)], False, 'cập nhật'),
+        'trùng cả hai với sản phẩm đã có, không bật ô Cập nhật': ([(iid0, co)], False, 'chặn'),
         'trùng cả hai, bật ô Cập nhật': ([(iid0, co)], True, 'cập nhật'),
         'để trống mã, Item ID mới': ([(iid, '')], False, 'mới'),
-        'để trống mã, Item ID đã có': ([(iid0, '')], False, 'cập nhật')}
+        'để trống mã, Item ID đã có, bật ô Cập nhật': ([(iid0, '')], True, 'cập nhật')}
     sai = []
     for k, (rows, tick, want) in lan.items():
         on, t = check(rows, tick)

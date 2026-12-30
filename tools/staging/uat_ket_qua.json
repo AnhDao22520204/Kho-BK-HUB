@@ -151,9 +151,9 @@
    "luc": "15/12 15:51"
   },
   "AD-05.3": {
-   "ok": false,
-   "note": "Trùng cả Item ID lẫn mã canonical vẫn ra sản phẩm thứ 2 (việc 77). Phần đúng: chỉ trùng mã canonical thì ra sản phẩm mới; để trống mã canonical vẫn nhập được",
-   "luc": "28/12"
+   "ok": true,
+   "note": "Trùng cả hai mã thì sửa sản phẩm cũ (phải bật ô Cập nhật), chỉ trùng một mã thì ra sản phẩm mới. Đã nhập file thật",
+   "luc": "30/12"
   },
   "PC-04.4": {
    "ok": true,
@@ -276,9 +276,9 @@
    "luc": "28/12"
   },
   "PC-10.5": {
-   "ok": null,
-   "note": "Trên web mới thử tạo phiếu rồi huỷ (đạt). Giao tới Đã giao thì mới thử trên app: PX-0080, nhóm giảm đúng 2",
-   "luc": "29/12"
+   "ok": true,
+   "note": "PX-0082 đi tới Đã giao trên web, nhóm 7 còn 5",
+   "luc": "30/12"
   },
   "PC-10.6": {
    "ok": true,
