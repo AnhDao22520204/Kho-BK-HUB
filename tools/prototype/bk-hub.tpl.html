@@ -478,6 +478,7 @@ NHO.addEventListener('change',xepKhoi);
 // iPhone tự phóng to khi bấm vào ô chữ nhỏ: chặn việc đó, vẫn chụm tay phóng được
 if(/iP(hone|ad|od)/.test(navigator.userAgent))$('meta[name=viewport]').content+=', maximum-scale=1';
 function khungPL(){const f=$('#pl'),{o,nhan}=MAU_PL,k=RO.kieu(),ds=k!=='rieng',h=oHsd();
+ if(h){h.required=false;h.removeAttribute('aria-required');$$('label *',h.closest('[data-slot=field]')).filter(x=>chu(x)==='*').forEach(x=>x.remove())} // HSD không bắt buộc (chốt 30/12/2026)
  // đã ghi hạn và tình trạng ở từng dòng thì bỏ 2 mục Tình trạng nhận, Hạn dùng
  $$('[data-slot=card-title]',vung()).forEach(h=>{if(/(Tình trạng nhận|Hạn dùng)/.test(chu(h)))h.closest('[data-slot=card]').style.display=ds?'none':''});xepKhoi();
  if(!ds){PL=PL.slice(0,1);const g=o.cloneNode(true),i=$('input',g);i.id='plMot';i.placeholder='vd: 30ml, màu đỏ';f.innerHTML=`<label class="${nhan}" for="plMot">Phân loại</label>${g.outerHTML}`;const m=$('#plMot');m.value=PL[0]?.n||'';m.oninput=()=>{PL=m.value.trim()?[{n:m.value.trim(),q:1}]:[]};if(h&&!h.value&&PL[0]?.hsd)h.value=PL[0].hsd;return}
@@ -495,7 +496,7 @@ function veThe(){const d=$('[data-epc-list]',vung());if(!d)return;
  RO.banner()}
 function thieu(to){const V=vung(),t=[];if($('[data-epc-list]',V)&&!THE.length)t.push(RO.kieu()==='chung'?'thẻ của nhóm':'thẻ RFID');if(!coSP)t.push('sản phẩm');if(RO.kieu()!=='rieng')t.push(...RO.thieuMon(to));
  const kv=oKhuVuc();if(kv&&kv.selectedIndex<1)t.push('khu vực');
- if(RO.kieu()==='rieng'){const ih=oHsd();if(ih&&!ih.value)t.push('hạn sử dụng')}return t}
+ return t}
 function kiemThe(){if(!laForm())return;const b=$$('button[type=submit]',vung()).find(b=>/^Thêm/.test(chu(b)));if(b){b.disabled=false;b.style.opacity=thieu().length?.5:''}}
 
 /* ---------- menu trên điện thoại ---------- */

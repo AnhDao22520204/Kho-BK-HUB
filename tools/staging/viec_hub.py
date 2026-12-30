@@ -14,6 +14,14 @@ PHAN = ('Vấn đề', 'Ví dụ', 'Vì sao cần sửa', 'Nên sửa thế nào
 
 # mã test: (tiêu đề, Vấn đề, Ví dụ, Vì sao cần sửa, Nên sửa thế nào, Cách thử lại). Danh sách = các bước đánh số.
 VIEC = {
+    'PC-71': ('Form gắn thẻ: Hạn sử dụng không bắt buộc nữa',
+        'Form gắn thẻ trên web đang bắt buộc ô Hạn sử dụng. Để trống thì không lưu được, cả 3 cách Thẻ riêng, Thẻ chung và Không thẻ. Ngày 30/12/2026 đã chốt: ô này không bắt buộc.',
+        'Nhận 1 đôi giày Skechers. Giày không có hạn sử dụng, nhưng form vẫn đòi nhập nên nhân viên phải gõ đại một ngày.',
+        'Nhiều món không in hạn, như giày, phụ kiện. Bắt nhập thì ra ngày giả, cảnh báo sắp hết hạn bị sai theo.',
+        ['Bỏ dấu * và bỏ chặn ở ô Hạn sử dụng, cho cả 3 cách gắn thẻ và form Sửa thông tin.', 'Thẻ chung: từng dòng cũng được để trống hạn.',
+         'Máy chủ cũng phải nhận món không có hạn, không chỉ sửa ở giao diện.', 'Món không có hạn thì ghi dấu gạch ở cột HSD và không đưa vào Sắp hết hạn. Nếu có ngày mở và thời hạn sau mở thì vẫn cảnh báo theo hạn sau mở.'],
+        ['Vào Đơn vị, bấm Gắn thẻ, chọn Thẻ riêng, chọn sản phẩm TEST-AUTO và khu vực, để trống Hạn sử dụng rồi lưu: phải lưu được.',
+         'Làm lại với Không thẻ.', 'Chọn Thẻ chung, nhập 2 dòng, 1 dòng có hạn, 1 dòng để trống: phải lưu được cả nhóm.', 'Mở trang Sắp hết hạn: không có món để trống hạn.']),
     'TN-26': ('Gắn thẻ trên web: thẻ đang chờ bị điền sẵn sản phẩm của nhóm vừa lưu',
         'App gửi một thẻ mới lên web, thẻ đó đang chờ nhập thông tin. Trong lúc đó, trên web nhập và lưu một nhóm khác. Mở lại thẻ đang chờ thì form đã điền sẵn sản phẩm, ngày giờ nhận của nhóm vừa lưu, và ghi là thông tin nhập trên máy quét. Đã gặp 2 lần, ngày 28/12 và 30/12.',
         'Nhân viên quét thẻ của một chai dầu gội rồi bấm Gửi. Trước khi nhập chai đó, họ lên web nhập thêm 2 cây son vào hộp son cũ. Quay lại thẻ của chai dầu gội thì form ghi sẵn là son.',

@@ -316,7 +316,7 @@ function veDs(){const d=$('#plDs',M.el),ds=M.pl();
  <label><span>Số lượng</span><input class="ro-i n" data-f="q" type="number" min="1" value="${x.q}" ${M.sua?'disabled title="Số lượng chỉ đổi khi nhập, xuất, báo thất lạc hoặc tiêu hủy"':''}></label></div>
  <div class="l2"><div class="tt"><span>Tình trạng <i>*</i></span><button type="button" class="ro-i tt-nut" data-m="mott" aria-haspopup="true" aria-expanded="false"></button><div class="tt-ds" role="group" aria-label="Tình trạng" hidden>${TC.map((k,n)=>`<button type="button" role="checkbox" data-m="tt" data-k="${n}"><i></i>${k}</button>`).join('')}</div></div>
  <label><span>Ghi chú tình trạng <i class="sao" hidden>*</i></span><input class="ro-i" data-f="gc" value="${t(x.gc||'')}" placeholder="vd: móp góc hộp"></label></div>
- <div class="l3"><div><span>HSD <i>*</i></span>${oNgay('data-f="hsd" aria-label="HSD"',x.hsd||'')}</div>
+ <div class="l3"><div><span>HSD</span>${oNgay('data-f="hsd" aria-label="HSD"',x.hsd||'')}</div>
  <div><span>${MO}</span>${oNgay(`data-f="mo" aria-label="${MO}"`,x.mo||'')}</div>
  <div><span>Thời hạn sau mở (PAO)</span><span class="ro-pao"><input class="ro-i" data-f="pao" inputmode="numeric" placeholder="Nếu có" value="${t(x.pao||'')}" aria-label="Thời hạn sau mở"><select class="ro-i" data-f="dv" aria-label="Đơn vị thời hạn">${DV.map(k=>`<option${k===(x.dv||'tháng')?' selected':''}>${k}</option>`).join('')}</select></span></div></div>
  <p class="mon-can"></p><p class="mon-han"></p>
@@ -327,7 +327,7 @@ const dongMoi=x=>({n:'',q:1,tc:[TC[0]],gc:'',hsd:x?.hsd||'',pao:x?.pao||'',dv:x?
 function themDong(){const ds=M.pl(),c=ds.at(-1),g=ds.find(x=>x.aM);ds.push({...dongMoi(c),...(g?{mo:g.mo}:{})});veDs();$$('#plDs [data-f=n]',M.el).pop().focus()}
 // còn thiếu gì ở các dòng; to=true thì tô đỏ ô thiếu đầu tiên
 function thieuMon(to){const ds=M.pl(),r=[],bd=(i,k,m)=>{if(!r.includes(m))r.push(m);if(to)$(`.mon-r[data-i="${i}"] [data-f=${k}]`,M.el)?.classList.add('loi')};if(!ds.length)return['phân loại'];
- ds.forEach((x,i)=>{if(M.chung&&!x.n.trim())bd(i,'n','tên phân loại');if(!dmy(x.hsd))bd(i,'hsd','HSD của từng dòng');if(canGC(x)&&!(x.gc||'').trim())bd(i,'gc','ghi chú tình trạng của món đã dùng thử');if(x.mo&&!dmy(x.mo))bd(i,'mo','ngày mở bao bì đúng')});
+ ds.forEach((x,i)=>{if(M.chung&&!x.n.trim())bd(i,'n','tên phân loại');if(x.hsd&&!dmy(x.hsd))bd(i,'hsd','HSD đúng dạng ngày/tháng/năm');if(canGC(x)&&!(x.gc||'').trim())bd(i,'gc','ghi chú tình trạng của món đã dùng thử');if(x.mo&&!dmy(x.mo))bd(i,'mo','ngày mở bao bì đúng')});
  if(to)$('.loi',M.el)?.scrollIntoView({block:'center',behavior:'smooth'});return r}
 // đổi qua lại với Thẻ riêng: hạn ở ô Hạn sử dụng và hạn ở từng dòng mang theo nhau
 const nhanHan=(ds,h)=>{if(dmy(h))ds.forEach(x=>{if(!x.hsd)x.hsd=h})};

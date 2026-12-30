@@ -394,7 +394,7 @@ Mỗi dòng là những món giống hệt nhau: cùng phân loại, hạn sử 
 | group_id | bigint | FK | Có | Tham chiếu tag_groups.id. |
 | variant_id | bigint | FK | Có | Sản phẩm con, tham chiếu product_variants.id. Phải thuộc đúng sản phẩm của nhóm. |
 | qty_received | int |  | Có | Số món lúc nhập (dòng tách: số món được tách sang). |
-| expiry_date | date |  | Có | Hạn sử dụng (BR-15). |
+| expiry_date | date |  | Không | Hạn sử dụng (BR-15). |
 | conditions | jsonb |  | Có | Tình trạng, chọn được nhiều: Còn nguyên, Đã mở seal, Đã dùng thử, Móp / xước vỏ hộp, Thiếu phụ kiện, Hư hỏng. |
 | condition_note | text |  | Không | Ghi chú tình trạng; bắt buộc khi có Đã dùng thử. |
 | opened_at | date |  | Không | Ngày mở bao bì / bóc seal. |

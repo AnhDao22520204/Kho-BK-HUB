@@ -4,6 +4,12 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 30/12/2026: Hạn sử dụng không bắt buộc
+
+- **Chốt lại:** ô Hạn sử dụng để trống được, ở cả Thẻ riêng, Thẻ chung và Không thẻ. Món không có hạn thì không cảnh báo cận date.
+- **Bản mẫu đã sửa.** Bấm lưu thử một nhóm để trống hết hạn thì lưu được.
+- **Web thật chưa sửa (việc 90, mới):** cả 3 cách đều báo thiếu và không lưu. Chỉ thử bấm, không ghi gì.
+
 ## 30/12/2026: chạy các trường hợp mới bổ sung
 
 - **Việc 77, đạt, đã chuyển Done.** Nhập file thật: trùng cả Item ID lẫn mã canonical thì sửa sản phẩm cũ, chỉ trùng Item ID thì ra sản phẩm mới. Phải bật ô "Cập nhật sản phẩm trùng cả Item ID lẫn mã canonical", không bật thì web báo lỗi và nhắc bật.

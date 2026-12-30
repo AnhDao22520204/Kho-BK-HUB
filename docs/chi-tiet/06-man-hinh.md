@@ -150,7 +150,7 @@ Menu theo thứ tự công việc của kho. Mọi dữ liệu chỉ thuộc kho
 | Tem (EPC) | Có | Chưa gắn với món khác |
 | Sản phẩm | Có | Thuộc kho của người dùng |
 | Phân loại | Không | |
-| Hạn sử dụng | Có | Dạng ngày / tháng / năm; nhận khi gõ tay; cảnh báo nếu đã hết hạn |
+| Hạn sử dụng | Không | Dạng ngày / tháng / năm; nhận khi gõ tay; cảnh báo nếu đã hết hạn |
 | Ngày và giờ nhận | Có | Mặc định lúc gán thẻ; không sau thời điểm hiện tại |
 | Mã vận đơn nhận | Không | |
 | Ngày mở bao bì | Không | Không trước ngày sản xuất / không sau hôm nay |

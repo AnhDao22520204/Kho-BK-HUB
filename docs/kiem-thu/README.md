@@ -25,6 +25,7 @@ Mật khẩu tài khoản test không ghi trong tài liệu: hỏi người ph�
 
 | Lỗi | Trường hợp | Việc |
 |---|---|---|
+| Form gắn thẻ còn bắt nhập Hạn sử dụng | PC-71, TN-28 | 90 |
 | Thẻ đang chờ bị điền sẵn sản phẩm của nhóm vừa lưu | TN-26 | 87 |
 | App: quét lại thẻ của nhóm đang có thì không gửi được | APP-44 | 89 |
 | Món của nhóm vừa bị người khác lấy: báo lỗi tiếng Anh | TN-25 | 88 |

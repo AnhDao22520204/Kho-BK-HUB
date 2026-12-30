@@ -442,7 +442,7 @@ Bấm **Gửi (1)**, chờ app báo "Đã gửi lên web: 1 thẻ chờ đăng k
 | 4 | **Tên phân loại** | Có | Màu, size, ví dụ Son hồng |
 | 5 | **Số lượng** | Có | Số món của loại này trong hộp |
 | 6 | **Tình trạng nhập hàng** | Không | Chọn sẵn Còn nguyên. Mục có hình bút chì thì phải viết ghi chú |
-| 7 | **Hạn sử dụng** | Có | Hạn của riêng loại này |
+| 7 | **Hạn sử dụng** | Không | Hạn của riêng loại này. Đã chốt 30/12/2026 là không bắt buộc, web đang chờ sửa nên tạm thời vẫn phải điền |
 | | **Ngày mở, PAO** | Không | Chỉ điền nếu hàng đã mở |
 
 5. Còn loại khác thì bấm **Thêm dòng** (8). Các loại cùng hạn thì đánh dấu **Áp dụng cho tất cả: HSD** ở dòng đầu, khỏi gõ lại.
@@ -518,7 +518,7 @@ Thẻ chung cũng có các ô này, chỉ khác là phân loại, tình trạng 
 | 7 | **Khu vực** | Có | Chỗ cất hàng |
 | 8 | **Mục đích sử dụng** | Không | Ví dụ Event, Mega đầu tháng, Trả brand. Chọn nhiều được |
 | 9 | **Tình trạng nhận** | Không | Ví dụ Còn nguyên, Móp / xước vỏ hộp. Mục có hình bút chì thì phải viết ghi chú |
-| 10 | **Hạn sử dụng** | Có | |
+| 10 | **Hạn sử dụng** | Không | Đã chốt 30/12/2026 là không bắt buộc, web đang chờ sửa nên tạm thời vẫn phải điền |
 | 11 | **Ngày mở bao bì** | Không | Chỉ điền nếu hàng đã mở |
 | 12 | **Thời hạn sau mở (PAO)** | Không | Số ngày, tháng hoặc năm dùng được sau khi mở |
 | 13 | **Thêm đơn vị** | | Lưu |

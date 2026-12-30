@@ -121,7 +121,7 @@ flowchart TD
 - **E1 – Sản phẩm không có trong danh sách:** không dán tem. Sản phẩm chưa có trong hệ thống thì PIC phụ nhờ Quản kho tạo trước, rồi mới nhập vào **Tồn kho lưu trữ**.
 - **E2 – Tem đã được dùng cho món khác:** hệ thống báo tem đã gắn với món nào; PIC phụ dùng tem khác.
 - **E3 – Tem không đọc được:** PIC phụ quét lại hoặc thay tem; có thể gõ tay mã EPC.
-- **E4 – Thiếu hạn sử dụng hoặc ngày nhận:** hệ thống không cho lưu.
+- **E4 – Thiếu ngày nhận:** hệ thống không cho lưu.
 - **E5 – Số hàng thực nhận khác số trong danh sách:** PIC phụ chỉ gán đúng số món thực nhận; ghi chú chênh lệch để báo brand.
 - **E6 – Hàng nhận về bị hỏng:** chọn tình trạng tương ứng (Móp / xước, Thiếu phụ kiện, Hư hỏng); bắt buộc ghi chú và nên chụp ảnh làm bằng chứng.
 

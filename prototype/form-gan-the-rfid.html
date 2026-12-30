@@ -334,7 +334,7 @@ main{padding:12px 28px 66px}
    </div></section>
 
    <section class="box"><header><i>3</i>Hạn dùng</header><div class="bb">
-    <div class="f" id="fHsd"><label>Hạn sử dụng <b>*</b></label><div class="dt"><input type="date" id="dHsd"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div></div>
+    <div class="f" id="fHsd"><label>Hạn sử dụng</label><div class="dt"><input type="date" id="dHsd"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div></div>
     <div class="g2">
      <div class="f"><label>Ngày mở bao bì</label><div class="dt"><input type="date" id="dMo"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div></div>
      <div class="f"><label>Thời hạn sau mở</label><select id="pao" required><option value="" selected>Chọn thời hạn</option><option value="3">3 tháng</option><option value="6">6 tháng</option><option value="12">12 tháng</option><option value="24">24 tháng</option><option value="36">36 tháng</option></select></div>
@@ -507,7 +507,6 @@ function save(){
  if(!$('tNhan').value)miss.push('fGio');
  if(!$('kvuc').value)miss.push('fKv');
  if(needNote()&&!$('stNote').value.trim())miss.push('fNote');
- if(!$('dHsd').value)miss.push('fHsd');
  if(NT&&!(Math.floor(+$('sl').value)>=1))miss.push('fSl');
  if(miss.length){miss.forEach(id=>$(id).classList.add('err'));$(miss[0]).scrollIntoView({behavior:'smooth',block:'center'});fToast('Còn thiếu thông tin bắt buộc');return}
  if(NT){const p=P[picked],qty=Math.floor(+$('sl').value);
