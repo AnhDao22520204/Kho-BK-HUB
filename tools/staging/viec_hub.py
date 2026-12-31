@@ -78,7 +78,7 @@ VIEC = {
          'Sửa cả những món không thẻ đã nhập trước đó.'],
         ['Trang Đơn vị, nhớ số ở ô Thẻ riêng và Không thẻ.', 'Bấm Gắn thẻ, chọn Không thẻ, nhập 1 món rồi lưu.',
          'Quay lại trang Đơn vị: ô Không thẻ phải tăng 1, ô Thẻ riêng giữ nguyên.', 'Bấm ô Không thẻ: phải thấy món vừa nhập.']),
-    'TC-10': ('Tổng quan: đếm theo món và chia 3 kiểu gắn thẻ',
+    'TC-10': ('Đếm theo món và chia 3 kiểu gắn thẻ',
         'Hệ thống có 3 cách gắn thẻ: Thẻ riêng, Thẻ chung, Không thẻ. Trang Tổng quan vẫn chỉ có một ô "Thẻ RFID đã gán" và gọi mọi món là "thẻ", nên không biết có bao nhiêu món thuộc mỗi kiểu.',
         'Ngày 29/12 ô này ghi 21 thẻ, trong đó Kho Lucky 16. Nhưng 13 trong 16 món đó nằm chung một nhóm, cả nhóm chỉ dán 1 thẻ. Số 21 là số món, không phải số thẻ.',
         'Người xem tưởng kho đã dán 21 thẻ. Kiểm kê bằng máy quét sẽ thấy ít thẻ hơn và tưởng mất hàng.',
@@ -88,7 +88,7 @@ VIEC = {
          'Đổi chữ "thẻ" thành "món" ở các ô: Đang mượn, Tồn kho, Mục đích sử dụng, Hàng theo trạng thái, khung từng kho.',
          'Đổi bộ lọc kho thì cả 3 dòng đổi theo. Làm cho cả 4 vai, trên máy tính và điện thoại.'],
         ['Mở Tổng quan: thấy ô Hàng đang quản lý, cộng 3 dòng bằng tổng số món.', 'Nhập một nhóm Thẻ chung 10 món: dòng Thẻ chung tăng 10 món và 1 nhóm, tổng tăng 10.', 'Nhập 2 món Không thẻ: dòng Không thẻ tăng 2.', 'Bấm từng dòng: trang Đơn vị mở ra, lọc đúng kiểu đó.', 'Mở bằng điện thoại: chữ không đè nhau, không phải kéo ngang.']),
-    'TC-09': ('Tổng quan: Sản phẩm theo shop liệt kê cả shop chưa có hàng nhập kho',
+    'TC-09': ('Sản phẩm theo shop liệt kê cả shop chưa có hàng nhập kho',
         'Ở trang Tổng quan, khối Sản phẩm theo shop đang tính tất cả shop có trong file import. Khối này chỉ nên liệt kê shop đã có hàng nhập kho, tức là có ít nhất một món đã gắn thẻ hoặc nhập không thẻ.',
         'File import có 15 shop, nhưng chỉ vài shop đã nhập hàng, như dove_store, vanish_official, Chando Himalaya. Khối này lại hiện Clio 4, Rohto 4, Skechers 3, Sunplay 2 và ghi "Xem tất cả 15 shop". Bốn shop đó chưa có món nào trong kho.',
         'Người xem tưởng kho đang có hàng của Clio, Rohto. Shop có hàng thật thì lại không thấy.',
@@ -222,6 +222,27 @@ VIEC = {
         ['Dùng tài khoản PIC, báo thất lạc 1 món đang ở Stu 2.', 'Đăng nhập Quản kho, vào Tổng quan › Cần chú ý › Đang mượn / thất lạc.',
          'Dòng của món phải có Stu 2 và tên người báo.']),
 }
+# Luồng nghiệp vụ, ghi ngay sau mã test ở tiêu đề. Lỗi mới thì thêm mã vào đây.
+LUONG = {luong: ma.split() for luong, ma in {
+    'Nhập kho': 'PC-71 TN-26 APP-44 TC-11 TC-08 TC-02 TC-03 UAT-AD-05.3c',
+    'Xuất studio': 'TN-25 ST-06 UAT-PC-03.9',
+    'Xuất kho': 'APP-40 APP-35 TC-06 RK-01b RK-06b',
+    'Trả brand': 'TC-04 ST-13',
+    'Vận chuyển': 'TC-05',
+    'Thất lạc': 'UAT-PC-04.2 UAT-PC-04.3',
+    'Tổng quan': 'TC-10 TC-09',
+    'Tồn kho': 'PP-10b',
+    'Tra cứu': 'TC-07',
+    'Cấu hình': 'UAT-AD-01.3',
+}.items()}
+
+
+def tieu_de(tc, mac_dinh=''):
+    """Tiêu đề việc: [Test <mã>] <luồng> · <nội dung>. Mã chưa có trong LUONG thì bỏ phần luồng."""
+    luong = next((k + ' · ' for k, v in LUONG.items() if tc in v), '')
+    return f'[Test {tc}] {luong}{VIEC[tc][0] if tc in VIEC else mac_dinh}'
+
+
 TAI_KHOAN = {'ST-13': 'pic_phu', 'ST-06': 'pic_phu', 'UAT-AD-01.3': 'admin'}
 
 MAU = 'https://claude.ai/artifact/CYww8QimdoLhdzDwQvEkiC'       # bản thiết kế công khai; #mã-màn mở thẳng đúng trang
@@ -261,7 +282,7 @@ def main():
             tc, url = m[1], f"{hub.API}issues/{i['id']}/"
             cu = hub._call(page, 'GET', url)['description_html'] or ''
             anh = ''.join(re.findall(r'<image-component.*?</image-component>', cu, re.S))
-            moi = {'name': f'[Test {tc}] {VIEC[tc][0]}', 'description_html': than(tc, hub.NAMES[TAI_KHOAN.get(tc, 'lucky')], anh)}
+            moi = {'name': tieu_de(tc), 'description_html': than(tc, hub.NAMES[TAI_KHOAN.get(tc, 'lucky')], anh)}
             if not xem:
                 hub._call(page, 'PATCH', url, moi)
                 lai = hub._call(page, 'GET', url)

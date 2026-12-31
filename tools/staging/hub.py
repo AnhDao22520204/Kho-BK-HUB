@@ -8,7 +8,7 @@ Tự log các trường hợp Không đạt lên Syncore Hub, project "Quản l�
 
 run.py tự gọi sau mỗi lần test. Quy tắc:
   - Chỉ log kết quả "Không đạt". "Cần xem" là chờ người chốt hoặc lỗi kỹ thuật của script nên không log.
-  - Mỗi mã test một việc, tên bắt đầu bằng "[Test <mã>]". Đã có việc cùng mã (kể cả đã Done) thì KHÔNG tạo thêm.
+  - Mỗi mã test một việc, tên dạng "[Test <mã>] <luồng> · <nội dung>". Đã có việc cùng mã (kể cả đã Done) thì KHÔNG tạo thêm.
   - Việc từng log mà người đã xoá trên Hub thì KHÔNG tạo lại (nhớ trong .claude/hub-da-log.json).
   - Lời văn dễ hiểu nằm ở viec_hub.py. Lỗi mới chưa có ở đó thì viết thêm rồi chạy viec_hub.py <số việc>.
   - Việc mới có kèm ảnh chụp lúc Không đạt (anh.py), đã che tên người, số điện thoại, email, link, QR.
@@ -125,7 +125,7 @@ def log(fails, build='', dry=False):
                     continue
                 else:
                     i = _call(page, 'POST', API + 'issues/', {
-                        'name': f'[Test {f["tc"]}] {viec_hub.VIEC[f["tc"]][0] if f["tc"] in viec_hub.VIEC else f["title"]}'[:250], 'description_html': _body(f, build),
+                        'name': viec_hub.tieu_de(f['tc'], f['title'])[:250], 'description_html': _body(f, build),
                         'priority': _priority(f), 'state_id': state, 'assignee_ids': who, 'project_id': PROJECT})
                     kind = 'mới'
                     done[f['tc']] = i['sequence_id']
