@@ -442,7 +442,7 @@ Bấm **Gửi (1)**, chờ app báo "Đã gửi lên web: 1 thẻ chờ đăng k
 | 4 | **Tên phân loại** | Có | Màu, size, ví dụ Son hồng |
 | 5 | **Số lượng** | Có | Số món của loại này trong hộp |
 | 6 | **Tình trạng nhập hàng** | Không | Chọn sẵn Còn nguyên. Mục có hình bút chì thì phải viết ghi chú |
-| 7 | **Hạn sử dụng** | Không | Hạn của riêng loại này. Đã chốt 30/12/2026 là không bắt buộc, web đang chờ sửa nên tạm thời vẫn phải điền |
+| 7 | **Hạn sử dụng** | Không | Hạn của riêng loại này. Để trống cũng lưu được |
 | | **Ngày mở, PAO** | Không | Chỉ điền nếu hàng đã mở |
 
 5. Còn loại khác thì bấm **Thêm dòng** (8). Các loại cùng hạn thì đánh dấu **Áp dụng cho tất cả: HSD** ở dòng đầu, khỏi gõ lại.
@@ -518,7 +518,7 @@ Thẻ chung cũng có các ô này, chỉ khác là phân loại, tình trạng 
 | 7 | **Khu vực** | Có | Chỗ cất hàng |
 | 8 | **Mục đích sử dụng** | Không | Ví dụ Event, Mega đầu tháng, Trả brand. Chọn nhiều được |
 | 9 | **Tình trạng nhận** | Không | Ví dụ Còn nguyên, Móp / xước vỏ hộp. Mục có hình bút chì thì phải viết ghi chú |
-| 10 | **Hạn sử dụng** | Không | Đã chốt 30/12/2026 là không bắt buộc, web đang chờ sửa nên tạm thời vẫn phải điền |
+| 10 | **Hạn sử dụng** | Không | Để trống cũng lưu được |
 | 11 | **Ngày mở bao bì** | Không | Chỉ điền nếu hàng đã mở |
 | 12 | **Thời hạn sau mở (PAO)** | Không | Số ngày, tháng hoặc năm dùng được sau khi mở |
 | 13 | **Thêm đơn vị** | | Lưu |
@@ -625,7 +625,6 @@ Kéo xuống dưới có **Lịch sử thẻ**, và các lượt mượn, xuất
 | Chọn Thẻ chung mà không lưu được | Thiếu tên phân loại, số lượng hoặc hạn dùng ở một dòng | Kéo lên xem dòng nào còn trống, điền đủ hoặc bấm × xoá dòng thừa |
 | Form ghi "Nhập bổ sung vào…" dù muốn tạo nhóm mới | Thẻ này đã dán cho một nhóm rồi | Lấy thẻ khác, quét lại |
 | Đang nhập Thẻ chung thì mất hết các dòng | Đã bấm sang Không thẻ | Nhập lại. Web chạy như vậy, đừng đổi kiểu thẻ khi đang nhập |
-| Ảnh chụp trên máy không có trong nhóm sau khi lưu | Lỗi đã báo (QUNLKHOBK-86) | Mở trang nhóm xem lại, tạm giữ ảnh trên máy |
 | Không tìm thấy nút Nhập hàng không thẻ | Nút này đã bỏ | Bấm **Gắn thẻ**, chọn **Không thẻ** |
 | Món đã nhập không thẻ, giờ muốn dán thẻ | Hệ thống chưa có cách chuyển | Đang chờ đội phát triển chốt |
 

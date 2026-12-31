@@ -4,6 +4,23 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 31/12/2026: kiểm lại 7 việc trên bản web mới
+
+**Đạt, đã chuyển Done**
+
+- **Việc 90, HSD không bắt buộc.** Để trống HSD, lưu thật cả Thẻ riêng, Thẻ chung và Không thẻ đều được. Form Sửa thông tin cũng lưu được. HSD hiện dấu gạch, món không vào danh sách Sắp hết hạn.
+- **Việc 86, ảnh từ app vào nhóm.** App gửi thẻ kèm 1 ảnh, web nhập Thẻ chung 2 món. Trang nhóm có mục "Ảnh của nhóm (1)", không báo lỗi ảnh.
+
+**Chưa đạt, để nguyên In Progress**
+
+- **Việc 87.** App gửi thẻ mới, không chọn sản phẩm. Mở thẻ đó trên web vẫn thấy điền sẵn sản phẩm và giờ nhận của nhóm lưu trước đó.
+- **Việc 84, 85, 89.** App vẫn là bản 0.0.10 ngày 29/12, chưa có bản mới. Tiêu hủy vẫn bắt ghi chú, Xuất kho của nhóm vẫn ghi (0), thẻ của nhóm vẫn không gửi được.
+- **Việc 63.** Web vẫn còn 35 sản phẩm cũ.
+
+**Cần xem thêm:** mở form nhập bổ sung bằng đường dẫn có sẵn mã thẻ nhóm thì lưu xong, thẻ nhóm vẫn nằm trong danh sách chờ. Khi đó không lưu được nhóm tiếp theo, web báo "Thẻ chung chỉ dùng 1 thẻ cho cả nhóm". Chưa thấy nút nào trên web dẫn tới đường này nên chưa ghi thành lỗi.
+
+**Đã ghi lên web thử nghiệm, đều là TEST-AUTO:** thẻ riêng …D1 và …F2, nhóm …C2 (3 món) và …F1 (2 món), 2 món Không thẻ, nhập thêm 2 hồng vào nhóm …C1. Kho Lucky từ 35 lên 46 món.
+
 ## 31/12/2026: kiểm lại việc 84 và 63
 
 - **Việc 84, tiêu hủy trên app: chưa đạt.** App 0.0.10 vẫn ghi "Ghi chú (bắt buộc)". Để trống rồi bấm Tiêu hủy thì báo "Hãy nhập ghi chú trước.", cả món thẻ riêng và món của nhóm. Không món nào bị tiêu hủy.

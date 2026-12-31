@@ -38,7 +38,7 @@
 |---|---|---|---|---|
 | PC-09 | Đúng | Đơn vị → **Gắn thẻ**: chọn sản phẩm `TEST`, quét 3 thẻ, nhập Ngày giờ nhận, Khu vực, Mục đích, Tình trạng nhận, Hạn sử dụng → Thêm đơn vị | Tạo 3 đơn vị, trạng thái Trong kho, Kho Lucky; tồn kho +3; nhật ký "Nhập mới" ghi Lucky | |
 | PC-10 | Chặn | Bỏ trống lần lượt: Sản phẩm, Khu vực | Không lưu được, báo đúng ô thiếu | |
-| PC-71 | Đúng | Thẻ riêng và Không thẻ: để trống **Hạn sử dụng** rồi lưu | Lưu được; HSD của món để trống; món không vào danh sách Sắp hết hạn | **Không đạt** (30/12/2026): web còn bắt nhập HSD, [việc 90](kiem-lai-viec-hub.md) |
+| PC-71 | Đúng | Thẻ riêng và Không thẻ: để trống **Hạn sử dụng** rồi lưu | Lưu được; HSD của món để trống; món không vào danh sách Sắp hết hạn | **Đạt** (31/12/2026), việc 90 |
 | PC-11 | Chặn | Chọn tình trạng **Hư hỏng** (có dấu bút) mà không ghi chú | Không lưu được | |
 | PC-12 | Chặn | Quét một thẻ đã gắn cho đơn vị khác | Bị chặn, báo thẻ đã thuộc sản phẩm nào | |
 | PC-13 | Biên | Ngày nhận ở tương lai; hạn sử dụng đã qua; hạn sử dụng trước ngày nhận | Ngày nhận tương lai bị chặn; hạn đã qua thì cảnh báo; ghi nhận cách hệ thống xử lý | |
@@ -64,11 +64,11 @@ Một hộp nhiều món cùng sản phẩm, dán 1 thẻ. Ví dụ hộp son c�
 |---|---|---|---|---|
 | TN-01 | Đúng | Quét 1 thẻ, Gắn thẻ → **Thẻ chung**, nhập 7 hồng và 3 đỏ | Đơn vị thêm 1 dòng NHÓM; tồn kho +10, không phải +1 | **Đạt** (28/12/2026); lại đạt 29/12 với 5 món |
 | TN-02 | Chặn | Bỏ trống sản phẩm, tên phân loại | Báo đúng ô thiếu, không lưu gì | **Đạt** (29/12/2026) |
-| TN-28 | Đúng | Thẻ chung: 1 dòng có HSD, 1 dòng để trống | Lưu được cả nhóm; dòng để trống không báo lỗi | **Không đạt** (30/12/2026): web còn bắt nhập HSD, [việc 90](kiem-lai-viec-hub.md) |
+| TN-28 | Đúng | Thẻ chung: 1 dòng có HSD, 1 dòng để trống | Lưu được cả nhóm; dòng để trống không báo lỗi | **Đạt** (31/12/2026), việc 90 |
 | TN-03 | Chặn | Dùng thẻ đang gắn cho một món lẻ để làm thẻ nhóm | Không tạo được nhóm, món cũ giữ nguyên | **Đạt** (29/12/2026) |
 | TN-04 | Đúng | **Nhập bổ sung:** quét lại thẻ của nhóm, nhập 4 hồng | Form ghi "Nhập bổ sung vào…", khoá sẵn sản phẩm; nhóm và tồn kho +4 | **Đạt** (28/12/2026); lại đạt 29/12 |
 | TN-05 | Đúng | Như TN-04, xem ô Khu vực | Điền sẵn theo nhóm cũ | **Không đạt** (29/12/2026), [việc 71](kiem-lai-viec-hub.md) |
-| TN-06 | Đúng | App quét thẻ, chụp ảnh, bấm Gửi; web chọn Thẻ chung rồi nhập món | Nhóm đủ món **và có ảnh gửi từ app** | **Không đạt** (29/12/2026): đủ món nhưng mất ảnh, [việc 86](kiem-lai-viec-hub.md) |
+| TN-06 | Đúng | App quét thẻ, chụp ảnh, bấm Gửi; web chọn Thẻ chung rồi nhập món | Nhóm đủ món **và có ảnh gửi từ app** | **Đạt** (31/12/2026), việc 86 |
 | TN-07 | Biên | Cùng màu, khác hạn: nhập 2 dòng hồng, hạn 12/2027 và 06/2027, rồi lấy 1 hồng ra | Lấy cây hạn 06/2027 trước | **Đạt** (28/12/2026) |
 | TN-08 | Biên | Đang nhập Thẻ chung, bấm sang Không thẻ rồi quay lại | Các dòng đã nhập bị xoá. Chấp nhận được (chốt 29/12/2026) | **Đạt** (29/12/2026) |
 | TN-09 | Đúng | Lấy 2 hồng ra Stu 3, rồi mang về | Nhóm −2 rồi đủ lại; thẻ hộp vẫn ở kho | **Đạt** (28/12/2026) |

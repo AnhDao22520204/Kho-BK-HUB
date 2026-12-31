@@ -311,9 +311,9 @@
    "luc": "29/12"
   },
   "PP-07.3": {
-   "ok": false,
-   "note": "Ảnh có trong form nhưng lưu xong không vào nhóm, web báo 1 ảnh chưa tải lên được (việc 86)",
-   "luc": "29/12"
+   "ok": true,
+   "note": "Trang nhóm có 1 ảnh gửi từ app, không báo lỗi ảnh (việc 86 đã sửa)",
+   "luc": "31/12"
   },
   "PP-07.4": {
    "ok": true,
