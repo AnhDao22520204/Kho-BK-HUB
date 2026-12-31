@@ -4,6 +4,11 @@
 
 Dev sửa xong việc nào thì thử lại trên web thử nghiệm (staging) và ghi ở đây. Đạt mới chuyển Done.
 
+## 31/12/2026: kiểm lại việc 84 và 63
+
+- **Việc 84, tiêu hủy trên app: chưa đạt.** App 0.0.10 vẫn ghi "Ghi chú (bắt buộc)". Để trống rồi bấm Tiêu hủy thì báo "Hãy nhập ghi chú trước.", cả món thẻ riêng và món của nhóm. Không món nào bị tiêu hủy.
+- **Việc 63, xoá sản phẩm test và sản phẩm cũ: chưa xong.** Web vẫn còn 35 sản phẩm, đều tạo từ 15/10 đến 14/12, gồm đủ 4 sản phẩm test.
+
 ## 30/12/2026: Hạn sử dụng không bắt buộc
 
 - **Chốt lại:** ô Hạn sử dụng để trống được, ở cả Thẻ riêng, Thẻ chung và Không thẻ. Món không có hạn thì không cảnh báo cận date.
